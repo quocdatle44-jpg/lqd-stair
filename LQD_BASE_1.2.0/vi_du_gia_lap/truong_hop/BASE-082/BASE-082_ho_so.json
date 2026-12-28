@@ -1,5 +1,5 @@
 {
-  "luot": "BASE_20261228_210623_7f2a92",
+  "luot": "BASE_20261228_213741_658b87",
   "id": "BASE-082",
   "nhom": "DOILC",
   "ma": "DOILC-SATGO",
@@ -11,7 +11,23 @@
     "dat": true,
     "khac_biet": [
 
-    ]
+    ],
+    "mo_lai": {
+      "skp_truoc": {
+        "mo_duoc": true,
+        "khac_biet": 0,
+        "sua_sau_doc": false,
+        "sha256": "288f25c39eb37fc74e007a8fcc2bed75ba50de4df9036f8673b96b678d4301ce",
+        "file_khong_doi": true
+      },
+      "skp": {
+        "mo_duoc": true,
+        "khac_biet": 0,
+        "sua_sau_doc": false,
+        "sha256": "91bc4150bd2ae6cf8d3982e12a6259de74a889d82e0edb7a5d575a5a0786d513",
+        "file_khong_doi": true
+      }
+    }
   },
   "bi_danh_dau_sua_sau_khi_doc": false,
   "bang_chung": {
@@ -33,11 +49,15 @@
       }
     }
   },
-  "giay": 1.2,
+  "giay": 1.5,
   "file": {
     "skp_truoc": {
       "ten": "BASE-082_truoc.skp",
-      "sha256": "2b41fc16f2d0225d626fd6e69dfe2d18bb1937f8b1381812f431a19b599a9e7d"
+      "sha256": "288f25c39eb37fc74e007a8fcc2bed75ba50de4df9036f8673b96b678d4301ce"
+    },
+    "chu_ky_truoc": {
+      "ten": "BASE-082_truoc_chu_ky.json",
+      "sha256": "6eefd35c59471a80de110f90023cfd775cb40a4dc831ec022ccffada87f23f35"
     },
     "anh_iso": {
       "ten": "BASE-082_iso.png",
@@ -49,23 +69,23 @@
     },
     "skp": {
       "ten": "BASE-082.skp",
-      "sha256": "407022e04f93bb7ce15ad743e26f59b73b4c71a669416ff0da48b9ada0bed70c"
+      "sha256": "91bc4150bd2ae6cf8d3982e12a6259de74a889d82e0edb7a5d575a5a0786d513"
     },
     "chu_ky": {
       "ten": "BASE-082_chu_ky.json",
-      "sha256": "d09ad4cd1026120ba0a9f2f25f6d56e6aedb07d3039e159b27c635df3cf54dd5"
+      "sha256": "e634c11d3656acb74951722585af9da9ec1c5faed3cef0d416022c2f66e4ec97"
     },
     "du_lieu": {
       "ten": "BASE-082_du_lieu.json",
-      "sha256": "47eecea0524876d2767056f516b537e7090632fa60f0c2ea2c4dce6f9bde7a97"
+      "sha256": "ff299a2cc8a6f6e82d6b0b48ea70f0a898657423c101a9df1165680cae29cb38"
     },
     "thong_so": {
       "ten": "BASE-082_thong_so.json",
-      "sha256": "4fe853761a5b674145e3f868cc5f7b9bfcd28a79d1028ac32b407cb7c7b3a557"
+      "sha256": "dd18358fb7e0f53f997d0e4a77fbf7ddf51c98ad102d322f9cd1c003f51f76d3"
     },
     "log": {
       "ten": "BASE-082_log.txt",
-      "sha256": "79afe050b4bff9b1672b5a01ed55464614cb799533f5e6b81f565dd3dc7ca78a"
+      "sha256": "685e20e1a241c446c77900b378949b8a64b62c14970f646679f61be6d65c294c"
     }
   }
 }

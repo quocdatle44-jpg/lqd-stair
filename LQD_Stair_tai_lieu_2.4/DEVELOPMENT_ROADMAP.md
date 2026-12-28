@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Phiên bản tài liệu | 2.3, thay bản 2.2. Thay đổi ghi ở `CHANGELOG.md` |
+| Phiên bản tài liệu | 2.4, thay bản 2.3. Thay đổi ghi ở `CHANGELOG.md` |
 | Ngày | 28/12/2026 |
 | Trạng thái | **Duyệt có điều kiện ngày 28/12/2026, chưa phải bản khóa cuối.** GĐ1 chỉ được làm bộ công cụ chụp BASE độc lập. CHƯA được sửa mã plugin |
-| Đi kèm | `REGRESSION_TEST_PLAN.md` phiên bản 2.3, `DECISIONS_QD_DK.md` |
+| Đi kèm | `REGRESSION_TEST_PLAN.md` phiên bản 2.4, `DECISIONS_QD_DK.md` |
 
 ID lỗi theo `BUG_REPORT.md`. ID bài kiểm theo `REGRESSION_TEST_PLAN.md`.
 

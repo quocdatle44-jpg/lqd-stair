@@ -286,9 +286,9 @@
           "nhan": "NGOÀI Ý MUỐN"
         }
       ],
-      "da_xoa_skp_tam": true,
       "dung_mot_khac_biet": true,
-      "gia_tri_doc_lai": "thu 123"
+      "gia_tri_doc_lai": "thu 123",
+      "da_xoa_skp_tam": true
     },
     {
       "loi_gai": "i. Dời một đỉnh 0,02 mm trong SKP tạm, lưu, mở lại",
@@ -322,11 +322,11 @@
           "nhan": "NGOÀI Ý MUỐN"
         }
       ],
-      "da_xoa_skp_tam": true,
       "doi_truoc_khi_luu_mm": 0.02,
-      "doi_sau_khi_mo_lai_mm": 0.02
+      "doi_sau_khi_mo_lai_mm": 0.02,
+      "da_xoa_skp_tam": true
     }
   ],
   "nguon": "GIẢ LẬP. Không phải kết quả trong SketchUp thật: CHƯA XÁC MINH",
-  "luc": "2026-12-28 21:07:44 +0700"
+  "luc": "2026-12-28 21:39:04 +0700"
 }

@@ -8,6 +8,11 @@ module LqdBase
       @m = model
       @t = model.entities.grep(Sketchup::Group).find { |g| g.name == 'LQD_Stair' }
       @kq = []
+      @ket_qua_dia = []
+    end
+
+    def model
+      @m
     end
 
     def bac(i)
@@ -20,6 +25,7 @@ module LqdBase
 
     def chay
       raise 'Bản sao tạm không có thang LQD_Stair' unless @t
+      LqdBase.chi_model_tam!(@m)
       @goc = ChuKy.doc(@m)
       [0.02, 0.05].each { |d| doi_dinh(d) }
       lam('b. Xoay group con 0,01°', 'Bậc 5', 'Phép biến đổi') do
@@ -66,6 +72,7 @@ module LqdBase
     def qua_dia(file_base)
       @base = file_base
       [mot_bai('h. Ghi thuộc tính lạ vào Attribute Dictionary của SKP tạm, lưu, mở lại', 'Bậc 6', 'Thuộc tính', 'LQD_BASE_THU.la') do |s|
+        LqdBase.chi_model_tam!(s.model) # nơi duy nhất trong công cụ ghi thuộc tính
         s.bac(6).set_attribute('LQD_BASE_THU', 'la', 'thu 123')
         nil
       end,
@@ -74,24 +81,67 @@ module LqdBase
        end]
     end
 
+    # Dọn dẹp nằm trong ensure của từng bài: lỗi ở bước nào cũng đóng model tạm và xóa SKP tạm,
+    # không chờ lượt BASE kết thúc. Một bài lỗi thì ghi KHÔNG ĐẠT, bài sau vẫn chạy
     def mot_bai(ten, cho, loai, khoa)
-      m = LqdBase.mo_ban_sao(@base)
-      goc_doc = ChuKy.doc(m)
-      nguon = m.path.to_s
-      truoc = yield(Sig02.new(m))
-      f = File.join(LqdBase.tam, "sig02_#{rand(16**6)}.skp")
-      LqdBase.luu_ban_sao(m, f)
-      m2 = LqdBase.mo_ban_sao(f)
-      mo = m2.path.to_s
-      sau = ChuKy.doc(m2)
+      r = nil
+      file = []
+      buoc = 'mở bản sao'
+      begin
+        m = LqdBase.mo_ban_sao(@base)
+        file << m.path.to_s
+        goc_doc = ChuKy.doc(m)
+        buoc = 'gài lỗi'
+        LqdBase.chi_model_tam!(m)
+        truoc = yield(Sig02.new(m))
+        buoc = 'lưu SKP tạm'
+        file << (f = File.join(LqdBase.tam, "sig02_#{rand(16**8).to_s(16)}.skp"))
+        LqdBase.luu_ban_sao(m, f)
+        buoc = 'mở lại SKP tạm'
+        m2 = LqdBase.mo_ban_sao(f)
+        file << m2.path.to_s
+        buoc = 'đọc chữ ký'
+        r = cham(ten, cho, loai, khoa, goc_doc, ChuKy.doc(m2), truoc)
+      rescue LoiLuu, LoiSoHuu => e
+        r = hong(ten, buoc, e)
+        raise
+      rescue StandardError => e
+        r = hong(ten, buoc, e)
+      ensure
+        r ||= hong(ten, buoc, nil) # bị ngắt đột ngột
+        don(r, file)
+        @ket_qua_dia << r
+      end
+      r
+    end
+
+    # Kết quả đã có, kể cả khi bài đang chạy phải dừng
+    def ket_qua
+      @kq + @ket_qua_dia
+    end
+
+    def hong(ten, buoc, e)
+      { 'loi_gai' => ten, 'dat' => false, 'loi_o_buoc' => buoc, 'loi' => e ? "#{e.class}: #{e.message}" : 'Bị ngắt đột ngột' }
+    end
+
+    # Không bao giờ ném lỗi ra ngoài, để không che lỗi gốc. Dọn chưa sạch thì bài không đạt
+    def don(r, file)
+      begin
+        LqdBase.cua_minh? ? LqdBase.dong_model : r['khong_dong_model'] = 'Model đang mở không phải của công cụ, để nguyên'
+      rescue StandardError => e
+        r['loi_khi_dong'] = "#{e.class}: #{e.message}"
+      end
+      con = LqdBase.xoa_tam(file)
+      r['da_xoa_skp_tam'] = con.empty? && file.none? { |x| File.exist?(x) }
+      r['chua_xoa_duoc'] = con unless con.empty?
+      r['dat'] = false unless r['da_xoa_skp_tam'] && !r['loi_khi_dong'] && !r['khong_dong_model']
+    end
+
+    def cham(ten, cho, loai, khoa, goc_doc, sau, truoc)
       so = ChuKy.so(goc_doc, sau)
-      Sketchup.active_model.close(true)
-      [nguon, f, mo].each { |x| File.delete(x) if File.exist?(x) }
-      xoa = [nguon, f, mo].none? { |x| File.exist?(x) }
       ghi(ten, cho, loai, so, true, nil)
       r = @kq.pop
       r.delete('huy_xong_tro_lai_nhu_cu')
-      r['da_xoa_skp_tam'] = xoa
       r['dung_mot_khac_biet'] = so.size == 1 && so[0]['khoa'] == khoa if khoa
       r['gia_tri_doc_lai'] = so[0] && so[0]['b'] if khoa
       if truoc
@@ -99,7 +149,7 @@ module LqdBase
         r['doi_sau_khi_mo_lai_mm'] = lech_lon_nhat(goc_doc, sau)
         r['ghi_chu'] = 'SketchUp không giữ phép dời này: CHƯA ĐỦ BẰNG CHỨNG. Ngưỡng 0,01 mm giữ nguyên' if (r['doi_sau_khi_mo_lai_mm'] || 0) <= ChuKy::So::NG_DINH
       end
-      r['dat'] &&= xoa && (!khoa || (r['dung_mot_khac_biet'] && r['gia_tri_doc_lai'] == 'thu 123'))
+      r['dat'] &&= r['dung_mot_khac_biet'] && r['gia_tri_doc_lai'] == 'thu 123' if khoa
       r
     end
 

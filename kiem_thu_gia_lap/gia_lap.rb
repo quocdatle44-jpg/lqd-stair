@@ -1,0 +1,423 @@
+# encoding: UTF-8
+# SketchUp giả lập tối giản, chỉ để thử công cụ BASE ngoài SketchUp (tầng T1).
+# Không chứng minh hành vi của SketchUp thật.
+require 'json'; require 'zlib'; require 'fileutils'; require 'tmpdir'
+LQD_GIA_LAP = true
+class Length < Numeric
+  def initialize(v) @v = v.to_f end
+  def to_f; @v end
+  def coerce(o) [o.to_f, @v] end
+  %i[+ - * / ** % <=>].each { |op| define_method(op) { |o| @v.send(op, o.to_f) } }
+  def ==(o) o.is_a?(Numeric) && @v == o.to_f end
+  def to_l; self end
+  def to_i; @v.to_i end
+  def -@; -@v end
+  def abs; @v.abs end
+  def round(*a) @v.round(*a) end
+  def floor(*a) @v.floor(*a) end
+  def ceil(*a) @v.ceil(*a) end
+  def to_s; "#{(@v * 25.4).round(1)} mm" end
+  def to_json(*a) @v.to_json(*a) end
+  def hash; @v.hash end
+  def eql?(o) self == o end
+end
+class Numeric
+  def mm; Length.new(to_f / 25.4) end
+  def to_l; Length.new(to_f) end
+end
+module Geom
+  class Vector3d
+    attr_accessor :x, :y, :z
+    def initialize(*a) a = a[0].to_a if a.size == 1; @x, @y, @z = a.map(&:to_f) end
+    def to_a; [@x, @y, @z] end
+    def [](i) to_a[i] end
+    def length; Math.sqrt(@x**2 + @y**2 + @z**2).to_l end
+    def length=(l) k = l.to_f / length.to_f; @x *= k; @y *= k; @z *= k end
+    def valid?; length.to_f > 0.001 end
+    def normalize!; self.length = 1; self end
+    def *(o) Vector3d.new(@y * o.z - @z * o.y, @z * o.x - @x * o.z, @x * o.y - @y * o.x) end
+    alias cross *
+    def dot(o) @x * o.x + @y * o.y + @z * o.z end
+    def angle_between(o) Math.atan2((self * o).length.to_f, dot(o)) end
+    def parallel?(o) (a = angle_between(o)) < 0.001 || a > Math::PI - 0.001 end
+    def samedirection?(o) angle_between(o) < 0.001 end
+    def reverse; Vector3d.new(-@x, -@y, -@z) end
+    def transform(t) Vector3d.new(*t.vec(to_a)) end
+  end
+  class Point3d
+    attr_accessor :x, :y, :z
+    def initialize(*a) a = a[0].to_a if a.size == 1; @x, @y, @z = a.map { |v| v.to_f.to_l } end
+    def to_a; [@x, @y, @z] end
+    def f; [@x.to_f, @y.to_f, @z.to_f] end
+    def ==(o) o.respond_to?(:f) && f.zip(o.f).all? { |a, b| (a - b).abs < 0.001 } end
+    def vector_to(o) Vector3d.new(*o.f.zip(f).map { |a, b| a - b }) end
+    def distance(o) vector_to(o).length end
+    def offset(v, l = nil) v = Vector3d.new(*v.to_a); v.length = l if l; Point3d.new(*f.zip(v.to_a).map(&:sum)) end
+    def transform(t) Point3d.new(*t.pt(f)) end
+  end
+  class Transformation
+    I = [1.0,0,0,0, 0,1.0,0,0, 0,0,1.0,0, 0,0,0,1.0].map(&:to_f)
+    attr_reader :m
+    def initialize(m = I) @m = m.is_a?(Transformation) ? m.m : m.map(&:to_f) end
+    def to_a; @m.dup end
+    def pt(p) (0..2).map { |r| (@m[r]*p[0] + @m[4+r]*p[1] + @m[8+r]*p[2] + @m[12+r]) / @m[15] } end
+    def vec(p) (0..2).map { |r| @m[r]*p[0] + @m[4+r]*p[1] + @m[8+r]*p[2] } end
+    def *(o)
+      return Transformation.new((0..3).flat_map { |c| (0..3).map { |r| (0..3).sum { |k| @m[k*4+r] * o.m[c*4+k] } } }) if o.is_a?(Transformation)
+      o.transform(self)
+    end
+    def origin; Point3d.new(*@m[12, 3]) end
+    def inverse
+      a = (0..3).map { |r| (0..3).map { |c| @m[c*4+r] } + (0..3).map { |c| c == r ? 1.0 : 0.0 } }
+      4.times { |i| p = (i..3).max_by { |r| a[r][i].abs }; a[i], a[p] = a[p], a[i]; d = a[i][i]; a[i].map! { |x| x / d }
+        4.times { |r| next if r == i; k = a[r][i]; a[r] = a[r].zip(a[i]).map { |x, y| x - k * y } } }
+      Transformation.new((0..3).flat_map { |c| (0..3).map { |r| a[r][4+c] } })
+    end
+    def self.translation(p) p = p.respond_to?(:f) ? p.f : p.to_a; new(I[0, 12] + p.map(&:to_f) + [1.0]) end
+    def self.about(p, t) translation(p) * t * translation(Point3d.new(*p.f.map(&:-@))) end
+    def self.rotation(p, _axis, a) c, s = Math.cos(a), Math.sin(a); about(p, new([c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1])) end
+    def self.scaling(*a)
+      p = a[0].is_a?(Numeric) ? Point3d.new(0,0,0) : a.shift
+      a = [a[0]] * 3 if a.size == 1
+      about(p, new([a[0],0,0,0, 0,a[1],0,0, 0,0,a[2],0, 0,0,0,1]))
+    end
+  end
+  class BoundingBox
+    def initialize; @p = [] end
+    def add(*a) a.flatten.each { |x| x.is_a?(BoundingBox) ? @p.concat(x.pts) : @p << x.f }; self end
+    def pts; @p end
+    def lo; (0..2).map { |k| @p.map { |q| q[k] }.min || 0.0 } end
+    def hi; (0..2).map { |k| @p.map { |q| q[k] }.max || 0.0 } end
+    def min; Point3d.new(*lo) end
+    def max; Point3d.new(*hi) end
+    def center; Point3d.new(*lo.zip(hi).map { |a, b| (a + b) / 2 }) end
+    def width; (hi[0] - lo[0]).to_l end
+    def height; (hi[1] - lo[1]).to_l end
+    def depth; (hi[2] - lo[2]).to_l end
+    def diagonal; min.distance(max) end
+  end
+end
+ORIGIN = Geom::Point3d.new(0,0,0); Z_AXIS = Geom::Vector3d.new(0,0,1)
+MB_YESNO = 4; IDYES = 6; IDOK = 1; MK_LBUTTON = 1; COPY_MODIFIER_MASK = 8; COPY_MODIFIER_KEY = 17; CONSTRAIN_MODIFIER_KEY = 16
+GL_LINES = 1; GL_LINE_LOOP = 2; MF_CHECKED = 1; MF_UNCHECKED = 0
+module Sketchup
+  class Color; attr_reader :red, :green, :blue; def initialize(r, g, b) @red, @green, @blue = r, g, b end; def to_a; [@red, @green, @blue, 255] end end
+  class Dict
+    include Enumerable
+    attr_reader :name, :h
+    def initialize(n) @name = n; @h = {} end
+    def keys; @h.keys end
+    def [](k) @h[k] end
+  end
+  class Entity
+    attr_accessor :model
+    @@pid = 100
+    def persistent_id; @pid ||= (@@pid += 1) end
+    def attribute_dictionaries; @d && !@d.empty? ? @d.values : nil end
+    def get_attribute(t, k, m = nil) @d && @d[t] && @d[t].h.key?(k) ? @d[t].h[k] : m end
+    def set_attribute(t, k, v)
+      $ghi_tt << caller_locations(1, 1)[0].path if $ghi_tt
+      model&.touch; @d ||= {}; (@d[t] ||= Dict.new(t)).h[k] = v
+    end
+    def deleted?; !!@x end
+    def valid?; !@x end
+    def kill; @x = true end
+  end
+  class Drawing < Entity
+    attr_reader :material, :layer
+    attr_accessor :parent
+    def layer=(l) @layer = l.is_a?(String) ? model.layers[l] : l; model.touch end
+    def material=(m) @material = m.is_a?(String) ? model.materials[m] : m; model.touch end
+    def hidden?; !!@hidden end
+    def locked?; false end
+    def erase!; parent.erase_entities([self]) end
+  end
+  class Vertex < Entity
+    attr_accessor :position
+    def initialize(p) @position = p end
+  end
+  class Edge < Drawing
+    attr_reader :start, :end, :faces
+    def initialize(a, b) @start, @end = a, b; @faces = [] end
+    def vertices; [@start, @end] end
+    def soft?; !!@soft end; def smooth?; !!@smooth end
+    def soft=(v) @soft = v end; def smooth=(v) @smooth = v end
+    def reversed_in?(f) f.loops.each { |l| v = l.vertices; v.each_index { |i| return true if v[i - 1].equal?(@end) && v[i].equal?(@start); return false if v[i - 1].equal?(@start) && v[i].equal?(@end) } }; nil end
+  end
+  Loop = Struct.new(:vertices)
+  class Face < Drawing
+    attr_accessor :loops
+    attr_reader :back_material
+    def outer_loop; loops[0] end
+    def vertices; loops.flat_map(&:vertices) end
+    def reverse!; loops.each { |l| l.vertices.reverse! }; self end
+    def normal
+      p = outer_loop.vertices.map { |v| v.position.f }; n = [0.0] * 3
+      p.each_index { |i| a, b = p[i - 1], p[i]; n[0] += (a[1]-b[1])*(a[2]+b[2]); n[1] += (a[2]-b[2])*(a[0]+b[0]); n[2] += (a[0]-b[0])*(a[1]+b[1]) }
+      l = Math.sqrt(n.sum { |x| x*x }); Geom::Vector3d.new(*n.map { |x| x / l })
+    end
+    def edges; loops.flat_map { |l| v = l.vertices; v.each_index.map { |i| parent.edge(v[i - 1], v[i]) } } end
+    def pushpull(d)
+      n = normal; v = Geom::Vector3d.new(*n.to_a.map { |x| x * d.to_f })
+      old = loops.map { |l| l.vertices.map { |q| q.position } }
+      up = old.map { |l| l.map { |q| q.offset(v) } }
+      top = parent.add_face(up[0]); (old.size - 1).times { |i| top.loops << Loop.new(up[i + 1].map { |q| parent.vert(q) }) ; parent.link(top, top.loops.last) }
+      old.each_with_index { |l, k| l.each_index { |i| parent.add_face([l[i - 1], l[i], up[k][i], up[k][i - 1]]) } }
+    end
+  end
+  class Entities
+    include Enumerable
+    attr_reader :model, :list
+    def initialize(m) @model = m; @list = []; @v = {}; @e = {} end
+    def each(&b) @list.dup.each(&b) end
+    def to_a; @list.dup end
+    def length; @list.size end
+    def key(p) p.f.map { |x| (x * 500).round } end
+    def vert(p)
+      p = Geom::Point3d.new(*p.to_a) unless p.is_a?(Geom::Point3d); k = key(p)
+      [0, -1, 1].each { |a| [0, -1, 1].each { |b| [0, -1, 1].each { |c| v = @v[[k[0]+a, k[1]+b, k[2]+c]]; return v if v && v.position == p } } }
+      @v[k] = Vertex.new(p)
+    end
+    def ek(a, b) [a.object_id, b.object_id].sort end
+    def edge(a, b) @e[ek(a, b)] end
+    def put(x) x.model = @model; x.parent = self; x.layer = @model.layers[0] unless x.layer; @list << x; @model.touch; x end
+    def add_edge(a, b) edge(a, b) || (e = put(Edge.new(a, b)); @e[ek(a, b)] = e) end
+    def link(f, l) l.vertices.each_index { |i| e = add_edge(l.vertices[i - 1], l.vertices[i]); e.faces << f unless e.faces.include?(f) } end
+    def add_line(a, b) add_edge(vert(a), vert(b)) end
+    def add_face(*pts)
+      pts = pts[0] if pts.size == 1
+      vs = pts.map { |p| vert(p) }
+      raise ArgumentError, 'Duplicate points in array' if vs.uniq.size != vs.size
+      f = Face.new; f.loops = [Loop.new(vs)]
+      raise ArgumentError, 'Points are not planar' if vs.size < 3
+      n = begin f.normal.to_a rescue [Float::NAN] end
+      raise ArgumentError, 'Points are not planar' if n[0].nan?
+      o = vs[0].position.f
+      raise ArgumentError, 'Points are not planar' if vs.any? { |v| v.position.f.zip(o, n).sum { |a, b, c| (a - b) * c }.abs > 0.001 }
+      old = grep(Face).find { |g| g.vertices.size == vs.size && (g.vertices - vs).empty? }
+      return old if old
+      out = grep(Face).find { |g| @hole_ok && false }
+      _ = out
+      put(f); link(f, f.loops[0]); f
+    end
+    def add_group; d = Definition.new(@model, "Group##{@model.next}"); g = put(Group.new(d)); d.instances << g; g end
+    def add_instance(d, t) i = put(ComponentInstance.new(d, t)); d.instances << i; i end
+    def erase_entities(l)
+      [l].flatten.each do |x|
+        next if x.deleted?
+        case x
+        when Edge
+          if x.faces.size == 2 && x.faces[0].normal.samedirection?(x.faces[1].normal) then merge(x)
+          else x.faces.dup.each { |f| drop_face(f) }; drop_edge(x) end
+        when Face
+          host = grep(Face).find { |g| g != x && inside?(g, x) }
+          drop_face(x)
+          if host then host.loops << Loop.new(x.outer_loop.vertices.dup); link(host, host.loops.last) end
+        else x.definition.instances.delete(x); x.kill; @list.delete(x) end
+      end
+      @model.touch
+    end
+    def inside?(g, x) g.loops.size == 1 && g.normal.parallel?(x.normal) && (a = g.outer_loop.vertices.map { |v| v.position.f }; b = x.outer_loop.vertices.map { |v| v.position.f }; (0..2).all? { |k| a.map { |p| p[k] }.min <= b.map { |p| p[k] }.min && a.map { |p| p[k] }.max >= b.map { |p| p[k] }.max }) end
+    def drop_face(f) f.edges.each { |e| e.faces.delete(f) if e }; f.kill; @list.delete_if { |q| q.equal?(f) } end
+    def drop_edge(e) @e.delete(ek(e.start, e.end)); e.kill; @list.delete_if { |q| q.equal?(e) } end
+    def merge(x)
+      a, b = x.faces; dir = ->(f) { f.loops.flat_map { |l| v = l.vertices; v.each_index.map { |i| [v[i - 1], v[i]] } } }
+      da, db = dir[a], dir[b]
+      sh = da.select { |p, q| db.any? { |r, s| r.equal?(q) && s.equal?(p) } }
+      rest = (da + db).reject { |p, q| sh.any? { |r, s| (r.equal?(p) && s.equal?(q)) || (r.equal?(q) && s.equal?(p)) } }
+      es = sh.map { |p, q| edge(p, q) }
+      drop_face(b); a.edges.each { |e| e.faces.delete(a) if e }; es.each { |e| drop_edge(e) }
+      ls = []
+      until rest.empty?
+        s = rest.shift; l = [s[1]]; cur = s[1]
+        until cur.equal?(s[0]) do i = rest.index { |p, _| p.equal?(cur) }; cur = rest.delete_at(i)[1]; l << cur end
+        ls << Loop.new(l)
+      end
+      sz = ->(l) { q = l.vertices.map { |v| v.position.f }; (0..2).sum { |k| q.map { |p| p[k] }.max - q.map { |p| p[k] }.min } }
+      a.loops = ls.sort_by { |l| -sz[l] }; a.loops.each { |l| link(a, l) }
+    end
+    def clear!; @list.each { |x| x.definition.instances.delete(x) if x.respond_to?(:definition); x.kill }; @list.clear; @v.clear; @e.clear; @model.touch end
+    def transform_by_vectors(vs, ds) vs.each_with_index { |v, i| q = v.position.offset(ds[i]); next if $bo_qua_nho && v.position == q; v.position = q } end
+  end
+  class Definition < Entity
+    attr_reader :entities, :instances
+    attr_accessor :name, :path
+    def initialize(m, n) self.model = m; @name = n; @entities = Entities.new(m); @instances = [] end
+    def count_instances; @instances.size end
+    def bounds; b = Geom::BoundingBox.new; pts.each { |p| b.add(p) }; b end
+    def pts; @entities.list.flat_map { |e| case e when Edge then e.vertices.map(&:position) when Face then [] else e.definition.pts.map { |p| p.transform(e.transformation) } end } end
+    def save_as(p) c = Marshal.load(Marshal.dump([self])); File.binwrite(p, Marshal.dump(c)); @path = p; true end
+  end
+  class Group < Drawing
+    attr_reader :definition, :transformation, :name
+    def initialize(d, t = Geom::Transformation.new) @definition = d; @transformation = t; @name = '' end
+    def name=(n) @name = n; model.touch end
+    def entities; @definition.entities end
+    def transform!(t) @transformation = t * @transformation; model.touch end
+    def make_unique; self end
+    def bounds; b = Geom::BoundingBox.new; @definition.pts.each { |p| b.add(p.transform(@transformation)) }; b end
+    def explode
+      map = {}
+      entities.list.each do |e|
+        case e
+        when Edge then n = parent.add_line(*e.vertices.map { |v| v.position.transform(@transformation) }); n.soft = e.soft?; n.smooth = e.smooth?
+        when Face
+          f = parent.add_face(e.outer_loop.vertices.map { |v| v.position.transform(@transformation) }); map[e] = f
+          e.loops.drop(1).each { |l| f.loops << Loop.new(l.vertices.map { |v| parent.vert(v.position) }); parent.link(f, f.loops.last) }
+          f.material = e.material || material
+        end
+      end
+      entities.list.reject { |e| e.is_a?(Edge) || e.is_a?(Face) }.each { |g| n = parent.add_instance(g.definition, @transformation * g.transformation); n.material = g.material }
+      erase!; map.values
+    end
+  end
+  class ComponentInstance < Group; end
+  Group.class_eval { }
+  class Material < Entity
+    attr_reader :name, :color, :alpha
+    def initialize(m, n) self.model = m; @name = n; @color = Color.new(0,0,0); @alpha = 1.0 end
+    def color=(c) @color = c end
+    def alpha=(a) @alpha = a end
+    def texture; nil end
+  end
+  class Layer < Entity; attr_reader :name; def initialize(m, n) self.model = m; @name = n end; def visible?; true end end
+  class List
+    include Enumerable
+    def initialize(m, k) @m, @k = m, k; @l = [] end
+    def each(&b) @l.each(&b) end
+    def [](i) i.is_a?(Integer) ? @l[i] : @l.find { |x| x.name == i } end
+    def add(n) self[n] || (@l << @k.new(@m, n); @l.last) end
+    def purge_unused; end
+    def load(p)
+      @m.touch
+      old = @l.find { |d| d.path == p }; return old if old # như bản trước 2023
+      d = Marshal.load(File.binread(p))[0]; d.instances.clear; d.path = p
+      gan = lambda { |df| df.model = @m; df.entities.instance_variable_set(:@model, @m); df.entities.list.each { |e| e.model = @m; e.layer = @m.layers[0]; e.material = @m.materials.add(e.material.name) if e.material; gan[e.definition] if e.respond_to?(:definition) } }
+      gan[d]; @l << d; d
+    end
+  end
+  class Selection; include Enumerable; def initialize; @s = [] end; def each(&b) @s.each(&b) end; def add(*a) @s |= a.flatten end; def clear; @s = [] end end
+  Camera = Struct.new(:eye, :target, :up, :perspective) { attr_accessor :height }
+  class View
+    attr_accessor :camera, :model
+    def invalidate; self end
+    def write_image(o) Anh.ve(model, camera, o[:filename]); true end
+  end
+  class Model < Entity
+    attr_reader :entities, :materials, :layers, :definitions, :selection, :path, :active_view
+    def initialize
+      @path = ''; @n = 0; @layers = List.new(self, Layer); @layers.add('Layer0'); @materials = List.new(self, Material); @definitions = List.new(self, Definition)
+      @entities = Entities.new(self); @selection = Selection.new; @active_view = View.new; @active_view.model = self; @mod = false
+    end
+    def next; @n += 1 end
+    def touch; @mod = true end
+    def modified?; @mod end
+    def active_entities; @entities end
+    def select_tool(_) end
+    def bounds; b = Geom::BoundingBox.new; @entities.each { |e| case e when Edge then e.vertices.each { |v| b.add(v.position) } when Group then b.add(e.bounds) end }; b end
+    def close(_) ($da_dong ||= []) << self; Sketchup.moi end
+    def save(*) raise 'Công cụ không được gọi Model#save' end
+    def save_copy(p) return false if $save_copy_hong && $save_copy_hong.call(p); if $ghi_rac && $ghi_rac.call(p) then File.binwrite(p, 'rac' * 99); return true end; raise 'ghi de' if File.exist?(p) && !File.writable?(p); s = @snap; @snap = nil; File.binwrite(p, Marshal.dump(self)); @snap = s; true end
+    def mo(p) @path = p; @mod = false; @selection = Selection.new end
+    # Hoàn tác: chụp trạng thái biến của mọi đối tượng, giữ nguyên danh tính Ruby
+    def start_operation(*)
+      raise 'thao tác lồng nhau' if @snap
+      s = {}.compare_by_identity
+      go = lambda do |o|
+        next if s.key?(o) || o.is_a?(Model)
+        case o
+        when Array then s[o] = o.dup; o.each(&go)
+        when Hash then s[o] = o.dup; o.each { |k, v| go[k]; go[v] }
+        when Entity, Entities, List, Dict, Loop, Selection
+          s[o] = o.is_a?(Loop) ? o.vertices.dup : o.instance_variables.map { |i| [i, o.instance_variable_get(i)] }
+          o.is_a?(Loop) ? go[o.vertices] : s[o].each { |_, v| go[v] }
+        end
+      end
+      [@entities, @materials, @layers, @definitions].each(&go); @snap = s
+    end
+    def commit_operation; @snap = nil; true end
+    def abort_operation
+      @snap.each { |o, v| case o when Array then o.replace(v) when Hash then o.replace(v) when Loop then nil else (o.instance_variables - v.map(&:first)).each { |i| o.remove_instance_variable(i) }; v.each { |i, x| o.instance_variable_set(i, x) } end }
+      @snap = nil; true
+    end
+    def raytest(a)
+      o, d = a[0].f, a[1].to_a; best = nil
+      go = lambda do |ents, t, path|
+        ents.list.each do |e|
+          if e.is_a?(Group) then go[e.entities, t * e.transformation, path + [e]]
+          elsif e.is_a?(Face)
+            p = e.outer_loop.vertices.map { |v| t.pt(v.position.f) }; n = t.vec(e.normal.to_a); dn = n.zip(d).sum { |x, y| x * y }
+            next if dn.abs < 1e-9
+            k = n.zip(p[0], o).sum { |x, y, z| x * (y - z) } / dn; next if k < 1e-6 || (best && best[0] <= k)
+            q = (0..2).map { |i| o[i] + d[i] * k }; ax = (0..2).max_by { |i| n[i].abs }; u, w = [0, 1, 2] - [ax]
+            hit = p.each_index.count { |i| s, r = p[i - 1], p[i]; (s[w] > q[w]) != (r[w] > q[w]) && q[u] < s[u] + (r[u]-s[u])*(q[w]-s[w])/(r[w]-s[w]) }.odd?
+            best = [k, q, path + [e]] if hit
+          end
+        end
+      end
+      go[@entities, Geom::Transformation.new, []]
+      best && [Geom::Point3d.new(*best[1]), best[2]]
+    end
+  end
+  class InputPoint; def valid?; false end end
+  class SketchupExtension2; end
+  class << self
+    attr_accessor :status_text, :vcb_label, :vcb_value
+    def active_model; @m ||= Model.new end
+    def moi; @m = Model.new end
+    def open_file(p, **_) @m = Marshal.load(File.binread(p)); @m.mo(p); true end
+    def version; '22.0.354' end
+    def temp_dir; Dir.tmpdir end
+    def find_support_file(_) $thu_muc_plugins end
+    def read_default(_, _, d = nil) d end
+    def write_default(*) raise 'Không được ghi registry' end
+    def save_thumbnail(*) false end
+    def register_extension(e, _) (@x ||= []) << e end
+    def extensions; @x || [] end
+  end
+end
+class SketchupExtension; attr_reader :name; attr_accessor :version, :description; def initialize(n, p) @name, @p = n, p end; def loaded?; true end end
+module UI
+  Q = []
+  class HtmlDialog; STYLE_DIALOG = 0 end
+  class Command; attr_accessor :tooltip, :status_bar_text, :small_icon, :large_icon; def initialize(*) end end
+  class Toolbar; def initialize(*) end; def add_item(*) end; def restore; end; def show; end end
+  class << self
+    def messagebox(t, *) puts "[HỘP] #{t}"; 1 end
+    def inputbox(*) raise 'inputbox thật bị gọi' end
+    def beep; end
+    def menu(*) @mn ||= Class.new { def add_item(*) end }.new end
+    def start_timer(_, _ = false, &b) Q << b; Q.size end
+    def chay_het; Q.shift.call until Q.empty? end
+  end
+end
+def file_loaded?(*) false end
+def file_loaded(*) end
+# Vẽ khung dây ra PNG thật để kiểm liên kết ảnh
+module Anh
+  W, H = 800, 550
+  def self.ve(m, c, f)
+    buf = Array.new(H) { "\xFF".b * W }
+    t, z = c.target.f, c.eye.vector_to(c.target).normalize!
+    x = (z * c.up).normalize!; y = x * z; k = H / c.height.to_f
+    pr = ->(p) { d = p.zip(t).map { |a, b| a - b }; [(W / 2 + d.zip(x.to_a).sum { |a, b| a * b } * k).round, (H / 2 - d.zip(y.to_a).sum { |a, b| a * b } * k).round] }
+    go = lambda do |ents, tr|
+      ents.list.each do |e|
+        if e.is_a?(Sketchup::Group) then go[e.entities, tr * e.transformation]
+        elsif e.is_a?(Sketchup::Edge) && !e.soft?
+          (x0, y0), (x1, y1) = e.vertices.map { |v| pr[tr.pt(v.position.f)] }
+          n = [(x1 - x0).abs, (y1 - y0).abs, 1].max
+          (0..n).each { |i| a = x0 + (x1 - x0) * i / n; b = y0 + (y1 - y0) * i / n; buf[b].setbyte(a, 40) if a.between?(0, W - 1) && b.between?(0, H - 1) }
+        end
+      end
+    end
+    go[m.entities, Geom::Transformation.new]
+    ch = ->(n, d) { [d.bytesize].pack('N') + n + d + [Zlib.crc32(n + d)].pack('N') }
+    File.binwrite(f, "\x89PNG\r\n\x1A\n".b + ch['IHDR', [W, H, 8, 0, 0, 0, 0].pack('NNCCCCC')] + ch['IDAT', Zlib.deflate(buf.map { |r| "\0".b + r }.join)] + ch['IEND', ''.b])
+  end
+end
+$LOADED_FEATURES << 'sketchup.rb' << 'extensions.rb'
+module Kernel
+  alias req_goc require
+  def require(f) %w[sketchup.rb extensions.rb].include?(f) ? true : req_goc(f) end
+end

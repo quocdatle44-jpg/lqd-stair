@@ -23,9 +23,12 @@ module LqdBase
       12 => 'Công cụ trụ ghi lại thông số cũ'
     }.freeze
 
+    # Các ca có thao tác sửa nên phải lưu thêm _truoc.skp (16 trường hợp)
+    CO_TRUOC = %i[doi_lan_can bug01 bug02 bug03 bug04 bug05 bug06 bug09 bug11 bug12].freeze
+
     def self.tat_ca
       @tat_ca ||= tao.each_with_index.map do |c, i|
-        c.merge(id: format('BASE-%03d', i + 1), ma: "#{c[:nhom]}-#{c[:ma]}").freeze
+        c.merge(truoc: CO_TRUOC.include?(c[:cach]), id: format('BASE-%03d', i + 1), ma: "#{c[:nhom]}-#{c[:ma]}").freeze
       end.freeze
     end
 

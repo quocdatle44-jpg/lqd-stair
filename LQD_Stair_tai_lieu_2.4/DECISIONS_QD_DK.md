@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phiên bản | 2.3 |
+| Phiên bản | 2.4 |
 | Ngày | 28/12/2026 |
 | Nguồn | Hai tin nhắn của bạn ngày 28/12/2026, lúc 17:33 và 17:34 giờ Việt Nam |
 
@@ -91,3 +91,12 @@ Nguồn: bản rà soát của ChatGPT, bạn chuyển lại. Trạng thái: b�
 - Sáu vấn đề kỹ thuật đã được xử lý trong bản 1.1.0, chi tiết ở `KET_QUA_THU_GIA_LAP.md` của bộ công cụ.
 - Vấn đề 3 yêu cầu ghi thuộc tính vào Attribute Dictionary của **SKP tạm**. Điều này nới một điểm của quyết định lúc 18:21 ("chưa được phép ghi Attribute Dictionary vào mô hình"), chỉ trong phạm vi bài SIG-02h: không phải file BASE, không phải model của người dùng, xóa ngay sau khi thử.
 - Ngưỡng 0,01 mm giữ nguyên.
+
+## 6. Rà soát bộ công cụ BASE 1.1.0, ngày 28/12/2026, 21:23
+
+Nguồn: bản rà soát của ChatGPT, bạn chuyển lại. Trạng thái: **chưa nghiệm thu**.
+
+- Chấp nhận ngoại lệ ghi Attribute Dictionary trên SKP tạm, chỉ cho SIG-02h. Tuyệt đối không ghi lên model người dùng, SKP BASE gốc hoặc plugin gốc.
+- Giữ ngưỡng 0,01 mm. SketchUp không lưu được dịch chuyển 0,02 mm thì ghi CHƯA ĐỦ BẰNG CHỨNG.
+- Ba điểm bổ sung (kiểm mọi SKP đã lưu, dọn dẹp độc lập, quyền sở hữu model) đã xử lý ở bản 1.2.0.
+- Thứ tự tiếp theo: rà soát mã 1.2.0, chạy thử 3 trường hợp trên SketchUp 2022 thật, rồi mới chụp đủ 96.

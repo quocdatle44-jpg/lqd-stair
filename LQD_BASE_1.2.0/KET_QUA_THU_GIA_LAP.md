@@ -1,9 +1,19 @@
-# Kết quả thử bộ công cụ 1.1.0 ngoài SketchUp
+# Kết quả thử bộ công cụ 1.2.0 ngoài SketchUp
 
 Ngày 28/12/2026. Ruby 2.7.2 trên Linux, SketchUp giả lập tối giản, plugin 1.30.1 nguyên gốc.
 Nhãn: **GIẢ LẬP**. Không phải bằng chứng nghiệm thu. Mọi mục vẫn là CHƯA XÁC MINH trong SketchUp 2022 thật.
 
-## Sáu điểm rà soát
+## Ba điểm bổ sung (bản 1.2.0)
+
+| Điểm | Đã sửa | Ở đâu | Bài thử giả lập |
+|---|---|---|---|
+| A. Kiểm SKP sau khi lưu | Mọi SKP của từng ca, kể cả `_truoc.skp`, được mở lại từ bản sao, so chữ ký và SHA256. SIG-01, BAK-01, BAK-03 đều tính cả `_truoc`. Bản sao thử lúc kiểm môi trường cũng phải mở lại được | `dieu_phoi.rb`: `kiem_mo_lai`, `doc_lai`, `thu_luu_ban_sao`; `danh_sach.rb`: `CO_TRUOC` | File hỏng: ca đó LỖI. File mở được nhưng khác nội dung: SIG-01 không đạt |
+| B. Dọn dẹp SIG-02h, i | Mỗi bài có `ensure` riêng: đóng model tạm, xóa SKP tạm, kiểm đã xóa. Dọn không sạch thì bài không đạt. Lỗi gốc không bị che | `sig02.rb`: `mot_bai`, `don` | Gài lỗi thường và ngắt đột ngột ở 6 bước: 12/12 lần dọn sạch ngay. Windows không cho xóa: KHÔNG ĐẠT, nêu tên file |
+| C. Quyền sở hữu model | Chỉ một nơi gọi `close`. Trước mỗi nhịp và trước khi đóng, kiểm đường dẫn và `persistent_id` các đối tượng ngoài cùng. Không khớp thì dừng cả lượt, không đóng, không sửa. SIG-02 chỉ sửa model nằm trong thư mục tạm | `dieu_phoi.rb`: `kiem_so_huu!`, `cap_nhat_so_huu!`, `chi_model_tam!`, `dong_model` | Đổi sang model khác ở từng nhịp: 0 lần bị đóng hay sửa. Vẽ thêm vào model đang chụp, đổi model giữa bài SIG-02h: đều dừng đúng |
+
+Giới hạn của điểm C: nếu người dùng sửa **bên trong** một group của model thử thì dấu nhận biết không đổi. Đó vẫn là model của công cụ, không phải model của người dùng.
+
+## Sáu điểm rà soát (bản 1.1.0)
 
 | Điểm | Đã sửa | Bài thử giả lập |
 |---|---|---|
@@ -26,4 +36,4 @@ Thư mục `Plugins` chứa cả plugin khác của người dùng, nên công c
 | Chụp lượt thứ hai rồi đối chiếu | 96/96 trùng |
 | File plugin, RBZ, bộ công cụ trước và sau | SHA256 không đổi |
 
-Giả lập **không** chứng minh được: `save_copy` chạy với model chưa từng lưu trong SketchUp 2022 (tài liệu API không nói rõ), đóng mở model liên tục trên Windows, hình thật giữ nguyên sau khi lưu, SketchUp có giữ phép dời 0,02 mm hay không.
+Giả lập **không** chứng minh được: `save_copy` chạy với model chưa từng lưu trong SketchUp 2022 (tài liệu API không nói rõ), đóng mở model liên tục trên Windows, hình thật giữ nguyên sau khi lưu, SketchUp có giữ phép dời 0,02 mm hay không, `persistent_id` và cờ `modified?` có ổn định giữa các nhịp trên Windows hay không. Nếu không ổn định, công cụ sẽ dừng nhầm chứ không đóng nhầm.

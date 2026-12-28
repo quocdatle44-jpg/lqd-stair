@@ -1,7 +1,7 @@
 # encoding: UTF-8
 # Kiểm môi trường và kiểm plugin đang cài đúng bản gốc 1.30.1
 module LqdBase
-  PHIEN_BAN = '1.1.0'.freeze
+  PHIEN_BAN = '1.2.0'.freeze
   GOC = File.dirname(File.dirname(__FILE__.dup.force_encoding('UTF-8'))).freeze
   RBZ = 'LQD_Stair_v1_30_1.rbz'.freeze
 

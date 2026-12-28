@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Phiên bản tài liệu | 2.3, thay bản 2.2. Thay đổi ghi ở `CHANGELOG.md` |
+| Phiên bản tài liệu | 2.4, thay bản 2.3. Thay đổi ghi ở `CHANGELOG.md` |
 | Ngày | 28/12/2026 |
 | Trạng thái | **Duyệt có điều kiện ngày 28/12/2026, chưa phải bản khóa cuối.** GĐ1 chỉ được làm bộ công cụ chụp BASE độc lập. CHƯA được sửa mã plugin. Chưa chạy bài nào trong SketchUp thật |
-| Đi kèm | `DEVELOPMENT_ROADMAP.md` phiên bản 2.3 |
+| Đi kèm | `DEVELOPMENT_ROADMAP.md` phiên bản 2.4 |
 
 Mục tiêu: chứng minh mỗi thay đổi không làm hỏng thang bê tông, lan can và thang sắt đang có, và luôn quay lại được bản trước.
 
@@ -161,6 +161,10 @@ SIG-02 ở bước BASE gồm chín bài, cả chín phải đạt:
 - **Bài i:** dời một đỉnh 0,02 mm trong SKP tạm, lưu, mở lại, đo lại độ dời.
 
 0,02 mm nhỏ hơn dung sai 0,001 inch (0,0254 mm) của SketchUp, nên bài a hoặc i có thể không thực hiện được. Khi đó ghi CHƯA ĐỦ BẰNG CHỨNG và SIG-02 không đạt. **Không nới ngưỡng 0,01 mm.** Ca 0,05 mm chỉ để tham khảo.
+
+Bài h và i phải tự dọn dẹp dù lỗi ở bước nào; còn sót SKP tạm thì bài không đạt. Chỉ bài h được ghi thuộc tính, và chỉ trên SKP trong thư mục tạm của công cụ.
+
+SIG-01, BAK-01 và BAK-03 áp dụng cho mọi SKP của trường hợp, kể cả `_truoc.skp` ở 16 trường hợp có thao tác sửa. Model đang mở không phải của công cụ thì dừng, không đóng.
 
 Ghép đỉnh phải không phụ thuộc thứ tự dữ liệu. Khi có quá nhiều đỉnh sát nhau để kết luận, công cụ báo "Chưa kết luận" và tính là không đạt.
 

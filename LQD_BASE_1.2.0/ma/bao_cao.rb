@@ -85,11 +85,12 @@ module LqdBase
 
     def self.csv(t)
       o = ->(v) { "\"#{v.to_s.gsub('"', '""')}\"" }
-      dau = %w[ID Ma Mo_ta Trang_thai SIG-01 File_SKP SHA256_SKP Anh_1 Anh_2 Log Chu_ky Du_lieu]
+      dau = %w[ID Ma Mo_ta Trang_thai SIG-01 File_SKP SHA256_SKP File_SKP_truoc SHA256_SKP_truoc Anh_1 Anh_2 Log Chu_ky Du_lieu]
       dong = t[:hs].map do |h|
         f = h['file'] || {}
         ten = ->(k) { f[k] && f[k]['ten'] }
         [h['id'], h['ma'], h['mo_ta'], h['trang_thai'], h['sig01'] && giai_doan(h['sig01']['dat']), ten['skp'], f['skp'] && f['skp']['sha256'],
+         ten['skp_truoc'], f['skp_truoc'] && f['skp_truoc']['sha256'],
          ten['anh_iso'], ten['anh_tren'], ten['log'], ten['chu_ky'], ten['du_lieu']].map(&o).join(',')
       end
       "\uFEFF" + ([dau.join(',')] + dong).join("\r\n") + "\r\n"

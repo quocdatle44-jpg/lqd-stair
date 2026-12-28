@@ -1,8 +1,8 @@
-Lượt: BASE_20261228_210623_7f2a92
+Lượt: BASE_20261228_213741_658b87
 Trường hợp: BASE-082 DOILC-SATGO
 Sắt hộp bậc gỗ: dựng rồi đổi mẫu và chiều cao lan can
 Nguồn: GIẢ LẬP. Không phải kết quả trong SketchUp thật: CHƯA XÁC MINH
-Bắt đầu: 2026-12-28 21:07:11
+Bắt đầu: 2026-12-28 21:38:29
 
 [NHẬP] LQD_Stair - Sắt hộp bậc gỗ | Cao độ hoàn thiện sàn-sàn = 2805.0 mm
 [NHẬP] LQD_Stair - Sắt hộp bậc gỗ | Cao bậc (0 = chia theo tổng cao) = 0.0 mm (mặc định)

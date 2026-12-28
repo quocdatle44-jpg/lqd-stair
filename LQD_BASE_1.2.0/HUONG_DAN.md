@@ -1,6 +1,6 @@
 # Hướng dẫn chụp BASE cho LQD_Stair 1.30.1
 
-Phiên bản công cụ: 1.1.0. Trạng thái: đã chạy thử ngoài SketchUp bằng giả lập, Ruby 2.7.2. Trong SketchUp thật: **CHƯA XÁC MINH**.
+Phiên bản công cụ: 1.2.0. Trạng thái: đã chạy thử ngoài SketchUp bằng giả lập, Ruby 2.7.2. Trong SketchUp thật: **CHƯA XÁC MINH**.
 
 ## 1. Chuẩn bị
 
@@ -31,6 +31,7 @@ Bảng lệnh hiện ra. Chạy theo thứ tự, mỗi lần gõ lại dòng tr�
 - Lượt chụp thử nằm trong thư mục riêng, không tính vào lượt chính.
 - Trong lúc chạy, đừng thao tác trong SketchUp. Chữ ở thanh trạng thái cho biết tiến độ.
 - Muốn dừng: gõ `LqdBase.dung` trong Ruby Console. Ca đang làm được hoàn tất hoặc bị bỏ dở, chạy lại bằng lệnh 4.
+- Nếu lỡ mở model khác trong lúc chạy: công cụ dừng, không đóng model đó. Lưu việc của bạn, tạo model mới, rồi dùng lệnh 4 để chạy tiếp.
 - Lệnh 7 so hai lượt chụp với nhau và ghi báo cáo ra thư mục `DOI_CHIEU_...` mới.
 
 Gửi lại cho mình: cả thư mục `BASE_...` dạng zip. Nếu quá nặng thì gửi file `BAO_CAO` mới nhất, thư mục `kiem_cong_cu` và `nhat_ky.log`.
@@ -48,7 +49,8 @@ BASE_20261229_090000_a1b2c3/     một lượt chụp
   kiem_cong_cu/                  SIG-02, BAK-01, BAK-02, BAK-03
   truong_hop/BASE-082/
     BASE-082.skp                 model sau cùng, chỉ đọc
-    BASE-082_truoc.skp           model trước thao tác sửa, nếu ca đó có sửa
+    BASE-082_truoc.skp           model trước thao tác sửa (16 ca có sửa)
+    BASE-082_truoc_chu_ky.json   chữ ký của model trước khi sửa
     BASE-082_iso.png, _tren.png  hai ảnh, góc nhìn cố định
     BASE-082_thong_so.json       mặt bằng, thông số, từng ô đã nhập
     BASE-082_du_lieu.json        nguyên văn data, rail, free
@@ -73,6 +75,8 @@ ID từ BASE-001 đến BASE-096 cố định giữa các lượt. ID nằm ở 
 - **Không sửa file nào của plugin hay RBZ.** Kiểm SHA256 của 23 file đã cài trước khi chụp; sai một file là từ chối.
 - **Không ghi thuộc tính vào model BASE.** Khóa `data`, `rail`, `free` đều do plugin 1.30.1 ghi khi nó dựng thang. Chỗ duy nhất công cụ ghi thuộc tính là bài SIG-02h, trên một SKP tạm ngoài thư mục kết quả, xóa ngay sau khi thử.
 - **Chỉ lưu bằng `save_copy`.** Không tạo được bản sao thì dừng cả lượt, không chuyển sang lưu model đang mở.
+- **Mọi SKP đã lưu đều được mở lại để kiểm**, kể cả `_truoc.skp`: mở được, đúng chữ ký, SHA256 không đổi. Không mở được thì ca đó là LỖI.
+- **Chỉ đóng model do công cụ mở.** Trước mỗi nhịp, công cụ kiểm model đang mở có đúng là của nó không. Nếu bạn lỡ mở model khác, công cụ dừng và để nguyên model đó.
 - **Không mở file BASE.** Mọi lần đọc lại đều mở bản sao tạm. File SKP đã lưu được đặt chỉ đọc.
 - **Không động vào thư viện mẫu và registry.** Trong lúc chụp, plugin được trỏ sang thư mục mẫu riêng của lượt chạy.
 - **Có thay tạm trong bộ nhớ:** hộp thông báo và hộp nhập của SketchUp được trả lời tự động khi một ca đang chạy, rồi trả lại ngay. Chỉ lời gọi từ file của LQD_Stair được trả lời thay; plugin khác vẫn gặp hộp thoại thật. Nếu không làm vậy, bạn phải bấm hàng trăm hộp thoại. Kiểu thang được đặt trực tiếp thay cho hộp chọn kiểu.
@@ -89,6 +93,8 @@ ID từ BASE-001 đến BASE-096 cố định giữa các lượt. ID nằm ở 
 | `save_copy` không tạo được bản sao | Dừng, gửi mình nguyên văn thông báo. Không có cách lưu thay thế nào được dùng |
 | Sai phiên bản SketchUp hoặc Ruby | Dừng và báo lại phiên bản thật. Không chụp BASE bằng bản khác |
 | "Hãy lưu và đóng model đang mở" | Tạo model mới, không vẽ gì, chạy lại |
+| "Model đang mở không còn là model của công cụ" | Bạn đã mở hoặc vẽ vào model trong lúc chạy. Lưu việc của bạn, tạo model mới, dùng lệnh 4 |
+| SIG-02 ghi `chua_xoa_duoc` | Windows chưa cho xóa SKP tạm. Đóng SketchUp, xóa file được nêu tên, chạy lại |
 | Một ca ghi LỖI | Các ca khác vẫn chạy. Xem `_log.txt` của ca đó, rồi dùng lệnh 4 để chạy lại. Bản lỗi được giữ với tên `BASE-0xx.loi_1` |
 | SketchUp bị tắt giữa chừng | Mở lại, dùng lệnh 4 |
 | SIG-01 không đạt | Dừng. Chi tiết khác biệt nằm trong `_ho_so.json`, mục `sig01` |
