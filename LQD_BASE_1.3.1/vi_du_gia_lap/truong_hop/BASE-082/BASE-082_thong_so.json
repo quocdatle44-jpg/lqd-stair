@@ -1,0 +1,65 @@
+{
+  "nhom": "DOILC",
+  "ma": "DOILC-SATGO",
+  "mo_ta": "Sắt hộp bậc gỗ: dựng rồi đổi mẫu và chiều cao lan can",
+  "kieu": "Sắt hộp bậc gỗ",
+  "mat_bang": "THANG",
+  "kich_thuoc": {
+    "rong": 1000.0,
+    "bac": 270.0,
+    "so_bac": 17
+  },
+  "nhap": {
+    "height": 2805.0,
+    "steps": 17,
+    "thick": 120.0,
+    "rail": "Hai bên",
+    "preset": "Sắt mỹ thuật + gỗ"
+  },
+  "truoc": true,
+  "id": "BASE-082",
+  "mat_bang_mm": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        1000.0,
+        0
+      ],
+      [
+        1000.0,
+        4590.0
+      ],
+      [
+        0,
+        4590.0
+      ]
+    ]
+  ],
+  "o_da_nhap": [
+    "LQD_Stair - Sắt hộp bậc gỗ | Cao độ hoàn thiện sàn-sàn = 2805.0 mm",
+    "LQD_Stair - Sắt hộp bậc gỗ | Cao bậc (0 = chia theo tổng cao) = 0.0 mm (mặc định)",
+    "LQD_Stair - Sắt hộp bậc gỗ | Tổng số bậc (cổ bậc) = 17",
+    "LQD_Stair - Sắt hộp bậc gỗ | Dày bản / tấm bậc = 120.0 mm",
+    "LQD_Stair - Sắt hộp bậc gỗ | Đá ốp (0 = không ốp) = 20.0 mm (mặc định)",
+    "LQD_Stair - Sắt hộp bậc gỗ | Vữa lót = 20.0 mm (mặc định)",
+    "LQD_Stair - Sắt hộp bậc gỗ | Mũi bậc nhô = 20.0 mm (mặc định)",
+    "LQD_Stair - Sắt hộp bậc gỗ | Lan can = Hai bên",
+    "LQD_Stair - Lan can | Mẫu lan can = Sắt mỹ thuật + gỗ",
+    "LQD_Stair - Lan can | Cao tay vịn = 900.0 mm (mặc định)",
+    "LQD_Stair - Lan can | Số song mỗi bậc = Theo khoảng cách (mặc định)",
+    "LQD_Stair - Lan can | Khoảng cách song (khi không chia theo bậc) = 130.0 mm (mặc định)",
+    "LQD_Stair - Lan can | Cách mép thang = 50.0 mm (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Song / tấm chắn = Sắt tròn (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Song xen kẽ = Sắt tiện hoa (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Tay vịn = Gỗ bo tròn 70x50 (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Trụ đầu = Gỗ vuông (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Trụ giữa = Gỗ vuông (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Trụ cuối = Gỗ vuông (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Trụ đầu tiên đặt = Dưới sàn (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Trụ cuối đặt = Trên mặt bậc (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Tay vịn góc xẻ bậc = Gấp đứng (mặc định)"
+  ]
+}

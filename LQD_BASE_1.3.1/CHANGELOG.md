@@ -1,0 +1,27 @@
+# Changelog bộ công cụ LQD BASE
+
+## 1.3.1, 29/12/2026
+- Nhịp kín: mỗi trường hợp mở, dùng và đóng mọi model trong một nhịp. Không model tạm nào sống qua nhịp.
+- Giữa hai nhịp chỉ có model nghỉ. So 16 mục trạng thái trước mỗi nhịp; lệch hoặc không đọc được thì dừng, không đóng.
+- Nhận biết model bằng `equal?` và `valid?` trên ba loại mốc, cộng sự kiện. Mâu thuẫn thì từ chối đóng. Bỏ hẳn `==`.
+- Kiểm môi trường quyết định có được chụp: 4 tình huống x 20 lần, đối chứng âm riêng. Không đạt thì không tạo thư mục kết quả.
+- Sau khi đóng, mốc cũ phải hết hiệu lực mới được coi là đã đóng.
+- Lỗi gốc và lỗi dọn dẹp ghi riêng trong `DUT_xx.json`. Lỗi khi viết báo cáo cuối không còn im lặng.
+- Sửa lỗi có từ 1.3.0: sau khi đóng model, cửa sổ nhận sự kiện để ngỏ tới nhịp sau, nên việc người dùng tạo model mới trong khoảng đó không bị ghi là sự kiện lạ.
+- Lệnh 8 đổi tên thành "Dừng sau trường hợp đang chạy".
+
+## 1.3.0, 28/12/2026
+- SIG-01, BAK-01, BAK-03 đi theo danh sách SKP bắt buộc; `modified?` bật làm SIG-01 không đạt.
+- Nhận biết model bằng bảy dấu hiệu độc lập, gồm nội dung bên trong group. Không chắc thì dừng, không đóng.
+- Sổ model tạm; không xóa file của model còn mở; không báo dọn sạch giả.
+- Hàng đợi giải phóng khóa và trạng thái ở mọi đường thoát, kể cả `Interrupt`.
+- Kiểm môi trường ghi lại đặc tính nhận biết model của SketchUp đang chạy.
+
+## 1.2.0, 28/12/2026
+- Đọc lại mọi SKP đã lưu; SIG-02h, i tự dọn dẹp; kiểm quyền sở hữu model.
+
+## 1.1.0, 28/12/2026
+- Bỏ `model.save`; khóa phần thay hộp thoại; SIG-02h, i; ghép đỉnh không phụ thuộc thứ tự; kiểm hai cấp thư mục plugin.
+
+## 1.0.0, 28/12/2026
+- Bản đầu.

@@ -1,0 +1,166 @@
+{
+ "dat": true,
+ "ly_do": [],
+ "nguon": "GIẢ LẬP. Không phải kết quả trong SketchUp thật: CHƯA XÁC MINH",
+ "luc": "2026-12-29 00:38:42 +0700",
+ "luu_y": "Chỉ phản ánh các lần vừa đo, không chứng minh API luôn đúng",
+ "doi_chung_am": {
+  "so_lan_kiem": 36,
+  "bao_sai": 0
+ },
+ "moc_khong_on_dinh": [],
+ "doi_chung_duong": {
+  "tao_moi": {
+   "ten": "Tạo model mới",
+   "so_lan": 20,
+   "moc_bao_dung": {
+    "layer": 20,
+    "style": 20,
+    "entities": 20
+   },
+   "su_kien_dung": 20,
+   "doi_tuong_model_moi": 20
+  },
+  "mo_khac": {
+   "ten": "Mở file khác",
+   "so_lan": 20,
+   "moc_bao_dung": {
+    "layer": 20,
+    "style": 20,
+    "entities": 20
+   },
+   "su_kien_dung": 20,
+   "doi_tuong_model_moi": 20
+  },
+  "mo_lai": {
+   "ten": "Mở lại đúng file cũ",
+   "so_lan": 20,
+   "moc_bao_dung": {
+    "layer": 20,
+    "style": 20,
+    "entities": 20
+   },
+   "su_kien_dung": 20,
+   "doi_tuong_model_moi": 20
+  },
+  "mo_ban_sao": {
+   "ten": "Mở bản sao cùng nội dung",
+   "so_lan": 20,
+   "moc_bao_dung": {
+    "layer": 20,
+    "style": 20,
+    "entities": 20
+   },
+   "su_kien_dung": 20,
+   "doi_tuong_model_moi": 20
+  }
+ },
+ "moc_duoc_dung": [
+  "layer",
+  "style",
+  "entities"
+ ],
+ "tre_ms": {
+  "nho_nhat": 0.071,
+  "lon_nhat": 1.141
+ },
+ "chi_tiet": {
+  "tao_moi": [
+   {
+    "doi_tuong_model_moi": true,
+    "moc": {
+     "layer": true,
+     "style": true,
+     "entities": true
+    },
+    "su_kien": 1,
+    "su_kien_sai": 0,
+    "tre_ms": 0.242
+   },
+   {
+    "doi_tuong_model_moi": true,
+    "moc": {
+     "layer": true,
+     "style": true,
+     "entities": true
+    },
+    "su_kien": 1,
+    "su_kien_sai": 0,
+    "tre_ms": 0.188
+   }
+  ],
+  "mo_khac": [
+   {
+    "doi_tuong_model_moi": true,
+    "moc": {
+     "layer": true,
+     "style": true,
+     "entities": true
+    },
+    "su_kien": 1,
+    "su_kien_sai": 0,
+    "tre_ms": 0.309
+   },
+   {
+    "doi_tuong_model_moi": true,
+    "moc": {
+     "layer": true,
+     "style": true,
+     "entities": true
+    },
+    "su_kien": 1,
+    "su_kien_sai": 0,
+    "tre_ms": 0.24
+   }
+  ],
+  "mo_lai": [
+   {
+    "doi_tuong_model_moi": true,
+    "moc": {
+     "layer": true,
+     "style": true,
+     "entities": true
+    },
+    "su_kien": 1,
+    "su_kien_sai": 0,
+    "tre_ms": 0.081
+   },
+   {
+    "doi_tuong_model_moi": true,
+    "moc": {
+     "layer": true,
+     "style": true,
+     "entities": true
+    },
+    "su_kien": 1,
+    "su_kien_sai": 0,
+    "tre_ms": 0.088
+   }
+  ],
+  "mo_ban_sao": [
+   {
+    "doi_tuong_model_moi": true,
+    "moc": {
+     "layer": true,
+     "style": true,
+     "entities": true
+    },
+    "su_kien": 1,
+    "su_kien_sai": 0,
+    "tre_ms": 0.234
+   },
+   {
+    "doi_tuong_model_moi": true,
+    "moc": {
+     "layer": true,
+     "style": true,
+     "entities": true
+    },
+    "su_kien": 1,
+    "su_kien_sai": 0,
+    "tre_ms": 0.222
+   }
+  ]
+ },
+ "ghi_chu_vi_du": "Chi tiết chỉ giữ 2 trên 20 lần để ngắn"
+}

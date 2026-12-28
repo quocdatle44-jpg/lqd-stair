@@ -1,0 +1,30 @@
+GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux.
+Bài cũ kiem3.rb nguyên gốc, công cụ 1.3.0: 27 đạt, 0 hỏng
+
+ĐẠT  A1 _truoc.skp hỏng: đúng ca đó LỖI, ca khác vẫn đạt
+ĐẠT  A2 Ca có _truoc: mở lại và so cả hai SKP
+ĐẠT  A3 File .skp chính hỏng: LỖI
+ĐẠT  A4 _truoc.skp mở được nhưng khác nội dung: SIG-01 không đạt
+ĐẠT  A5 Bản sao thử không mở lại được: từ chối chụp
+ĐẠT  A6 Danh sách ca có _truoc: 16
+ĐẠT  B StandardError ở bước mở bản sao: dọn ngay, ghi không đạt, bài i vẫn chạy
+ĐẠT  B Interrupt ở bước mở bản sao: dọn ngay, ghi không đạt
+ĐẠT  B StandardError ở bước lưu SKP tạm: dọn ngay, ghi không đạt, bài i vẫn chạy
+ĐẠT  B Interrupt ở bước lưu SKP tạm: dọn ngay, ghi không đạt
+ĐẠT  B StandardError ở bước mở lại SKP tạm: dọn ngay, ghi không đạt, bài i vẫn chạy
+ĐẠT  B Interrupt ở bước mở lại SKP tạm: dọn ngay, ghi không đạt
+ĐẠT  B StandardError ở bước đọc lần đầu: dọn ngay, ghi không đạt, bài i vẫn chạy
+ĐẠT  B Interrupt ở bước đọc lần đầu: dọn ngay, ghi không đạt
+ĐẠT  B StandardError ở bước đọc chữ ký: dọn ngay, ghi không đạt, bài i vẫn chạy
+ĐẠT  B Interrupt ở bước đọc chữ ký: dọn ngay, ghi không đạt
+ĐẠT  B StandardError ở bước ghi thuộc tính: dọn ngay, ghi không đạt, bài i vẫn chạy
+ĐẠT  B Interrupt ở bước ghi thuộc tính: dọn ngay, ghi không đạt
+ĐẠT  B Windows không cho xóa SKP tạm: bài KHÔNG ĐẠT, nêu tên file
+ĐẠT  C1 Người dùng mở model khác giữa hai nhịp: dừng, không đóng, không sửa
+ĐẠT  C2 Chạy tiếp được sau khi dừng vì đổi model
+ĐẠT  C3 Đổi sang model chưa lưu ở mọi nhịp (7 nhịp): không lần nào bị đóng hay sửa
+ĐẠT  C4 Người dùng vẽ thêm vào model đang chụp: dừng, không đóng
+ĐẠT  C5 SIG-02 từ chối sửa model người dùng
+ĐẠT  C6 Ngoài thư mục tạm thì từ chối, kể cả khi dấu sở hữu khớp
+ĐẠT  C7 Model bị đổi giữa bài SIG-02h: dừng, để nguyên model người dùng, vẫn xóa SKP tạm
+ĐẠT  Không còn file tạm nào

@@ -1,0 +1,265 @@
+GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux.
+Bài mới kiem5.rb, công cụ 1.3.1: 262 đạt, 0 hỏng
+
+ĐẠT  T1 Model mới, layer cũ hết hiệu lực: cho phép
+ĐẠT  T2 Đối tượng Model dùng lại, layer cũ hết hiệu lực: cho phép
+ĐẠT  T3 Layer cũ còn valid?, == trả true, equal? trả false: vẫn phát hiện model đã thay
+ĐẠT  T3 Kiểm môi trường trong tình huống đó: đạt nhờ equal?
+ĐẠT  T4 Model (đối tượng mới) và mọi mốc cùng dùng lại, không có sự kiện: từ chối, không tạo thư mục
+ĐẠT  T4 Model và mọi mốc cùng dùng lại, không có sự kiện: từ chối, không tạo thư mục
+ĐẠT  T5 Như T4 nhưng sự kiện đúng 20/20: vẫn từ chối
+ĐẠT  T5 Chỉ layer dùng lại, style và entities độc lập: cho phép, bỏ layer khỏi mốc
+ĐẠT  T5 Chụp được trong tình huống đó bằng hai mốc còn lại
+ĐẠT  T5 Giữa lượt, khoảng 0: mọi mốc báo vẫn là model cũ, chỉ sự kiện cho biết có model mới: dấu hiệu mâu thuẫn, dừng, không đóng
+ĐẠT  T5 Giữa lượt, khoảng 1: mọi mốc báo vẫn là model cũ, chỉ sự kiện cho biết có model mới: dấu hiệu mâu thuẫn, dừng, không đóng
+ĐẠT  T5 Giữa lượt, khoảng 2: mọi mốc báo vẫn là model cũ, chỉ sự kiện cho biết có model mới: dấu hiệu mâu thuẫn, dừng, không đóng
+ĐẠT  T6 Sự kiện không đến: từ chối
+ĐẠT  T6 Sự kiện đến trễ một nhịp: từ chối
+ĐẠT  T6 Sự kiện đến hai lần: không bị hiểu nhầm là model lạ
+ĐẠT  T7 Để yên mà mốc báo sai một lần, ở nhịp 1/10: từ chối
+ĐẠT  T7 Để yên mà mốc báo sai một lần, ở nhịp 5/10: từ chối
+ĐẠT  T7 Để yên mà mốc báo sai một lần, ở nhịp 10/10: từ chối
+ĐẠT  T7 Một loại mốc mỗi lần đọc ra đối tượng khác: loại ra từ đầu, không dùng
+ĐẠT  T8 Tạo model mới: mọi mốc chỉ đúng 19/20: từ chối
+ĐẠT  T8 Tạo model mới: riêng layer 19/20: bỏ layer, dùng hai mốc còn lại
+ĐẠT  T8 Mở file khác: mọi mốc chỉ đúng 19/20: từ chối
+ĐẠT  T8 Mở file khác: riêng layer 19/20: bỏ layer, dùng hai mốc còn lại
+ĐẠT  T8 Mở lại đúng file cũ: mọi mốc chỉ đúng 19/20: từ chối
+ĐẠT  T8 Mở lại đúng file cũ: riêng layer 19/20: bỏ layer, dùng hai mốc còn lại
+ĐẠT  T8 Mở bản sao cùng nội dung: mọi mốc chỉ đúng 19/20: từ chối
+ĐẠT  T8 Mở bản sao cùng nội dung: riêng layer 19/20: bỏ layer, dùng hai mốc còn lại
+ĐẠT  T8 Tạo model mới: sự kiện chỉ đúng 19/20: từ chối
+ĐẠT  T8 Mở file khác: sự kiện chỉ đúng 19/20: từ chối
+ĐẠT  T8 Mở lại đúng file cũ: sự kiện chỉ đúng 19/20: từ chối
+ĐẠT  T8 Mở bản sao cùng nội dung: sự kiện chỉ đúng 19/20: từ chối
+ĐẠT  T9 Mốc cũ vẫn hiệu lực sau lần đóng thứ 1 giữa lượt: dừng, không chuyển ca, không báo xong
+ĐẠT  T9 Mốc cũ vẫn hiệu lực sau lần đóng thứ 2 giữa lượt: dừng, không chuyển ca, không báo xong
+ĐẠT  T9 Mốc cũ vẫn hiệu lực sau lần đóng thứ 3 giữa lượt: dừng, không chuyển ca, không báo xong
+ĐẠT  T10 Mở lại cùng đường dẫn, nội dung và ID (đối tượng model mới, có sự kiện, layer cũ còn valid?): không nhận lại, không đóng
+ĐẠT  T10 Mở lại cùng đường dẫn, nội dung và ID (đối tượng model mới, có sự kiện): không nhận lại, không đóng
+ĐẠT  T10 Mở lại cùng đường dẫn, nội dung và ID (đối tượng model mới, không sự kiện, layer cũ còn valid?): không nhận lại, không đóng
+ĐẠT  T10 Mở lại cùng đường dẫn, nội dung và ID (đối tượng model mới, không sự kiện): không nhận lại, không đóng
+ĐẠT  T10 Mở lại cùng đường dẫn, nội dung và ID (dùng lại đối tượng model, có sự kiện, layer cũ còn valid?): không nhận lại, không đóng
+ĐẠT  T10 Mở lại cùng đường dẫn, nội dung và ID (dùng lại đối tượng model, có sự kiện): không nhận lại, không đóng
+ĐẠT  T10 Mở lại cùng đường dẫn, nội dung và ID (dùng lại đối tượng model, không sự kiện, layer cũ còn valid?): không nhận lại, không đóng
+ĐẠT  T10 Mở lại cùng đường dẫn, nội dung và ID (dùng lại đối tượng model, không sự kiện): không nhận lại, không đóng
+ĐẠT  D Bốn tình huống, mỗi tình huống 20 lần, đối chứng âm riêng, có độ trễ
+ĐẠT  D Ghi rõ là giả lập, và không nhận là chứng minh API
+ĐẠT  D Người dùng mở model khác khi đang kiểm môi trường, nhịp 0: từ chối, model còn nguyên, không tạo thư mục
+ĐẠT  D Người dùng mở model khác khi đang kiểm môi trường, nhịp 5: từ chối, model còn nguyên, không tạo thư mục
+ĐẠT  D Người dùng mở model khác khi đang kiểm môi trường, nhịp 12: từ chối, model còn nguyên, không tạo thư mục
+ĐẠT  D Người dùng mở model khác khi đang kiểm môi trường, nhịp 15: từ chối, model còn nguyên, không tạo thư mục
+ĐẠT  D Người dùng mở model khác khi đang kiểm môi trường, nhịp 25: từ chối, model còn nguyên, không tạo thư mục
+ĐẠT  D Dừng giữa lúc kiểm môi trường: không chụp, lần sau đo lại
+ĐẠT  D Đo đạt nhưng không xóa được file thử: từ chối, nêu tên file
+ĐẠT  D Kết quả của lần chạy SketchUp khác không được dùng lại
+ĐẠT  D IOError giữa lúc đo: từ chối, nhả hết, dọn sạch
+ĐẠT  D Interrupt giữa lúc đo: từ chối, nhả hết, dọn sạch
+ĐẠT  S1 xoay camera, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S1 xoay camera (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S1 dời camera, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S1 dời camera (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S1 thu phóng (góc nhìn), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S1 thu phóng (góc nhìn) (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S1 phối cảnh sang song song, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S1 phối cảnh sang song song (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S2 thêm scene, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S2 thêm scene (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S3 chọn style khác, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S3 chọn style khác (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S3 thêm style, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S3 thêm style (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S3 sửa style chưa lưu, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S3 sửa style chưa lưu (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 kiểu mặt, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 kiểu mặt (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 sương mù, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 sương mù (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 bật bóng, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 bật bóng (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 giờ đổ bóng, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 giờ đổ bóng (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 ẩn tag, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 ẩn tag (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 thêm tag, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 thêm tag (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 màu tag, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 màu tag (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 dời trục, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 dời trục (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 thêm mặt cắt, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 thêm mặt cắt (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 đơn vị, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 đơn vị (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 tên model, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 tên model (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 mô tả model, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S4 mô tả model (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S5 đường gióng, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S5 đường gióng (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S5 điểm gióng, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S5 điểm gióng (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S5 chữ, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S5 chữ (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S5 kích thước, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S5 kích thước (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S5 vẽ một cạnh, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S5 vẽ một cạnh (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S5 component chưa đặt, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S5 component chưa đặt (S6: modified? vẫn false), ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+ĐẠT  S2 xóa scene: phép đọc trạng thái thấy, modified? vẫn false
+ĐẠT  S2 đổi tên scene: phép đọc trạng thái thấy, modified? vẫn false
+ĐẠT  S2 chọn scene khác: phép đọc trạng thái thấy, modified? vẫn false
+ĐẠT  S2 cập nhật camera của scene: phép đọc trạng thái thấy, modified? vẫn false
+ĐẠT  S2 ẩn thêm đối tượng trong scene: phép đọc trạng thái thấy, modified? vẫn false
+ĐẠT  S4 bật tắt mặt cắt: phép đọc trạng thái thấy, modified? vẫn false
+ĐẠT  S5 dời đường gióng: phép đọc trạng thái thấy, modified? vẫn false
+ĐẠT  S5 sửa chữ: phép đọc trạng thái thấy, modified? vẫn false
+ĐẠT  S5 sửa kích thước: phép đọc trạng thái thấy, modified? vẫn false
+ĐẠT  S5 chữ nằm trong component: phép đọc trạng thái thấy, modified? vẫn false
+ĐẠT  S2 Đối chứng: đọc hai lần khi không ai đụng thì giống nhau, không bật modified?
+ĐẠT  S7 Đọc đường dẫn báo lỗi: dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc đường dẫn không có hàm (NotImplementedError): dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc cờ sửa báo lỗi: dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc cờ sửa không có hàm (NotImplementedError): dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc tên báo lỗi: dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc tên không có hàm (NotImplementedError): dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc camera báo lỗi: dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc camera không có hàm (NotImplementedError): dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc scene báo lỗi: dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc scene không có hàm (NotImplementedError): dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc style báo lỗi: dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc style không có hàm (NotImplementedError): dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc kiểu hiển thị báo lỗi: dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc kiểu hiển thị không có hàm (NotImplementedError): dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc bóng báo lỗi: dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc bóng không có hàm (NotImplementedError): dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc đơn vị báo lỗi: dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc đơn vị không có hàm (NotImplementedError): dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc trục báo lỗi: dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc trục không có hàm (NotImplementedError): dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc tag báo lỗi: dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc tag không có hàm (NotImplementedError): dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc mặt cắt báo lỗi: dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc mặt cắt không có hàm (NotImplementedError): dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc group đang sửa báo lỗi: dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc group đang sửa không có hàm (NotImplementedError): dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc component báo lỗi: dừng, không đóng, không báo xong
+ĐẠT  S7 Đọc component không có hàm (NotImplementedError): dừng, không đóng, không báo xong
+ĐẠT  S7 Dữ liệu trả về là nil: không coi là không đổi, dừng
+ĐẠT  S7 Dữ liệu trả về là NaN: không coi là không đổi, dừng
+ĐẠT  S7 Dữ liệu trả về là kiểu lạ: không coi là không đổi, dừng
+ĐẠT  S7 Phân biệt "không đọc được" với "đã đổi" và "không đổi", kể cả khi hai lần cùng không đọc được
+ĐẠT  S7 Không đọc được ngay từ đầu: không chụp, không tạo thư mục, không sót phiên
+ĐẠT  S8 Chụp ảnh, đổi camera, thêm style và scene trong nhịp kín: không dừng, đủ 96 ca
+ĐẠT  S9 Sau mỗi nhịp (135 nhịp, gồm kiểm môi trường): model mới, trống, chưa sửa, không model tạm nào mở
+ĐẠT  F Mỗi ca nằm trọn trong một nhịp, mở và đóng cân nhau, kết thúc ở model trống
+ĐẠT  F Chưa lần nào thử xóa file của model đang mở
+ĐẠT  F Tổng số thư viện file SKP còn lại ngoài thư mục kết quả: 0
+ĐẠT  S10 Model bị thay ngay trong nhịp, trước và sau bước dọn template, cả ba chế độ: không đóng, dừng
+ĐẠT  S10 Model bị thay ngay trong nhịp, trước và sau bước dựng, cả ba chế độ: không đóng, dừng
+ĐẠT  S10 Model bị thay ngay trong nhịp, trước và sau bước chụp ảnh, cả ba chế độ: không đóng, dừng
+ĐẠT  S10 Model bị thay ngay trong nhịp, trước và sau bước lưu SKP, cả ba chế độ: không đóng, dừng
+ĐẠT  S10 Model bị thay ngay trong nhịp, trước và sau bước đóng model dựng, cả ba chế độ: không đóng, dừng
+ĐẠT  S10 Model bị thay ngay trong nhịp, trước và sau bước mở bản sao, cả ba chế độ: không đóng, dừng
+ĐẠT  S10 Model bị thay ngay trong nhịp, trước và sau bước chép xong, sắp mở, cả ba chế độ: không đóng, dừng
+ĐẠT  S10 Model bị thay ngay trong nhịp, trước và sau bước đọc lại, cả ba chế độ: không đóng, dừng
+ĐẠT  S10 Model bị thay ngay trong nhịp, trước và sau bước ghi hồ sơ, cả ba chế độ: không đóng, dừng
+ĐẠT  S10 Model bị thay ngay trong nhịp, trước và sau bước xác nhận model nghỉ, cả ba chế độ: không đóng, dừng
+ĐẠT  S10 Không lần nào xóa file đang mở
+ĐẠT  S11 IOError trước khi kiểm model nghỉ: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi kiểm model nghỉ: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi kiểm model nghỉ: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi kiểm model nghỉ: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi nhận model trống: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi nhận model trống: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi nhận model trống: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi nhận model trống: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi dọn template: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi dọn template: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi dọn template: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi dọn template: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi dựng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi dựng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi dựng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi dựng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi chụp ảnh: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi chụp ảnh: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi chụp ảnh: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi chụp ảnh: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi lưu SKP: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi lưu SKP: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi lưu SKP: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi lưu SKP: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi gọi đóng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi gọi đóng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi gọi đóng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi gọi đóng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi đóng model: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi đóng model: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi đóng model: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi đóng model: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi ghi nhận đã đóng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi ghi nhận đã đóng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi ghi nhận đã đóng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi ghi nhận đã đóng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi nhận model trống sau khi đóng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi nhận model trống sau khi đóng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi nhận model trống sau khi đóng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi nhận model trống sau khi đóng: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi mở bản sao: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi mở bản sao: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi mở bản sao: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi mở bản sao: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi mở file: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi mở file: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi mở file: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi mở file: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi ghi sổ model tạm: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi ghi sổ model tạm: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi ghi sổ model tạm: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi ghi sổ model tạm: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi đọc lại: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi đọc lại: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi đọc lại: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi đọc lại: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi ghi hồ sơ: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi ghi hồ sơ: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi ghi hồ sơ: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi ghi hồ sơ: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi xác nhận model nghỉ kế tiếp: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi xác nhận model nghỉ kế tiếp: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi xác nhận model nghỉ kế tiếp: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi xác nhận model nghỉ kế tiếp: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi chụp dấu model nghỉ: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi chụp dấu model nghỉ: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi chụp dấu model nghỉ: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi chụp dấu model nghỉ: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError trước khi xóa file tạm: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 IOError sau khi xóa file tạm: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt trước khi xóa file tạm: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  S11 Interrupt sau khi xóa file tạm: nhả hết, giữ lỗi gốc, không báo xong giả
+ĐẠT  E IOError trong lúc dọn dẹp (lech_so_huu) sau một Interrupt: vẫn nhả khóa và trạng thái chạy, lỗi không bị nuốt
+ĐẠT  E Interrupt trong lúc dọn dẹp (lech_so_huu) sau một Interrupt: vẫn nhả khóa và trạng thái chạy, lỗi không bị nuốt
+ĐẠT  E IOError trong lúc dọn dẹp (don_tam) sau một Interrupt: vẫn nhả khóa và trạng thái chạy, lỗi không bị nuốt
+ĐẠT  E Interrupt trong lúc dọn dẹp (don_tam) sau một Interrupt: vẫn nhả khóa và trạng thái chạy, lỗi không bị nuốt
+ĐẠT  E IOError trong lúc dọn dẹp (lay_su_co) sau một Interrupt: vẫn nhả khóa và trạng thái chạy, lỗi không bị nuốt
+ĐẠT  E Interrupt trong lúc dọn dẹp (lay_su_co) sau một Interrupt: vẫn nhả khóa và trạng thái chạy, lỗi không bị nuốt
+ĐẠT  E IOError trong lúc dọn dẹp (model_con_mo) sau một Interrupt: vẫn nhả khóa và trạng thái chạy, lỗi không bị nuốt
+ĐẠT  E Interrupt trong lúc dọn dẹp (model_con_mo) sau một Interrupt: vẫn nhả khóa và trạng thái chạy, lỗi không bị nuốt
+ĐẠT  E Không đóng được model tạm: dừng cả lượt, không sang ca sau, lỗi gốc và lỗi dọn ghi riêng
+ĐẠT  E Không đóng được bản sao SKP: file của nó còn nguyên để kiểm tra, nêu đường dẫn, không thử xóa
+ĐẠT  E File tạm bị Windows giữ: hồ sơ ghi tên file, cuối lượt báo CHƯA dọn sạch
+ĐẠT  E Lỗi khi viết báo cáo cuối: báo lỗi, không báo xong
+ĐẠT  E Không tạo được thư mục lượt: không sót phiên
+ĐẠT  E Như trên nhưng xảy ra sau khi kiểm môi trường: người dùng được báo
+ĐẠT  E Cửa sổ SketchUp khác đang giữ lượt: từ chối, không sót phiên
+ĐẠT  E Timer gọi lại chính nhịp đang chạy (hộp thoại mở): không chạy lồng
+ĐẠT  E Lượt vẫn hoàn tất bình thường sau đó
+ĐẠT  E Gọi chụp, chạy tiếp, nhịp lồng nhau từ trong một nhịp: đều bị từ chối, nhịp ngoài không hỏng
+ĐẠT  E Lệnh dừng giữa ca: ca đang chạy chạy hết rồi mới dừng, không sang ca sau
+ĐẠT  E Nhịp kết thúc mà còn giữ model: bị chặn
+ĐẠT  E Nhịp kết thúc mà sổ còn model tạm mở: bị chặn
+ĐẠT  E Mã chỉ có một chỗ gọi Model#close, một chỗ open_file (hai nhánh tham số), một chỗ set_attribute
+ĐẠT  E Mã không dùng onCloseModel, active_section_planes, Model#save, file_new
+ĐẠT  E Ngưỡng khớp đỉnh vẫn 0,01 mm; 96 ID không đổi

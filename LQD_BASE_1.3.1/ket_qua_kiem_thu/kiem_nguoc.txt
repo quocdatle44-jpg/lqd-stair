@@ -1,0 +1,28 @@
+GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của công cụ rồi chạy nhóm bài liên quan. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn.
+
+BẮT ĐƯỢC | Không kiểm model nghỉ ở đầu nhịp | so_huu.rb | nhóm S1,S5 | 20 bài hỏng, 11 bài đạt | ví dụ: S1 xoay camera, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+BẮT ĐƯỢC | Bỏ so trạng thái, chỉ so danh tính model nghỉ | so_huu.rb | nhóm S1,S4 | 32 bài hỏng, 11 bài đạt | ví dụ: S1 xoay camera, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
+BẮT ĐƯỢC | Coi không đọc được là không đổi | trang_thai.rb | nhóm S7 | 22 bài hỏng, 11 bài đạt | ví dụ: S7 Đọc tên báo lỗi: dừng, không đóng, không báo xong
+BẮT ĐƯỢC | Không chặn khi chưa đọc được từ đầu | so_huu.rb | nhóm S7 | 1 bài hỏng, 32 bài đạt | ví dụ: S7 Không đọc được ngay từ đầu: không chụp, không tạo thư mục, không sót phiên
+BẮT ĐƯỢC | Không kiểm quyền sở hữu trước khi đóng | so_huu.rb | nhóm S10,T10 | 12 bài hỏng, 7 bài đạt | ví dụ: T10 Mở lại cùng đường dẫn, nội dung và ID (đối tượng model mới, có sự kiện, layer cũ còn valid?): không nhận lại, không đóng
+BẮT ĐƯỢC | Không kiểm mốc cũ sau khi đóng | so_huu.rb | nhóm T9 | 3 bài hỏng, 0 bài đạt | ví dụ: T9 Mốc cũ vẫn hiệu lực sau lần đóng thứ 1 giữa lượt: dừng, không chuyển ca, không báo xong
+BẮT ĐƯỢC | Dùng == thay equal? cho dấu mốc | so_huu.rb | nhóm T3,T10 | 6 bài hỏng, 4 bài đạt | ví dụ: T3 Layer cũ còn valid?, == trả true, equal? trả false: vẫn phát hiện model đã thay
+BẮT ĐƯỢC | Bỏ lớp sự kiện khi nhận dạng | so_huu.rb | nhóm T5 | 3 bài hỏng, 3 bài đạt | ví dụ: T5 Giữa lượt, khoảng 0: mọi mốc báo vẫn là model cũ, chỉ sự kiện cho biết có model mới: dấu hiệu mâu thuẫn, dừng, không đóng
+BẮT ĐƯỢC | Môi trường: 20/20 sự kiện là đủ, không cần mốc | thu_moi_truong.rb | nhóm T4,T5 | 1 bài hỏng, 7 bài đạt | ví dụ: T5 Như T4 nhưng sự kiện đúng 20/20: vẫn từ chối
+BẮT ĐƯỢC | Môi trường: không đòi sự kiện đủ 20/20 | thu_moi_truong.rb | nhóm T6,T8 | 5 bài hỏng, 10 bài đạt | ví dụ: T6 Sự kiện không đến: từ chối
+BẮT ĐƯỢC | Môi trường: mốc 19/20 vẫn dùng | thu_moi_truong.rb | nhóm T8 | 8 bài hỏng, 4 bài đạt | ví dụ: T8 Tạo model mới: mọi mốc chỉ đúng 19/20: từ chối
+BẮT ĐƯỢC | Môi trường không đạt vẫn chụp | thu_moi_truong.rb | nhóm T5 | 1 bài hỏng, 5 bài đạt | ví dụ: T5 Như T4 nhưng sự kiện đúng 20/20: vẫn từ chối
+BẮT ĐƯỢC | Không loại mốc không ổn định | so_huu.rb | nhóm T7 | 1 bài hỏng, 3 bài đạt | ví dụ: T7 Một loại mốc mỗi lần đọc ra đối tượng khác: loại ra từ đầu, không dùng
+BẮT ĐƯỢC | Bỏ xác nhận cuối nhịp | so_huu.rb | nhóm E3,S10 | 11 bài hỏng, 1 bài đạt | ví dụ: S10 Model bị thay ngay trong nhịp, trước và sau bước dọn template, cả ba chế độ: không đóng, dừng
+BẮT ĐƯỢC | Cho chạy nhịp lồng nhau | so_huu.rb | nhóm E3 | 1 bài hỏng, 5 bài đạt | ví dụ: E Gọi chụp, chạy tiếp, nhịp lồng nhau từ trong một nhịp: đều bị từ chối, nhịp ngoài không hỏng
+BẮT ĐƯỢC | Bỏ chặn timer gọi lại | dieu_phoi.rb | nhóm E3 | 2 bài hỏng, 4 bài đạt | ví dụ: E Timer gọi lại chính nhịp đang chạy (hộp thoại mở): không chạy lồng
+BẮT ĐƯỢC | Không kiểm danh tính khi đang dựng | so_huu.rb | nhóm S10 | 2 bài hỏng, 9 bài đạt | ví dụ: S10 Model bị thay ngay trong nhịp, trước và sau bước dựng, cả ba chế độ: không đóng, dừng
+BẮT ĐƯỢC | Bỏ lần kiểm cuối ngay trước khi mở file | so_huu.rb | nhóm S10 | 1 bài hỏng, 10 bài đạt | ví dụ: S10 Model bị thay ngay trong nhịp, trước và sau bước chép xong, sắp mở, cả ba chế độ: không đóng, dừng
+BẮT ĐƯỢC | Không đóng bản sao khi đọc lại bị lỗi | dieu_phoi.rb | nhóm E1 | 1 bài hỏng, 71 bài đạt | ví dụ: S11 IOError sau khi mở bản sao: nhả hết, giữ lỗi gốc, không báo xong giả
+BẮT ĐƯỢC | Lỗi dọn dẹp không được ghi | dieu_phoi.rb | nhóm E2 | 1 bài hỏng, 14 bài đạt | ví dụ: E Không đóng được model tạm: dừng cả lượt, không sang ca sau, lỗi gốc và lỗi dọn ghi riêng
+BẮT ĐƯỢC | Chỉ bắt StandardError trong nhịp | dieu_phoi.rb | nhóm E1 | 1 bài hỏng, 2 bài đạt | ví dụ: E1 chạy hết nhóm
+BẮT ĐƯỢC | Lỗi viết báo cáo cuối bị bỏ qua | dieu_phoi.rb | nhóm E2 | 2 bài hỏng, 12 bài đạt | ví dụ: E Lỗi khi viết báo cáo cuối: báo lỗi, không báo xong
+BẮT ĐƯỢC | Xóa cả file của model còn mở | so_huu.rb | nhóm S10,E2 | 2 bài hỏng, 24 bài đạt | ví dụ: S10 Không lần nào xóa file đang mở
+BẮT ĐƯỢC | Luôn báo Xong dù còn file tạm | dieu_phoi.rb | nhóm E2 | 1 bài hỏng, 14 bài đạt | ví dụ: E File tạm bị Windows giữ: hồ sơ ghi tên file, cuối lượt báo CHƯA dọn sạch
+BẮT ĐƯỢC | Để ngỏ cửa sổ nhận sự kiện sau khi đóng model | so_huu.rb | nhóm T5 | 2 bài hỏng, 4 bài đạt | ví dụ: T5 Giữa lượt, khoảng 1: mọi mốc báo vẫn là model cũ, chỉ sự kiện cho biết có model mới: dấu hiệu mâu thuẫn, dừng, không đóng
+BẮT ĐƯỢC | Dùng lại kết quả đo của lần chạy khác | thu_moi_truong.rb | nhóm D | 1 bài hỏng, 11 bài đạt | ví dụ: D Kết quả của lần chạy SketchUp khác không được dùng lại
