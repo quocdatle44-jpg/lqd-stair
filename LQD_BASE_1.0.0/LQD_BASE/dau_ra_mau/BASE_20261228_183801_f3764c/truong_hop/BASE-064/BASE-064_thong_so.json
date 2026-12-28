@@ -1,0 +1,100 @@
+{
+  "nhom": "LANCAN",
+  "ma": "LANCAN-MAU1",
+  "mo_ta": "Mẫu Sắt vuông + vòng oval, thang chữ L",
+  "kieu": "Bản đan",
+  "mat_bang": "L",
+  "kich_thuoc": {
+    "rong": 1000.0,
+    "bac": 270.0,
+    "so_bac": 17
+  },
+  "nhap": {
+    "height": 2805.0,
+    "steps": 17,
+    "thick": 120.0,
+    "rail": "Hai bên",
+    "preset": "Sắt vuông + vòng oval"
+  },
+  "id": "BASE-064",
+  "mat_bang_mm": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        1000.0,
+        0
+      ],
+      [
+        1000.0,
+        2160.0
+      ],
+      [
+        0,
+        2160.0
+      ]
+    ],
+    [
+      [
+        0,
+        2160.0
+      ],
+      [
+        1000.0,
+        2160.0
+      ],
+      [
+        1000.0,
+        3160.0
+      ],
+      [
+        0,
+        3160.0
+      ]
+    ],
+    [
+      [
+        1000.0,
+        2160.0
+      ],
+      [
+        3160.0,
+        2160.0
+      ],
+      [
+        3160.0,
+        3160.0
+      ],
+      [
+        1000.0,
+        3160.0
+      ]
+    ]
+  ],
+  "o_da_nhap": [
+    "LQD_Stair - Bản đan | Cao độ hoàn thiện sàn-sàn = 2805.0 mm",
+    "LQD_Stair - Bản đan | Cao bậc (0 = chia theo tổng cao) = 0.0 mm (mặc định)",
+    "LQD_Stair - Bản đan | Tổng số bậc (cổ bậc) = 17",
+    "LQD_Stair - Bản đan | Dày bản / tấm bậc = 120.0 mm",
+    "LQD_Stair - Bản đan | Đá ốp (0 = không ốp) = 20.0 mm (mặc định)",
+    "LQD_Stair - Bản đan | Vữa lót = 20.0 mm (mặc định)",
+    "LQD_Stair - Bản đan | Mũi bậc nhô = 20.0 mm (mặc định)",
+    "LQD_Stair - Bản đan | Lan can = Hai bên",
+    "LQD_Stair - Lan can | Mẫu lan can = Sắt vuông + vòng oval",
+    "LQD_Stair - Lan can | Cao tay vịn = 900.0 mm (mặc định)",
+    "LQD_Stair - Lan can | Số song mỗi bậc = Theo khoảng cách (mặc định)",
+    "LQD_Stair - Lan can | Khoảng cách song (khi không chia theo bậc) = 130.0 mm (mặc định)",
+    "LQD_Stair - Lan can | Cách mép thang = 50.0 mm (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Song / tấm chắn = Sắt vuông (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Song xen kẽ = Sắt vòng oval (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Tay vịn = Gỗ chữ nhật 60x50 (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Trụ đầu = Gỗ vuông (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Trụ giữa = Gỗ vuông (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Trụ cuối = Gỗ vuông (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Trụ đầu tiên đặt = Dưới sàn (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Trụ cuối đặt = Trên mặt bậc (mặc định)",
+    "LQD_Stair - Song, tay vịn, trụ | Tay vịn góc xẻ bậc = Gấp đứng (mặc định)"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "luot": "BASE_20261228_183801_f3764c",
+  "id": "BASE-064",
+  "nhom": "LANCAN",
+  "ma": "LANCAN-MAU1",
+  "mo_ta": "Mẫu Sắt vuông + vòng oval, thang chữ L",
+  "trang_thai": "ĐÃ CHỤP",
+  "loi": null,
+  "nguon": "GIẢ LẬP. Không phải kết quả trong SketchUp thật: CHƯA XÁC MINH",
+  "sig01": {
+    "dat": true,
+    "khac_biet": [
+
+    ]
+  },
+  "bi_danh_dau_sua_sau_khi_doc": false,
+  "bang_chung": {
+    "do_tu_hinh": {
+      "hop_bao_mm": [
+        3228.794,
+        3318.794,
+        3825.0
+      ],
+      "so_tam_bac": 0,
+      "day_tam_bac_mm": [
+
+      ],
+      "nhom_con": {
+        "Bê tông - Bản đan": 1,
+        "Vữa lót": 17,
+        "Đá mặt bậc": 17,
+        "Đá cổ bậc": 17,
+        "Lan can trái": 1,
+        "Lan can phải": 1
+      }
+    }
+  },
+  "giay": 1.8,
+  "file": {
+    "anh_iso": {
+      "ten": "BASE-064_iso.png",
+      "sha256": "26287896ed64a2efffd7293acc880f530059f21bd9b80bf25cf58551de5c6828"
+    },
+    "anh_tren": {
+      "ten": "BASE-064_tren.png",
+      "sha256": "bd4f6893480192dd16cde5d644cd80b3971c73574650ff27ad54e4961e5f1e34"
+    },
+    "skp": {
+      "ten": "BASE-064.skp",
+      "sha256": "ac2e05bf72ea6b97e2573e499e4200b1e1c0952191c7d6b7b947043f3e4dae64"
+    },
+    "chu_ky": {
+      "ten": "BASE-064_chu_ky.json",
+      "sha256": "c879f4c31433caa31ea2df69a48077e5a0e9829ff888d0c98b5a5963331d74d2"
+    },
+    "du_lieu": {
+      "ten": "BASE-064_du_lieu.json",
+      "sha256": "f1ca5f51b963011a996a65359ddfab5fbf6d2b7b1da8a905bc8f62cc1797ddf6"
+    },
+    "thong_so": {
+      "ten": "BASE-064_thong_so.json",
+      "sha256": "cf7673668a5fd352a161553435d2d81e8f87101b716d2572615edbf65d28de53"
+    },
+    "log": {
+      "ten": "BASE-064_log.txt",
+      "sha256": "cbe2e6864265f88f781f37fe06ecc2f1bf495e768006e9a4a034a74ef916f149"
+    }
+  }
+}

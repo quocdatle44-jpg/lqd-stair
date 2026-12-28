@@ -1,0 +1,49 @@
+{
+  "nhom": "THANG",
+  "ma": "THANG-BANDAN-THANG",
+  "mo_ta": "Bản đan, Thẳng",
+  "kieu": "Bản đan",
+  "mat_bang": "THANG",
+  "kich_thuoc": {
+    "rong": 1000.0,
+    "bac": 270.0,
+    "so_bac": 17
+  },
+  "nhap": {
+    "height": 2805.0,
+    "steps": 17,
+    "thick": 120.0,
+    "rail": "Không"
+  },
+  "id": "BASE-001",
+  "mat_bang_mm": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        1000.0,
+        0
+      ],
+      [
+        1000.0,
+        4590.0
+      ],
+      [
+        0,
+        4590.0
+      ]
+    ]
+  ],
+  "o_da_nhap": [
+    "LQD_Stair - Bản đan | Cao độ hoàn thiện sàn-sàn = 2805.0 mm",
+    "LQD_Stair - Bản đan | Cao bậc (0 = chia theo tổng cao) = 0.0 mm (mặc định)",
+    "LQD_Stair - Bản đan | Tổng số bậc (cổ bậc) = 17",
+    "LQD_Stair - Bản đan | Dày bản / tấm bậc = 120.0 mm",
+    "LQD_Stair - Bản đan | Đá ốp (0 = không ốp) = 20.0 mm (mặc định)",
+    "LQD_Stair - Bản đan | Vữa lót = 20.0 mm (mặc định)",
+    "LQD_Stair - Bản đan | Mũi bậc nhô = 20.0 mm (mặc định)",
+    "LQD_Stair - Bản đan | Lan can = Không"
+  ]
+}

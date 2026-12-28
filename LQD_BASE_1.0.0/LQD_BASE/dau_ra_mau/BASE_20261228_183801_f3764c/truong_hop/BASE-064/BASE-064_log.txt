@@ -1,0 +1,33 @@
+Lượt: BASE_20261228_183801_f3764c
+Trường hợp: BASE-064 LANCAN-MAU1
+Mẫu Sắt vuông + vòng oval, thang chữ L
+Nguồn: GIẢ LẬP. Không phải kết quả trong SketchUp thật: CHƯA XÁC MINH
+Bắt đầu: 2026-12-28 18:38:02
+
+[NHẬP] LQD_Stair - Bản đan | Cao độ hoàn thiện sàn-sàn = 2805.0 mm
+[NHẬP] LQD_Stair - Bản đan | Cao bậc (0 = chia theo tổng cao) = 0.0 mm (mặc định)
+[NHẬP] LQD_Stair - Bản đan | Tổng số bậc (cổ bậc) = 17
+[NHẬP] LQD_Stair - Bản đan | Dày bản / tấm bậc = 120.0 mm
+[NHẬP] LQD_Stair - Bản đan | Đá ốp (0 = không ốp) = 20.0 mm (mặc định)
+[NHẬP] LQD_Stair - Bản đan | Vữa lót = 20.0 mm (mặc định)
+[NHẬP] LQD_Stair - Bản đan | Mũi bậc nhô = 20.0 mm (mặc định)
+[NHẬP] LQD_Stair - Bản đan | Lan can = Hai bên
+[NHẬP] LQD_Stair - Lan can | Mẫu lan can = Sắt vuông + vòng oval
+[NHẬP] LQD_Stair - Lan can | Cao tay vịn = 900.0 mm (mặc định)
+[NHẬP] LQD_Stair - Lan can | Số song mỗi bậc = Theo khoảng cách (mặc định)
+[NHẬP] LQD_Stair - Lan can | Khoảng cách song (khi không chia theo bậc) = 130.0 mm (mặc định)
+[NHẬP] LQD_Stair - Lan can | Cách mép thang = 50.0 mm (mặc định)
+[NHẬP] LQD_Stair - Song, tay vịn, trụ | Song / tấm chắn = Sắt vuông (mặc định)
+[NHẬP] LQD_Stair - Song, tay vịn, trụ | Song xen kẽ = Sắt vòng oval (mặc định)
+[NHẬP] LQD_Stair - Song, tay vịn, trụ | Tay vịn = Gỗ chữ nhật 60x50 (mặc định)
+[NHẬP] LQD_Stair - Song, tay vịn, trụ | Trụ đầu = Gỗ vuông (mặc định)
+[NHẬP] LQD_Stair - Song, tay vịn, trụ | Trụ giữa = Gỗ vuông (mặc định)
+[NHẬP] LQD_Stair - Song, tay vịn, trụ | Trụ cuối = Gỗ vuông (mặc định)
+[NHẬP] LQD_Stair - Song, tay vịn, trụ | Trụ đầu tiên đặt = Dưới sàn (mặc định)
+[NHẬP] LQD_Stair - Song, tay vịn, trụ | Trụ cuối đặt = Trên mặt bậc (mặc định)
+[NHẬP] LQD_Stair - Song, tay vịn, trụ | Tay vịn góc xẻ bậc = Gấp đứng (mặc định)
+[THÔNG BÁO] Kiểu: Bản đan
+Số bậc: 17
+Chiều cao bậc: 165.0 mm
+Mặt bậc: 270.0 mm
+2h+b = 600.0 mm

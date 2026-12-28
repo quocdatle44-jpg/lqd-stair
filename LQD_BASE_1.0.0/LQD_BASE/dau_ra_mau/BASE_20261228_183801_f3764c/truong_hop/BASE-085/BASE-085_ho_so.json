@@ -1,0 +1,65 @@
+{
+  "luot": "BASE_20261228_183801_f3764c",
+  "id": "BASE-085",
+  "nhom": "LOI",
+  "ma": "LOI-BUG01",
+  "mo_ta": "Xóa nhầm group của người dùng có tên bắt đầu bằng \"Lan can\"",
+  "trang_thai": "ĐÃ CHỤP",
+  "loi": null,
+  "nguon": "GIẢ LẬP. Không phải kết quả trong SketchUp thật: CHƯA XÁC MINH",
+  "sig01": {
+    "dat": true,
+    "khac_biet": [
+
+    ]
+  },
+  "bi_danh_dau_sua_sau_khi_doc": false,
+  "bang_chung": {
+    "truoc": [
+      "LC doi ten",
+      "Lan can phải",
+      "Lan can phụ của tôi"
+    ],
+    "sau": [
+      "LC doi ten",
+      "Lan can trái",
+      "Lan can phải"
+    ],
+    "tai_hien": true
+  },
+  "giay": 2.3,
+  "file": {
+    "skp_truoc": {
+      "ten": "BASE-085_truoc.skp",
+      "sha256": "94d6943b0937049d833e5423404175d230e97898d9174ed66f4b16ae2d39d781"
+    },
+    "anh_iso": {
+      "ten": "BASE-085_iso.png",
+      "sha256": "7d96918896d2fa27660bea37c2e140eb2e322799cb7ab40ed2f22d70869f6715"
+    },
+    "anh_tren": {
+      "ten": "BASE-085_tren.png",
+      "sha256": "7b1795996e2bdd9da94c360f0f4b95709d96aad7e0781280d5711598b9c57e4a"
+    },
+    "skp": {
+      "ten": "BASE-085.skp",
+      "sha256": "141ff213a0fb57e7eb233d7594b7885174ce4fdaa1cd9602b8a28481ec555665"
+    },
+    "chu_ky": {
+      "ten": "BASE-085_chu_ky.json",
+      "sha256": "ed9017c120519e7a11108c134ce238adcde09b8f6f24f1115d9d9e089073c383"
+    },
+    "du_lieu": {
+      "ten": "BASE-085_du_lieu.json",
+      "sha256": "e75b0f77482f1f162407c0f83c7b0b9b5dd6ee85607b6822fa4c9228797cf13b"
+    },
+    "thong_so": {
+      "ten": "BASE-085_thong_so.json",
+      "sha256": "7db39a7279d4b1f4befdbe90a24a52e6b8f9dcb2932e0ee646462a82d8729e7c"
+    },
+    "log": {
+      "ten": "BASE-085_log.txt",
+      "sha256": "fa1c0f43040071ae61afe24a64a96469e85653e0c1880d58a2082f323273fcc0"
+    }
+  }
+}
