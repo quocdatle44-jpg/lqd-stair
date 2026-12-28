@@ -1,5 +1,0 @@
-﻿ID,Ma,Mo_ta,Trang_thai,SIG-01,File_SKP,SHA256_SKP,Anh_1,Anh_2,Log,Chu_ky,Du_lieu
-"BASE-001","THANG-BANDAN-THANG","Bản đan, Thẳng","ĐÃ CHỤP","ĐẠT","BASE-001.skp","abd595bf3e47fb9351ce9a23fa9ec72ad1f7405e575fd213edd9d8cff28e250a","BASE-001_iso.png","BASE-001_tren.png","BASE-001_log.txt","BASE-001_chu_ky.json","BASE-001_du_lieu.json"
-"BASE-064","LANCAN-MAU1","Mẫu Sắt vuông + vòng oval, thang chữ L","ĐÃ CHỤP","ĐẠT","BASE-064.skp","ac2e05bf72ea6b97e2573e499e4200b1e1c0952191c7d6b7b947043f3e4dae64","BASE-064_iso.png","BASE-064_tren.png","BASE-064_log.txt","BASE-064_chu_ky.json","BASE-064_du_lieu.json"
-"BASE-082","DOILC-SATGO","Sắt hộp bậc gỗ: dựng rồi đổi mẫu và chiều cao lan can","ĐÃ CHỤP","ĐẠT","BASE-082.skp","fa0f09c07ff3abf86780c370997e179eac4acd63ff95bb935ed82054de732a02","BASE-082_iso.png","BASE-082_tren.png","BASE-082_log.txt","BASE-082_chu_ky.json","BASE-082_du_lieu.json"
-"BASE-085","LOI-BUG01","Xóa nhầm group của người dùng có tên bắt đầu bằng ""Lan can""","ĐÃ CHỤP","ĐẠT","BASE-085.skp","141ff213a0fb57e7eb233d7594b7885174ce4fdaa1cd9602b8a28481ec555665","BASE-085_iso.png","BASE-085_tren.png","BASE-085_log.txt","BASE-085_chu_ky.json","BASE-085_du_lieu.json"
