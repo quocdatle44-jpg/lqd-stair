@@ -1,0 +1,71 @@
+{
+  "luot": "BASE_20261228_210623_7f2a92",
+  "id": "BASE-082",
+  "nhom": "DOILC",
+  "ma": "DOILC-SATGO",
+  "mo_ta": "Sắt hộp bậc gỗ: dựng rồi đổi mẫu và chiều cao lan can",
+  "trang_thai": "ĐÃ CHỤP",
+  "loi": null,
+  "nguon": "GIẢ LẬP. Không phải kết quả trong SketchUp thật: CHƯA XÁC MINH",
+  "sig01": {
+    "dat": true,
+    "khac_biet": [
+
+    ]
+  },
+  "bi_danh_dau_sua_sau_khi_doc": false,
+  "bang_chung": {
+    "do_tu_hinh": {
+      "hop_bao_mm": [
+        1018.794,
+        4778.794,
+        3885.0
+      ],
+      "so_tam_bac": 17,
+      "day_tam_bac_mm": [
+        40.0
+      ],
+      "nhom_con": {
+        "Bậc": 17,
+        "Khung thép - Sắt hộp bậc gỗ": 1,
+        "Lan can trái": 1,
+        "Lan can phải": 1
+      }
+    }
+  },
+  "giay": 1.2,
+  "file": {
+    "skp_truoc": {
+      "ten": "BASE-082_truoc.skp",
+      "sha256": "2b41fc16f2d0225d626fd6e69dfe2d18bb1937f8b1381812f431a19b599a9e7d"
+    },
+    "anh_iso": {
+      "ten": "BASE-082_iso.png",
+      "sha256": "fbaa6e8f3e20af69089c779b8be5abc7180196b4bf019d1848d5bc2bb3a5a6f6"
+    },
+    "anh_tren": {
+      "ten": "BASE-082_tren.png",
+      "sha256": "03ef464f7e495f979473dc9b3445e00238099947db548353ddca24e266537a2e"
+    },
+    "skp": {
+      "ten": "BASE-082.skp",
+      "sha256": "407022e04f93bb7ce15ad743e26f59b73b4c71a669416ff0da48b9ada0bed70c"
+    },
+    "chu_ky": {
+      "ten": "BASE-082_chu_ky.json",
+      "sha256": "d09ad4cd1026120ba0a9f2f25f6d56e6aedb07d3039e159b27c635df3cf54dd5"
+    },
+    "du_lieu": {
+      "ten": "BASE-082_du_lieu.json",
+      "sha256": "47eecea0524876d2767056f516b537e7090632fa60f0c2ea2c4dce6f9bde7a97"
+    },
+    "thong_so": {
+      "ten": "BASE-082_thong_so.json",
+      "sha256": "4fe853761a5b674145e3f868cc5f7b9bfcd28a79d1028ac32b407cb7c7b3a557"
+    },
+    "log": {
+      "ten": "BASE-082_log.txt",
+      "sha256": "79afe050b4bff9b1672b5a01ed55464614cb799533f5e6b81f565dd3dc7ca78a"
+    }
+  }
+}
