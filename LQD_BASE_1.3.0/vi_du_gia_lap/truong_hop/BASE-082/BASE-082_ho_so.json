@@ -1,0 +1,99 @@
+{
+  "luot": "BASE_20261228_222458_96b321",
+  "id": "BASE-082",
+  "nhom": "DOILC",
+  "ma": "DOILC-SATGO",
+  "mo_ta": "Sắt hộp bậc gỗ: dựng rồi đổi mẫu và chiều cao lan can",
+  "trang_thai": "ĐÃ CHỤP",
+  "loi": null,
+  "nguon": "GIẢ LẬP. Không phải kết quả trong SketchUp thật: CHƯA XÁC MINH",
+  "sig01": {
+    "dat": true,
+    "ly_do": [
+
+    ],
+    "can_doc_lai": [
+      "skp",
+      "skp_truoc"
+    ],
+    "khac_biet": [
+
+    ],
+    "mo_lai": {
+      "skp_truoc": {
+        "mo_duoc": true,
+        "khac_biet": 0,
+        "modified_truoc_doc": false,
+        "modified_sau_doc": false,
+        "sha256": "c633ff3f0f0fbf98e1c6cf3de51fa05b901bac17a48bf86bb3300e945c02fd4c",
+        "file_khong_doi": true
+      },
+      "skp": {
+        "mo_duoc": true,
+        "khac_biet": 0,
+        "modified_truoc_doc": false,
+        "modified_sau_doc": false,
+        "sha256": "9bf7d3f1dd85d53f8fd3b8e7791f90b379e29c161eb57bdd29d983d11885ebda",
+        "file_khong_doi": true
+      }
+    }
+  },
+  "bang_chung": {
+    "do_tu_hinh": {
+      "hop_bao_mm": [
+        1018.794,
+        4778.794,
+        3885.0
+      ],
+      "so_tam_bac": 17,
+      "day_tam_bac_mm": [
+        40.0
+      ],
+      "nhom_con": {
+        "Bậc": 17,
+        "Khung thép - Sắt hộp bậc gỗ": 1,
+        "Lan can trái": 1,
+        "Lan can phải": 1
+      }
+    }
+  },
+  "giay": 2.5,
+  "file": {
+    "skp_truoc": {
+      "ten": "BASE-082_truoc.skp",
+      "sha256": "c633ff3f0f0fbf98e1c6cf3de51fa05b901bac17a48bf86bb3300e945c02fd4c"
+    },
+    "chu_ky_truoc": {
+      "ten": "BASE-082_truoc_chu_ky.json",
+      "sha256": "a7b1118a01889aa64eb9ff5de97f2cce5e93500f5cf8fd53ad942b7a5c30d7c7"
+    },
+    "anh_iso": {
+      "ten": "BASE-082_iso.png",
+      "sha256": "fbaa6e8f3e20af69089c779b8be5abc7180196b4bf019d1848d5bc2bb3a5a6f6"
+    },
+    "anh_tren": {
+      "ten": "BASE-082_tren.png",
+      "sha256": "03ef464f7e495f979473dc9b3445e00238099947db548353ddca24e266537a2e"
+    },
+    "skp": {
+      "ten": "BASE-082.skp",
+      "sha256": "9bf7d3f1dd85d53f8fd3b8e7791f90b379e29c161eb57bdd29d983d11885ebda"
+    },
+    "chu_ky": {
+      "ten": "BASE-082_chu_ky.json",
+      "sha256": "e05d7b77d6abc3daabad7360418d516f2dd136de5ad521336b4d63fbbb815a5f"
+    },
+    "du_lieu": {
+      "ten": "BASE-082_du_lieu.json",
+      "sha256": "9fd4867df7d78b08ba18ed59508f94be6718198c14979943c34dc9c7272eb5b8"
+    },
+    "thong_so": {
+      "ten": "BASE-082_thong_so.json",
+      "sha256": "dd18358fb7e0f53f997d0e4a77fbf7ddf51c98ad102d322f9cd1c003f51f76d3"
+    },
+    "log": {
+      "ten": "BASE-082_log.txt",
+      "sha256": "19a7008341e1cc7c2df5500e5266be858760132e64374719db32e654b99d59f2"
+    }
+  }
+}

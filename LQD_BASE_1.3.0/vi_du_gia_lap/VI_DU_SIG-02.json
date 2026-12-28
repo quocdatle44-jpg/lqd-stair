@@ -1,0 +1,334 @@
+{
+  "model": "BASE-082",
+  "file_base_khong_doi": true,
+  "dat": true,
+  "ket_qua": [
+    {
+      "loi_gai": "a. Dời một đỉnh 0,02 mm",
+      "phat_hien": true,
+      "dung_cho": true,
+      "dung_nhan": true,
+      "huy_xong_tro_lai_nhu_cu": true,
+      "dat": true,
+      "ghi_chu": null,
+      "khac_biet": [
+        {
+          "cho": "MODEL > Group \"LQD_Stair\" > Group \"Bậc 3\"",
+          "loai": "Đỉnh",
+          "khoa": "lech",
+          "a": {
+            "so_dinh": 1,
+            "vi_du": [
+              1000.0,
+              520.0,
+              495.0
+            ]
+          },
+          "b": {
+            "so_dinh": 1,
+            "vi_du": [
+              1000.02,
+              520.0,
+              495.0
+            ],
+            "lech_lon_nhat_mm": 0.02
+          },
+          "nhan": "NGOÀI Ý MUỐN"
+        }
+      ],
+      "doi_that_mm": 0.02
+    },
+    {
+      "loi_gai": "a. Dời một đỉnh 0,05 mm",
+      "phat_hien": true,
+      "dung_cho": true,
+      "dung_nhan": true,
+      "huy_xong_tro_lai_nhu_cu": true,
+      "dat": true,
+      "ghi_chu": null,
+      "khac_biet": [
+        {
+          "cho": "MODEL > Group \"LQD_Stair\" > Group \"Bậc 3\"",
+          "loai": "Đỉnh",
+          "khoa": "lech",
+          "a": {
+            "so_dinh": 1,
+            "vi_du": [
+              1000.0,
+              520.0,
+              495.0
+            ]
+          },
+          "b": {
+            "so_dinh": 1,
+            "vi_du": [
+              1000.05,
+              520.0,
+              495.0
+            ],
+            "lech_lon_nhat_mm": 0.05
+          },
+          "nhan": "NGOÀI Ý MUỐN"
+        }
+      ],
+      "doi_that_mm": 0.05,
+      "tham_khao": true
+    },
+    {
+      "loi_gai": "b. Xoay group con 0,01°",
+      "phat_hien": true,
+      "dung_cho": true,
+      "dung_nhan": true,
+      "huy_xong_tro_lai_nhu_cu": true,
+      "dat": true,
+      "ghi_chu": null,
+      "khac_biet": [
+        {
+          "cho": "MODEL > Group \"LQD_Stair\" > Group \"Bậc 5\"",
+          "loai": "Phép biến đổi",
+          "khoa": "vi_tri_mm",
+          "a": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "b": [
+            0.210319789233014,
+            -0.08724810895716921,
+            0.0
+          ],
+          "nhan": "NGOÀI Ý MUỐN"
+        },
+        {
+          "cho": "MODEL > Group \"LQD_Stair\" > Group \"Bậc 5\"",
+          "loai": "Phép biến đổi",
+          "khoa": "goc_do",
+          "a": 0.0,
+          "b": 0.01,
+          "nhan": "NGOÀI Ý MUỐN"
+        },
+        {
+          "cho": "MODEL > Group \"LQD_Stair\" > Group \"Bậc 5\"",
+          "loai": "Đỉnh",
+          "khoa": "lech",
+          "a": {
+            "so_dinh": 12,
+            "vi_du": [
+              1000.0,
+              1060.0,
+              825.0
+            ]
+          },
+          "b": {
+            "so_dinh": 12,
+            "vi_du": [
+              1000.0253,
+              1060.0873,
+              825.0
+            ],
+            "lech_lon_nhat_mm": 0.0909
+          },
+          "nhan": "NGOÀI Ý MUỐN"
+        }
+      ]
+    },
+    {
+      "loi_gai": "c. Co giãn một Component 0,1%",
+      "phat_hien": true,
+      "dung_cho": true,
+      "dung_nhan": true,
+      "huy_xong_tro_lai_nhu_cu": true,
+      "dat": true,
+      "ghi_chu": null,
+      "khac_biet": [
+        {
+          "cho": "MODEL > Group \"LQD_Stair\" > Group \"Lan can trái\" > Component \"\" [LQD Gỗ vuông] #1",
+          "loai": "Phép biến đổi",
+          "khoa": "ti_le",
+          "a": [
+            1.0,
+            1.0,
+            0.9775
+          ],
+          "b": [
+            1.001,
+            1.001,
+            0.9784774999999999
+          ],
+          "nhan": "NGOÀI Ý MUỐN"
+        },
+        {
+          "cho": "MODEL > Group \"LQD_Stair\" > Group \"Lan can trái\" > Component \"\" [LQD Gỗ vuông] #1",
+          "loai": "Đỉnh",
+          "khoa": "lech",
+          "a": {
+            "so_dinh": 8,
+            "vi_du": [
+              29.9889,
+              65.0111,
+              165.0
+            ]
+          },
+          "b": {
+            "so_dinh": 8,
+            "vi_du": [
+              29.9689,
+              65.0311,
+              165.0
+            ],
+            "lech_lon_nhat_mm": 0.9779
+          },
+          "nhan": "NGOÀI Ý MUỐN"
+        }
+      ]
+    },
+    {
+      "loi_gai": "d. Xóa một group lồng bên trong",
+      "phat_hien": true,
+      "dung_cho": true,
+      "dung_nhan": true,
+      "huy_xong_tro_lai_nhu_cu": true,
+      "dat": true,
+      "ghi_chu": null,
+      "khac_biet": [
+        {
+          "cho": "MODEL > Group \"LQD_Stair\" > Group \"Khung thép - Sắt hộp bậc gỗ\" > Group \"\"",
+          "loai": "Thiếu đối tượng",
+          "khoa": null,
+          "a": [
+            [
+              880.0,
+              4340.0,
+              2581.403
+            ],
+            [
+              920.0,
+              4380.0,
+              2725.0
+            ]
+          ],
+          "b": null,
+          "nhan": "NGOÀI Ý MUỐN"
+        }
+      ]
+    },
+    {
+      "loi_gai": "e. Đổi tag",
+      "phat_hien": true,
+      "dung_cho": true,
+      "dung_nhan": true,
+      "huy_xong_tro_lai_nhu_cu": true,
+      "dat": true,
+      "ghi_chu": null,
+      "khac_biet": [
+        {
+          "cho": "MODEL > Group \"LQD_Stair\" > Group \"Bậc 2\"",
+          "loai": "Tag",
+          "khoa": null,
+          "a": "LQD_BacGo",
+          "b": "LQD_KhungThep",
+          "nhan": "NGOÀI Ý MUỐN"
+        }
+      ]
+    },
+    {
+      "loi_gai": "f. Đổi vật liệu",
+      "phat_hien": true,
+      "dung_cho": true,
+      "dung_nhan": true,
+      "huy_xong_tro_lai_nhu_cu": true,
+      "dat": true,
+      "ghi_chu": null,
+      "khac_biet": [
+        {
+          "cho": "MODEL > Group \"LQD_Stair\" > Group \"Bậc 4\"",
+          "loai": "Vật liệu",
+          "khoa": null,
+          "a": "LQD_BacGo",
+          "b": "LQD_KhungThep",
+          "nhan": "NGOÀI Ý MUỐN"
+        }
+      ]
+    },
+    {
+      "loi_gai": "g. Bộ so sánh: thêm thuộc tính lạ vào bản chữ ký",
+      "phat_hien": true,
+      "dung_cho": true,
+      "dung_nhan": true,
+      "huy_xong_tro_lai_nhu_cu": true,
+      "dat": true,
+      "ghi_chu": "Đọc thuộc tính thật: trùng nguyên văn data, rail",
+      "khac_biet": [
+        {
+          "cho": "MODEL > Group \"LQD_Stair\" > Group \"Bậc 6\"",
+          "loai": "Thuộc tính",
+          "khoa": "LA.x",
+          "a": null,
+          "b": 1,
+          "nhan": "NGOÀI Ý MUỐN"
+        }
+      ]
+    },
+    {
+      "loi_gai": "h. Ghi thuộc tính lạ vào Attribute Dictionary của SKP tạm, lưu, mở lại",
+      "phat_hien": true,
+      "dung_cho": true,
+      "dung_nhan": true,
+      "dat": true,
+      "ghi_chu": null,
+      "khac_biet": [
+        {
+          "cho": "MODEL > Group \"LQD_Stair\" > Group \"Bậc 6\"",
+          "loai": "Thuộc tính",
+          "khoa": "LQD_BASE_THU.la",
+          "a": null,
+          "b": "thu 123",
+          "nhan": "NGOÀI Ý MUỐN"
+        }
+      ],
+      "dung_mot_khac_biet": true,
+      "gia_tri_doc_lai": "thu 123",
+      "da_xoa_skp_tam": true,
+      "da_don_sach": true
+    },
+    {
+      "loi_gai": "i. Dời một đỉnh 0,02 mm trong SKP tạm, lưu, mở lại",
+      "phat_hien": true,
+      "dung_cho": true,
+      "dung_nhan": true,
+      "dat": true,
+      "ghi_chu": null,
+      "khac_biet": [
+        {
+          "cho": "MODEL > Group \"LQD_Stair\" > Group \"Bậc 3\"",
+          "loai": "Đỉnh",
+          "khoa": "lech",
+          "a": {
+            "so_dinh": 1,
+            "vi_du": [
+              1000.0,
+              520.0,
+              495.0
+            ]
+          },
+          "b": {
+            "so_dinh": 1,
+            "vi_du": [
+              1000.02,
+              520.0,
+              495.0
+            ],
+            "lech_lon_nhat_mm": 0.02
+          },
+          "nhan": "NGOÀI Ý MUỐN"
+        }
+      ],
+      "doi_truoc_khi_luu_mm": 0.02,
+      "doi_sau_khi_mo_lai_mm": 0.02,
+      "da_xoa_skp_tam": true,
+      "da_don_sach": true
+    }
+  ],
+  "nguon": "GIẢ LẬP. Không phải kết quả trong SketchUp thật: CHƯA XÁC MINH",
+  "luc": "2026-12-28 22:27:06 +0700"
+}

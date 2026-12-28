@@ -1,0 +1,81 @@
+GIẢ LẬP. Bộ thử kiem4.rb, công cụ 1.3.0, Ruby 2.7.2
+ĐẠT  0 Lượt đủ 96: 96/96 SIG-01, SIG-02 đạt, không sót gì
+ĐẠT  0 BAK-01, BAK-02 đạt khi đủ
+ĐẠT  0 BAK-03 đạt khi đủ, đọc 112 SKP
+ĐẠT  A Thiếu _truoc.skp: LỖI, SIG-01 không đạt
+ĐẠT  A Thiếu _truoc_chu_ky.json: LỖI
+ĐẠT  A _truoc.skp không mở được: LỖI, không sót file tạm
+ĐẠT  A _truoc.skp mở được nhưng sai chữ ký: SIG-01 không đạt, nêu lý do
+ĐẠT  A modified? bật sau khi đọc: SIG-01 không đạt
+ĐẠT  A modified? đã bật ngay khi mở: SIG-01 không đạt
+ĐẠT  A SKP bị đổi sau khi đọc: BAK-01 báo sai
+ĐẠT  A BAK-01 thiếu file trước: không đạt
+ĐẠT  A BAK-01 thiếu bằng chứng đọc lại _truoc, dù cờ SIG-01 ghi đạt: không đạt
+ĐẠT  A BAK-03 hồ sơ mất khóa skp_truoc: không bỏ qua, không đạt
+ĐẠT  A BAK-03 bản sao lưu thiếu _truoc.skp: không đạt, đúng ca
+ĐẠT  A BAK-03 mất cả hồ sơ một ca: không đạt
+ĐẠT  A BAK-01 đạt lại khi đủ file, file BASE không đổi
+ĐẠT  Bh ArgumentError khi mở bản sao: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh Interrupt khi mở bản sao: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh ArgumentError khi mở xong nhưng lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh Interrupt khi mở xong nhưng lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh ArgumentError khi đọc lần đầu: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh Interrupt khi đọc lần đầu: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh ArgumentError khi gài lỗi: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh Interrupt khi gài lỗi: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh ArgumentError khi lưu SKP tạm: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh Interrupt khi lưu SKP tạm: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh ArgumentError khi mở lại, lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh Interrupt khi mở lại, lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh ArgumentError khi đọc chữ ký: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh Interrupt khi đọc chữ ký: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi ArgumentError khi mở bản sao: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi Interrupt khi mở bản sao: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi ArgumentError khi mở xong nhưng lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi Interrupt khi mở xong nhưng lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi ArgumentError khi đọc lần đầu: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi Interrupt khi đọc lần đầu: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi ArgumentError khi gài lỗi: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi Interrupt khi gài lỗi: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi ArgumentError khi lưu SKP tạm: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi Interrupt khi lưu SKP tạm: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi ArgumentError khi mở lại, lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi Interrupt khi mở lại, lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi ArgumentError khi đọc chữ ký: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi Interrupt khi đọc chữ ký: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  B Chuyển model giữa bài h (dùng lại đối tượng model): model tạm đã bị thay, dọn sạch
+ĐẠT  B Chuyển model giữa bài h (đối tượng model mới): model tạm đã bị thay, dọn sạch
+ĐẠT  B Chuyển model giữa bài h (nhiều cửa sổ): model tạm còn mở thì nêu tên, không xóa, không báo sạch
+ĐẠT  B Windows từ chối xóa file: không đạt, không báo sạch, nêu tên
+ĐẠT  B Không đóng được model tạm: file đang mở không bị xóa, không báo sạch, lỗi gốc còn
+ĐẠT  B xoa_tam từ chối file ngoài thư mục tạm
+ĐẠT  C Người dùng mở model khác ở từng nhịp, đối tượng model mới: 9/9 dừng đúng, model còn nguyên
+ĐẠT  C Người dùng mở model chưa lưu ở từng nhịp, đối tượng model mới: 9/9 dừng đúng, model còn nguyên
+ĐẠT  C Người dùng mở model khác ở từng nhịp, dùng lại đối tượng model: 9/9 dừng đúng, model còn nguyên
+ĐẠT  C Người dùng mở model chưa lưu ở từng nhịp, dùng lại đối tượng model: 9/9 dừng đúng, model còn nguyên
+ĐẠT  C Người dùng mở model khác ở từng nhịp, nhiều cửa sổ: 9/9 dừng đúng, model còn nguyên
+ĐẠT  C Người dùng mở model chưa lưu ở từng nhịp, nhiều cửa sổ: 9/9 dừng đúng, model còn nguyên
+ĐẠT  C Mở lại đúng file tạm, cùng nội dung (đối tượng model mới, có sự kiện): không nhận lại, không đóng
+ĐẠT  C Mở lại đúng file tạm, cùng nội dung (đối tượng model mới, không có sự kiện): không nhận lại, không đóng
+ĐẠT  C Mở lại đúng file tạm, cùng nội dung (dùng lại đối tượng model, có sự kiện): không nhận lại, không đóng
+ĐẠT  C Mở lại đúng file tạm, cùng nội dung (dùng lại đối tượng model, không có sự kiện): không nhận lại, không đóng
+ĐẠT  C Người dùng dời đỉnh trong group: dừng, không đóng, giữ nguyên phần đã sửa
+ĐẠT  C Người dùng xóa đối tượng trong group: dừng, không đóng, giữ nguyên phần đã sửa
+ĐẠT  C Người dùng đổi tag trong group: dừng, không đóng, giữ nguyên phần đã sửa
+ĐẠT  C Người dùng ghi thuộc tính trong group: dừng, không đóng, giữ nguyên phần đã sửa
+ĐẠT  C Người dùng thêm đối tượng ngoài cùng: dừng, không đóng, giữ nguyên phần đã sửa
+ĐẠT  C Người dùng xóa đối tượng ngoài cùng: dừng, không đóng, giữ nguyên phần đã sửa
+ĐẠT  C Người dùng đang mở group để sửa: dừng, không đóng, giữ nguyên phần đã sửa
+ĐẠT  C Interrupt ở việc model_moi: ném tiếp, nhả khóa, bỏ @dang_chay, không báo xong
+ĐẠT  C Interrupt ở việc dung_ca: ném tiếp, nhả khóa, bỏ @dang_chay, không báo xong
+ĐẠT  C Interrupt ở việc doc_lai: ném tiếp, nhả khóa, bỏ @dang_chay, không báo xong
+ĐẠT  C Interrupt ở việc ghi_ho_so: ném tiếp, nhả khóa, bỏ @dang_chay, không báo xong
+ĐẠT  C Interrupt từ SIG-02h qua chay_sig02 lên chay_hang: ghi không đạt, dọn sạch, nhả hết
+ĐẠT  C Chạy tiếp được sau Interrupt
+ĐẠT  C Người dùng chuyển model lúc SIG-02h chạy trong hàng đợi: dừng, model còn nguyên, SIG-02 không đạt
+ĐẠT  C Interrupt giữa BAK-03: ghi KHÔNG ĐẠT, không giữ kết quả đạt cũ
+ĐẠT  C Không tạo được timer: nhả khóa, bỏ @dang_chay
+ĐẠT  C Hàng đợi đứt mà không xóa được file tạm: nói rõ, không báo sạch
+ĐẠT  Cuối: 112 SKP BASE của lượt 96 không đổi
+ĐẠT  Cuối: hàm giao diện gốc đã trả lại
+TỔNG: {"ĐẠT"=>79}
