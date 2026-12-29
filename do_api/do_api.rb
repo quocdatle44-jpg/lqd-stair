@@ -109,8 +109,8 @@ module LqdDoApi
 
     def kiem_trong!(m)
       raise Dung, 'Không có model đang mở' unless m
-      l = LqdBase::ModelDau.ly_do(m)
-      raise Dung, "Model đang mở không phải model trống:\n#{l.map { |x| che_chu(x) }.join("\n")}" unless l.empty?
+      l = ly_do(m)
+      raise Dung, "Model đang mở không phải model trống:\n#{l.join("\n")}" unless l.empty?
     end
 
     def xac_nhan(m, dau)
@@ -310,7 +310,7 @@ module LqdDoApi
     end
 
     def tu_dien(m)
-      LqdBase::ModelDau.thuoc_tinh_model(m).map { |t, h| [t, h.map { |k, v| [k, [v.class.name, che(k, v)]] }.to_h] }.to_h
+      LqdBase::ModelDau.thuoc_tinh_model(m).map { |t, h| [t, h.map { |k, v| [k, [v.class.name, che(t, k, v)]] }.to_h] }.to_h
     end
 
     # Bản vẽ không nằm trong thư mục của script: chỉ biết là có, không đọc và không ghi tên hay nội dung
@@ -324,20 +324,37 @@ module LqdDoApi
       (d.g(m, :attribute_dictionaries) || []).map { |t| d.can(t, :name) == GSU ? sai_gsu(d, t) : che_chu(LqdBase::ModelDau.xet_tu_dien(d, m, t, 'model')) }.compact
     end
 
-    # nil là đúng khuôn. Không bao giờ nêu giá trị của LastModifiedByKey
+    # nil là đúng khuôn. Chỉ nêu tên khóa và kiểu dữ liệu; riêng VersionKey là số nguyên thì nêu số
     def sai_gsu(d, t)
       nd = LqdBase::ModelDau.doc_tu_dien(d, t)
       sai = []
       sai << "thừa khóa #{(nd.keys - KHUON_GSU.keys).join(', ')}" unless (nd.keys - KHUON_GSU.keys).empty?
       sai << "thiếu khóa #{(KHUON_GSU.keys - nd.keys).join(', ')}" unless (KHUON_GSU.keys - nd.keys).empty?
-      KHUON_GSU.each { |k, dung| sai << (k == NGUOI_SUA ? "#{k} có kiểu #{nd[k].class}" : "#{k} = #{nd[k].inspect}") if nd.key?(k) && !dung.call(nd[k]) }
+      KHUON_GSU.each { |k, dung| sai << (k != NGUOI_SUA && nd[k].is_a?(Integer) ? "#{k} = #{nd[k]}" : "#{k} có kiểu #{nd[k].class}") if nd.key?(k) && !dung.call(nd[k]) }
       sai << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?
       sai.empty? ? nil : "từ điển #{GSU} khác khuôn (#{sai.join('; ')})"
     end
 
-    # Câu báo của BASE có thể nêu nguyên giá trị khóa này khi sai khuôn
+    # Câu báo của BASE có thể nêu nguyên giá trị khi sai khuôn. Câu nào nhắc tới từ điển này hoặc khóa này thì bỏ TOÀN BỘ,
+    # thay bằng câu cố định. Không cắt, không tìm chỗ bắt đầu hay kết thúc của giá trị: giá trị có thể chứa mọi ký tự
     def che_chu(s)
-      s && s.gsub(/#{NGUOI_SUA} = .*?(?=; |\)\z|\n|\z)/m, "#{NGUOI_SUA} = (đã che)")
+      s && (s.include?(GSU) || s.include?(NGUOI_SUA)) ? "từ điển #{GSU} không đúng khuôn, không nêu giá trị" : s
+    end
+
+    # Lý do BASE không coi là model trống, đã che. Mọi chỗ của script dùng hàm này, không gọi thẳng hàm của BASE.
+    # Số dòng giữ nguyên, nên che không làm mất việc dừng
+    def ly_do(m)
+      LqdBase::ModelDau.ly_do(m).map { |x| (y = che_chu(x)).equal?(x) ? x : "#{y} (#{kieu_gsu(m)})" }
+    end
+
+    # Chỉ tên khóa và kiểu dữ liệu
+    def kieu_gsu(m)
+      d = LqdBase::TrangThai::Doc.new(m)
+      t = (d.g(m, :attribute_dictionaries) || []).find { |x| d.can(x, :name) == GSU }
+      return 'không nằm ở model' unless t
+      LqdBase::ModelDau.doc_tu_dien(d, t).map { |k, v| "#{k}: #{v.class}#{' rỗng' if v == ''}" }.join(', ')
+    rescue StandardError, NotImplementedError
+      'không đọc được kiểu'
     end
 
     # Không đọc được mục nào, hoặc có từ điển lạ, thì không dùng lần chụp này để làm gì tiếp
@@ -351,8 +368,9 @@ module LqdDoApi
 
     # Khóa này có thể nhận ra tài khoản. Chỉ ghi rỗng hay không và số thứ tự trong lần chạy: đủ để biết có đổi không,
     # không suy ngược được giá trị
-    def che(k, v)
-      return v.is_a?(Float) && !v.finite? ? v.to_s : v unless k == NGUOI_SUA
+    # Trong GSU_ContributorsInfo thì che mọi giá trị trừ VersionKey là số nguyên: khóa thừa cũng có thể mang tên người sửa
+    def che(t, k, v)
+      return v.is_a?(Float) && !v.finite? ? v.to_s : v unless k == NGUOI_SUA || (t == GSU && !(k == 'VersionKey' && v.is_a?(Integer)))
       v == '' ? '(đã che, rỗng)' : "(đã che, giá trị thứ #{@ma_che[v] ||= @ma_che.size + 1})"
     end
 
@@ -362,7 +380,7 @@ module LqdDoApi
       return 'một file không phải của script, không đọc nội dung' if c[:ngoai]
       { 'object_id' => m.object_id, 'path' => m.path.to_s, 'modified' => thu { m.modified? }, 'so_doi_tuong' => thu { m.entities.size },
         'nhom_tuy_chon' => thu { m.options.map { |p| [p.name, p.size] } }, 'tu_dien' => c[:td], 'khong_doc' => LqdBase::TrangThai.khong_doc_duoc(c[:tt]),
-        'xet_model_trong' => LqdBase::ModelDau.ly_do(m).map { |x| che_chu(x) } }
+        'xet_model_trong' => ly_do(m) }
     end
 
     # Chỉ ghi nguyên văn giá trị đơn giản. inspect của đối tượng lớn có thể lộ dữ liệu trong model
@@ -437,7 +455,7 @@ module LqdDoApi
       p = c[:model].path.to_s
       raise Dung, 'Sau khi đóng lại hiện ra một file khác, không phải model mới' if c[:ngoai] || !(p.empty? || chuan(p) == chuan(@cuoi[:model_path]))
       return ['model cũ vẫn đang mở'] unless p.empty?
-      LqdBase::ModelDau.ly_do(c[:model]).map { |x| che_chu(x) }
+      ly_do(c[:model])
     end
 
     # Khi model đã yên: chỉ những thay đổi dự kiến của đúng loại bước này, và đúng giá trị dự kiến

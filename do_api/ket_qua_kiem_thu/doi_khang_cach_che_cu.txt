@@ -1,0 +1,22 @@
+GIẢ LẬP. Dùng lại biểu thức cắt chuỗi của commit 9b8e737 trong bản chép của do_api.rb hiện tại, chạy hết bài thử. Mỗi dòng là một bài hỏng, chuỗi trong đó là dữ liệu bịa.
+Mục đích: chứng minh các bài đối kháng bắt được đúng lỗi lộ phần đuôi nêu ở 017.
+
+HỎNG 2 GSU sai kiểu lúc bắt đầu: hộp báo không lộ giá trị: không chạy, không tạo gì | DÒ API không chạy.
+HỎNG 9 chuỗi có dấu chấm phẩy nằm ở VersionKey: không lộ
+HỎNG 9 chuỗi có dấu chấm phẩy, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng | ["từ điển thuộc tính \"GSU_ContributorsInfo\" ở model, khác khuôn đặt sẵn (LastModifiedByKey = (đã che); duoiLO2\"; VersionKey = 999) (LastModifiedByKey: String, VersionKey: Integer)", "từ điển khác, LastModifiedByKey = (đã che); duoiLO2 (LastModifiedByKey: String, VersionKey: Integer)"]
+HỎNG 9 chuỗi có ngoặc đóng nằm ở VersionKey: không lộ
+HỎNG 9 chuỗi có ngoặc kép và gạch chéo nằm ở VersionKey: không lộ
+HỎNG 9 chuỗi Unicode nằm ở VersionKey: không lộ
+HỎNG 9 chuỗi Unicode, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng | ["từ điển thuộc tính \"GSU_ContributorsInfo\" ở model, khác khuôn đặt sẵn (LastModifiedByKey = (đã che); Đặng)ThịLọt☃cuốiLộ\"; VersionKey = 999) (LastModifiedByKey: String, VersionKey: Integer)", "từ điển khác, LastModifiedByKey = (đã che); Đặng)ThịLọt☃cuốiLộ (LastModifiedByKey: String, VersionKey: Integer)"]
+HỎNG 9 chuỗi nhiều dòng nằm ở VersionKey: không lộ
+HỎNG 9 chuỗi nhiều dòng, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng | ["từ điển thuộc tính \"GSU_ContributorsInfo\" ở model, khác khuôn đặt sẵn (LastModifiedByKey = (đã che); VersionKey = 999) (LastModifiedByKey: String, VersionKey: Integer)", "từ điển khác, LastModifiedByKey = (đã che)\nduoiLO2\r\ncuoiLO4 (LastModifiedByKey: String, VersionKey: Integer)"]
+HỎNG 9 chuỗi giả dạng câu báo nằm ở VersionKey: không lộ
+HỎNG 9 chuỗi giả dạng câu báo, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng | ["từ điển thuộc tính \"GSU_ContributorsInfo\" ở model, khác khuôn đặt sẵn (LastModifiedByKey = (đã che); VersionKey = 1000) duoiLO2; LastModifiedByKey = (đã che); VersionKey = 999) (LastModifiedByKey: String, VersionKey: Integer)", "từ điển khác, LastModifiedByKey = (đã che); VersionKey = 1000) duoiLO2; LastModifiedByKey = (đã che) (LastModifiedByKey: String, VersionKey: Integer)"]
+HỎNG 9 mảng, có sẵn lúc bắt đầu: hộp thoại không lộ
+HỎNG 9 mảng, ở save: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+HỎNG 9 mảng, ở save_copy khi đang sửa: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+HỎNG 9 mảng, trong model mới sau close: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+HỎNG 9 mảng, trong file mở lại: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+HỎNG 9 mảng nằm ở VersionKey: không lộ
+HỎNG 9 mảng, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng | ["từ điển thuộc tính \"GSU_ContributorsInfo\" ở model, khác khuôn đặt sẵn (LastModifiedByKey = (đã che); duoiLO2\", [\"trongLO5)\"]]) (LastModifiedByKey: Array, VersionKey: Integer)"]
+HỎNG 9 Hash nằm ở VersionKey: không lộ

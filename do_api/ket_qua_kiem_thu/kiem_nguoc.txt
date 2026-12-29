@@ -1,5 +1,5 @@
-GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy bài thử tới bài hỏng đầu tiên. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn. 82/82.
-Dòng "GSU Khuôn riêng áp dụng cho mọi từ điển": lượt đầu KHÔNG BẮT (81/82). Đã thêm hai bài rồi chạy lại dòng đó. do_api.rb không đổi giữa hai lượt.
+GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy bài thử tới bài hỏng đầu tiên. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn. 91/91.
+Chạy làm hai đợt (54 lớp rồi 37 lớp) với cùng một do_api.rb. Giữa hai đợt chỉ sửa một chuỗi dữ liệu thử ở nhóm 9; không lớp nào của đợt đầu bị bắt bởi bài dùng chuỗi đó.
 
 BẮT ĐƯỢC | Bỏ kiểm phiên bản | 2 SketchUp 2023: không chạy, không tạo gì
 BẮT ĐƯỢC | Bỏ kiểm SHA file BASE | 2 File BASE khác bản đã rà soát: không chạy, không tạo gì
@@ -56,7 +56,7 @@ BẮT ĐƯỢC | Ghi đè báo cáo đã có | 7 Không ghi đè báo cáo đã 
 BẮT ĐƯỢC | Không kiểm quyền trước khi đóng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
 BẮT ĐƯỢC | Bỏ kiểm giá trị trả về của save | 3 save trả về false: dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | Ghi nội dung bản vẽ của người dùng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
-BẮT ĐƯỢC | Bỏ che LastModifiedByKey | 5 save và save_copy làm GSU_ContributorsInfo xuất hiện hoặc đổi: ghi rõ, che giá trị, chạy tới cùng
+BẮT ĐƯỢC | Bỏ che LastModifiedByKey | 1 LastModifiedByKey được che trong nhật ký, vẫn thấy có mặt
 BẮT ĐƯỢC | GSU Quay lại khuôn của BASE, tên rỗng bị từ chối | 1 Chạy trọn 17 bước, đúng thứ tự
 BẮT ĐƯỢC | GSU Không kiểm khuôn gì cả | 3 save sinh GSU_ContributorsInfo sai khuôn (thừa khóa): dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | GSU Khuôn riêng áp dụng cho mọi từ điển | 3 Từ điển V-Ray có sẵn trong file vừa mở: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
@@ -69,6 +69,15 @@ BẮT ĐƯỢC | GSU Bỏ qua khóa thiếu | 3 GSU thiếu LastModifiedByKey, �
 BẮT ĐƯỢC | GSU Bỏ qua từ điển con | 3 GSU có từ điển con, ở save: dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | GSU Lộ giá trị trong thông báo sai khuôn | 8 GSU LastModifiedByKey là số: thông báo và nhật ký không lộ giá trị
 BẮT ĐƯỢC | GSU Không che câu báo của BASE | 8 GSU LastModifiedByKey là số: thông báo và nhật ký không lộ giá trị
+BẮT ĐƯỢC | Che Quay lại biểu thức cắt chuỗi của bản 9b8e737 | 2 GSU sai kiểu lúc bắt đầu: hộp báo không lộ giá trị: không chạy, không tạo gì
+BẮT ĐƯỢC | Che Chỉ nhận ra tên từ điển, không nhận ra tên khóa | 9 chuỗi có dấu chấm phẩy, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng
+BẮT ĐƯỢC | Che Bỏ luôn dòng bị che, mất việc dừng | 3 GSU tên rỗng trong model mới sau close: khuôn model trống của BASE không nới: dừng ở 08_dong_khi_dang_sua, để nguyên model
+BẮT ĐƯỢC | Che Kèm giá trị vào phần kiểu | 8 GSU LastModifiedByKey là số: thông báo và nhật ký không lộ giá trị
+BẮT ĐƯỢC | Che Hộp báo model trống dùng thẳng câu của BASE | 2 GSU sai kiểu lúc bắt đầu: hộp báo không lộ giá trị: không chạy, không tạo gì
+BẮT ĐƯỢC | Che Nhật ký dùng thẳng câu của BASE | 8 GSU LastModifiedByKey là số: thông báo và nhật ký không lộ giá trị
+BẮT ĐƯỢC | Che Chờ model mới dùng thẳng câu của BASE | 9 mảng, trong model mới sau close: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+BẮT ĐƯỢC | Che Không che khóa thừa và VersionKey sai kiểu | 9 chuỗi có dấu chấm phẩy nằm ở khóa thừa: không lộ
+BẮT ĐƯỢC | Che Nêu giá trị VersionKey sai kiểu | 3 GSU VersionKey là chuỗi, ở save: dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | GSU Ghi SHA256 của giá trị | 8 LastModifiedByKey không rỗng: chấp nhận, không lộ giá trị, độ dài hay SHA256
 BẮT ĐƯỢC | GSU Được đổi giữa hai bước | 4 GSU_ContributorsInfo đúng khuôn xuất hiện hoặc đổi, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
 BẮT ĐƯỢC | GSU Được đổi ở bước vẽ | 4 GSU_ContributorsInfo đúng khuôn xuất hiện hoặc đổi, chen ngay sau khi gọi API: bước đó không được tính là xong

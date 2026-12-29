@@ -260,4 +260,131 @@ GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. LQD_META=1: 
 ĐẠT  8 Từ điển khác đi khi mở file, vẫn đúng khuôn: ghi là khác, không lộ giá trị, chạy tiếp
 ĐẠT  8 Từ điển đổi sau khi open_file đã trả về, 09_mo_c1_tu_model_trong: dừng, không coi là ngoại lệ của save
 ĐẠT  8 Từ điển đổi sau khi open_file đã trả về, 10_mo_c2_khi_c1_dang_mo: dừng, không coi là ngoại lệ của save
-TỔNG: {"ĐẠT"=>260}
+ĐẠT  2 9 chuỗi có dấu chấm phẩy, có sẵn lúc bắt đầu: không chạy, không tạo gì
+ĐẠT  9 chuỗi có dấu chấm phẩy, có sẵn lúc bắt đầu: hộp thoại không lộ
+ĐẠT  3 9 chuỗi có dấu chấm phẩy, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi có dấu chấm phẩy, ở save: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi có dấu chấm phẩy, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  9 chuỗi có dấu chấm phẩy, ở save_copy khi đang sửa: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi có dấu chấm phẩy, trong model mới sau close: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  9 chuỗi có dấu chấm phẩy, trong model mới sau close: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi có dấu chấm phẩy, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  9 chuỗi có dấu chấm phẩy, trong file mở lại: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi có dấu chấm phẩy nằm ở khóa thừa: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi có dấu chấm phẩy nằm ở khóa thừa: không lộ
+ĐẠT  3 9 chuỗi có dấu chấm phẩy nằm ở VersionKey: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi có dấu chấm phẩy nằm ở VersionKey: không lộ
+ĐẠT  9 chuỗi có dấu chấm phẩy, đúng khuôn: chạy tới cùng mà không lộ
+ĐẠT  9 chuỗi có dấu chấm phẩy, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng
+ĐẠT  2 9 chuỗi có ngoặc đóng, có sẵn lúc bắt đầu: không chạy, không tạo gì
+ĐẠT  9 chuỗi có ngoặc đóng, có sẵn lúc bắt đầu: hộp thoại không lộ
+ĐẠT  3 9 chuỗi có ngoặc đóng, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi có ngoặc đóng, ở save: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi có ngoặc đóng, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  9 chuỗi có ngoặc đóng, ở save_copy khi đang sửa: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi có ngoặc đóng, trong model mới sau close: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  9 chuỗi có ngoặc đóng, trong model mới sau close: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi có ngoặc đóng, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  9 chuỗi có ngoặc đóng, trong file mở lại: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi có ngoặc đóng nằm ở khóa thừa: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi có ngoặc đóng nằm ở khóa thừa: không lộ
+ĐẠT  3 9 chuỗi có ngoặc đóng nằm ở VersionKey: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi có ngoặc đóng nằm ở VersionKey: không lộ
+ĐẠT  9 chuỗi có ngoặc đóng, đúng khuôn: chạy tới cùng mà không lộ
+ĐẠT  9 chuỗi có ngoặc đóng, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng
+ĐẠT  2 9 chuỗi có ngoặc kép và gạch chéo, có sẵn lúc bắt đầu: không chạy, không tạo gì
+ĐẠT  9 chuỗi có ngoặc kép và gạch chéo, có sẵn lúc bắt đầu: hộp thoại không lộ
+ĐẠT  3 9 chuỗi có ngoặc kép và gạch chéo, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi có ngoặc kép và gạch chéo, ở save: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi có ngoặc kép và gạch chéo, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  9 chuỗi có ngoặc kép và gạch chéo, ở save_copy khi đang sửa: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi có ngoặc kép và gạch chéo, trong model mới sau close: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  9 chuỗi có ngoặc kép và gạch chéo, trong model mới sau close: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi có ngoặc kép và gạch chéo, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  9 chuỗi có ngoặc kép và gạch chéo, trong file mở lại: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi có ngoặc kép và gạch chéo nằm ở khóa thừa: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi có ngoặc kép và gạch chéo nằm ở khóa thừa: không lộ
+ĐẠT  3 9 chuỗi có ngoặc kép và gạch chéo nằm ở VersionKey: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi có ngoặc kép và gạch chéo nằm ở VersionKey: không lộ
+ĐẠT  9 chuỗi có ngoặc kép và gạch chéo, đúng khuôn: chạy tới cùng mà không lộ
+ĐẠT  9 chuỗi có ngoặc kép và gạch chéo, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng
+ĐẠT  2 9 chuỗi Unicode, có sẵn lúc bắt đầu: không chạy, không tạo gì
+ĐẠT  9 chuỗi Unicode, có sẵn lúc bắt đầu: hộp thoại không lộ
+ĐẠT  3 9 chuỗi Unicode, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi Unicode, ở save: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi Unicode, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  9 chuỗi Unicode, ở save_copy khi đang sửa: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi Unicode, trong model mới sau close: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  9 chuỗi Unicode, trong model mới sau close: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi Unicode, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  9 chuỗi Unicode, trong file mở lại: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi Unicode nằm ở khóa thừa: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi Unicode nằm ở khóa thừa: không lộ
+ĐẠT  3 9 chuỗi Unicode nằm ở VersionKey: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi Unicode nằm ở VersionKey: không lộ
+ĐẠT  9 chuỗi Unicode, đúng khuôn: chạy tới cùng mà không lộ
+ĐẠT  9 chuỗi Unicode, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng
+ĐẠT  2 9 chuỗi nhiều dòng, có sẵn lúc bắt đầu: không chạy, không tạo gì
+ĐẠT  9 chuỗi nhiều dòng, có sẵn lúc bắt đầu: hộp thoại không lộ
+ĐẠT  3 9 chuỗi nhiều dòng, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi nhiều dòng, ở save: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi nhiều dòng, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  9 chuỗi nhiều dòng, ở save_copy khi đang sửa: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi nhiều dòng, trong model mới sau close: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  9 chuỗi nhiều dòng, trong model mới sau close: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi nhiều dòng, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  9 chuỗi nhiều dòng, trong file mở lại: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi nhiều dòng nằm ở khóa thừa: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi nhiều dòng nằm ở khóa thừa: không lộ
+ĐẠT  3 9 chuỗi nhiều dòng nằm ở VersionKey: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi nhiều dòng nằm ở VersionKey: không lộ
+ĐẠT  9 chuỗi nhiều dòng, đúng khuôn: chạy tới cùng mà không lộ
+ĐẠT  9 chuỗi nhiều dòng, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng
+ĐẠT  2 9 chuỗi giả dạng câu báo, có sẵn lúc bắt đầu: không chạy, không tạo gì
+ĐẠT  9 chuỗi giả dạng câu báo, có sẵn lúc bắt đầu: hộp thoại không lộ
+ĐẠT  3 9 chuỗi giả dạng câu báo, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi giả dạng câu báo, ở save: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi giả dạng câu báo, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  9 chuỗi giả dạng câu báo, ở save_copy khi đang sửa: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi giả dạng câu báo, trong model mới sau close: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  9 chuỗi giả dạng câu báo, trong model mới sau close: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi giả dạng câu báo, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  9 chuỗi giả dạng câu báo, trong file mở lại: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 chuỗi giả dạng câu báo nằm ở khóa thừa: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi giả dạng câu báo nằm ở khóa thừa: không lộ
+ĐẠT  3 9 chuỗi giả dạng câu báo nằm ở VersionKey: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 chuỗi giả dạng câu báo nằm ở VersionKey: không lộ
+ĐẠT  9 chuỗi giả dạng câu báo, đúng khuôn: chạy tới cùng mà không lộ
+ĐẠT  9 chuỗi giả dạng câu báo, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng
+ĐẠT  2 9 mảng, có sẵn lúc bắt đầu: không chạy, không tạo gì
+ĐẠT  9 mảng, có sẵn lúc bắt đầu: hộp thoại không lộ
+ĐẠT  3 9 mảng, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 mảng, ở save: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 mảng, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  9 mảng, ở save_copy khi đang sửa: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 mảng, trong model mới sau close: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  9 mảng, trong model mới sau close: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 mảng, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  9 mảng, trong file mở lại: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 mảng nằm ở khóa thừa: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 mảng nằm ở khóa thừa: không lộ
+ĐẠT  3 9 mảng nằm ở VersionKey: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 mảng nằm ở VersionKey: không lộ
+ĐẠT  9 mảng, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng
+ĐẠT  2 9 Hash, có sẵn lúc bắt đầu: không chạy, không tạo gì
+ĐẠT  9 Hash, có sẵn lúc bắt đầu: hộp thoại không lộ
+ĐẠT  3 9 Hash, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 Hash, ở save: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 Hash, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  9 Hash, ở save_copy khi đang sửa: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 Hash, trong model mới sau close: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  9 Hash, trong model mới sau close: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 Hash, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  9 Hash, trong file mở lại: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256
+ĐẠT  3 9 Hash nằm ở khóa thừa: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 Hash nằm ở khóa thừa: không lộ
+ĐẠT  3 9 Hash nằm ở VersionKey: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  9 Hash nằm ở VersionKey: không lộ
+ĐẠT  9 Hash, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng
+ĐẠT  9 Câu báo không liên quan tới từ điển này được giữ nguyên
+TỔNG: {"ĐẠT"=>387}

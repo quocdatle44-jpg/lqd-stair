@@ -352,8 +352,8 @@ ok '8 LastModifiedByKey không rỗng: chấp nhận, không lộ giá trị, đ
 
 sai = { 'LastModifiedByKey là nil' => [{ 'LastModifiedByKey' => nil, 'VersionKey' => 1000 }, /LastModifiedByKey có kiểu NilClass/], 'LastModifiedByKey là số' => [{ 'LastModifiedByKey' => 98_765_432, 'VersionKey' => 1000 }, /LastModifiedByKey có kiểu Integer/],
         'LastModifiedByKey là mảng' => [{ 'LastModifiedByKey' => ['98765432'], 'VersionKey' => 1000 }, /LastModifiedByKey có kiểu Array/], 'thiếu LastModifiedByKey' => [{ 'VersionKey' => 1000 }, /thiếu khóa LastModifiedByKey/],
-        'thiếu VersionKey' => [{ 'LastModifiedByKey' => '' }, /thiếu khóa VersionKey/], 'VersionKey là chuỗi' => [{ 'LastModifiedByKey' => '', 'VersionKey' => '1000' }, /VersionKey = "1000"/],
-        'VersionKey là số thực' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1000.0 }, /VersionKey = 1000\.0/], 'VersionKey là nil' => [{ 'LastModifiedByKey' => '', 'VersionKey' => nil }, /VersionKey = nil/],
+        'thiếu VersionKey' => [{ 'LastModifiedByKey' => '' }, /thiếu khóa VersionKey/], 'VersionKey là chuỗi' => [{ 'LastModifiedByKey' => '', 'VersionKey' => '1000' }, /VersionKey có kiểu String/],
+        'VersionKey là số thực' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1000.0 }, /VersionKey có kiểu Float/], 'VersionKey là nil' => [{ 'LastModifiedByKey' => '', 'VersionKey' => nil }, /VersionKey có kiểu NilClass/],
         'VersionKey là 999' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 999 }, /VersionKey = 999/], 'VersionKey là 1001' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1001 }, /VersionKey = 1001/],
         'thừa khóa' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1000, 'La' => 1 }, /thừa khóa La/], 'có từ điển con' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1000 }, /có từ điển con/, [Sketchup::Dict.new('con')]] }
 sai.each do |t, (h, chu, con)|
@@ -369,7 +369,7 @@ loi.call('GeoReference đổi trong save_copy: ngoại lệ không che từ đi�
 loi.call('GSU tên rỗng trong model mới sau close: khuôn model trống của BASE không nới', 8, /chờ 10 nhịp.*GSU_ContributorsInfo/m, 1) { $template = ->(m) { m.gsu('LastModifiedByKey' => '', 'VersionKey' => 1000) } }
 loi.call('GSU có tên trong model mới sau close, BASE nhận nhưng khác model trống lúc đầu', 8, /khác model trống lúc đầu: GSU_ContributorsInfo/, 1) { $template = ->(m) { m.gsu('LastModifiedByKey' => 'nguoi-khac', 'VersionKey' => 1000) } }
 khong.call('GSU tên rỗng trong model lúc bắt đầu: khuôn model trống của BASE không nới', /không phải model trống/) { |m| m.gsu('LastModifiedByKey' => '', 'VersionKey' => 1000) }
-khong.call('GSU sai kiểu lúc bắt đầu: hộp báo không lộ giá trị', /LastModifiedByKey = \(đã che\)/) { |m| m.gsu('LastModifiedByKey' => 98_765_432, 'VersionKey' => 1000) }
+khong.call('GSU sai kiểu lúc bắt đầu: hộp báo không lộ giá trị', /GSU_ContributorsInfo không đúng khuôn, không nêu giá trị \(LastModifiedByKey: Integer, VersionKey: Integer\)/) { |m| m.gsu('LastModifiedByKey' => 98_765_432, 'VersionKey' => 1000) }
 ok '8 Hộp báo từ chối ở trên không chứa giá trị', !$hop.join.include?('98765432')
 don; $sau_mo = ->(m) { m.gsu('LastModifiedByKey' => 'sau-khi-mo', 'VersionKey' => 1000) }; D.chay; chay_het
 ok '8 Từ điển khác đi khi mở file, vẫn đúng khuôn: ghi là khác, không lộ giá trị, chạy tiếp', yen.(9) && yen.(9)['gsu_khi_mo']['giong_nhau'] == false && $hop.last.include?('17/17') && !log.call.include?('sau-khi-mo'), $hop.last
@@ -378,4 +378,40 @@ ok '8 Từ điển khác đi khi mở file, vẫn đúng khuôn: ghi là khác, 
   chay_het { (Sketchup.that.gsu('LastModifiedByKey' => 'tre', 'VersionKey' => 1000); da = true) if !da && D.instance_variable_get(:@pha) == :cho && D.instance_variable_get(:@xong).size == k - 1 }
   ok "8 Từ điển đổi sau khi open_file đã trả về, #{buoc(k)}: dừng, không coi là ngoại lệ của save", da && dung?(buoc(k), /Bước mo làm đổi thứ không dự kiến: từ điển GSU_ContributorsInfo/), $hop.last
 end
+
+# ---- 9. Dữ liệu đối kháng: không phần nào của LastModifiedByKey lọt ra ngoài (017, mục 2) ----
+DOI_KHANG = { 'chuỗi có dấu chấm phẩy' => 'dauLO1; duoiLO2', 'chuỗi có ngoặc đóng' => 'dauLO1)duoiLO2', 'chuỗi có ngoặc kép và gạch chéo' => "dauLO1\"giuaLO3\\duoiLO2/cuoiLO4", 'chuỗi Unicode' => 'NguyễnLỗ; Đặng)ThịLọt☃cuốiLộ',
+              'chuỗi nhiều dòng' => "dauLO1\nduoiLO2\r\ncuoiLO4", 'chuỗi giả dạng câu báo' => 'dauLO1; VersionKey = 1000) duoiLO2; LastModifiedByKey = cuoiLO4', 'mảng' => ['dauLO1; duoiLO2', ['trongLO5)']],
+              'Hash' => { 'khoaLO6' => 'dauLO1)duoiLO2', 'x' => { 'y' => 'trongLO5; z' } } }.freeze
+manh = ->(v) { (v.is_a?(Hash) ? v.to_a : [v]).flatten.flat_map { |x| x.is_a?(Hash) ? x.to_a.flatten : [x] }.flat_map { |x| x.to_s.split(/[^[:alnum:]]+/) }.select { |x| x.size > 4 && !%w[VersionKey LastModifiedByKey].include?(x) } }
+dau_ra = -> { $hop.join("\n") + $hoi.join + (tm ? Dir.glob("#{tm}/*.{jsonl,json,txt}").map { |f| File.read(f, encoding: 'UTF-8') }.join("\n") : '') }
+# không có mảnh nào, không có độ dài, không có SHA256 của giá trị ở bất kỳ dạng nào
+kin = lambda do |v, chu = dau_ra.call|
+  dang = [v.to_s, v.inspect, JSON.generate([v])[1..-2]]
+  manh.(v).size >= 2 && manh.(v).none? { |x| chu.include?(x) } && dang.none? { |x| chu.include?(Digest::SHA256.hexdigest(x)[0, 8]) } && dang.none? { |x| chu =~ /dài #{x.size}\b/ } && chu !~ /dài \d/
+end
+DOI_KHANG.each do |t, v|
+  # mảng và Hash tự nó đã sai kiểu. Chuỗi thì đúng kiểu, nên cho sai khuôn ở VersionKey để script phải dừng và phải nêu lý do
+  h = { 'LastModifiedByKey' => v, 'VersionKey' => v.is_a?(String) ? 999 : 1000 }
+  khong.call("9 #{t}, có sẵn lúc bắt đầu", /không phải model trống.*GSU_ContributorsInfo/m) { |m| m.gsu(h.merge('La' => 1)) }; ok "9 #{t}, có sẵn lúc bắt đầu: hộp thoại không lộ", kin.(v)
+  { 'ở save' => [1, 0, -> { $sau_save = ->(m) { m.gsu(h) } }], 'ở save_copy khi đang sửa' => [4, 0, -> { $sau_sao = ->(m, _) { m.gsu(h) if m.modified? } }],
+    'trong model mới sau close' => [8, 1, -> { $template = ->(m) { m.gsu(h) } }], 'trong file mở lại' => [9, 1, -> { $sau_mo = ->(m) { m.gsu(h) } }] }.each do |cho, (b, dong, pha)|
+    loi.call("9 #{t}, #{cho}", b, /GSU_ContributorsInfo/, dong) { pha.call }
+    ok "9 #{t}, #{cho}: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256", kin.(v)
+  end
+  loi.call("9 #{t} nằm ở khóa thừa", 1, /thừa khóa La/) { $sau_save = ->(m) { m.gsu('LastModifiedByKey' => '', 'VersionKey' => 1000, 'La' => v) } }; ok "9 #{t} nằm ở khóa thừa: không lộ", kin.(v)
+  loi.call("9 #{t} nằm ở VersionKey", 1, /VersionKey có kiểu/) { $sau_save = ->(m) { m.gsu('LastModifiedByKey' => '', 'VersionKey' => v) } }; ok "9 #{t} nằm ở VersionKey: không lộ", kin.(v)
+  if v.is_a?(String)
+    don; $sau_sao = ->(m, _) { m.gsu('LastModifiedByKey' => v, 'VersionKey' => 1000) }; D.chay; chay_het
+    ok "9 #{t}, đúng khuôn: chạy tới cùng mà không lộ", $hop.last.include?('17/17') && kin.(v), $hop.last
+  end
+  # đường qua ModelDau.ly_do: lấy đúng câu của BASE. Chuỗi thì BASE hiện không in ra, nên dựng câu báo như BASE sẽ in
+  m = don; m.gsu(h); goc = LqdBase::ModelDau.ly_do(m)
+  goc = ["từ điển thuộc tính \"GSU_ContributorsInfo\" ở model, khác khuôn đặt sẵn (LastModifiedByKey = #{v.inspect}; VersionKey = 999)", "từ điển khác, LastModifiedByKey = #{v}"] if v.is_a?(String)
+  that = LqdBase::ModelDau.method(:ly_do); LqdBase::ModelDau.define_singleton_method(:ly_do) { |_| goc }
+  sach = D.ly_do(m); e = begin; D.kiem_trong!(m); nil; rescue D::Dung => x; x.message; end
+  LqdBase::ModelDau.define_singleton_method(:ly_do, that)
+  ok "9 #{t}, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng", manh.(v).any? { |x| goc.join.include?(x) } && kin.(v, sach.join("\n") + e.to_s) && sach.size == goc.size && e, sach.inspect
+end
+ok '9 Câu báo không liên quan tới từ điển này được giữ nguyên', (m = don; m.entities.add_line([0, 0, 0], [1, 0, 0]); D.ly_do(m) == LqdBase::ModelDau.ly_do(m) && D.ly_do(m).join.include?('Edge'))
 puts "TỔNG: #{TONG}"

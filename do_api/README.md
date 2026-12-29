@@ -3,7 +3,7 @@
 **Trạng thái: CHƯA ĐƯỢC PHÉP CHẠY LẠI.**
 
 - Đã chạy **một lần** được phê duyệt trên SketchUp 2022 thật, ngày 29/12/2026, bằng bản ở commit `91a92cf`. Script dừng ở bước 4 trên 17, xong 3 bước. Lần phê duyệt đó đã dùng hết. Kết quả: `ket_qua_sketchup_that/do_api_lan_1/BAO_CAO.md`.
-- Bản hiện tại đã sửa theo lượt trao đổi 015, chờ rà soát độc lập. Muốn chạy phải có phê duyệt trực tiếp mới của chủ dự án.
+- Bản hiện tại đã sửa theo lượt trao đổi 015 và 017, chờ rà soát độc lập. Muốn chạy phải có phê duyệt trực tiếp mới của chủ dự án.
 - Chưa có số liệu thật cho bước 5 đến 17: vẽ thêm rồi `save_copy` lần hai, `close(true)`, `open_file`.
 
 **Đây là một lần đo có giới hạn:** mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. Chạy xong cũng không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1. Hộp cảnh báo, hộp kết thúc, nhật ký và báo cáo đều ghi câu này.
@@ -79,6 +79,10 @@ Trên máy thật, `save_copy` khi model đang sửa thêm từ điển này và
 
 **Che giá trị:** nhật ký, báo cáo và hộp thông báo chỉ cho biết `LastModifiedByKey` rỗng hay không, kiểu dữ liệu, và số thứ tự trong lần chạy để thấy có đổi không. Không ghi giá trị, độ dài hay SHA256 của nó.
 
+- Câu báo của BASE có thể in nguyên giá trị khi sai khuôn. Câu nào nhắc tới từ điển hoặc khóa này thì script bỏ **toàn bộ câu đó**, thay bằng câu cố định kèm tên khóa và kiểu dữ liệu. Không cắt chuỗi, vì giá trị có thể chứa mọi ký tự.
+- Trong từ điển này, giá trị của khóa thừa và của `VersionKey` sai kiểu cũng bị che. Chỉ `VersionKey` là số nguyên mới được ghi số.
+- Che không làm mất việc dừng: số lý do từ chối giữ nguyên.
+
 ## `Model#close(true)` trên Windows
 
 - Theo tài liệu, `close` trên Windows làm việc của File > New và **luôn trả về `nil`**. Script không coi `nil` là lỗi.
@@ -124,7 +128,7 @@ Khi dừng, script không đóng model, không xóa file, không thử cách kh�
 
 ## Bài thử
 
-260 bài đạt ở mỗi cấu hình (model mới giống template Plan View đã đo; và template khác mang sẵn cả ba từ điển). 82 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
+387 bài đạt ở mỗi cấu hình (model mới giống template Plan View đã đo; và template khác mang sẵn cả ba từ điển). 91 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
 
 **Tất cả là giả lập.** Chúng chỉ cho biết script làm đúng trình tự và dừng đúng lúc, không cho biết SketchUp thật chạy thế nào. Hai mã 0 và 1 của `open_file` khớp số đọc được trên máy thật. Giả lập mô phỏng đúng bốn bước đã đo; từ bước 5 trở đi là giả định.
 
