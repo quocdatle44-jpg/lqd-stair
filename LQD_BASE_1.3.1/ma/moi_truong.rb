@@ -98,12 +98,6 @@ module LqdBase
       sai
     end
 
-    # Mô hình đang mở phải trống việc: công cụ sẽ đóng nó mà không lưu
-    def self.mo_hinh_an_toan?
-      m = Sketchup.active_model
-      m.path.to_s.empty? && !m.modified?
-    end
-
     # Chuỗi lấy từ hệ thống có thể không phải UTF-8
     def self.sach(s)
       s.to_s.encode('UTF-8', invalid: :replace, undef: :replace).scrub('?')

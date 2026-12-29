@@ -100,7 +100,7 @@ module LqdBase
 
     def bat_dau_phien!
       ket_phien
-      raise LoiSoHuu, 'Chỉ bắt đầu được từ một model mới, chưa sửa' unless MoiTruong.mo_hinh_an_toan?
+      dung_quyen_model_dau! # người dùng phải đã cho phép dùng đúng model này
       @phien = "#{Process.pid}-#{rand(16**8).to_s(16)}"
       @model_tam = []
       @su_co = []
@@ -155,6 +155,7 @@ module LqdBase
       kd = TrangThai.khong_doc_duoc(tt)
       raise LoiSoHuu, "Không đọc được trạng thái model nghỉ, không an toàn để chạy: #{kd.join('; ')}" unless kd.empty?
       raise LoiSoHuu, 'Model nghỉ phải là model mới, chưa sửa' unless tt['duong_dan'].empty? && tt['modified'] == false
+      kiem_that_trong!
       @nghi = { phien: @phien, doi_tuong: m, moc: Moc.new(m), path: '', tt: tt }
     end
 
@@ -229,7 +230,8 @@ module LqdBase
       m
     end
 
-    # Dùng ngay model nghỉ (đã kiểm) làm model làm việc. Không đóng model nghỉ
+    # Dùng ngay model nghỉ làm model làm việc. Model nghỉ đầu tiên là của người dùng, đã được cho phép;
+    # các model nghỉ sau do SketchUp tạo khi công cụ đóng model của nó. Model này sẽ bị đóng cuối ca
     def nhan_tu_trong!
       kiem_trong!
       @da_doi_model = true
@@ -402,18 +404,14 @@ module LqdBase
       l = @trong ? lech_danh_tinh(@trong) : ['không ở model trống của nhịp']
       l << 'model trống đã bị sửa' if l.empty? && Sketchup.active_model.modified?
       raise LoiSoHuu, "Không tiếp tục được: #{l.join('; ')}. Để nguyên model đang mở" unless l.empty?
+      kiem_that_trong!
     end
 
-    # Bỏ nhân vật mẫu của template trong model công cụ đang giữ
+    # Không dọn, không xóa gì. Model có sẵn dữ liệu thì từ chối, xem kiem_that_trong!
     def don_template
-      trong_luc_sua do
-        m = Sketchup.active_model
-        m.entities.clear!
-        m.definitions.purge_unused
-        m.materials.purge_unused
-        m.layers.purge_unused
-        m
-      end
+      kiem_so_huu!
+      kiem_that_trong!
+      Sketchup.active_model
     end
 
     # ---------- Mở ----------

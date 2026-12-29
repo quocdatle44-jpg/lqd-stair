@@ -1,0 +1,95 @@
+GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã sửa sau rà soát commit a6f5afb.
+Bài mới về model đang mở: kiem5.rb, nhóm M: 92 đạt, 0 hỏng
+
+ĐẠT  M1 Model trống, xác nhận, vào bằng Kiểm môi trường (lệnh 1): hỏi đúng một lần, trước lúc hỏi chưa đụng gì, sau đó mới dùng và đóng
+ĐẠT  M1 Model trống, xác nhận, vào bằng ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): hỏi đúng một lần, trước lúc hỏi chưa đụng gì, sau đó mới dùng và đóng
+ĐẠT  M1 Model trống, xác nhận, vào bằng chụp khi chưa kiểm môi trường (lệnh 2): hỏi đúng một lần, trước lúc hỏi chưa đụng gì, sau đó mới dùng và đóng
+ĐẠT  M1 Model trống, xác nhận, vào bằng chạy tiếp lượt cũ (lệnh 4): hỏi đúng một lần, trước lúc hỏi chưa đụng gì, sau đó mới dùng và đóng
+ĐẠT  M1 Model trống, xác nhận, vào bằng BAK-03 (lệnh 6): hỏi đúng một lần, trước lúc hỏi chưa đụng gì, sau đó mới dùng và đóng
+ĐẠT  M2 group của template, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M2 group lồng nhau, hình chỉ nằm ở group trong cùng, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M3 một cạnh, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M3 một mặt, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M4 component có definition và instance, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M4 definition chưa đặt vào model, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M4 definition rỗng, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M5 chữ, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M5 kích thước, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M5 đường gióng, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M5 điểm gióng, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M5 mặt cắt, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M5 ảnh, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M6 thuộc tính ở model, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M6 thuộc tính ở tag mặc định, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M6 thuộc tính ở style, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M6 thuộc tính ở đối tượng, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M7 scene, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M7 vật liệu, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M7 tag, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M7 thêm style, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M7 style sửa chưa cập nhật, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M7 trục đã dời, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M7 vị trí địa lý, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
+ĐẠT  M7 Đang mở group để sửa: từ chối
+ĐẠT  M7 Không đọc được thực thể (RuntimeError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
+ĐẠT  M7 Không đọc được thực thể (NotImplementedError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
+ĐẠT  M7 Không đọc được definition (RuntimeError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
+ĐẠT  M7 Không đọc được definition (NotImplementedError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
+ĐẠT  M7 Không đọc được vật liệu (RuntimeError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
+ĐẠT  M7 Không đọc được vật liệu (NotImplementedError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
+ĐẠT  M7 Không đọc được tag (RuntimeError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
+ĐẠT  M7 Không đọc được tag (NotImplementedError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
+ĐẠT  M7 Không đọc được scene (RuntimeError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
+ĐẠT  M7 Không đọc được scene (NotImplementedError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
+ĐẠT  M7 Không đọc được thuộc tính (RuntimeError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
+ĐẠT  M7 Không đọc được thuộc tính (NotImplementedError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
+ĐẠT  M7 Không đọc được vị trí địa lý (RuntimeError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
+ĐẠT  M7 Không đọc được vị trí địa lý (NotImplementedError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
+ĐẠT  M7 Ghi dấu model nghỉ mà có mục không đọc được: từ chối ngay tại bước đó
+ĐẠT  M8 Người dùng bấm Cancel ở cảnh báo, Kiểm môi trường (lệnh 1): không thay đổi gì
+ĐẠT  M8 Người dùng bấm Cancel ở cảnh báo, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): không thay đổi gì
+ĐẠT  M8 Người dùng bấm Cancel ở cảnh báo, chụp khi chưa kiểm môi trường (lệnh 2): không thay đổi gì
+ĐẠT  M8 Người dùng bấm Cancel ở cảnh báo, chạy tiếp lượt cũ (lệnh 4): không thay đổi gì
+ĐẠT  M8 Người dùng bấm Cancel ở cảnh báo, BAK-03 (lệnh 6): không thay đổi gì
+ĐẠT  M8 Người dùng đóng hộp cảnh báo, trả về giá trị lạ, Kiểm môi trường (lệnh 1): không thay đổi gì
+ĐẠT  M8 Người dùng đóng hộp cảnh báo, trả về giá trị lạ, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): không thay đổi gì
+ĐẠT  M8 Người dùng đóng hộp cảnh báo, trả về giá trị lạ, chụp khi chưa kiểm môi trường (lệnh 2): không thay đổi gì
+ĐẠT  M8 Người dùng đóng hộp cảnh báo, trả về giá trị lạ, chạy tiếp lượt cũ (lệnh 4): không thay đổi gì
+ĐẠT  M8 Người dùng đóng hộp cảnh báo, trả về giá trị lạ, BAK-03 (lệnh 6): không thay đổi gì
+ĐẠT  M8 Người dùng bấm Cancel ở ô gõ, Kiểm môi trường (lệnh 1): không thay đổi gì
+ĐẠT  M8 Người dùng bấm Cancel ở ô gõ, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): không thay đổi gì
+ĐẠT  M8 Người dùng bấm Cancel ở ô gõ, chụp khi chưa kiểm môi trường (lệnh 2): không thay đổi gì
+ĐẠT  M8 Người dùng bấm Cancel ở ô gõ, chạy tiếp lượt cũ (lệnh 4): không thay đổi gì
+ĐẠT  M8 Người dùng bấm Cancel ở ô gõ, BAK-03 (lệnh 6): không thay đổi gì
+ĐẠT  M8 Người dùng nhấn Enter hai lần, không gõ gì, Kiểm môi trường (lệnh 1): không thay đổi gì
+ĐẠT  M8 Người dùng nhấn Enter hai lần, không gõ gì, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): không thay đổi gì
+ĐẠT  M8 Người dùng nhấn Enter hai lần, không gõ gì, chụp khi chưa kiểm môi trường (lệnh 2): không thay đổi gì
+ĐẠT  M8 Người dùng nhấn Enter hai lần, không gõ gì, chạy tiếp lượt cũ (lệnh 4): không thay đổi gì
+ĐẠT  M8 Người dùng nhấn Enter hai lần, không gõ gì, BAK-03 (lệnh 6): không thay đổi gì
+ĐẠT  M8 Người dùng gõ sai chữ, Kiểm môi trường (lệnh 1): không thay đổi gì
+ĐẠT  M8 Người dùng gõ sai chữ, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): không thay đổi gì
+ĐẠT  M8 Người dùng gõ sai chữ, chụp khi chưa kiểm môi trường (lệnh 2): không thay đổi gì
+ĐẠT  M8 Người dùng gõ sai chữ, chạy tiếp lượt cũ (lệnh 4): không thay đổi gì
+ĐẠT  M8 Người dùng gõ sai chữ, BAK-03 (lệnh 6): không thay đổi gì
+ĐẠT  M8 Người dùng gõ thiếu, Kiểm môi trường (lệnh 1): không thay đổi gì
+ĐẠT  M8 Người dùng gõ thiếu, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): không thay đổi gì
+ĐẠT  M8 Người dùng gõ thiếu, chụp khi chưa kiểm môi trường (lệnh 2): không thay đổi gì
+ĐẠT  M8 Người dùng gõ thiếu, chạy tiếp lượt cũ (lệnh 4): không thay đổi gì
+ĐẠT  M8 Người dùng gõ thiếu, BAK-03 (lệnh 6): không thay đổi gì
+ĐẠT  M9 Model bị vẽ thêm trong lúc hộp hỏi đang mở, vẫn gõ DONG, Kiểm môi trường (lệnh 1): từ chối, nét vẽ còn
+ĐẠT  M9 Model bị thay bằng model trống khác trong lúc hỏi, Kiểm môi trường (lệnh 1): xác nhận cũ không có giá trị cho model mới
+ĐẠT  M9 Model bị vẽ thêm trong lúc hộp hỏi đang mở, vẫn gõ DONG, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): từ chối, nét vẽ còn
+ĐẠT  M9 Model bị thay bằng model trống khác trong lúc hỏi, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): xác nhận cũ không có giá trị cho model mới
+ĐẠT  M9 Bắt đầu phiên mà không qua bước xác nhận: bị chặn trong mã
+ĐẠT  M9 Một lần xác nhận chỉ dùng được một lần
+ĐẠT  M9 Lệnh sau hỏi lại từ đầu, không dùng lại xác nhận của lệnh trước
+ĐẠT  M9 Model bị thay ngay giữa kiểm môi trường và ca BASE đầu tiên: không chụp, không đóng
+ĐẠT  M10 Model đang mở trống nhưng template mặc định có group, Kiểm môi trường (lệnh 1): dừng ở model mới đầu tiên, không xóa dữ liệu của template
+ĐẠT  M10 Model đang mở trống nhưng template mặc định có group, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): dừng ở model mới đầu tiên, không xóa dữ liệu của template
+ĐẠT  M10 Model đang mở trống nhưng template mặc định có vật liệu, Kiểm môi trường (lệnh 1): dừng ở model mới đầu tiên, không xóa dữ liệu của template
+ĐẠT  M10 Model đang mở trống nhưng template mặc định có vật liệu, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): dừng ở model mới đầu tiên, không xóa dữ liệu của template
+ĐẠT  M10 Model đang mở trống nhưng template mặc định có scene, Kiểm môi trường (lệnh 1): dừng ở model mới đầu tiên, không xóa dữ liệu của template
+ĐẠT  M10 Model đang mở trống nhưng template mặc định có scene, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): dừng ở model mới đầu tiên, không xóa dữ liệu của template
+ĐẠT  M10 Model đang mở trống nhưng template mặc định có thuộc tính, Kiểm môi trường (lệnh 1): dừng ở model mới đầu tiên, không xóa dữ liệu của template
+ĐẠT  M10 Model đang mở trống nhưng template mặc định có thuộc tính, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): dừng ở model mới đầu tiên, không xóa dữ liệu của template
+ĐẠT  M10 Mã không còn gọi clear!, purge_unused; chỉ một nơi lấy quyền trên model đang mở

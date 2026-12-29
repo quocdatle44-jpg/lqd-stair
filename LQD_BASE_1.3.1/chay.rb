@@ -5,7 +5,7 @@
 if defined?(LQD_Stair) && LQD_Stair.respond_to?(:build_stair)
   unless defined?(LqdBase) && LqdBase.respond_to?(:bang_lenh)
     ma = File.join(File.dirname(__FILE__.dup.force_encoding('UTF-8').tr('\\', '/')), 'ma')
-    %w[ghi moi_truong mat_bang danh_sach giao_dien chu_ky trang_thai so_huu thu_moi_truong thuc_hien sig02 bao_cao dieu_phoi].each { |f| require File.join(ma, "#{f}.rb") }
+    %w[ghi moi_truong mat_bang danh_sach giao_dien chu_ky trang_thai model_dau so_huu thu_moi_truong thuc_hien sig02 bao_cao dieu_phoi].each { |f| require File.join(ma, "#{f}.rb") }
   end
   LqdBase.bang_lenh unless defined?(LQD_GIA_LAP)
 else

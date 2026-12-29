@@ -1,5 +1,12 @@
 # Changelog bộ công cụ LQD BASE
 
+## 1.3.1, sửa sau rà soát commit a6f5afb, 29/12/2026
+- Sửa lỗi có thể làm mất dữ liệu: công cụ từng coi model người dùng đang mở là của mình, xóa đối tượng, dọn definition, vật liệu, tag, rồi đóng không lưu, chỉ dựa vào đường dẫn rỗng và `modified? == false`.
+- Model đang mở phải trống thật (12 mục) và người dùng phải gõ `DONG`. Áp dụng cho lệnh 1, 2, 3, 4, 6.
+- Quyền dùng model chỉ có giá trị một lần, cho đúng model đã xác nhận và còn y nguyên.
+- Bỏ hẳn `clear!` và `purge_unused`. Template mặc định có dữ liệu thì dừng, không xóa.
+- Hướng dẫn, README và thông báo nói đúng model nào bị đóng.
+
 ## 1.3.1, 29/12/2026
 - Nhịp kín: mỗi trường hợp mở, dùng và đóng mọi model trong một nhịp. Không model tạm nào sống qua nhịp.
 - Giữa hai nhịp chỉ có model nghỉ. So 16 mục trạng thái trước mỗi nhịp; lệch hoặc không đọc được thì dừng, không đóng.

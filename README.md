@@ -4,7 +4,8 @@ Trạng thái: **bản 1.3.1 chờ rà soát độc lập, chưa chạy trong Sk
 
 | Đọc | Ở đâu |
 |---|---|
-| Báo cáo, kết quả thử, điều chưa chắc | `LQD_BASE_1.3.1/BAO_CAO_KIEM_THU_1.3.1.md` |
+| **Báo cáo mới nhất: sửa quyền sở hữu model đang mở** | `LQD_BASE_1.3.1/BAO_CAO_SUA_SAU_RA_SOAT.md` |
+| Báo cáo của commit `a6f5afb` | `LQD_BASE_1.3.1/BAO_CAO_KIEM_THU_1.3.1.md` |
 | Điều phải chờ SketchUp 2022 thật | `LQD_BASE_1.3.1/GIOI_HAN.md` |
 | API đang dùng | `LQD_BASE_1.3.1/API_DA_XAC_MINH.md` |
 | Mã công cụ | `LQD_BASE_1.3.1/chay.rb`, `LQD_BASE_1.3.1/ma/` |

@@ -1,0 +1,730 @@
+diff --git a/LQD_BASE_1.3.1/GIOI_HAN.md b/LQD_BASE_1.3.1/GIOI_HAN.md
+index 672c010..fc5e281 100644
+--- a/LQD_BASE_1.3.1/GIOI_HAN.md
++++ b/LQD_BASE_1.3.1/GIOI_HAN.md
+@@ -17,5 +17,10 @@ Mọi mục dưới đây: **CHỜ SKETCHUP 2022 THẬT**. Bài thử giả lậ
+ | 11 | Tình huống "mở lại đúng file cũ" được đo theo cách đóng rồi mở lại. Mở lại file **đang mở** không được đo, vì SketchUp có thể hiện hộp thoại | Trong lúc chụp, công cụ không bao giờ mở file đang mở |
+ | 12 | SketchUp có giữ phép dời 0,02 mm sau khi lưu và mở lại không | Không giữ thì SIG-02 ghi CHƯA ĐỦ BẰNG CHỨNG. Ngưỡng 0,01 mm giữ nguyên |
+ | 13 | Thời gian chạy thật. Kiểm môi trường mở file thử 140 lần | Chưa có số đo. Xem thời gian ở bước 1 và 2 trước khi chạy đủ 96 |
++| 14 | Model tạo từ template trống trên máy thật có mang sẵn thuộc tính, nhiều style hoặc vị trí địa lý không, kể cả do plugin khác tự ghi vào | Công cụ từ chối và nêu tên mục đó. Không mất gì, nhưng chưa chụp được |
++| 15 | Đọc trạng thái có tự sửa model đang mở không | Được so lại sau khi hỏi xác nhận; khác là dừng trước khi can thiệp |
++| 16 | Các bước tạo template trống trong `HUONG_DAN.md` có cho ra model đạt đủ 12 mục không | Chưa làm thử trên máy thật |
++
++**Không kiểm được khi xét model trống:** hệ phân loại (classification) đã nạp, hình watermark trong style. Camera, đơn vị, kiểu hiển thị, bóng đổ, tên, mô tả luôn có giá trị nên không biết ai đặt; hộp xác nhận nói rõ là sẽ mất.
+ 
+ **Không so được bằng API:** hình watermark của style, cỡ cửa sổ SketchUp.
+diff --git a/LQD_BASE_1.3.1/HUONG_DAN.md b/LQD_BASE_1.3.1/HUONG_DAN.md
+index e60266d..6af2198 100644
+--- a/LQD_BASE_1.3.1/HUONG_DAN.md
++++ b/LQD_BASE_1.3.1/HUONG_DAN.md
+@@ -13,9 +13,24 @@ Phiên bản công cụ: 1.3.1. Trạng thái: đã chạy thử ngoài SketchUp
+ 5. Tắt các plugin khác nếu được (Extension Manager), rồi khởi động lại SketchUp. Hộp thoại của plugin khác bật lên giữa chừng là rủi ro công cụ không chặn hết được.
+ 6. Tạo thư mục kết quả, ví dụ `D:/LQD_KETQUA`, và thư mục sao lưu ở ổ khác. Nên dùng đường dẫn ngắn, không dấu. Chừa sẵn vài GB.
+ 
++### Chuẩn bị model nháp
++
++**Công cụ sẽ đóng model đang mở mà không lưu.** SketchUp trên Windows chỉ mở một model mỗi cửa sổ, nên không có cách chạy nào giữ được model đang mở. Vì vậy công cụ chỉ chạy khi model đó trống thật và bạn đã gõ xác nhận.
++
++Template có sẵn của SketchUp thường có hình người, nên hay bị từ chối. Tạo một template trống, làm một lần:
++
++1. **Lưu bản vẽ đang làm và đóng lại.** Mở File > New.
++2. Chọn tất cả rồi xóa. Dùng Edit > Delete Guides để xóa đường gióng.
++3. Xóa mọi scene và mọi tag tự thêm, giữ tag mặc định.
++4. Window > Model Info > Statistics > Purge Unused.
++5. File > Save As Template, tích chọn làm template mặc định.
++6. Tắt SketchUp, mở lại, tạo model mới từ template đó. Không vẽ gì vào.
++
++Bước 5 đổi template mặc định của SketchUp. Chụp xong, vào Window > Preferences > Template để chọn lại template cũ.
++
+ ## 2. Chạy
+ 
+-Mở SketchUp với một model mới, chưa vẽ gì. Mở Ruby Console (Extensions > Developer > Ruby Console), gõ:
++Mở SketchUp với model nháp đã chuẩn bị ở mục 1. Mở Ruby Console (Extensions > Developer > Ruby Console), gõ:
+ 
+ ```ruby
+ load 'C:/LQD_BASE_1.3.1/chay.rb'
+@@ -32,6 +47,7 @@ Bảng lệnh hiện ra. Chạy theo thứ tự, mỗi lần gõ lại dòng tr
+ | 6 | BAK-03 | Chọn thư mục gốc, rồi thư mục cùng tên ở nơi sao lưu |
+ 
+ - Kết quả kiểm môi trường chỉ dùng cho lần mở SketchUp này. Tắt SketchUp rồi mở lại thì công cụ tự đo lại trước khi chụp.
++- **Trước mỗi lệnh 1, 2, 3, 4, 6, công cụ hỏi xin dùng model đang mở.** Đọc cảnh báo, bấm OK, rồi gõ `DONG`. Bấm Cancel, để trống hoặc gõ sai đều là hủy: model giữ nguyên, không có gì được tạo.
+ - Lượt chụp thử nằm trong thư mục riêng, không tính vào lượt chính.
+ - Trong lúc chạy, đừng thao tác trong SketchUp, **kể cả xoay hình**. Xoay camera, đổi style, thêm scene giữa hai trường hợp đều làm lượt dừng. Chữ ở thanh trạng thái cho biết tiến độ.
+ - Muốn dừng: gõ `LqdBase.dung` trong Ruby Console, hoặc dùng lệnh 8. Lệnh này **không dừng ngay**: trường hợp đang chạy chạy hết rồi lượt mới dừng. Chạy nốt bằng lệnh 4.
+@@ -80,7 +96,12 @@ ID từ BASE-001 đến BASE-096 cố định giữa các lượt. ID nằm ở
+ - **Không ghi thuộc tính vào model BASE.** Khóa `data`, `rail`, `free` đều do plugin 1.30.1 ghi khi nó dựng thang. Chỗ duy nhất công cụ ghi thuộc tính là bài SIG-02h, trên một SKP tạm ngoài thư mục kết quả, xóa ngay sau khi thử.
+ - **Chỉ lưu bằng `save_copy`.** Không tạo được bản sao thì dừng cả lượt, không chuyển sang lưu model đang mở.
+ - **Mọi SKP đã lưu đều được mở lại để kiểm**, kể cả `_truoc.skp`: mở được, đúng chữ ký, SHA256 không đổi. Không mở được thì ca đó là LỖI.
+-- **Chỉ đóng model do công cụ mở.** Mỗi trường hợp mở và đóng hết model của nó trong một nhịp. Giữa hai trường hợp chỉ có một model mới, trống. Model này bị đổi bất cứ thứ gì thì công cụ dừng và để nguyên, không khôi phục, không đóng.
++- **Model nào bị đóng mà không lưu:** (1) model đang mở lúc bạn chạy lệnh, **là model của bạn**, chỉ khi nó trống thật và bạn đã gõ `DONG`; (2) model mới SketchUp tự tạo mỗi lần công cụ đóng một model; (3) bản sao SKP tạm do công cụ mở.
++- **Model nào được để nguyên:** model có dữ liệu, model đã lưu thành file, model đã sửa, model bạn chưa cho phép, và mọi model bạn mở hay sửa trong lúc công cụ chạy.
++- **Khi nào công cụ từ chối model đang mở:** có bất kỳ đối tượng nào (cạnh, mặt, group, component, đường gióng, chữ, kích thước, ảnh, mặt cắt); có component dù chưa đặt vào model; có vật liệu, scene, tag tự thêm; có từ hai style trở lên hoặc style sửa chưa cập nhật; có thuộc tính ghi vào model hay đối tượng; trục đã dời; có vị trí địa lý; đang mở group để sửa; hoặc có mục không đọc được. Thông báo nêu rõ mục nào.
++- **Công cụ không phân biệt được:** tên và mô tả model, style đang dùng, camera, đơn vị, kiểu hiển thị, bóng đổ. Model nào cũng có các mục này. Hộp xác nhận hiện tên, mô tả và style để bạn tự xem trước khi gõ `DONG`.
++- **Công cụ không xóa gì để làm trống model.** Model không trống là dừng.
++- **Trong lúc chạy,** mỗi trường hợp mở và đóng hết model của nó trong một nhịp. Giữa hai trường hợp chỉ có một model mới, trống. Model này bị đổi bất cứ thứ gì thì công cụ dừng và để nguyên, không khôi phục, không đóng.
+ - **Trước khi đóng**, công cụ kiểm danh tính, nội dung và trạng thái model. Lệch hoặc không đọc được là không đóng.
+ - **Không mở file BASE.** Mọi lần đọc lại đều mở bản sao tạm. File SKP đã lưu được đặt chỉ đọc.
+ - **Không động vào thư viện mẫu và registry.** Trong lúc chụp, plugin được trỏ sang thư mục mẫu riêng của lượt chạy.
+@@ -97,7 +118,10 @@ ID từ BASE-001 đến BASE-096 cố định giữa các lượt. ID nằm ở
+ | Có hàm LQD_Stair không đến từ file đã kiểm | Một plugin khác đang sửa LQD_Stair. Tắt plugin đó rồi khởi động lại |
+ | `save_copy` không tạo được bản sao | Dừng, gửi mình nguyên văn thông báo. Không có cách lưu thay thế nào được dùng |
+ | Sai phiên bản SketchUp hoặc Ruby | Dừng và báo lại phiên bản thật. Không chụp BASE bằng bản khác |
+-| "Hãy lưu và đóng model đang mở" | Tạo model mới, không vẽ gì, chạy lại |
++| "Không chạy. Model đang mở có dữ liệu" | Model còn nguyên. Lưu nếu cần, rồi chuẩn bị model nháp theo mục 1 |
++| "Model mới không trống" | Template mặc định có sẵn dữ liệu. Làm lại template trống theo mục 1 |
++| "Không xác định được model đang mở có dữ liệu hay không" | Dừng, gửi mình nguyên văn. Model còn nguyên |
++| "Model đang mở đã đổi trong lúc hỏi xác nhận" | Chạy lại lệnh, không đụng vào model khi hộp thoại đang mở |
+ | "Không chắc model đang mở là của công cụ" | Thông báo nêu rõ dấu hiệu nào lệch. Nếu bạn có mở hoặc vẽ trong lúc chạy: lưu việc của bạn, tạo model mới, dùng lệnh 4. Nếu bạn **không** đụng gì: gửi mình nguyên văn thông báo, vì đó là SketchUp thật xử lý khác dự kiến |
+ | "Kiểm môi trường KHÔNG ĐẠT" | Dừng, gửi mình nguyên văn. Công cụ từ chối chụp vì không phân biệt chắc được model của nó. Không có cách bỏ qua |
+ | "Model nghỉ đã bị thay đổi từ bên ngoài" | Thông báo nêu mục đã đổi. Nếu bạn có xoay hình, đổi style hay vẽ: tạo model mới, dùng lệnh 4. Nếu bạn **không** đụng gì: gửi mình nguyên văn |
+diff --git a/LQD_BASE_1.3.1/README.md b/LQD_BASE_1.3.1/README.md
+index 03d29df..74d3616 100644
+--- a/LQD_BASE_1.3.1/README.md
++++ b/LQD_BASE_1.3.1/README.md
+@@ -10,6 +10,8 @@ Công cụ chụp chuẩn BASE cho LQD_Stair 1.30.1 nguyên gốc. Độc lập,
+ | `HUONG_DAN.md` | Cách chạy trên SketchUp 2022, chỉ sau khi được cho phép |
+ | `GIOI_HAN.md` | Những điều phải chờ SketchUp thật |
+ | `API_DA_XAC_MINH.md` | Từng hàm SketchUp đang dùng và phiên bản đầu tiên có hàm |
++| `BAO_CAO_SUA_SAU_RA_SOAT.md` | Sửa quyền sở hữu model đang mở, và kết quả thử mới nhất |
++| `THAY_DOI_SO_VOI_a6f5afb.diff` | Diff mã công cụ và bài thử so với commit đã rà soát |
+ | `CHANGELOG.md` | Thay đổi theo phiên bản |
+ | `chay.rb`, `ma/`, `goc/` | Mã công cụ, RBZ gốc và manifest |
+ | `kiem_thu_gia_lap/` | Mã bài thử |
+@@ -17,8 +19,13 @@ Công cụ chụp chuẩn BASE cho LQD_Stair 1.30.1 nguyên gốc. Độc lập,
+ | `vi_du_gia_lap/` | Ví dụ định dạng đầu ra, không phải kết quả BASE |
+ | `SHA256SUMS.txt` | SHA256 của mọi file |
+ 
++## Đọc trước khi chạy
++
++**Công cụ đóng model đang mở mà không lưu.** Nó chỉ làm vậy khi model đó trống thật và bạn đã gõ `DONG` để cho phép. Model có dữ liệu, có mục không đọc được, hoặc chưa được cho phép thì được để nguyên. Cách chuẩn bị model nháp: `HUONG_DAN.md`, mục 1.
++
+ ## Phần mới nằm ở đâu
+ 
++- `ma/model_dau.rb`: kiểm model đang mở có trống thật không, và hỏi xác nhận.
+ - `ma/so_huu.rb`: nhịp kín, model nghỉ, quyền sở hữu, nơi duy nhất đóng và mở model.
+ - `ma/trang_thai.rb`: đọc và so trạng thái ngoài hình học.
+ - `ma/thu_moi_truong.rb`: đo dấu hiệu nhận biết model, quyết định có được chụp không.
+diff --git a/LQD_BASE_1.3.1/chay.rb b/LQD_BASE_1.3.1/chay.rb
+index 2725942..6e89bdd 100644
+--- a/LQD_BASE_1.3.1/chay.rb
++++ b/LQD_BASE_1.3.1/chay.rb
+@@ -5,7 +5,7 @@
+ if defined?(LQD_Stair) && LQD_Stair.respond_to?(:build_stair)
+   unless defined?(LqdBase) && LqdBase.respond_to?(:bang_lenh)
+     ma = File.join(File.dirname(__FILE__.dup.force_encoding('UTF-8').tr('\\', '/')), 'ma')
+-    %w[ghi moi_truong mat_bang danh_sach giao_dien chu_ky trang_thai so_huu thu_moi_truong thuc_hien sig02 bao_cao dieu_phoi].each { |f| require File.join(ma, "#{f}.rb") }
++    %w[ghi moi_truong mat_bang danh_sach giao_dien chu_ky trang_thai model_dau so_huu thu_moi_truong thuc_hien sig02 bao_cao dieu_phoi].each { |f| require File.join(ma, "#{f}.rb") }
+   end
+   LqdBase.bang_lenh unless defined?(LQD_GIA_LAP)
+ else
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/gia_lap.rb b/LQD_BASE_1.3.1/kiem_thu_gia_lap/gia_lap.rb
+index c6eb943..c28d8f3 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/gia_lap.rb
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/gia_lap.rb
+@@ -102,7 +102,7 @@ module Geom
+   end
+ end
+ ORIGIN = Geom::Point3d.new(0,0,0); Z_AXIS = Geom::Vector3d.new(0,0,1)
+-MB_YESNO = 4; IDYES = 6; IDOK = 1; MK_LBUTTON = 1; COPY_MODIFIER_MASK = 8; COPY_MODIFIER_KEY = 17; CONSTRAIN_MODIFIER_KEY = 16
++MB_OKCANCEL = 1; MB_YESNO = 4; IDYES = 6; IDOK = 1; MK_LBUTTON = 1; COPY_MODIFIER_MASK = 8; COPY_MODIFIER_KEY = 17; CONSTRAIN_MODIFIER_KEY = 16
+ GL_LINES = 1; GL_LINE_LOOP = 2; MF_CHECKED = 1; MF_UNCHECKED = 0
+ module Sketchup
+   class Uy < SimpleDelegator; end
+@@ -348,7 +348,7 @@ module Sketchup
+   class Styles
+     include Enumerable
+     attr_accessor :active_style_changed
+-    def initialize(m) @m = m; @l = [Style.new(m, 'Mặc định'), Style.new(m, 'Khác')]; @chon = 0; @active_style_changed = false end
++    def initialize(m) @m = m; @l = [Style.new(m, 'Mặc định')]; @chon = 0; @active_style_changed = false end
+     def each(&b) @l.each(&b) end
+     def selected_style; Sketchup.moc_dung_lai(:style, @l[@chon]) end
+     def selected_style=(s) @chon = @l.index(s); @m.doi end
+@@ -395,6 +395,8 @@ module Sketchup
+     attr_reader :materials, :layers, :definitions, :selection, :path, :active_view, :styles, :pages, :rendering_options, :shadow_info, :options, :axes, :name, :description
+     def entities; Sketchup.moc_dung_lai(:entities, @entities) end
+     def active_layer; @layers.first end
++    def georeferenced?; @geo || false end
++    attr_writer :geo
+     def name=(v) @name = v; doi end
+     def description=(v) @description = v; doi end
+     # Đổi trạng thái: SketchUp thật có bật modified? hay không thì chưa biết, nên thử cả hai
+@@ -419,7 +421,7 @@ module Sketchup
+     def active_path; $dang_sua_group ? [1] : nil end
+     # Model bị thay hoặc đóng: mọi tham chiếu cũ hết hiệu lực, file được nhả
+     def huy; @x = true; @layers.each(&:kill); @styles.each(&:kill); @entities.list.each(&:kill) end
+-    def close(_) raise $loi_khi_dong if $loi_khi_dong; ($da_dong ||= []) << self; huy; Sketchup.dat(Model.new, 'onNewModel') end
++    def close(_) raise $loi_khi_dong if $loi_khi_dong; ($da_dong ||= []) << self; huy; mm = Model.new; ($template.call(mm); mm.instance_variable_set(:@mod, false)) if $template; Sketchup.dat(mm, 'onNewModel') end
+     def save(*) raise 'Công cụ không được gọi Model#save' end
+     def save_copy(p) return false if $save_copy_hong && $save_copy_hong.call(p); if $ghi_rac && $ghi_rac.call(p) then File.binwrite(p, 'rac' * 99); return true end; raise 'ghi de' if File.exist?(p) && !File.writable?(p); s = @snap; @snap = nil; File.binwrite(p, Marshal.dump(self)); @snap = s; true end
+     def mo(p) @path = p; @mod = false; @selection = Selection.new end
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem.rb b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem.rb
+index 23e0f2b..9d0c278 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem.rb
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem.rb
+@@ -8,6 +8,10 @@ File.write(File.join(PL, 'plugin_khac.rb'), 'module Khac; end')
+ load File.join(PL, 'LQD_Stair.rb'); require File.join(PL, 'LQD_Stair', 'main.rb')
+ load File.join(CC, 'chay.rb')
+ 
++# Sửa sau rà soát 1.3.1: model đang mở phải được người dùng cho phép. Bài cũ không thử bước hỏi này nên trả lời sẵn
++# "có"; phần kiểm model trống vẫn chạy thật. Bước hỏi thật được thử ở nhóm M của kiem5.rb
++class << LqdBase; alias hoi_that hoi_xac_nhan; def hoi_xac_nhan(*a) $hoi_that ? hoi_that(*a) : true end; end
++
+ # 1.3.1: kiểm môi trường chạy qua nhiều nhịp trước khi có lượt. Hàm này chạy hết phần đó rồi trả về lượt
+ def chup_(*a, **k)
+   LqdBase.chup(*a, **k)
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem3.rb b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem3.rb
+index 8c66e08..7372117 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem3.rb
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem3.rb
+@@ -5,6 +5,10 @@ P0, RA, CC = ARGV
+ PL = File.join(RA, 'plugins'); FileUtils.rm_rf(RA); FileUtils.mkdir_p(PL); FileUtils.cp_r(Dir[File.join(P0, '{LQD_Stair.rb,LQD_Stair}')], PL); $thu_muc_plugins = PL
+ load File.join(PL, 'LQD_Stair.rb'); require File.join(PL, 'LQD_Stair', 'main.rb'); load File.join(CC, 'chay.rb')
+ 
++# Sửa sau rà soát 1.3.1: model đang mở phải được người dùng cho phép. Bài cũ không thử bước hỏi này nên trả lời sẵn
++# "có"; phần kiểm model trống vẫn chạy thật. Bước hỏi thật được thử ở nhóm M của kiem5.rb
++class << LqdBase; alias hoi_that hoi_xac_nhan; def hoi_xac_nhan(*a) $hoi_that ? hoi_that(*a) : true end; end
++
+ # 1.3.1: kiểm môi trường chạy qua nhiều nhịp trước khi có lượt. Hàm này chạy hết phần đó rồi trả về lượt
+ def chup_(*a, **k)
+   LqdBase.chup(*a, **k)
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem4.rb b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem4.rb
+index 908ad9f..95ad50e 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem4.rb
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem4.rb
+@@ -5,6 +5,10 @@ P0, RA, CC = ARGV
+ PL = File.join(RA, 'plugins'); FileUtils.rm_rf(RA); FileUtils.mkdir_p(PL); FileUtils.cp_r(Dir[File.join(P0, '{LQD_Stair.rb,LQD_Stair}')], PL); $thu_muc_plugins = PL
+ load File.join(PL, 'LQD_Stair.rb'); require File.join(PL, 'LQD_Stair', 'main.rb'); load File.join(CC, 'chay.rb')
+ 
++# Sửa sau rà soát 1.3.1: model đang mở phải được người dùng cho phép. Bài cũ không thử bước hỏi này nên trả lời sẵn
++# "có"; phần kiểm model trống vẫn chạy thật. Bước hỏi thật được thử ở nhóm M của kiem5.rb
++class << LqdBase; alias hoi_that hoi_xac_nhan; def hoi_xac_nhan(*a) $hoi_that ? hoi_that(*a) : true end; end
++
+ # 1.3.1: kiểm môi trường chạy qua nhiều nhịp trước khi có lượt. Hàm này chạy hết phần đó rồi trả về lượt
+ def chup_(*a, **k)
+   LqdBase.chup(*a, **k)
+@@ -13,7 +17,7 @@ def chup_(*a, **k)
+ end
+ def do_lai_moi_truong; LqdBase.instance_variable_set(:@moi_truong_do, nil) end
+ # 1.3.1: mở model tạm chỉ được trong một nhịp. Vào nhịp bằng tay cho các bài gọi hàm trực tiếp
+-def vao_nhip; L.bat_dau_phien!; L.sang(:kiem); L.kiem_nghi!; L.instance_variable_set(:@trong, L.instance_variable_get(:@nghi)); L.sang(:trong) end
++def vao_nhip; L.xin_model_dau!; L.bat_dau_phien!; L.sang(:kiem); L.kiem_nghi!; L.instance_variable_set(:@trong, L.instance_variable_get(:@nghi)); L.sang(:trong) end
+ $hop = []; module UI; def self.messagebox(t, *) $hop << t; 1 end; end
+ L = LqdBase; G = LqdBase::Ghi
+ $tong = Hash.new(0)
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb
+index 21a9f1b..91912d1 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb
+@@ -5,6 +5,10 @@ require_relative 'gia_lap'
+ P0, RA, CC, NHOM = ARGV
+ PL = File.join(RA, 'plugins'); FileUtils.rm_rf(RA); FileUtils.mkdir_p(PL); FileUtils.cp_r(Dir[File.join(P0, '{LQD_Stair.rb,LQD_Stair}')], PL); $thu_muc_plugins = PL
+ load File.join(PL, 'LQD_Stair.rb'); require File.join(PL, 'LQD_Stair', 'main.rb'); load File.join(CC, 'chay.rb')
++
++# Sửa sau rà soát 1.3.1: model đang mở phải được người dùng cho phép. Bài cũ không thử bước hỏi này nên trả lời sẵn
++# "có"; phần kiểm model trống vẫn chạy thật. Bước hỏi thật được thử ở nhóm M của kiem5.rb
++class << LqdBase; alias hoi_that hoi_xac_nhan; def hoi_xac_nhan(*a) $hoi_that ? hoi_that(*a) : true end; end
+ $hop = []; module UI; def self.messagebox(t, *) $hop << t; 1 end; end
+ L = LqdBase; G = L::Ghi; SC = L.singleton_class; TT = L::TrangThai; MT = L::MoiTruong
+ CHON = NHOM && NHOM.split(',')
+@@ -30,7 +34,7 @@ end
+ def quen; L.instance_variable_set(:@moi_truong_do, nil); L.moc_tin = nil end
+ def chup_(chi) L.chup(A, chi: chi); UI::Q.shift.call until L.luot || UI::Q.empty?; L.luot end
+ def nhip(n) n.times { UI::Q.shift.call unless UI::Q.empty? } end
+-def do_mt; quen; dat = false; L.dam_bao_moi_truong { dat = true }; yield if block_given?; UI.chay_het; [dat, L.moi_truong_do] end
++def do_mt; quen; dat = false; L.xin_model_dau!; L.dam_bao_moi_truong { dat = true }; yield if block_given?; UI.chay_het; [dat, L.moi_truong_do] end
+ def thay(lop, ham, khoi) lop.send(:alias_method, :"g5_#{ham}", ham); lop.send(:define_method, ham, &khoi); yield ensure lop.send(:alias_method, ham, :"g5_#{ham}") end
+ def khoa_nha?(dir) k = L::Khoa.giu(dir); L::Khoa.nha(k); true rescue false end
+ def nha_het?(dir = nil) !L.dang_chay && Sketchup.quan_sat.empty? && !L.dang_giu? && L.buoc == :ngoai && (dir.nil? || khoa_nha?(dir)) end
+@@ -111,7 +115,7 @@ nhom('T9') do
+ end
+ nhom('T10') do
+   CHE_DO.keys.first(2).product([true, false], [true, false]).each do |cd, nghe, song|
+-    don; che_do(cd); do_mt; L.bat_dau_phien!; e = nil; pid = nil
++    don; che_do(cd); do_mt; L.xin_model_dau!; L.bat_dau_phien!; e = nil; pid = nil
+     L.nhip_kin do
+       $layer_cu_con_song = song; L.nhan_tu_trong!; L.trong_luc_sua { Sketchup.active_model.entities.add_group }; f = File.join(L.tam, 'x.skp'); L.luu_ban_sao(Sketchup.active_model, f); L.dong_model; L.mo_ban_sao(f); L.dong_cua_so_su_kien
+       p = Sketchup.that.path; vt = L::ChuKy.van_tay(Sketchup.that); id = Sketchup.that.entities.to_a[0].persistent_id; Sketchup.quan_sat.clear unless nghe
+@@ -151,7 +155,7 @@ DOI = {
+   'S1 xoay camera' => ['camera', ->(m) { cam(m, eye: P3[5, 5, 5]) }], 'S1 dời camera' => ['camera', ->(m) { cam(m, eye: P3[-8, -9, 9], tgt: P3[1, 0, 0]) }], 'S1 thu phóng (góc nhìn)' => ['camera', ->(m) { cam(m, fov: 50.0) }],
+   'S1 phối cảnh sang song song' => ['camera', ->(m) { cam(m, pc: false) }],
+   'S2 thêm scene' => ['scene', ->(m) { m.pages.add('A') }], # style đang chọn cũng là một dấu mốc, nên bị báo là mâu thuẫn danh tính, trước cả phần so trạng thái
+-  'S3 chọn style khác' => ['mâu thuẫn', ->(m) { m.styles.selected_style = m.styles.to_a[1] }], 'S3 thêm style' => ['style', ->(m) { m.styles.them('Mới') }],
++  'S3 chọn style khác' => ['mâu thuẫn', ->(m) { m.styles.them('Khác'); m.styles.selected_style = m.styles.to_a[1] }], 'S3 thêm style' => ['style', ->(m) { m.styles.them('Mới') }],
+   'S3 sửa style chưa lưu' => ['style', ->(m) { m.styles.active_style_changed = true; m.doi }], 'S4 kiểu mặt' => ['kiểu hiển thị', ->(m) { m.rendering_options['RenderMode'] = 1 }],
+   'S4 sương mù' => ['kiểu hiển thị', ->(m) { m.rendering_options['DisplayFog'] = true }], 'S4 bật bóng' => ['bóng đổ', ->(m) { m.shadow_info['DisplayShadows'] = true }], 'S4 giờ đổ bóng' => ['bóng đổ', ->(m) { m.shadow_info['ShadowTime'] = Time.at(2_000_000) }],
+   'S4 ẩn tag' => ['tag', ->(m) { m.layers[0].visible = false }], 'S4 thêm tag' => ['tag', ->(m) { m.layers.add('T'); m.doi }], 'S4 màu tag' => ['tag', ->(m) { m.layers[0].color = Sketchup::Color.new(1, 2, 3) }],
+@@ -310,8 +314,8 @@ nhom('E3') do
+   ok 'E Gọi chụp, chạy tiếp, nhịp lồng nhau từ trong một nhịp: đều bị từ chối, nhịp ngoài không hỏng', !loi.include?(:lot) && loi.size == 2 && $hop.count { |h| h.include?('Đang có một lượt chạy') } >= 1 && l.ho_so[0]['sig01']['dat'] && l.ho_so[0]['vong_doi'].first(4) == %w[kiem trong giu dong], [loi, $hop].inspect
+   don; $hop.clear; l = chup_(CHI); thay(SC, :dung_ca, ->(*a) { L.dung; g5_dung_ca(*a) }) { UI.chay_het }
+   ok 'E Lệnh dừng giữa ca: ca đang chạy chạy hết rồi mới dừng, không sang ca sau', l.ho_so.map { |h| [h['id'], h['sig01']['dat']] } == [['BASE-001', true]] && $hop[0].include?('Đã dừng theo yêu cầu') && nha_het?(l.dir)
+-  don; L.bat_dau_phien!; e = begin; L.nhip_kin { L.nhan_tu_trong! }; rescue L::LoiVongDoi => x; x; end; ok 'E Nhịp kết thúc mà còn giữ model: bị chặn', e.is_a?(L::LoiVongDoi)
+-  don; L.bat_dau_phien!; e = begin; L.nhip_kin { L.nhan_tu_trong!; L.luu_ban_sao(Sketchup.active_model, f = File.join(L.tam, 'y.skp')); L.dong_model; L.mo_ban_sao(f); L.instance_variable_set(:@cua_minh, nil) }; rescue L::LoiVongDoi => x; x; end
++  don; L.xin_model_dau!; L.bat_dau_phien!; e = begin; L.nhip_kin { L.nhan_tu_trong! }; rescue L::LoiVongDoi => x; x; end; ok 'E Nhịp kết thúc mà còn giữ model: bị chặn', e.is_a?(L::LoiVongDoi)
++  don; L.xin_model_dau!; L.bat_dau_phien!; e = begin; L.nhip_kin { L.nhan_tu_trong!; L.luu_ban_sao(Sketchup.active_model, f = File.join(L.tam, 'y.skp')); L.dong_model; L.mo_ban_sao(f); L.instance_variable_set(:@cua_minh, nil) }; rescue L::LoiVongDoi => x; x; end
+   ok 'E Nhịp kết thúc mà sổ còn model tạm mở: bị chặn', e.is_a?(L::LoiVongDoi) && e.message.include?('chưa đóng')
+ end
+ nhom('E4') do
+@@ -321,4 +325,127 @@ nhom('E4') do
+   ok 'E Mã không dùng onCloseModel, active_section_planes, Model#save, file_new', dem.call(/onCloseModel|active_section_planes|\.save\(|file_new|send_action/).empty?
+   ok 'E Ngưỡng khớp đỉnh vẫn 0,01 mm; 96 ID không đổi', L::ChuKy::So::NG_DINH == 0.01 && L::DanhSach.tat_ca.map { |c| c[:id] } == (1..96).map { |i| format('BASE-%03d', i) }
+ end
++# ================= M: model đang mở của người dùng =================
++# Đếm mọi lệnh làm thay đổi, đóng, thay hoặc lưu model, ở tầng SketchUp giả lập
++$sua = []
++[[Sketchup::Entities, %i[clear! erase_entities add_line add_face add_group transform_by_vectors]], [Sketchup::List, %i[purge_unused add]], [Sketchup::Model, %i[close save_copy start_operation]], [Sketchup.singleton_class, %i[open_file]], [Sketchup::Entity, %i[set_attribute]]].each do |lop, hs|
++  lop.prepend(Module.new { hs.each { |h| next unless lop.method_defined?(h); define_method(h) { |*a, **k, &b| $sua << h; k.empty? ? super(*a, &b) : super(*a, **k, &b) } } })
++end
++# Trả lời hộp thoại thật của công cụ
++$ok_hop = 1; $go = ['DONG']; $lenh = '1'; $hoi = []
++module UI
++  def self.messagebox(t, *a) $hop << t; $hoi << t if a[0] == MB_OKCANCEL; $trong_hop.call if a[0] == MB_OKCANCEL && $trong_hop; a[0] == MB_OKCANCEL ? $ok_hop : 1 end
++  def self.inputbox(p, d, *r) return [L_LENH.find { |x| x.start_with?($lenh) }] if r[0].is_a?(Array); $hoi << p[0]; $go == :enter ? d : $go end
++  def self.select_directory(*) $chon_thu_muc.shift end
++end
++L_LENH = SC::LENH
++# Ảnh chụp toàn bộ model: byte của cả đồ thị đối tượng, chữ ký BASE, trạng thái, thuộc tính.
++# Đọc trạng thái trước, vì phần giả lập chỉ cấp persistent_id khi được đọc lần đầu
++def anh(m) TT.doc(m, true); [Marshal.dump(m), L::ChuKy.van_tay(m), JSON.generate(TT.doc(m, true)), m.modified?] end
++def m_don; don; $hoi_that = true; $trong_hop = $template = nil; $ok_hop = 1; $go = ['DONG']; $hoi = []; $hop.clear; $da_dong = [] end
++def con_nguyen?(m, truoc) m.valid? && Sketchup.that.equal?(m) && $da_dong.empty? && $sua.empty? && anh(m) == truoc end
++# Các lối vào. Kiểm môi trường và ca BASE đầu tiên được thử riêng
++LUOT_CU = lambda { don; $hoi_that = false; do_mt; l = chup_(CHI); UI.chay_het; $hoi_that = true; l.dir }
++LOI_VAO = {
++  'Kiểm môi trường (lệnh 1)' => -> { quen; $lenh = '1'; L.bang_lenh },
++  'ca BASE đầu tiên, đã kiểm môi trường (lệnh 3)' => -> { $lenh = '3'; $chon_thu_muc = [A]; L.bang_lenh },
++  'chụp khi chưa kiểm môi trường (lệnh 2)' => -> { quen; $lenh = '2'; $chon_thu_muc = [A]; L.bang_lenh },
++  'chạy tiếp lượt cũ (lệnh 4)' => -> { $lenh = '4'; $chon_thu_muc = [$luot_cu]; L.bang_lenh },
++  'BAK-03 (lệnh 6)' => -> { $lenh = '6'; $chon_thu_muc = [$luot_cu, $ban_sao]; L.bang_lenh }
++}.freeze
++def do_san; $hoi_that = false; don; do_mt unless L.moi_truong_da_dat?; $hoi_that = true end
++LUU_Y_DOC = ->(d) { G.liet_ke(d).map { |f| [f, G.sha(File.join(d, f))] } }
++def co_nhom?(n) CHON.nil? || CHON.any? { |c| c.start_with?(n) } end
++if co_nhom?('M')
++  $luot_cu = LUOT_CU.call; FileUtils.mkdir_p(File.join(RA, 'saoluu')); FileUtils.cp_r($luot_cu, File.join(RA, 'saoluu')); $ban_sao = File.join(RA, 'saoluu', File.basename($luot_cu))
++end
++pt = ->(*a) { P3[*a] }
++DU_LIEU = {
++  'M2 group của template' => ['1 Group', ->(m) { m.entities.add_group.entities.add_line([0, 0, 0], [1, 0, 0]) }],
++  'M2 group lồng nhau, hình chỉ nằm ở group trong cùng' => ['1 Group', ->(m) { m.entities.add_group.entities.add_group.entities.add_line([0, 0, 0], [1, 0, 0]) }],
++  'M3 một cạnh' => ['1 Edge', ->(m) { m.entities.add_line([0, 0, 0], [1, 0, 0]) }], 'M3 một mặt' => ['1 Face', ->(m) { m.entities.add_face([0, 0, 0], [1, 0, 0], [1, 1, 0]) }],
++  'M4 component có definition và instance' => ['ComponentInstance', ->(m) { d = m.definitions.add('Người mẫu'); d.entities.add_line([0, 0, 0], [0, 0, 60]); m.entities.add_instance(d, Geom::Transformation.new) }],
++  'M4 definition chưa đặt vào model' => ['1 definition (Cửa)', ->(m) { m.definitions.add('Cửa').entities.add_line([0, 0, 0], [1, 0, 0]) }], 'M4 definition rỗng' => ['1 definition', ->(m) { m.definitions.add('Rỗng') }],
++  'M5 chữ' => ['1 Text', ->(m) { m.entities.add_text('ghi chú', pt[0, 0, 0]) }], 'M5 kích thước' => ['1 DimensionLinear', ->(m) { m.entities.add_dimension_linear(pt[0, 0, 0], pt[1, 0, 0], V3[0, 1, 0]) }],
++  'M5 đường gióng' => ['1 ConstructionLine', ->(m) { m.entities.add_cline(pt[0, 0, 0], pt[1, 0, 0]) }], 'M5 điểm gióng' => ['1 ConstructionPoint', ->(m) { m.entities.add_cpoint(pt[0, 0, 0]) }],
++  'M5 mặt cắt' => ['1 SectionPlane', ->(m) { m.entities.add_section_plane([0, 0, 1.0, 0.0]) }], 'M5 ảnh' => ['1 Image', ->(m) { i = Sketchup::Image.new; i.path = 'a.png'; i.width = i.height = 1.0; i.transformation = Geom::Transformation.new; m.entities.them_phu(i) }],
++  'M6 thuộc tính ở model' => ['"DuAn" ở model', ->(m) { m.set_attribute('DuAn', 'ma', 7) }], 'M6 thuộc tính ở tag mặc định' => ['"DuAn" ở tag', ->(m) { m.layers[0].set_attribute('DuAn', 'ma', 7) }],
++  'M6 thuộc tính ở style' => ['"DuAn" ở style', ->(m) { m.styles.selected_style.set_attribute('DuAn', 'ma', 7) }], 'M6 thuộc tính ở đối tượng' => ['"DuAn" ở đối tượng', ->(m) { m.entities.add_group.set_attribute('DuAn', 'ma', 7) }],
++  'M7 scene' => ['1 scene (Mặt đứng)', ->(m) { m.pages.add('Mặt đứng') }], 'M7 vật liệu' => ['1 vật liệu (Gỗ)', ->(m) { m.materials.add('Gỗ') }], 'M7 tag' => ['1 tag (Tường)', ->(m) { m.layers.add('Tường') }],
++  'M7 thêm style' => ['2 style', ->(m) { m.styles.them('Công ty') }], 'M7 style sửa chưa cập nhật' => ['style đã sửa', ->(m) { m.styles.active_style_changed = true }],
++  'M7 trục đã dời' => ['trục tọa độ', ->(m) { m.axes.to_a[0] = pt[7, 0, 0] }], 'M7 vị trí địa lý' => ['vị trí địa lý', ->(m) { m.geo = true }]
++}.freeze
++nhom('M1') do
++  LOI_VAO.each do |ten, vao|
++    do_san; m_don; m = Sketchup.that; $sua.clear; luc_hoi = nil; t0 = anh(m); $trong_hop = -> { luc_hoi = $sua.empty? && $da_dong.empty? && anh(m) == t0 && m.valid? }
++    vao.call; UI.chay_het
++    ok "M1 Model trống, xác nhận, vào bằng #{ten}: hỏi đúng một lần, trước lúc hỏi chưa đụng gì, sau đó mới dùng và đóng", luc_hoi && $hoi.size == 2 && $hoi[0].include?('MÀ KHÔNG LƯU') && $da_dong.any? && !m.valid? && nha_het? && $hop.last !~ /KHÔNG ĐẠT  |lỗi/, [luc_hoi, $hoi.size, $da_dong.size, $hop.last].inspect[0, 500]
++  end
++end
++DU_LIEU.each do |ten, (nhan, tao)|
++  nhom(ten) do
++    kq = LOI_VAO.map do |loi, vao|
++      do_san; m_don; m = Sketchup.that; tao.call(m); m.instance_variable_set(:@mod, false); truoc = anh(m); so = Dir.children(A).size; cu = LUU_Y_DOC[$luot_cu]; $sua.clear
++      vao.call; UI.chay_het
++      x = [con_nguyen?(m, truoc), $hop.last.to_s.include?(nhan), $hoi.empty?, Dir.children(A).size == so, LUU_Y_DOC[$luot_cu] == cu, TAM.call.empty?, nha_het?, m.path == '' && !m.modified?]
++      x.all? ? true : [loi, x, $sua, $hop.last]
++    end
++    ok "#{ten}, modified? vẫn false, #{LOI_VAO.size} lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào", kq.all?(true), kq.reject { |x| x == true }.inspect[0, 700]
++  end
++end
++nhom('M7g') { do_san; m_don; m = Sketchup.that; $dang_sua_group = true; t = anh(m); $sua.clear; LOI_VAO.values[1].call; ok 'M7 Đang mở group để sửa: từ chối', con_nguyen?(m, t) && $hop.last.include?('đang mở một group'); $dang_sua_group = false }
++nhom('M7k') do
++  { 'thực thể' => [Sketchup::Model, :entities], 'definition' => [Sketchup::Model, :definitions], 'vật liệu' => [Sketchup::Model, :materials], 'tag' => [Sketchup::Model, :layers], 'scene' => [Sketchup::Model, :pages], 'thuộc tính' => [Sketchup::Entity, :attribute_dictionaries], 'vị trí địa lý' => [Sketchup::Model, :georeferenced?] }.each do |ten, (lop, ham)|
++    [RuntimeError, NotImplementedError].each do |loai|
++      kq = LOI_VAO.values.first(2).map do |vao|
++        do_san; m_don; m = Sketchup.that; t = anh(m); $sua.clear; so = Dir.children(A).size
++        thay(lop, ham, ->(*) { raise loai, 'hỏng' }) { vao.call }
++        con_nguyen?(m, t) && $hoi.empty? && $hop.last.to_s =~ /không đọc được|Không xác định được/ && Dir.children(A).size == so && nha_het?
++      end
++      ok "M7 Không đọc được #{ten} (#{loai}), cả Kiểm môi trường và ca BASE đầu tiên: từ chối", kq.all?, $hop.inspect[0, 400]
++    end
++  end
++end
++nhom('M7k') do
++  do_san; m_don; L.xin_model_dau!; L.bat_dau_phien!; m = Sketchup.that; t = anh(m); $sua.clear
++  e = thay(Sketchup::Model, :rendering_options, ->(*) { raise 'hỏng' }) { begin; L.chup_nghi!; nil; rescue L::LoiSoHuu => x; x; end }
++  ok 'M7 Ghi dấu model nghỉ mà có mục không đọc được: từ chối ngay tại bước đó', e && e.message.include?('Không đọc được') && con_nguyen?(m, t)
++end
++nhom('M8') do
++  { 'bấm Cancel ở cảnh báo' => [2, ['DONG']], 'đóng hộp cảnh báo, trả về giá trị lạ' => [nil, ['DONG']], 'bấm Cancel ở ô gõ' => [1, false], 'nhấn Enter hai lần, không gõ gì' => [1, :enter], 'gõ sai chữ' => [1, ['có']], 'gõ thiếu' => [1, ['DON']] }.each do |ten, (o, g)|
++    LOI_VAO.each do |loi, vao|
++      do_san; m_don; m = Sketchup.that; m.name = 'Bản vẽ'; m.instance_variable_set(:@mod, false); $ok_hop = o; $go = g; t = anh(m); $sua.clear; so = Dir.children(A).size; cu = LUU_Y_DOC[$luot_cu]
++      vao.call; UI.chay_het
++      ok "M8 Người dùng #{ten}, #{loi}: không thay đổi gì", con_nguyen?(m, t) && $hop.last.include?('Đã hủy') && $hoi[0].include?('Tên model: Bản vẽ') && Dir.children(A).size == so && LUU_Y_DOC[$luot_cu] == cu && TAM.call.empty? && nha_het?, [$hop, $sua].inspect[0, 400]
++    end
++  end
++end
++nhom('M9') do
++  LOI_VAO.first(2).each do |loi, vao|
++    do_san; m_don; m = Sketchup.that; t = nil; $trong_hop = -> { $khong_bat_co = true; m.entities.add_line([0, 0, 0], [5, 0, 0]); m.instance_variable_set(:@mod, false); t = anh(m); $sua.clear }; vao.call; UI.chay_het
++    ok "M9 Model bị vẽ thêm trong lúc hộp hỏi đang mở, vẫn gõ DONG, #{loi}: từ chối, nét vẽ còn", con_nguyen?(m, t) && $hop.last.include?('đã đổi trong lúc hỏi')
++    do_san; m_don; m = t = nil; $trong_hop = -> { Sketchup.moi; m = Sketchup.that; t = anh(m); $sua.clear; $da_dong = [] }; vao.call; UI.chay_het
++    ok "M9 Model bị thay bằng model trống khác trong lúc hỏi, #{loi}: xác nhận cũ không có giá trị cho model mới", con_nguyen?(m, t) && $hop.last.include?('đã đổi trong lúc hỏi')
++  end
++  do_san; m_don; m = Sketchup.that; $trong_hop = -> { L.instance_variable_set(:@x, 1) }; $sua.clear; e = begin; L.bat_dau_phien!; rescue L::LoiSoHuu => x; x; end
++  ok 'M9 Bắt đầu phiên mà không qua bước xác nhận: bị chặn trong mã', e.is_a?(L::LoiSoHuu) && e.message.include?('chưa được bạn cho phép') && m.valid? && $sua.empty? && nha_het?
++  do_san; m_don; L.xin_model_dau!; L.bat_dau_phien!; L.ket_phien; e = begin; L.bat_dau_phien!; rescue L::LoiSoHuu => x; x; end; ok 'M9 Một lần xác nhận chỉ dùng được một lần', e.is_a?(L::LoiSoHuu) && $hoi.size == 2
++  do_san; m_don; $lenh = '2'; $chon_thu_muc = [A]; L.bang_lenh; UI.chay_het; $hoi.clear; $sua.clear; $go = :enter; m = Sketchup.that; t = anh(m); $da_dong = []; $chon_thu_muc = [A]; L.bang_lenh; UI.chay_het
++  ok 'M9 Lệnh sau hỏi lại từ đầu, không dùng lại xác nhận của lệnh trước', $hoi.size == 2 && con_nguyen?(m, t)
++  # Người dùng mở model trống khác ngay trước nhịp cuối của phần kiểm môi trường
++  do_san; m_don; quen; $chon_thu_muc = [A]; $lenh = '2'; so = Dir.children(A).size; L.bang_lenh; tong = UI::Q.size; n = 0
++  thay(SC, :chuyen_quyen!, -> { n += 1; Sketchup.moi; $nd2 = [Sketchup.that, anh(Sketchup.that)]; $da_dong = []; $sua.clear; g5_chuyen_quyen! }) { UI.chay_het }
++  ok 'M9 Model bị thay ngay giữa kiểm môi trường và ca BASE đầu tiên: không chụp, không đóng', n == 1 && con_nguyen?(*$nd2) && Dir.children(A).size == so && nha_het?, $hop.last
++end
++nhom('M10') do
++  { 'group' => ->(m) { m.entities.add_group.entities.add_line([0, 0, 0], [1, 0, 0]) }, 'vật liệu' => ->(m) { m.materials.add('Gỗ') }, 'scene' => ->(m) { m.pages.add('A') }, 'thuộc tính' => ->(m) { m.set_attribute('X', 'a', 1) } }.each do |ten, tp|
++    LOI_VAO.first(2).each do |loi, vao|
++      do_san; m_don; $template = tp; vao.call; UI.chay_het; m = Sketchup.that; x = TT.doc(m, true); y = begin; tp.call(z = Sketchup::Model.new); L::ModelDau.ly_do(m) == L::ModelDau.ly_do(z).reject { |s| s.include?('bị sửa') }; end
++      ok "M10 Model đang mở trống nhưng template mặc định có #{ten}, #{loi}: dừng ở model mới đầu tiên, không xóa dữ liệu của template", $da_dong.size == 1 && m.valid? && y && !$sua.include?(:clear!) && !$sua.include?(:purge_unused) && $hop.last.include?('Model mới không trống') && nha_het? && TAM.call.empty?, [$da_dong.size, y, $hop.last].inspect[0, 500]
++    end
++  end
++  ma = Dir[File.join(CC, 'ma', '*.rb')].flat_map { |f| File.readlines(f, encoding: 'UTF-8').map { |x| x.sub(/(^|\s)#(?!\{).*/, '') } }.join
++  ok 'M10 Mã không còn gọi clear!, purge_unused; chỉ một nơi lấy quyền trên model đang mở', ma !~ /entities\.clear!|purge_unused/ && ma.scan(/@cho_dung = (?!nil)/).size == 2
++end
++$hoi_that = false
+ puts "TỔNG: #{$tong}"
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py
+index 55a2d01..27fb6d0 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py
+@@ -3,12 +3,12 @@
+ import shutil,subprocess,sys,os
+ RB,PG,TMP=sys.argv[1:4]
+ O=os.path.dirname(os.path.abspath(__file__)); G=os.path.dirname(O)
+-S='so_huu.rb';D='dieu_phoi.rb';M='thu_moi_truong.rb';T='trang_thai.rb'
++S='so_huu.rb';D='dieu_phoi.rb';M='thu_moi_truong.rb';T='trang_thai.rb';A='model_dau.rb'
+ B=[
+ ('Không kiểm model nghỉ ở đầu nhịp',S,"        kiem_nghi!\n        @da_doi_model = false","        @da_doi_model = false",'S1,S5'),
+ ('Bỏ so trạng thái, chỉ so danh tính model nghỉ',S,"      TrangThai.mo_ta(TrangThai.so(@nghi[:tt], TrangThai.doc(Sketchup.active_model, true)))","      []",'S1,S4'),
+ ('Coi không đọc được là không đổi',T,"      l << \"không đọc được: #{so[:khong_doc].join('; ')}\" unless so[:khong_doc].empty?\n","",'S7'),
+-('Không chặn khi chưa đọc được từ đầu',S,"unless kd.empty?\n","if false\n",'S7'),
++('Không chặn khi chưa đọc được từ đầu',S,"unless kd.empty?\n","if false\n",'M7k'),
+ ('Không kiểm quyền sở hữu trước khi đóng',S,"    def dong_tho\n      kiem_so_huu!\n","    def dong_tho\n",'S10,T10'),
+ ('Không kiểm mốc cũ sau khi đóng',S,"bao đảm" ,"",''),
+ ('Dùng == thay equal? cho dấu mốc',S,"o.equal?(LOAI[loai].call(model))","o == LOAI[loai].call(model)",'T3,T10'),
+@@ -31,6 +31,22 @@ B=[
+ ('Luôn báo Xong dù còn file tạm',D,"dau = sot.empty? ?","dau = true ?",'E2'),
+ ('Để ngỏ cửa sổ nhận sự kiện sau khi đóng model',S,"      dong_cua_so_su_kien # chỉ sự kiện","      nil # chỉ sự kiện",'T5'),
+ ('Dùng lại kết quả đo của lần chạy khác',M," && @moi_truong_pid == Process.pid"," && true",'D'),
++# Model đang mở của người dùng
++('Có dữ liệu vẫn đi tiếp tới bước hỏi',A,"      unless x[:co].empty?\n","      if false\n",'M3'),
++('Không xét đối tượng ngoài cùng',A,"      'đối tượng' => ->(d, m) { dem(d.g(m, :entities).to_a) },\n","",'M3'),
++('Không xét definition',A,"      'component và group' => ->(d, m) { ten(d, 'definition', d.g(m, :definitions).to_a) },\n","",'M4'),
++('Không xét vật liệu',A,"      'vật liệu' => ->(d, m) { ten(d, 'vật liệu', d.g(m, :materials).to_a) },\n","",'M7'),
++('Không xét scene',A,"      'scene' => ->(d, m) { ten(d, 'scene', d.g(m, :pages).to_a) },\n","",'M7'),
++('Không xét thuộc tính',A,"'thuộc tính' => lambda do |d, m|\n","'thuộc tính' => lambda do |d, m|\n        next []\n",'M6'),
++('Mục không đọc được coi như trống',A,"          kq[:khong_doc] << ","          nil && kq[:khong_doc] << ",'M7k'),
++('Không hỏi người dùng',A,"      unless hoi_xac_nhan(ModelDau.khong_phan_biet(m)) == true\n","      if false\n",'M9'),
++('Bỏ bước gõ chữ, chỉ còn nút OK',A,"      r.is_a?(Array) && r[0].to_s.strip.upcase == ModelDau::CHU\n","      true\n",'M8'),
++('Không kiểm lại model sau khi hỏi',A,"unless ModelDau.khop?(dau)\n","if false\n",'M9'),
++('Phiên bắt đầu không cần quyền',S,"      dung_quyen_model_dau! # người dùng phải đã cho phép dùng đúng model này\n","",'M9'),
++('Quyền dùng lại được nhiều lần',A,"      c = @cho_dung\n      @cho_dung = nil\n","      c = @cho_dung\n",'M9'),
++('Chuyển quyền mà không kiểm model nghỉ',A,"      kiem_nghi!\n      @cho_dung = ModelDau","      @cho_dung = ModelDau",'M9'),
++('Template có dữ liệu vẫn dùng',A,"      l = ModelDau.ly_do(Sketchup.active_model)\n","      l = []\n",'M10'),
++('Quay lại cách dọn template của commit a6f5afb',S,"      kiem_so_huu!\n      kiem_that_trong!\n      Sketchup.active_model\n","      trong_luc_sua { Sketchup.active_model.tap { |m| m.entities.clear!; m.definitions.purge_unused; m.materials.purge_unused; m.layers.purge_unused } }\n",'M10'),
+ ]
+ src=open(f'{G}/ma/{S}',encoding='utf8').read()
+ line="      raise LoiSoHuu, \"Đã gọi đóng nhưng"
+@@ -43,8 +59,8 @@ def chay(x):
+     p=f'{d}/ma/{f}'; s=open(p,encoding='utf8').read(); assert s.count(a)==1,(t,s.count(a)); open(p,'w',encoding='utf8').write(s.replace(a,b))
+     if n is None: n='T10,S10'
+     try: r=subprocess.run([RB,f'{O}/kiem5.rb',PG,f'{TMP}/chay{k}',d,n],capture_output=True,text=True,timeout=400).stdout
+-    except subprocess.TimeoutExpired: r='HỎNG quá giờ'
+-    h=[l for l in r.split('\n') if l.startswith('HỎNG')]; ok=r.count('ĐẠT  ')
++    except subprocess.TimeoutExpired: r=''
++    h=[l for l in r.split('\n') if l.startswith('HỎNG')]; ok=sum(l.startswith('ĐẠT') for l in r.split('\n'))
+     shutil.rmtree(d); shutil.rmtree(f'{TMP}/chay{k}',ignore_errors=True)
+     return t,f,n,ok,h
+ from concurrent.futures import ThreadPoolExecutor
+@@ -52,5 +68,5 @@ if __name__=='__main__':
+     with ThreadPoolExecutor(2) as ex: R=list(ex.map(chay,enumerate(B)))
+     out=[]
+     for t,f,n,ok,h in R:
+-        out.append(f"{'BẮT ĐƯỢC' if h else 'KHÔNG BẮT'} | {t} | {f} | nhóm {n} | {len(h)} bài hỏng, {ok} bài đạt | ví dụ: {(h[0].split(' | ')[0][5:] if h else '')}")
++        out.append(f"{'BẮT ĐƯỢC' if h else 'QUÁ GIỜ' if ok==0 else 'KHÔNG BẮT'} | {t} | {f} | nhóm {n} | {len(h)} bài hỏng, {ok} bài đạt | ví dụ: {(h[0].split(' | ')[0][5:] if h else '')}")
+     print('\n'.join(out))
+diff --git a/LQD_BASE_1.3.1/ma/dieu_phoi.rb b/LQD_BASE_1.3.1/ma/dieu_phoi.rb
+index 441f9ac..019cf21 100644
+--- a/LQD_BASE_1.3.1/ma/dieu_phoi.rb
++++ b/LQD_BASE_1.3.1/ma/dieu_phoi.rb
+@@ -448,9 +448,7 @@ module LqdBase
+         bao("Chưa chụp được:\n" + loi.map { |n, _, c| "- #{n}: #{c}" }.join("\n"))
+         return false
+       end
+-      return true if MoiTruong.mo_hinh_an_toan?
+-      bao('Hãy lưu và đóng model đang mở, tạo model mới, chưa vẽ gì, rồi chạy lại.')
+-      false
++      xin_model_dau!
+     end
+ 
+     def chay_tiep(luot, chi)
+@@ -679,9 +677,11 @@ module LqdBase
+       case r[0][0].to_i
+       when 1
+         kq = MoiTruong.kiem
+-        kq << ['Model đang mở là model mới, chưa sửa', MoiTruong.mo_hinh_an_toan?, '']
++        ly = ModelDau.ly_do(Sketchup.active_model)
++        kq << ['Model đang mở là model trống', ly.empty?, ly.join('; ')]
+         bang = kq.map { |n, d, c| "#{d ? 'ĐẠT' : 'KHÔNG ĐẠT'}  #{n}  #{c}" }.join("\n")
+         return bao(bang) unless kq.all? { |x| x[1] }
++        return unless xin_model_dau!
+         @moi_truong_do = nil # lệnh 1 luôn đo lại
+         dam_bao_moi_truong { bao("#{bang}\nĐẠT  Dấu hiệu nhận biết model\n#{moi_truong_do['doi_chung_duong'].map { |_, d| "  #{d['ten']}: #{d['moc_bao_dung'].map { |k, n| "#{k} #{n}" }.join(', ')}, sự kiện #{d['su_kien_dung']} trên #{d['so_lan']}" }.join("\n")}\nChỉ phản ánh các lần vừa đo.") }
+       when 2 then (d = chon['Chọn nơi lưu kết quả']) && chup(d, chi: %w[BASE-001 BASE-064 BASE-085])
+diff --git a/LQD_BASE_1.3.1/ma/model_dau.rb b/LQD_BASE_1.3.1/ma/model_dau.rb
+new file mode 100644
+index 0000000..efa90c8
+--- /dev/null
++++ b/LQD_BASE_1.3.1/ma/model_dau.rb
+@@ -0,0 +1,147 @@
++# encoding: UTF-8
++# Model đang mở trước khi công cụ chạy là CỦA NGƯỜI DÙNG, không phải của công cụ.
++# SketchUp trên Windows chỉ mở một model mỗi cửa sổ, nên mở file khác hay đóng model đều làm mất
++# model đang mở. Vì vậy công cụ chỉ được dùng nó khi đủ cả hai:
++#   1. Model trống thật, theo từng mục dưới đây. modified? == false không phải bằng chứng.
++#   2. Người dùng gõ chữ xác nhận.
++# Mọi hàm ở đây chỉ đọc. Không đọc được một mục thì coi như có dữ liệu.
++module LqdBase
++  module ModelDau
++    CHU = 'DONG'.freeze
++    TRUC = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]].freeze
++
++    MUC = {
++      'file' => ->(d, m) { d.can(m, :path).empty? ? [] : ['model đã được lưu thành file'] },
++      'cờ sửa' => ->(d, _) { d.modified ? ['model đã bị sửa mà chưa lưu'] : [] },
++      'đối tượng' => ->(d, m) { dem(d.g(m, :entities).to_a) },
++      'component và group' => ->(d, m) { ten(d, 'definition', d.g(m, :definitions).to_a) },
++      'vật liệu' => ->(d, m) { ten(d, 'vật liệu', d.g(m, :materials).to_a) },
++      'tag' => lambda do |d, m|
++        ls = d.g(m, :layers)
++        ten(d, 'tag', ls.to_a.drop(1)) + ten(d, 'thư mục tag', d.g(ls, :folders).to_a)
++      end,
++      'scene' => ->(d, m) { ten(d, 'scene', d.g(m, :pages).to_a) },
++      'style' => lambda do |d, m|
++        ss = d.g(m, :styles)
++        ds = ss.to_a
++        l = ds.size > 1 ? ten(d, 'style', ds) : []
++        l << 'style đã sửa mà chưa cập nhật' if d.g(ss, :active_style_changed)
++        l
++      end,
++      'thuộc tính' => lambda do |d, m|
++        ds = [['model', m]]
++        ds += d.g(m, :layers).map { |x| ['tag', x] } + d.g(m, :styles).map { |x| ['style', x] }
++        ds += d.g(m, :materials).map { |x| ['vật liệu', x] } + d.g(m, :pages).map { |x| ['scene', x] }
++        ds += d.g(m, :definitions).map { |x| ['definition', x] } + d.cac_bo.flat_map { |_, es| es.map { |x| ['đối tượng', x] } }
++        ds.flat_map { |noi, o| (d.g(o, :attribute_dictionaries) || []).map { |t| "từ điển thuộc tính \"#{d.can(t, :name)}\" ở #{noi}" } }.uniq
++      end,
++      'trục' => ->(d, _) { d.truc.flatten.zip(TRUC.flatten).all? { |a, b| (a.to_f - b).abs < 1e-6 } ? [] : ['trục tọa độ đã bị dời'] },
++      'vị trí địa lý' => ->(d, m) { d.g(m, :georeferenced?) ? ['model có gắn vị trí địa lý'] : [] },
++      'group đang mở' => ->(d, _) { d.dang_sua.zero? ? [] : ['đang mở một group để sửa'] }
++    }.freeze
++
++    def self.dem(es)
++      es.group_by { |e| e.class.name.split('::').last }.map { |k, v| "#{v.size} #{k}" }
++    end
++
++    def self.ten(d, loai, ds)
++      ds.empty? ? [] : ["#{ds.size} #{loai} (#{ds.first(3).map { |x| d.can(x, :name) }.join(', ')}#{', ...' if ds.size > 3})"]
++    end
++
++    # { co: [dữ liệu tìm thấy], khong_doc: [mục không đọc được] }. Cả hai rỗng mới là model trống
++    def self.xet(m)
++      d = TrangThai::Doc.new(m)
++      kq = { co: [], khong_doc: [] }
++      MUC.each do |k, f|
++        begin
++          kq[:co].concat(f.call(d, m))
++        rescue StandardError, NotImplementedError => e
++          kq[:khong_doc] << "#{k} (#{e.class}: #{e.message})"
++        end
++      end
++      kq
++    end
++
++    def self.ly_do(m)
++      x = xet(m)
++      x[:co] + x[:khong_doc].map { |k| "không đọc được #{k}" }
++    end
++
++    # Các mục model nào cũng có giá trị, nên không biết được là của template hay do người dùng đặt
++    def self.khong_phan_biet(m)
++      d = TrangThai::Doc.new(m)
++      ten, mo_ta = d.ten_mo_ta
++      ["Tên model: #{ten.empty? ? '(trống)' : ten}", "Mô tả: #{mo_ta.empty? ? '(trống)' : mo_ta[0, 200]}",
++       "Style: #{d.can(d.g(d.g(m, :styles), :selected_style), :name)}"]
++    end
++
++    def self.dau(m)
++      { doi_tuong: m, moc: Moc.new(m), loai: Moc.on_dinh(m), tt: TrangThai.doc(m, true) }
++    end
++
++    # Model đang mở vẫn y nguyên là model đã được xác nhận
++    def self.khop?(c)
++      m = Sketchup.active_model
++      return false unless c && m && m.equal?(c[:doi_tuong]) && !c[:loai].empty? && c[:loai].all? { |k| c[:moc].cung?(k, m) }
++      so = TrangThai.so(c[:tt], TrangThai.doc(m, true))
++      so[:doi].empty? && so[:khong_doc].empty?
++    end
++  end
++
++  class << self
++    # Bước xác nhận riêng, chạy trước mọi can thiệp. Trả về true khi được phép dùng model đang mở
++    def xin_model_dau!
++      @cho_dung = nil
++      m = Sketchup.active_model
++      raise LoiSoHuu, 'Không có model đang mở' unless m
++      x = ModelDau.xet(m)
++      raise LoiSoHuu, "Không xác định được model đang mở có dữ liệu hay không, nên không dùng: #{x[:khong_doc].join('; ')}. Model được để nguyên" unless x[:khong_doc].empty?
++      unless x[:co].empty?
++        bao("Không chạy. Model đang mở có dữ liệu:\n#{x[:co].map { |t| "- #{t}" }.join("\n")}\n\nModel được để nguyên: không sửa, không xóa, không đóng.\nHãy lưu model nếu cần, rồi mở một model trống. Cách chuẩn bị: HUONG_DAN.md, mục 1.")
++        return false
++      end
++      dau = ModelDau.dau(m)
++      unless hoi_xac_nhan(ModelDau.khong_phan_biet(m)) == true
++        bao('Đã hủy. Model đang mở được để nguyên.')
++        return false
++      end
++      raise LoiSoHuu, 'Model đang mở đã đổi trong lúc hỏi xác nhận. Công cụ đã dừng, để nguyên model này' unless ModelDau.khop?(dau)
++      @cho_dung = dau
++      true
++    end
++
++    # Hai bước: đọc cảnh báo, rồi tự gõ chữ. Nhấn Enter hai lần không thành xác nhận
++    def hoi_xac_nhan(muc)
++      noi = "CÔNG CỤ SẼ ĐÓNG MODEL ĐANG MỞ MÀ KHÔNG LƯU.\n\nModel này sẽ được dùng làm bản nháp: vẽ thử vào, rồi đóng và bỏ hết. " \
++            "Công cụ không tìm thấy hình vẽ, component, vật liệu, scene hay thuộc tính nào trong đó.\n\n" \
++            "Các mục sau công cụ không biết là của template hay do bạn đặt, và cũng sẽ mất:\n#{muc.map { |t| "- #{t}" }.join("\n")}\n- Camera, đơn vị, kiểu hiển thị, bóng đổ\n\n" \
++            "OK để sang bước gõ xác nhận. Cancel để giữ nguyên model."
++      return false unless UI.messagebox(noi, MB_OKCANCEL) == IDOK
++      r = UI.inputbox(["Gõ #{ModelDau::CHU} để cho phép đóng model này mà không lưu"], [''], 'LQD BASE: xác nhận')
++      r.is_a?(Array) && r[0].to_s.strip.upcase == ModelDau::CHU
++    end
++
++    # Quyền dùng model chỉ có giá trị một lần, cho đúng model đã xác nhận và còn y nguyên
++    def dung_quyen_model_dau!
++      c = @cho_dung
++      @cho_dung = nil
++      raise LoiSoHuu, 'Model đang mở chưa được bạn cho phép dùng làm bản nháp, hoặc đã đổi sau khi cho phép. Để nguyên model này' unless ModelDau.khop?(c)
++    end
++
++    # Phiên trước vừa kết thúc và phiên sau nối ngay: chuyển quyền trên model nghỉ do chính công cụ để lại
++    def chuyen_quyen!
++      kiem_nghi!
++      @cho_dung = ModelDau.dau(Sketchup.active_model)
++    end
++
++    def bo_quyen
++      @cho_dung = nil
++    end
++
++    # Áp dụng cho mọi model trống, kể cả model SketchUp tự tạo từ template sau khi công cụ đóng model của nó
++    def kiem_that_trong!
++      l = ModelDau.ly_do(Sketchup.active_model)
++      raise LoiSoHuu, "Model mới không trống (#{l.join('; ')}). Thường là do template mặc định có sẵn dữ liệu. Công cụ đã dừng, không xóa gì, để nguyên model này" unless l.empty?
++    end
++  end
++end
+diff --git a/LQD_BASE_1.3.1/ma/moi_truong.rb b/LQD_BASE_1.3.1/ma/moi_truong.rb
+index d7149b2..d853655 100644
+--- a/LQD_BASE_1.3.1/ma/moi_truong.rb
++++ b/LQD_BASE_1.3.1/ma/moi_truong.rb
+@@ -98,12 +98,6 @@ module LqdBase
+       sai
+     end
+ 
+-    # Mô hình đang mở phải trống việc: công cụ sẽ đóng nó mà không lưu
+-    def self.mo_hinh_an_toan?
+-      m = Sketchup.active_model
+-      m.path.to_s.empty? && !m.modified?
+-    end
+-
+     # Chuỗi lấy từ hệ thống có thể không phải UTF-8
+     def self.sach(s)
+       s.to_s.encode('UTF-8', invalid: :replace, undef: :replace).scrub('?')
+diff --git a/LQD_BASE_1.3.1/ma/so_huu.rb b/LQD_BASE_1.3.1/ma/so_huu.rb
+index 806399d..ab6a5ad 100644
+--- a/LQD_BASE_1.3.1/ma/so_huu.rb
++++ b/LQD_BASE_1.3.1/ma/so_huu.rb
+@@ -100,7 +100,7 @@ module LqdBase
+ 
+     def bat_dau_phien!
+       ket_phien
+-      raise LoiSoHuu, 'Chỉ bắt đầu được từ một model mới, chưa sửa' unless MoiTruong.mo_hinh_an_toan?
++      dung_quyen_model_dau! # người dùng phải đã cho phép dùng đúng model này
+       @phien = "#{Process.pid}-#{rand(16**8).to_s(16)}"
+       @model_tam = []
+       @su_co = []
+@@ -155,6 +155,7 @@ module LqdBase
+       kd = TrangThai.khong_doc_duoc(tt)
+       raise LoiSoHuu, "Không đọc được trạng thái model nghỉ, không an toàn để chạy: #{kd.join('; ')}" unless kd.empty?
+       raise LoiSoHuu, 'Model nghỉ phải là model mới, chưa sửa' unless tt['duong_dan'].empty? && tt['modified'] == false
++      kiem_that_trong!
+       @nghi = { phien: @phien, doi_tuong: m, moc: Moc.new(m), path: '', tt: tt }
+     end
+ 
+@@ -229,7 +230,8 @@ module LqdBase
+       m
+     end
+ 
+-    # Dùng ngay model nghỉ (đã kiểm) làm model làm việc. Không đóng model nghỉ
++    # Dùng ngay model nghỉ làm model làm việc. Model nghỉ đầu tiên là của người dùng, đã được cho phép;
++    # các model nghỉ sau do SketchUp tạo khi công cụ đóng model của nó. Model này sẽ bị đóng cuối ca
+     def nhan_tu_trong!
+       kiem_trong!
+       @da_doi_model = true
+@@ -402,18 +404,14 @@ module LqdBase
+       l = @trong ? lech_danh_tinh(@trong) : ['không ở model trống của nhịp']
+       l << 'model trống đã bị sửa' if l.empty? && Sketchup.active_model.modified?
+       raise LoiSoHuu, "Không tiếp tục được: #{l.join('; ')}. Để nguyên model đang mở" unless l.empty?
++      kiem_that_trong!
+     end
+ 
+-    # Bỏ nhân vật mẫu của template trong model công cụ đang giữ
++    # Không dọn, không xóa gì. Model có sẵn dữ liệu thì từ chối, xem kiem_that_trong!
+     def don_template
+-      trong_luc_sua do
+-        m = Sketchup.active_model
+-        m.entities.clear!
+-        m.definitions.purge_unused
+-        m.materials.purge_unused
+-        m.layers.purge_unused
+-        m
+-      end
++      kiem_so_huu!
++      kiem_that_trong!
++      Sketchup.active_model
+     end
+ 
+     # ---------- Mở ----------
+diff --git a/LQD_BASE_1.3.1/ma/thu_moi_truong.rb b/LQD_BASE_1.3.1/ma/thu_moi_truong.rb
+index 1408a49..329afc8 100644
+--- a/LQD_BASE_1.3.1/ma/thu_moi_truong.rb
++++ b/LQD_BASE_1.3.1/ma/thu_moi_truong.rb
+@@ -204,9 +204,17 @@ module LqdBase
+           next bao("Kiểm môi trường KHÔNG ĐẠT, chưa chụp gì.\n#{t.tom_tat}")
+         end
+         sau.call
+-      end) { |bi_dung| ghi.call(nil) unless bi_dung }
++      ensure
++        bo_quyen
++      end) do |bi_dung|
++        unless bi_dung
++          ghi.call(nil)
++          chuyen_quyen! # phiên chụp nối ngay sau, trên model nghỉ công cụ vừa để lại
++        end
++      end
+     rescue LoiSoHuu => e
+       ket_phien
++      bo_quyen
+       self.moc_tin = nil
+       @moi_truong_do = { 'dat' => false, 'ly_do' => [e.message], 'nguon' => BaoCao.nhan_nguon }
+       bao("Kiểm môi trường KHÔNG ĐẠT, chưa chụp gì.\nTỪ CHỐI. #{e.message}")

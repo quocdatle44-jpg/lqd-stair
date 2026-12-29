@@ -1,5 +1,5 @@
-GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux.
-Bài cũ kiem3.rb, công cụ 1.3.1: 27 đạt, 0 hỏng
+GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã sửa sau rà soát commit a6f5afb.
+155 bài hồi quy: kiem3.rb: 27 đạt, 0 hỏng
 
 ĐẠT  A1 _truoc.skp hỏng: đúng ca đó LỖI, ca khác vẫn đạt
 ĐẠT  A2 Ca có _truoc: mở lại và so cả hai SKP

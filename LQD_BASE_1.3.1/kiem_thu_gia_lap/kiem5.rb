@@ -5,6 +5,10 @@ require_relative 'gia_lap'
 P0, RA, CC, NHOM = ARGV
 PL = File.join(RA, 'plugins'); FileUtils.rm_rf(RA); FileUtils.mkdir_p(PL); FileUtils.cp_r(Dir[File.join(P0, '{LQD_Stair.rb,LQD_Stair}')], PL); $thu_muc_plugins = PL
 load File.join(PL, 'LQD_Stair.rb'); require File.join(PL, 'LQD_Stair', 'main.rb'); load File.join(CC, 'chay.rb')
+
+# Sửa sau rà soát 1.3.1: model đang mở phải được người dùng cho phép. Bài cũ không thử bước hỏi này nên trả lời sẵn
+# "có"; phần kiểm model trống vẫn chạy thật. Bước hỏi thật được thử ở nhóm M của kiem5.rb
+class << LqdBase; alias hoi_that hoi_xac_nhan; def hoi_xac_nhan(*a) $hoi_that ? hoi_that(*a) : true end; end
 $hop = []; module UI; def self.messagebox(t, *) $hop << t; 1 end; end
 L = LqdBase; G = L::Ghi; SC = L.singleton_class; TT = L::TrangThai; MT = L::MoiTruong
 CHON = NHOM && NHOM.split(',')
@@ -30,7 +34,7 @@ end
 def quen; L.instance_variable_set(:@moi_truong_do, nil); L.moc_tin = nil end
 def chup_(chi) L.chup(A, chi: chi); UI::Q.shift.call until L.luot || UI::Q.empty?; L.luot end
 def nhip(n) n.times { UI::Q.shift.call unless UI::Q.empty? } end
-def do_mt; quen; dat = false; L.dam_bao_moi_truong { dat = true }; yield if block_given?; UI.chay_het; [dat, L.moi_truong_do] end
+def do_mt; quen; dat = false; L.xin_model_dau!; L.dam_bao_moi_truong { dat = true }; yield if block_given?; UI.chay_het; [dat, L.moi_truong_do] end
 def thay(lop, ham, khoi) lop.send(:alias_method, :"g5_#{ham}", ham); lop.send(:define_method, ham, &khoi); yield ensure lop.send(:alias_method, ham, :"g5_#{ham}") end
 def khoa_nha?(dir) k = L::Khoa.giu(dir); L::Khoa.nha(k); true rescue false end
 def nha_het?(dir = nil) !L.dang_chay && Sketchup.quan_sat.empty? && !L.dang_giu? && L.buoc == :ngoai && (dir.nil? || khoa_nha?(dir)) end
@@ -111,7 +115,7 @@ nhom('T9') do
 end
 nhom('T10') do
   CHE_DO.keys.first(2).product([true, false], [true, false]).each do |cd, nghe, song|
-    don; che_do(cd); do_mt; L.bat_dau_phien!; e = nil; pid = nil
+    don; che_do(cd); do_mt; L.xin_model_dau!; L.bat_dau_phien!; e = nil; pid = nil
     L.nhip_kin do
       $layer_cu_con_song = song; L.nhan_tu_trong!; L.trong_luc_sua { Sketchup.active_model.entities.add_group }; f = File.join(L.tam, 'x.skp'); L.luu_ban_sao(Sketchup.active_model, f); L.dong_model; L.mo_ban_sao(f); L.dong_cua_so_su_kien
       p = Sketchup.that.path; vt = L::ChuKy.van_tay(Sketchup.that); id = Sketchup.that.entities.to_a[0].persistent_id; Sketchup.quan_sat.clear unless nghe
@@ -151,7 +155,7 @@ DOI = {
   'S1 xoay camera' => ['camera', ->(m) { cam(m, eye: P3[5, 5, 5]) }], 'S1 dời camera' => ['camera', ->(m) { cam(m, eye: P3[-8, -9, 9], tgt: P3[1, 0, 0]) }], 'S1 thu phóng (góc nhìn)' => ['camera', ->(m) { cam(m, fov: 50.0) }],
   'S1 phối cảnh sang song song' => ['camera', ->(m) { cam(m, pc: false) }],
   'S2 thêm scene' => ['scene', ->(m) { m.pages.add('A') }], # style đang chọn cũng là một dấu mốc, nên bị báo là mâu thuẫn danh tính, trước cả phần so trạng thái
-  'S3 chọn style khác' => ['mâu thuẫn', ->(m) { m.styles.selected_style = m.styles.to_a[1] }], 'S3 thêm style' => ['style', ->(m) { m.styles.them('Mới') }],
+  'S3 chọn style khác' => ['mâu thuẫn', ->(m) { m.styles.them('Khác'); m.styles.selected_style = m.styles.to_a[1] }], 'S3 thêm style' => ['style', ->(m) { m.styles.them('Mới') }],
   'S3 sửa style chưa lưu' => ['style', ->(m) { m.styles.active_style_changed = true; m.doi }], 'S4 kiểu mặt' => ['kiểu hiển thị', ->(m) { m.rendering_options['RenderMode'] = 1 }],
   'S4 sương mù' => ['kiểu hiển thị', ->(m) { m.rendering_options['DisplayFog'] = true }], 'S4 bật bóng' => ['bóng đổ', ->(m) { m.shadow_info['DisplayShadows'] = true }], 'S4 giờ đổ bóng' => ['bóng đổ', ->(m) { m.shadow_info['ShadowTime'] = Time.at(2_000_000) }],
   'S4 ẩn tag' => ['tag', ->(m) { m.layers[0].visible = false }], 'S4 thêm tag' => ['tag', ->(m) { m.layers.add('T'); m.doi }], 'S4 màu tag' => ['tag', ->(m) { m.layers[0].color = Sketchup::Color.new(1, 2, 3) }],
@@ -310,8 +314,8 @@ nhom('E3') do
   ok 'E Gọi chụp, chạy tiếp, nhịp lồng nhau từ trong một nhịp: đều bị từ chối, nhịp ngoài không hỏng', !loi.include?(:lot) && loi.size == 2 && $hop.count { |h| h.include?('Đang có một lượt chạy') } >= 1 && l.ho_so[0]['sig01']['dat'] && l.ho_so[0]['vong_doi'].first(4) == %w[kiem trong giu dong], [loi, $hop].inspect
   don; $hop.clear; l = chup_(CHI); thay(SC, :dung_ca, ->(*a) { L.dung; g5_dung_ca(*a) }) { UI.chay_het }
   ok 'E Lệnh dừng giữa ca: ca đang chạy chạy hết rồi mới dừng, không sang ca sau', l.ho_so.map { |h| [h['id'], h['sig01']['dat']] } == [['BASE-001', true]] && $hop[0].include?('Đã dừng theo yêu cầu') && nha_het?(l.dir)
-  don; L.bat_dau_phien!; e = begin; L.nhip_kin { L.nhan_tu_trong! }; rescue L::LoiVongDoi => x; x; end; ok 'E Nhịp kết thúc mà còn giữ model: bị chặn', e.is_a?(L::LoiVongDoi)
-  don; L.bat_dau_phien!; e = begin; L.nhip_kin { L.nhan_tu_trong!; L.luu_ban_sao(Sketchup.active_model, f = File.join(L.tam, 'y.skp')); L.dong_model; L.mo_ban_sao(f); L.instance_variable_set(:@cua_minh, nil) }; rescue L::LoiVongDoi => x; x; end
+  don; L.xin_model_dau!; L.bat_dau_phien!; e = begin; L.nhip_kin { L.nhan_tu_trong! }; rescue L::LoiVongDoi => x; x; end; ok 'E Nhịp kết thúc mà còn giữ model: bị chặn', e.is_a?(L::LoiVongDoi)
+  don; L.xin_model_dau!; L.bat_dau_phien!; e = begin; L.nhip_kin { L.nhan_tu_trong!; L.luu_ban_sao(Sketchup.active_model, f = File.join(L.tam, 'y.skp')); L.dong_model; L.mo_ban_sao(f); L.instance_variable_set(:@cua_minh, nil) }; rescue L::LoiVongDoi => x; x; end
   ok 'E Nhịp kết thúc mà sổ còn model tạm mở: bị chặn', e.is_a?(L::LoiVongDoi) && e.message.include?('chưa đóng')
 end
 nhom('E4') do
@@ -321,4 +325,127 @@ nhom('E4') do
   ok 'E Mã không dùng onCloseModel, active_section_planes, Model#save, file_new', dem.call(/onCloseModel|active_section_planes|\.save\(|file_new|send_action/).empty?
   ok 'E Ngưỡng khớp đỉnh vẫn 0,01 mm; 96 ID không đổi', L::ChuKy::So::NG_DINH == 0.01 && L::DanhSach.tat_ca.map { |c| c[:id] } == (1..96).map { |i| format('BASE-%03d', i) }
 end
+# ================= M: model đang mở của người dùng =================
+# Đếm mọi lệnh làm thay đổi, đóng, thay hoặc lưu model, ở tầng SketchUp giả lập
+$sua = []
+[[Sketchup::Entities, %i[clear! erase_entities add_line add_face add_group transform_by_vectors]], [Sketchup::List, %i[purge_unused add]], [Sketchup::Model, %i[close save_copy start_operation]], [Sketchup.singleton_class, %i[open_file]], [Sketchup::Entity, %i[set_attribute]]].each do |lop, hs|
+  lop.prepend(Module.new { hs.each { |h| next unless lop.method_defined?(h); define_method(h) { |*a, **k, &b| $sua << h; k.empty? ? super(*a, &b) : super(*a, **k, &b) } } })
+end
+# Trả lời hộp thoại thật của công cụ
+$ok_hop = 1; $go = ['DONG']; $lenh = '1'; $hoi = []
+module UI
+  def self.messagebox(t, *a) $hop << t; $hoi << t if a[0] == MB_OKCANCEL; $trong_hop.call if a[0] == MB_OKCANCEL && $trong_hop; a[0] == MB_OKCANCEL ? $ok_hop : 1 end
+  def self.inputbox(p, d, *r) return [L_LENH.find { |x| x.start_with?($lenh) }] if r[0].is_a?(Array); $hoi << p[0]; $go == :enter ? d : $go end
+  def self.select_directory(*) $chon_thu_muc.shift end
+end
+L_LENH = SC::LENH
+# Ảnh chụp toàn bộ model: byte của cả đồ thị đối tượng, chữ ký BASE, trạng thái, thuộc tính.
+# Đọc trạng thái trước, vì phần giả lập chỉ cấp persistent_id khi được đọc lần đầu
+def anh(m) TT.doc(m, true); [Marshal.dump(m), L::ChuKy.van_tay(m), JSON.generate(TT.doc(m, true)), m.modified?] end
+def m_don; don; $hoi_that = true; $trong_hop = $template = nil; $ok_hop = 1; $go = ['DONG']; $hoi = []; $hop.clear; $da_dong = [] end
+def con_nguyen?(m, truoc) m.valid? && Sketchup.that.equal?(m) && $da_dong.empty? && $sua.empty? && anh(m) == truoc end
+# Các lối vào. Kiểm môi trường và ca BASE đầu tiên được thử riêng
+LUOT_CU = lambda { don; $hoi_that = false; do_mt; l = chup_(CHI); UI.chay_het; $hoi_that = true; l.dir }
+LOI_VAO = {
+  'Kiểm môi trường (lệnh 1)' => -> { quen; $lenh = '1'; L.bang_lenh },
+  'ca BASE đầu tiên, đã kiểm môi trường (lệnh 3)' => -> { $lenh = '3'; $chon_thu_muc = [A]; L.bang_lenh },
+  'chụp khi chưa kiểm môi trường (lệnh 2)' => -> { quen; $lenh = '2'; $chon_thu_muc = [A]; L.bang_lenh },
+  'chạy tiếp lượt cũ (lệnh 4)' => -> { $lenh = '4'; $chon_thu_muc = [$luot_cu]; L.bang_lenh },
+  'BAK-03 (lệnh 6)' => -> { $lenh = '6'; $chon_thu_muc = [$luot_cu, $ban_sao]; L.bang_lenh }
+}.freeze
+def do_san; $hoi_that = false; don; do_mt unless L.moi_truong_da_dat?; $hoi_that = true end
+LUU_Y_DOC = ->(d) { G.liet_ke(d).map { |f| [f, G.sha(File.join(d, f))] } }
+def co_nhom?(n) CHON.nil? || CHON.any? { |c| c.start_with?(n) } end
+if co_nhom?('M')
+  $luot_cu = LUOT_CU.call; FileUtils.mkdir_p(File.join(RA, 'saoluu')); FileUtils.cp_r($luot_cu, File.join(RA, 'saoluu')); $ban_sao = File.join(RA, 'saoluu', File.basename($luot_cu))
+end
+pt = ->(*a) { P3[*a] }
+DU_LIEU = {
+  'M2 group của template' => ['1 Group', ->(m) { m.entities.add_group.entities.add_line([0, 0, 0], [1, 0, 0]) }],
+  'M2 group lồng nhau, hình chỉ nằm ở group trong cùng' => ['1 Group', ->(m) { m.entities.add_group.entities.add_group.entities.add_line([0, 0, 0], [1, 0, 0]) }],
+  'M3 một cạnh' => ['1 Edge', ->(m) { m.entities.add_line([0, 0, 0], [1, 0, 0]) }], 'M3 một mặt' => ['1 Face', ->(m) { m.entities.add_face([0, 0, 0], [1, 0, 0], [1, 1, 0]) }],
+  'M4 component có definition và instance' => ['ComponentInstance', ->(m) { d = m.definitions.add('Người mẫu'); d.entities.add_line([0, 0, 0], [0, 0, 60]); m.entities.add_instance(d, Geom::Transformation.new) }],
+  'M4 definition chưa đặt vào model' => ['1 definition (Cửa)', ->(m) { m.definitions.add('Cửa').entities.add_line([0, 0, 0], [1, 0, 0]) }], 'M4 definition rỗng' => ['1 definition', ->(m) { m.definitions.add('Rỗng') }],
+  'M5 chữ' => ['1 Text', ->(m) { m.entities.add_text('ghi chú', pt[0, 0, 0]) }], 'M5 kích thước' => ['1 DimensionLinear', ->(m) { m.entities.add_dimension_linear(pt[0, 0, 0], pt[1, 0, 0], V3[0, 1, 0]) }],
+  'M5 đường gióng' => ['1 ConstructionLine', ->(m) { m.entities.add_cline(pt[0, 0, 0], pt[1, 0, 0]) }], 'M5 điểm gióng' => ['1 ConstructionPoint', ->(m) { m.entities.add_cpoint(pt[0, 0, 0]) }],
+  'M5 mặt cắt' => ['1 SectionPlane', ->(m) { m.entities.add_section_plane([0, 0, 1.0, 0.0]) }], 'M5 ảnh' => ['1 Image', ->(m) { i = Sketchup::Image.new; i.path = 'a.png'; i.width = i.height = 1.0; i.transformation = Geom::Transformation.new; m.entities.them_phu(i) }],
+  'M6 thuộc tính ở model' => ['"DuAn" ở model', ->(m) { m.set_attribute('DuAn', 'ma', 7) }], 'M6 thuộc tính ở tag mặc định' => ['"DuAn" ở tag', ->(m) { m.layers[0].set_attribute('DuAn', 'ma', 7) }],
+  'M6 thuộc tính ở style' => ['"DuAn" ở style', ->(m) { m.styles.selected_style.set_attribute('DuAn', 'ma', 7) }], 'M6 thuộc tính ở đối tượng' => ['"DuAn" ở đối tượng', ->(m) { m.entities.add_group.set_attribute('DuAn', 'ma', 7) }],
+  'M7 scene' => ['1 scene (Mặt đứng)', ->(m) { m.pages.add('Mặt đứng') }], 'M7 vật liệu' => ['1 vật liệu (Gỗ)', ->(m) { m.materials.add('Gỗ') }], 'M7 tag' => ['1 tag (Tường)', ->(m) { m.layers.add('Tường') }],
+  'M7 thêm style' => ['2 style', ->(m) { m.styles.them('Công ty') }], 'M7 style sửa chưa cập nhật' => ['style đã sửa', ->(m) { m.styles.active_style_changed = true }],
+  'M7 trục đã dời' => ['trục tọa độ', ->(m) { m.axes.to_a[0] = pt[7, 0, 0] }], 'M7 vị trí địa lý' => ['vị trí địa lý', ->(m) { m.geo = true }]
+}.freeze
+nhom('M1') do
+  LOI_VAO.each do |ten, vao|
+    do_san; m_don; m = Sketchup.that; $sua.clear; luc_hoi = nil; t0 = anh(m); $trong_hop = -> { luc_hoi = $sua.empty? && $da_dong.empty? && anh(m) == t0 && m.valid? }
+    vao.call; UI.chay_het
+    ok "M1 Model trống, xác nhận, vào bằng #{ten}: hỏi đúng một lần, trước lúc hỏi chưa đụng gì, sau đó mới dùng và đóng", luc_hoi && $hoi.size == 2 && $hoi[0].include?('MÀ KHÔNG LƯU') && $da_dong.any? && !m.valid? && nha_het? && $hop.last !~ /KHÔNG ĐẠT  |lỗi/, [luc_hoi, $hoi.size, $da_dong.size, $hop.last].inspect[0, 500]
+  end
+end
+DU_LIEU.each do |ten, (nhan, tao)|
+  nhom(ten) do
+    kq = LOI_VAO.map do |loi, vao|
+      do_san; m_don; m = Sketchup.that; tao.call(m); m.instance_variable_set(:@mod, false); truoc = anh(m); so = Dir.children(A).size; cu = LUU_Y_DOC[$luot_cu]; $sua.clear
+      vao.call; UI.chay_het
+      x = [con_nguyen?(m, truoc), $hop.last.to_s.include?(nhan), $hoi.empty?, Dir.children(A).size == so, LUU_Y_DOC[$luot_cu] == cu, TAM.call.empty?, nha_het?, m.path == '' && !m.modified?]
+      x.all? ? true : [loi, x, $sua, $hop.last]
+    end
+    ok "#{ten}, modified? vẫn false, #{LOI_VAO.size} lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào", kq.all?(true), kq.reject { |x| x == true }.inspect[0, 700]
+  end
+end
+nhom('M7g') { do_san; m_don; m = Sketchup.that; $dang_sua_group = true; t = anh(m); $sua.clear; LOI_VAO.values[1].call; ok 'M7 Đang mở group để sửa: từ chối', con_nguyen?(m, t) && $hop.last.include?('đang mở một group'); $dang_sua_group = false }
+nhom('M7k') do
+  { 'thực thể' => [Sketchup::Model, :entities], 'definition' => [Sketchup::Model, :definitions], 'vật liệu' => [Sketchup::Model, :materials], 'tag' => [Sketchup::Model, :layers], 'scene' => [Sketchup::Model, :pages], 'thuộc tính' => [Sketchup::Entity, :attribute_dictionaries], 'vị trí địa lý' => [Sketchup::Model, :georeferenced?] }.each do |ten, (lop, ham)|
+    [RuntimeError, NotImplementedError].each do |loai|
+      kq = LOI_VAO.values.first(2).map do |vao|
+        do_san; m_don; m = Sketchup.that; t = anh(m); $sua.clear; so = Dir.children(A).size
+        thay(lop, ham, ->(*) { raise loai, 'hỏng' }) { vao.call }
+        con_nguyen?(m, t) && $hoi.empty? && $hop.last.to_s =~ /không đọc được|Không xác định được/ && Dir.children(A).size == so && nha_het?
+      end
+      ok "M7 Không đọc được #{ten} (#{loai}), cả Kiểm môi trường và ca BASE đầu tiên: từ chối", kq.all?, $hop.inspect[0, 400]
+    end
+  end
+end
+nhom('M7k') do
+  do_san; m_don; L.xin_model_dau!; L.bat_dau_phien!; m = Sketchup.that; t = anh(m); $sua.clear
+  e = thay(Sketchup::Model, :rendering_options, ->(*) { raise 'hỏng' }) { begin; L.chup_nghi!; nil; rescue L::LoiSoHuu => x; x; end }
+  ok 'M7 Ghi dấu model nghỉ mà có mục không đọc được: từ chối ngay tại bước đó', e && e.message.include?('Không đọc được') && con_nguyen?(m, t)
+end
+nhom('M8') do
+  { 'bấm Cancel ở cảnh báo' => [2, ['DONG']], 'đóng hộp cảnh báo, trả về giá trị lạ' => [nil, ['DONG']], 'bấm Cancel ở ô gõ' => [1, false], 'nhấn Enter hai lần, không gõ gì' => [1, :enter], 'gõ sai chữ' => [1, ['có']], 'gõ thiếu' => [1, ['DON']] }.each do |ten, (o, g)|
+    LOI_VAO.each do |loi, vao|
+      do_san; m_don; m = Sketchup.that; m.name = 'Bản vẽ'; m.instance_variable_set(:@mod, false); $ok_hop = o; $go = g; t = anh(m); $sua.clear; so = Dir.children(A).size; cu = LUU_Y_DOC[$luot_cu]
+      vao.call; UI.chay_het
+      ok "M8 Người dùng #{ten}, #{loi}: không thay đổi gì", con_nguyen?(m, t) && $hop.last.include?('Đã hủy') && $hoi[0].include?('Tên model: Bản vẽ') && Dir.children(A).size == so && LUU_Y_DOC[$luot_cu] == cu && TAM.call.empty? && nha_het?, [$hop, $sua].inspect[0, 400]
+    end
+  end
+end
+nhom('M9') do
+  LOI_VAO.first(2).each do |loi, vao|
+    do_san; m_don; m = Sketchup.that; t = nil; $trong_hop = -> { $khong_bat_co = true; m.entities.add_line([0, 0, 0], [5, 0, 0]); m.instance_variable_set(:@mod, false); t = anh(m); $sua.clear }; vao.call; UI.chay_het
+    ok "M9 Model bị vẽ thêm trong lúc hộp hỏi đang mở, vẫn gõ DONG, #{loi}: từ chối, nét vẽ còn", con_nguyen?(m, t) && $hop.last.include?('đã đổi trong lúc hỏi')
+    do_san; m_don; m = t = nil; $trong_hop = -> { Sketchup.moi; m = Sketchup.that; t = anh(m); $sua.clear; $da_dong = [] }; vao.call; UI.chay_het
+    ok "M9 Model bị thay bằng model trống khác trong lúc hỏi, #{loi}: xác nhận cũ không có giá trị cho model mới", con_nguyen?(m, t) && $hop.last.include?('đã đổi trong lúc hỏi')
+  end
+  do_san; m_don; m = Sketchup.that; $trong_hop = -> { L.instance_variable_set(:@x, 1) }; $sua.clear; e = begin; L.bat_dau_phien!; rescue L::LoiSoHuu => x; x; end
+  ok 'M9 Bắt đầu phiên mà không qua bước xác nhận: bị chặn trong mã', e.is_a?(L::LoiSoHuu) && e.message.include?('chưa được bạn cho phép') && m.valid? && $sua.empty? && nha_het?
+  do_san; m_don; L.xin_model_dau!; L.bat_dau_phien!; L.ket_phien; e = begin; L.bat_dau_phien!; rescue L::LoiSoHuu => x; x; end; ok 'M9 Một lần xác nhận chỉ dùng được một lần', e.is_a?(L::LoiSoHuu) && $hoi.size == 2
+  do_san; m_don; $lenh = '2'; $chon_thu_muc = [A]; L.bang_lenh; UI.chay_het; $hoi.clear; $sua.clear; $go = :enter; m = Sketchup.that; t = anh(m); $da_dong = []; $chon_thu_muc = [A]; L.bang_lenh; UI.chay_het
+  ok 'M9 Lệnh sau hỏi lại từ đầu, không dùng lại xác nhận của lệnh trước', $hoi.size == 2 && con_nguyen?(m, t)
+  # Người dùng mở model trống khác ngay trước nhịp cuối của phần kiểm môi trường
+  do_san; m_don; quen; $chon_thu_muc = [A]; $lenh = '2'; so = Dir.children(A).size; L.bang_lenh; tong = UI::Q.size; n = 0
+  thay(SC, :chuyen_quyen!, -> { n += 1; Sketchup.moi; $nd2 = [Sketchup.that, anh(Sketchup.that)]; $da_dong = []; $sua.clear; g5_chuyen_quyen! }) { UI.chay_het }
+  ok 'M9 Model bị thay ngay giữa kiểm môi trường và ca BASE đầu tiên: không chụp, không đóng', n == 1 && con_nguyen?(*$nd2) && Dir.children(A).size == so && nha_het?, $hop.last
+end
+nhom('M10') do
+  { 'group' => ->(m) { m.entities.add_group.entities.add_line([0, 0, 0], [1, 0, 0]) }, 'vật liệu' => ->(m) { m.materials.add('Gỗ') }, 'scene' => ->(m) { m.pages.add('A') }, 'thuộc tính' => ->(m) { m.set_attribute('X', 'a', 1) } }.each do |ten, tp|
+    LOI_VAO.first(2).each do |loi, vao|
+      do_san; m_don; $template = tp; vao.call; UI.chay_het; m = Sketchup.that; x = TT.doc(m, true); y = begin; tp.call(z = Sketchup::Model.new); L::ModelDau.ly_do(m) == L::ModelDau.ly_do(z).reject { |s| s.include?('bị sửa') }; end
+      ok "M10 Model đang mở trống nhưng template mặc định có #{ten}, #{loi}: dừng ở model mới đầu tiên, không xóa dữ liệu của template", $da_dong.size == 1 && m.valid? && y && !$sua.include?(:clear!) && !$sua.include?(:purge_unused) && $hop.last.include?('Model mới không trống') && nha_het? && TAM.call.empty?, [$da_dong.size, y, $hop.last].inspect[0, 500]
+    end
+  end
+  ma = Dir[File.join(CC, 'ma', '*.rb')].flat_map { |f| File.readlines(f, encoding: 'UTF-8').map { |x| x.sub(/(^|\s)#(?!\{).*/, '') } }.join
+  ok 'M10 Mã không còn gọi clear!, purge_unused; chỉ một nơi lấy quyền trên model đang mở', ma !~ /entities\.clear!|purge_unused/ && ma.scan(/@cho_dung = (?!nil)/).size == 2
+end
+$hoi_that = false
 puts "TỔNG: #{$tong}"

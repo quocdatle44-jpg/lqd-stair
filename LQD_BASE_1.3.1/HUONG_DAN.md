@@ -13,9 +13,24 @@ Phiên bản công cụ: 1.3.1. Trạng thái: đã chạy thử ngoài SketchUp
 5. Tắt các plugin khác nếu được (Extension Manager), rồi khởi động lại SketchUp. Hộp thoại của plugin khác bật lên giữa chừng là rủi ro công cụ không chặn hết được.
 6. Tạo thư mục kết quả, ví dụ `D:/LQD_KETQUA`, và thư mục sao lưu ở ổ khác. Nên dùng đường dẫn ngắn, không dấu. Chừa sẵn vài GB.
 
+### Chuẩn bị model nháp
+
+**Công cụ sẽ đóng model đang mở mà không lưu.** SketchUp trên Windows chỉ mở một model mỗi cửa sổ, nên không có cách chạy nào giữ được model đang mở. Vì vậy công cụ chỉ chạy khi model đó trống thật và bạn đã gõ xác nhận.
+
+Template có sẵn của SketchUp thường có hình người, nên hay bị từ chối. Tạo một template trống, làm một lần:
+
+1. **Lưu bản vẽ đang làm và đóng lại.** Mở File > New.
+2. Chọn tất cả rồi xóa. Dùng Edit > Delete Guides để xóa đường gióng.
+3. Xóa mọi scene và mọi tag tự thêm, giữ tag mặc định.
+4. Window > Model Info > Statistics > Purge Unused.
+5. File > Save As Template, tích chọn làm template mặc định.
+6. Tắt SketchUp, mở lại, tạo model mới từ template đó. Không vẽ gì vào.
+
+Bước 5 đổi template mặc định của SketchUp. Chụp xong, vào Window > Preferences > Template để chọn lại template cũ.
+
 ## 2. Chạy
 
-Mở SketchUp với một model mới, chưa vẽ gì. Mở Ruby Console (Extensions > Developer > Ruby Console), gõ:
+Mở SketchUp với model nháp đã chuẩn bị ở mục 1. Mở Ruby Console (Extensions > Developer > Ruby Console), gõ:
 
 ```ruby
 load 'C:/LQD_BASE_1.3.1/chay.rb'
@@ -32,6 +47,7 @@ Bảng lệnh hiện ra. Chạy theo thứ tự, mỗi lần gõ lại dòng tr�
 | 6 | BAK-03 | Chọn thư mục gốc, rồi thư mục cùng tên ở nơi sao lưu |
 
 - Kết quả kiểm môi trường chỉ dùng cho lần mở SketchUp này. Tắt SketchUp rồi mở lại thì công cụ tự đo lại trước khi chụp.
+- **Trước mỗi lệnh 1, 2, 3, 4, 6, công cụ hỏi xin dùng model đang mở.** Đọc cảnh báo, bấm OK, rồi gõ `DONG`. Bấm Cancel, để trống hoặc gõ sai đều là hủy: model giữ nguyên, không có gì được tạo.
 - Lượt chụp thử nằm trong thư mục riêng, không tính vào lượt chính.
 - Trong lúc chạy, đừng thao tác trong SketchUp, **kể cả xoay hình**. Xoay camera, đổi style, thêm scene giữa hai trường hợp đều làm lượt dừng. Chữ ở thanh trạng thái cho biết tiến độ.
 - Muốn dừng: gõ `LqdBase.dung` trong Ruby Console, hoặc dùng lệnh 8. Lệnh này **không dừng ngay**: trường hợp đang chạy chạy hết rồi lượt mới dừng. Chạy nốt bằng lệnh 4.
@@ -80,7 +96,12 @@ ID từ BASE-001 đến BASE-096 cố định giữa các lượt. ID nằm ở 
 - **Không ghi thuộc tính vào model BASE.** Khóa `data`, `rail`, `free` đều do plugin 1.30.1 ghi khi nó dựng thang. Chỗ duy nhất công cụ ghi thuộc tính là bài SIG-02h, trên một SKP tạm ngoài thư mục kết quả, xóa ngay sau khi thử.
 - **Chỉ lưu bằng `save_copy`.** Không tạo được bản sao thì dừng cả lượt, không chuyển sang lưu model đang mở.
 - **Mọi SKP đã lưu đều được mở lại để kiểm**, kể cả `_truoc.skp`: mở được, đúng chữ ký, SHA256 không đổi. Không mở được thì ca đó là LỖI.
-- **Chỉ đóng model do công cụ mở.** Mỗi trường hợp mở và đóng hết model của nó trong một nhịp. Giữa hai trường hợp chỉ có một model mới, trống. Model này bị đổi bất cứ thứ gì thì công cụ dừng và để nguyên, không khôi phục, không đóng.
+- **Model nào bị đóng mà không lưu:** (1) model đang mở lúc bạn chạy lệnh, **là model của bạn**, chỉ khi nó trống thật và bạn đã gõ `DONG`; (2) model mới SketchUp tự tạo mỗi lần công cụ đóng một model; (3) bản sao SKP tạm do công cụ mở.
+- **Model nào được để nguyên:** model có dữ liệu, model đã lưu thành file, model đã sửa, model bạn chưa cho phép, và mọi model bạn mở hay sửa trong lúc công cụ chạy.
+- **Khi nào công cụ từ chối model đang mở:** có bất kỳ đối tượng nào (cạnh, mặt, group, component, đường gióng, chữ, kích thước, ảnh, mặt cắt); có component dù chưa đặt vào model; có vật liệu, scene, tag tự thêm; có từ hai style trở lên hoặc style sửa chưa cập nhật; có thuộc tính ghi vào model hay đối tượng; trục đã dời; có vị trí địa lý; đang mở group để sửa; hoặc có mục không đọc được. Thông báo nêu rõ mục nào.
+- **Công cụ không phân biệt được:** tên và mô tả model, style đang dùng, camera, đơn vị, kiểu hiển thị, bóng đổ. Model nào cũng có các mục này. Hộp xác nhận hiện tên, mô tả và style để bạn tự xem trước khi gõ `DONG`.
+- **Công cụ không xóa gì để làm trống model.** Model không trống là dừng.
+- **Trong lúc chạy,** mỗi trường hợp mở và đóng hết model của nó trong một nhịp. Giữa hai trường hợp chỉ có một model mới, trống. Model này bị đổi bất cứ thứ gì thì công cụ dừng và để nguyên, không khôi phục, không đóng.
 - **Trước khi đóng**, công cụ kiểm danh tính, nội dung và trạng thái model. Lệch hoặc không đọc được là không đóng.
 - **Không mở file BASE.** Mọi lần đọc lại đều mở bản sao tạm. File SKP đã lưu được đặt chỉ đọc.
 - **Không động vào thư viện mẫu và registry.** Trong lúc chụp, plugin được trỏ sang thư mục mẫu riêng của lượt chạy.
@@ -97,7 +118,10 @@ ID từ BASE-001 đến BASE-096 cố định giữa các lượt. ID nằm ở 
 | Có hàm LQD_Stair không đến từ file đã kiểm | Một plugin khác đang sửa LQD_Stair. Tắt plugin đó rồi khởi động lại |
 | `save_copy` không tạo được bản sao | Dừng, gửi mình nguyên văn thông báo. Không có cách lưu thay thế nào được dùng |
 | Sai phiên bản SketchUp hoặc Ruby | Dừng và báo lại phiên bản thật. Không chụp BASE bằng bản khác |
-| "Hãy lưu và đóng model đang mở" | Tạo model mới, không vẽ gì, chạy lại |
+| "Không chạy. Model đang mở có dữ liệu" | Model còn nguyên. Lưu nếu cần, rồi chuẩn bị model nháp theo mục 1 |
+| "Model mới không trống" | Template mặc định có sẵn dữ liệu. Làm lại template trống theo mục 1 |
+| "Không xác định được model đang mở có dữ liệu hay không" | Dừng, gửi mình nguyên văn. Model còn nguyên |
+| "Model đang mở đã đổi trong lúc hỏi xác nhận" | Chạy lại lệnh, không đụng vào model khi hộp thoại đang mở |
 | "Không chắc model đang mở là của công cụ" | Thông báo nêu rõ dấu hiệu nào lệch. Nếu bạn có mở hoặc vẽ trong lúc chạy: lưu việc của bạn, tạo model mới, dùng lệnh 4. Nếu bạn **không** đụng gì: gửi mình nguyên văn thông báo, vì đó là SketchUp thật xử lý khác dự kiến |
 | "Kiểm môi trường KHÔNG ĐẠT" | Dừng, gửi mình nguyên văn. Công cụ từ chối chụp vì không phân biệt chắc được model của nó. Không có cách bỏ qua |
 | "Model nghỉ đã bị thay đổi từ bên ngoài" | Thông báo nêu mục đã đổi. Nếu bạn có xoay hình, đổi style hay vẽ: tạo model mới, dùng lệnh 4. Nếu bạn **không** đụng gì: gửi mình nguyên văn |

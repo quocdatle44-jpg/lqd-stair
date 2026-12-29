@@ -8,6 +8,10 @@ File.write(File.join(PL, 'plugin_khac.rb'), 'module Khac; end')
 load File.join(PL, 'LQD_Stair.rb'); require File.join(PL, 'LQD_Stair', 'main.rb')
 load File.join(CC, 'chay.rb')
 
+# Sửa sau rà soát 1.3.1: model đang mở phải được người dùng cho phép. Bài cũ không thử bước hỏi này nên trả lời sẵn
+# "có"; phần kiểm model trống vẫn chạy thật. Bước hỏi thật được thử ở nhóm M của kiem5.rb
+class << LqdBase; alias hoi_that hoi_xac_nhan; def hoi_xac_nhan(*a) $hoi_that ? hoi_that(*a) : true end; end
+
 # 1.3.1: kiểm môi trường chạy qua nhiều nhịp trước khi có lượt. Hàm này chạy hết phần đó rồi trả về lượt
 def chup_(*a, **k)
   LqdBase.chup(*a, **k)

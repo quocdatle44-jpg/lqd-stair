@@ -5,6 +5,10 @@ P0, RA, CC = ARGV
 PL = File.join(RA, 'plugins'); FileUtils.rm_rf(RA); FileUtils.mkdir_p(PL); FileUtils.cp_r(Dir[File.join(P0, '{LQD_Stair.rb,LQD_Stair}')], PL); $thu_muc_plugins = PL
 load File.join(PL, 'LQD_Stair.rb'); require File.join(PL, 'LQD_Stair', 'main.rb'); load File.join(CC, 'chay.rb')
 
+# Sửa sau rà soát 1.3.1: model đang mở phải được người dùng cho phép. Bài cũ không thử bước hỏi này nên trả lời sẵn
+# "có"; phần kiểm model trống vẫn chạy thật. Bước hỏi thật được thử ở nhóm M của kiem5.rb
+class << LqdBase; alias hoi_that hoi_xac_nhan; def hoi_xac_nhan(*a) $hoi_that ? hoi_that(*a) : true end; end
+
 # 1.3.1: kiểm môi trường chạy qua nhiều nhịp trước khi có lượt. Hàm này chạy hết phần đó rồi trả về lượt
 def chup_(*a, **k)
   LqdBase.chup(*a, **k)
@@ -13,7 +17,7 @@ def chup_(*a, **k)
 end
 def do_lai_moi_truong; LqdBase.instance_variable_set(:@moi_truong_do, nil) end
 # 1.3.1: mở model tạm chỉ được trong một nhịp. Vào nhịp bằng tay cho các bài gọi hàm trực tiếp
-def vao_nhip; L.bat_dau_phien!; L.sang(:kiem); L.kiem_nghi!; L.instance_variable_set(:@trong, L.instance_variable_get(:@nghi)); L.sang(:trong) end
+def vao_nhip; L.xin_model_dau!; L.bat_dau_phien!; L.sang(:kiem); L.kiem_nghi!; L.instance_variable_set(:@trong, L.instance_variable_get(:@nghi)); L.sang(:trong) end
 $hop = []; module UI; def self.messagebox(t, *) $hop << t; 1 end; end
 L = LqdBase; G = LqdBase::Ghi
 $tong = Hash.new(0)

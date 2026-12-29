@@ -8,8 +8,8 @@
 |---|---|
 | `Sketchup` | `active_model` (6.0), `open_file` (2021.0), `version` (6.0), `temp_dir` (2014), `find_support_file` (6.0), `extensions` (8.0 M2), `add_observer` (6.0), `remove_observer` (6.0), `status_text=` (6.0) |
 | `AppObserver` | `onNewModel` (6.0), `onOpenModel` (6.0), `onActivateModel` (2015) |
-| `Model` | `path` (6.0), `modified?` (6.0), `valid?` (6.0), `close` (2015), `save_copy` (2014), `entities` (6.0), `definitions` (6.0), `materials` (6.0), `layers` (6.0), `styles` (6.0), `pages` (6.0), `rendering_options` (6.0), `shadow_info` (6.0), `options` (6.0), `axes` (2016), `active_view` (6.0), `active_layer` (6.0), `active_path` (7.0), `name` (6.0), `description` (6.0), `bounds` (6.0), `selection` (6.0), `raytest` (6.0), `start_operation` (6.0), `abort_operation` (6.0) |
-| `Entities` | `active_section_plane` (2014), `add_group` (6.0), `add_line` (6.0), `add_face` (6.0), `clear!` (6.0), `erase_entities` (6.0), `transform_by_vectors` (6.0), `each` (6.0) |
+| `Model` | `path` (6.0), `modified?` (6.0), `valid?` (6.0), `close` (2015), `save_copy` (2014), `entities` (6.0), `definitions` (6.0), `materials` (6.0), `layers` (6.0), `styles` (6.0), `pages` (6.0), `rendering_options` (6.0), `shadow_info` (6.0), `options` (6.0), `axes` (2016), `active_view` (6.0), `active_layer` (6.0), `active_path` (7.0), `name` (6.0), `description` (6.0), `bounds` (6.0), `selection` (6.0), `raytest` (6.0), `attribute_dictionaries` (6.0), `georeferenced?` (7.1), `start_operation` (6.0), `abort_operation` (6.0) |
+| `Entities` | `active_section_plane` (2014), `add_group` (6.0), `add_line` (6.0), `add_face` (6.0), `erase_entities` (6.0), `transform_by_vectors` (6.0), `each` (6.0) |
 | `Entity` | `valid?` (6.0), `persistent_id` (2017), `attribute_dictionaries` (6.0), `get_attribute` (6.0), `set_attribute` (6.0), `model` (6.0) |
 | `Drawingelement` | `layer` (6.0), `material` (6.0), `hidden?` (6.0), `bounds` (6.0) |
 | `View` | `camera` (6.0), `camera=` (6.0), `write_image` (7) |
@@ -21,7 +21,7 @@
 | `RenderingOptions` | `each_pair` (6.0) |
 | `ShadowInfo` | `each_pair` (6.0) |
 | `OptionsProvider` | `name` (6.0), `each_pair` (6.0) |
-| `Layers` | `folders` (2021.0), `purge_unused` (6.0) |
+| `Layers` | `folders` (2021.0) |
 | `Layer` | `name` (6.0), `visible?` (6.0), `color` (2014), `page_behavior` (6.0), `line_style` (2019), `folder` (2021.0) |
 | `LayerFolder` | `name` (2021.0), `visible?` (2021.0), `visible_on_new_pages?` (2021.0), `folders` (2021.0) |
 | `LineStyle` | `name` (2019) |
@@ -33,8 +33,7 @@
 | `DimensionLinear` | `start` (2014), `end` (2014), `offset_vector` (2014), `text_position` (2014), `arrow_type` (2014), `text` (2014) |
 | `DimensionRadial` | `leader_break_point` (2014), `leader_points` (2014), `arrow_type` (2014), `text` (2014) |
 | `Image` | `path` (6.0), `transformation` (2014), `width` (6.0), `height` (6.0) |
-| `DefinitionList` | `purge_unused` (6.0) |
-| `Materials` | `purge_unused` (6.0) |
+| `AttributeDictionary` | `name` (6.0) |
 | `ComponentDefinition` | `name` (6.0), `description` (6.0), `entities` (6.0), `count_instances` (6.0) |
 | `Group` | `name` (6.0), `transformation` (6.0), `transform!` (6.0), `definition` (2015), `entities` (6.0) |
 | `Color` | `to_a` (6.0) |
@@ -47,6 +46,7 @@
 | `AppObserver#onCloseModel` | Có từ 2027.0 |
 | `Model#active_section_planes` | Có từ 2026.0. Dùng `Entities#active_section_plane` |
 | `Model#save` | Luôn dùng `save_copy`; không có đường lưu thay thế |
+| `Entities#clear!`, `purge_unused` | Từ bản sửa sau rà soát: công cụ không xóa gì khỏi model đang mở, model có dữ liệu thì từ chối |
 | `Sketchup.file_new`, `Sketchup.send_action` | Không cần; giảm số đường có thể thay model |
 
 ## Sửa lại một điều đã viết trong thiết kế

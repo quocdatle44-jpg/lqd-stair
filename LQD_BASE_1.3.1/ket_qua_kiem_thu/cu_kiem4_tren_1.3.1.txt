@@ -1,5 +1,5 @@
-GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux.
-Bài cũ kiem4.rb, công cụ 1.3.1: 79 đạt, 0 hỏng
+GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã sửa sau rà soát commit a6f5afb.
+155 bài hồi quy: kiem4.rb: 79 đạt, 0 hỏng
 
 ĐẠT  0 Lượt đủ 96: 96/96 SIG-01, SIG-02 đạt, không sót gì
 ĐẠT  0 BAK-01, BAK-02 đạt khi đủ

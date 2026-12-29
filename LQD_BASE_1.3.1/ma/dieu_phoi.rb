@@ -448,9 +448,7 @@ module LqdBase
         bao("Chưa chụp được:\n" + loi.map { |n, _, c| "- #{n}: #{c}" }.join("\n"))
         return false
       end
-      return true if MoiTruong.mo_hinh_an_toan?
-      bao('Hãy lưu và đóng model đang mở, tạo model mới, chưa vẽ gì, rồi chạy lại.')
-      false
+      xin_model_dau!
     end
 
     def chay_tiep(luot, chi)
@@ -679,9 +677,11 @@ module LqdBase
       case r[0][0].to_i
       when 1
         kq = MoiTruong.kiem
-        kq << ['Model đang mở là model mới, chưa sửa', MoiTruong.mo_hinh_an_toan?, '']
+        ly = ModelDau.ly_do(Sketchup.active_model)
+        kq << ['Model đang mở là model trống', ly.empty?, ly.join('; ')]
         bang = kq.map { |n, d, c| "#{d ? 'ĐẠT' : 'KHÔNG ĐẠT'}  #{n}  #{c}" }.join("\n")
         return bao(bang) unless kq.all? { |x| x[1] }
+        return unless xin_model_dau!
         @moi_truong_do = nil # lệnh 1 luôn đo lại
         dam_bao_moi_truong { bao("#{bang}\nĐẠT  Dấu hiệu nhận biết model\n#{moi_truong_do['doi_chung_duong'].map { |_, d| "  #{d['ten']}: #{d['moc_bao_dung'].map { |k, n| "#{k} #{n}" }.join(', ')}, sự kiện #{d['su_kien_dung']} trên #{d['so_lan']}" }.join("\n")}\nChỉ phản ánh các lần vừa đo.") }
       when 2 then (d = chon['Chọn nơi lưu kết quả']) && chup(d, chi: %w[BASE-001 BASE-064 BASE-085])

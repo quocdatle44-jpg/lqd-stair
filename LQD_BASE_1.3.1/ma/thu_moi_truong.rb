@@ -204,9 +204,17 @@ module LqdBase
           next bao("Kiểm môi trường KHÔNG ĐẠT, chưa chụp gì.\n#{t.tom_tat}")
         end
         sau.call
-      end) { |bi_dung| ghi.call(nil) unless bi_dung }
+      ensure
+        bo_quyen
+      end) do |bi_dung|
+        unless bi_dung
+          ghi.call(nil)
+          chuyen_quyen! # phiên chụp nối ngay sau, trên model nghỉ công cụ vừa để lại
+        end
+      end
     rescue LoiSoHuu => e
       ket_phien
+      bo_quyen
       self.moc_tin = nil
       @moi_truong_do = { 'dat' => false, 'ly_do' => [e.message], 'nguon' => BaoCao.nhan_nguon }
       bao("Kiểm môi trường KHÔNG ĐẠT, chưa chụp gì.\nTỪ CHỐI. #{e.message}")

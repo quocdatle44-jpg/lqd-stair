@@ -102,7 +102,7 @@ module Geom
   end
 end
 ORIGIN = Geom::Point3d.new(0,0,0); Z_AXIS = Geom::Vector3d.new(0,0,1)
-MB_YESNO = 4; IDYES = 6; IDOK = 1; MK_LBUTTON = 1; COPY_MODIFIER_MASK = 8; COPY_MODIFIER_KEY = 17; CONSTRAIN_MODIFIER_KEY = 16
+MB_OKCANCEL = 1; MB_YESNO = 4; IDYES = 6; IDOK = 1; MK_LBUTTON = 1; COPY_MODIFIER_MASK = 8; COPY_MODIFIER_KEY = 17; CONSTRAIN_MODIFIER_KEY = 16
 GL_LINES = 1; GL_LINE_LOOP = 2; MF_CHECKED = 1; MF_UNCHECKED = 0
 module Sketchup
   class Uy < SimpleDelegator; end
@@ -348,7 +348,7 @@ module Sketchup
   class Styles
     include Enumerable
     attr_accessor :active_style_changed
-    def initialize(m) @m = m; @l = [Style.new(m, 'Mặc định'), Style.new(m, 'Khác')]; @chon = 0; @active_style_changed = false end
+    def initialize(m) @m = m; @l = [Style.new(m, 'Mặc định')]; @chon = 0; @active_style_changed = false end
     def each(&b) @l.each(&b) end
     def selected_style; Sketchup.moc_dung_lai(:style, @l[@chon]) end
     def selected_style=(s) @chon = @l.index(s); @m.doi end
@@ -395,6 +395,8 @@ module Sketchup
     attr_reader :materials, :layers, :definitions, :selection, :path, :active_view, :styles, :pages, :rendering_options, :shadow_info, :options, :axes, :name, :description
     def entities; Sketchup.moc_dung_lai(:entities, @entities) end
     def active_layer; @layers.first end
+    def georeferenced?; @geo || false end
+    attr_writer :geo
     def name=(v) @name = v; doi end
     def description=(v) @description = v; doi end
     # Đổi trạng thái: SketchUp thật có bật modified? hay không thì chưa biết, nên thử cả hai
@@ -419,7 +421,7 @@ module Sketchup
     def active_path; $dang_sua_group ? [1] : nil end
     # Model bị thay hoặc đóng: mọi tham chiếu cũ hết hiệu lực, file được nhả
     def huy; @x = true; @layers.each(&:kill); @styles.each(&:kill); @entities.list.each(&:kill) end
-    def close(_) raise $loi_khi_dong if $loi_khi_dong; ($da_dong ||= []) << self; huy; Sketchup.dat(Model.new, 'onNewModel') end
+    def close(_) raise $loi_khi_dong if $loi_khi_dong; ($da_dong ||= []) << self; huy; mm = Model.new; ($template.call(mm); mm.instance_variable_set(:@mod, false)) if $template; Sketchup.dat(mm, 'onNewModel') end
     def save(*) raise 'Công cụ không được gọi Model#save' end
     def save_copy(p) return false if $save_copy_hong && $save_copy_hong.call(p); if $ghi_rac && $ghi_rac.call(p) then File.binwrite(p, 'rac' * 99); return true end; raise 'ghi de' if File.exist?(p) && !File.writable?(p); s = @snap; @snap = nil; File.binwrite(p, Marshal.dump(self)); @snap = s; true end
     def mo(p) @path = p; @mod = false; @selection = Selection.new end

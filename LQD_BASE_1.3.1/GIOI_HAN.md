@@ -17,5 +17,10 @@ Mọi mục dưới đây: **CHỜ SKETCHUP 2022 THẬT**. Bài thử giả lậ
 | 11 | Tình huống "mở lại đúng file cũ" được đo theo cách đóng rồi mở lại. Mở lại file **đang mở** không được đo, vì SketchUp có thể hiện hộp thoại | Trong lúc chụp, công cụ không bao giờ mở file đang mở |
 | 12 | SketchUp có giữ phép dời 0,02 mm sau khi lưu và mở lại không | Không giữ thì SIG-02 ghi CHƯA ĐỦ BẰNG CHỨNG. Ngưỡng 0,01 mm giữ nguyên |
 | 13 | Thời gian chạy thật. Kiểm môi trường mở file thử 140 lần | Chưa có số đo. Xem thời gian ở bước 1 và 2 trước khi chạy đủ 96 |
+| 14 | Model tạo từ template trống trên máy thật có mang sẵn thuộc tính, nhiều style hoặc vị trí địa lý không, kể cả do plugin khác tự ghi vào | Công cụ từ chối và nêu tên mục đó. Không mất gì, nhưng chưa chụp được |
+| 15 | Đọc trạng thái có tự sửa model đang mở không | Được so lại sau khi hỏi xác nhận; khác là dừng trước khi can thiệp |
+| 16 | Các bước tạo template trống trong `HUONG_DAN.md` có cho ra model đạt đủ 12 mục không | Chưa làm thử trên máy thật |
+
+**Không kiểm được khi xét model trống:** hệ phân loại (classification) đã nạp, hình watermark trong style. Camera, đơn vị, kiểu hiển thị, bóng đổ, tên, mô tả luôn có giá trị nên không biết ai đặt; hộp xác nhận nói rõ là sẽ mất.
 
 **Không so được bằng API:** hình watermark của style, cỡ cửa sổ SketchUp.

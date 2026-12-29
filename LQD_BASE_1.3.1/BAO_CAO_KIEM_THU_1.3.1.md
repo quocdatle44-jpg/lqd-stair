@@ -1,5 +1,7 @@
 # Báo cáo LQD BASE 1.3.1
 
+> **Báo cáo này viết cho commit `a6f5afb`, giữ làm lịch sử.** Rà soát sau đó tìm ra lỗi nghiêm trọng: model người dùng đang mở có thể bị xóa và đóng mà không hỏi. Đã sửa, xem `BAO_CAO_SUA_SAU_RA_SOAT.md`. Số bài thử và danh sách file mới nhất cũng nằm ở đó.
+
 Ngày 29/12/2026. Triển khai theo phương án P2 đã duyệt.
 
 ## 1. Kết luận

@@ -3,12 +3,12 @@
 import shutil,subprocess,sys,os
 RB,PG,TMP=sys.argv[1:4]
 O=os.path.dirname(os.path.abspath(__file__)); G=os.path.dirname(O)
-S='so_huu.rb';D='dieu_phoi.rb';M='thu_moi_truong.rb';T='trang_thai.rb'
+S='so_huu.rb';D='dieu_phoi.rb';M='thu_moi_truong.rb';T='trang_thai.rb';A='model_dau.rb'
 B=[
 ('Không kiểm model nghỉ ở đầu nhịp',S,"        kiem_nghi!\n        @da_doi_model = false","        @da_doi_model = false",'S1,S5'),
 ('Bỏ so trạng thái, chỉ so danh tính model nghỉ',S,"      TrangThai.mo_ta(TrangThai.so(@nghi[:tt], TrangThai.doc(Sketchup.active_model, true)))","      []",'S1,S4'),
 ('Coi không đọc được là không đổi',T,"      l << \"không đọc được: #{so[:khong_doc].join('; ')}\" unless so[:khong_doc].empty?\n","",'S7'),
-('Không chặn khi chưa đọc được từ đầu',S,"unless kd.empty?\n","if false\n",'S7'),
+('Không chặn khi chưa đọc được từ đầu',S,"unless kd.empty?\n","if false\n",'M7k'),
 ('Không kiểm quyền sở hữu trước khi đóng',S,"    def dong_tho\n      kiem_so_huu!\n","    def dong_tho\n",'S10,T10'),
 ('Không kiểm mốc cũ sau khi đóng',S,"bao đảm" ,"",''),
 ('Dùng == thay equal? cho dấu mốc',S,"o.equal?(LOAI[loai].call(model))","o == LOAI[loai].call(model)",'T3,T10'),
@@ -31,6 +31,22 @@ B=[
 ('Luôn báo Xong dù còn file tạm',D,"dau = sot.empty? ?","dau = true ?",'E2'),
 ('Để ngỏ cửa sổ nhận sự kiện sau khi đóng model',S,"      dong_cua_so_su_kien # chỉ sự kiện","      nil # chỉ sự kiện",'T5'),
 ('Dùng lại kết quả đo của lần chạy khác',M," && @moi_truong_pid == Process.pid"," && true",'D'),
+# Model đang mở của người dùng
+('Có dữ liệu vẫn đi tiếp tới bước hỏi',A,"      unless x[:co].empty?\n","      if false\n",'M3'),
+('Không xét đối tượng ngoài cùng',A,"      'đối tượng' => ->(d, m) { dem(d.g(m, :entities).to_a) },\n","",'M3'),
+('Không xét definition',A,"      'component và group' => ->(d, m) { ten(d, 'definition', d.g(m, :definitions).to_a) },\n","",'M4'),
+('Không xét vật liệu',A,"      'vật liệu' => ->(d, m) { ten(d, 'vật liệu', d.g(m, :materials).to_a) },\n","",'M7'),
+('Không xét scene',A,"      'scene' => ->(d, m) { ten(d, 'scene', d.g(m, :pages).to_a) },\n","",'M7'),
+('Không xét thuộc tính',A,"'thuộc tính' => lambda do |d, m|\n","'thuộc tính' => lambda do |d, m|\n        next []\n",'M6'),
+('Mục không đọc được coi như trống',A,"          kq[:khong_doc] << ","          nil && kq[:khong_doc] << ",'M7k'),
+('Không hỏi người dùng',A,"      unless hoi_xac_nhan(ModelDau.khong_phan_biet(m)) == true\n","      if false\n",'M9'),
+('Bỏ bước gõ chữ, chỉ còn nút OK',A,"      r.is_a?(Array) && r[0].to_s.strip.upcase == ModelDau::CHU\n","      true\n",'M8'),
+('Không kiểm lại model sau khi hỏi',A,"unless ModelDau.khop?(dau)\n","if false\n",'M9'),
+('Phiên bắt đầu không cần quyền',S,"      dung_quyen_model_dau! # người dùng phải đã cho phép dùng đúng model này\n","",'M9'),
+('Quyền dùng lại được nhiều lần',A,"      c = @cho_dung\n      @cho_dung = nil\n","      c = @cho_dung\n",'M9'),
+('Chuyển quyền mà không kiểm model nghỉ',A,"      kiem_nghi!\n      @cho_dung = ModelDau","      @cho_dung = ModelDau",'M9'),
+('Template có dữ liệu vẫn dùng',A,"      l = ModelDau.ly_do(Sketchup.active_model)\n","      l = []\n",'M10'),
+('Quay lại cách dọn template của commit a6f5afb',S,"      kiem_so_huu!\n      kiem_that_trong!\n      Sketchup.active_model\n","      trong_luc_sua { Sketchup.active_model.tap { |m| m.entities.clear!; m.definitions.purge_unused; m.materials.purge_unused; m.layers.purge_unused } }\n",'M10'),
 ]
 src=open(f'{G}/ma/{S}',encoding='utf8').read()
 line="      raise LoiSoHuu, \"Đã gọi đóng nhưng"
@@ -43,8 +59,8 @@ def chay(x):
     p=f'{d}/ma/{f}'; s=open(p,encoding='utf8').read(); assert s.count(a)==1,(t,s.count(a)); open(p,'w',encoding='utf8').write(s.replace(a,b))
     if n is None: n='T10,S10'
     try: r=subprocess.run([RB,f'{O}/kiem5.rb',PG,f'{TMP}/chay{k}',d,n],capture_output=True,text=True,timeout=400).stdout
-    except subprocess.TimeoutExpired: r='HỎNG quá giờ'
-    h=[l for l in r.split('\n') if l.startswith('HỎNG')]; ok=r.count('ĐẠT  ')
+    except subprocess.TimeoutExpired: r=''
+    h=[l for l in r.split('\n') if l.startswith('HỎNG')]; ok=sum(l.startswith('ĐẠT') for l in r.split('\n'))
     shutil.rmtree(d); shutil.rmtree(f'{TMP}/chay{k}',ignore_errors=True)
     return t,f,n,ok,h
 from concurrent.futures import ThreadPoolExecutor
@@ -52,5 +68,5 @@ if __name__=='__main__':
     with ThreadPoolExecutor(2) as ex: R=list(ex.map(chay,enumerate(B)))
     out=[]
     for t,f,n,ok,h in R:
-        out.append(f"{'BẮT ĐƯỢC' if h else 'KHÔNG BẮT'} | {t} | {f} | nhóm {n} | {len(h)} bài hỏng, {ok} bài đạt | ví dụ: {(h[0].split(' | ')[0][5:] if h else '')}")
+        out.append(f"{'BẮT ĐƯỢC' if h else 'QUÁ GIỜ' if ok==0 else 'KHÔNG BẮT'} | {t} | {f} | nhóm {n} | {len(h)} bài hỏng, {ok} bài đạt | ví dụ: {(h[0].split(' | ')[0][5:] if h else '')}")
     print('\n'.join(out))
