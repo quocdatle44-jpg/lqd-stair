@@ -19,7 +19,7 @@ Mọi mục dưới đây: **CHỜ SKETCHUP 2022 THẬT**. Bài thử giả lậ
 | 13 | Thời gian chạy thật. Kiểm môi trường mở file thử 140 lần | Chưa có số đo. Xem thời gian ở bước 1 và 2 trước khi chạy đủ 96 |
 | 14 | Model **mới tạo** từ template gốc, khi V-Ray và plugin khác đang bật, có bị ghi thêm thuộc tính không. Mới thử mở một bản chép template gốc: 5 giây sau chưa bị ghi gì | Công cụ từ chối hoặc dừng, và nêu tên từ điển. Không mất gì |
 | 15 | Đọc trạng thái có tự sửa model đang mở không | Được so lại sau khi hỏi xác nhận; khác là dừng trước khi can thiệp |
-| 16 | Model mới từ template "Construction Documentation" có đạt đủ 12 mục không | Mới biết qua nội dung file template và một bản chép mở trên máy thật; chưa thử với model mới |
+| 16 | Model mới từ template Plan View (Millimeters) (file `Temp03b - AEC.skp`; "Construction Documentation" là tên style bên trong, không phải tên template) có đạt đủ 12 mục không | Mới biết qua nội dung file template và một bản chép mở trên máy thật; chưa thử với model mới |
 | 17 | `AttributeDictionary#attribute_dictionaries` có chạy như tài liệu trên SketchUp 2022 không. Dùng để tìm từ điển con | Báo lỗi thì tính là không đọc được, công cụ từ chối |
 | 18 | `save_copy` có đổi `GSU_ContributorsInfo` (người sửa cuối) hay `GeoReference` không. Chữ ký BASE có đọc từ điển ở cấp model | Đổi thì SIG-01 không đạt ở bước 2. Chữ ký BASE không được sửa trong lần này |
 | 19 | Bản SketchUp 2022 khác, hoặc template tiếng khác, có đặt sẵn khóa khác không | Công cụ từ chối và nêu khóa thừa hoặc thiếu |

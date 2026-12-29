@@ -18,7 +18,7 @@ Kiểu dữ liệu không đoán. Mình đọc trực tiếp nội dung 19 templ
 | `GSU_ContributorsInfo` | Có ở cả 17. Đúng 2 khóa. `LastModifiedByKey` là chuỗi, `VersionKey` là số nguyên |
 | `temp` | Có ở 13. Một khóa, số nguyên 0. Hai template Urban và hai template Woodworking không có |
 
-- 7 template không có hình người: ba Construction Documentation, hai Urban, hai Woodworking. Từ điển ở cấp model của cả 7 đều khớp khuôn.
+- 7 template không có hình người: ba template có style bên trong tên "Construction Documentation" (một trong số đó là Plan View (Millimeters), file `Temp03b - AEC.skp`), hai Urban, hai Woodworking. Từ điển ở cấp model của cả 7 đều khớp khuôn.
 - 10 template còn lại có hình người Niraj. `GSU_ContributorsInfo` nằm trong definition đó có 4 khóa, khác bản ở cấp model, và vẫn bị từ chối.
 
 Dữ liệu mở thật trên SketchUp: `ket_qua_kiem_thu/SKETCHUP_THAT_template_AEC.json`.
@@ -107,7 +107,7 @@ Không đổi: mọi file khác trong `ma/`, `chay.rb`, `goc/`, chữ ký BASE, 
 ## 7. Chưa kiểm chứng trên SketchUp thật
 
 1. Toàn bộ bản sửa này.
-2. Model **mới tạo** từ template Construction Documentation, khi V-Ray và khoảng 60 plugin khác đang bật. Mới thử mở một bản chép.
+2. Model **mới tạo** từ template Plan View (Millimeters), khi V-Ray và khoảng 60 plugin khác đang bật. Mới thử mở một bản chép.
 3. 80 lần đo dấu hiệu nhận biết model, vì lần chạy trước dừng trước khi đo.
 4. **Rủi ro cho bước 2:** chữ ký BASE có đọc từ điển ở cấp model. Nếu `save_copy` đổi `GSU_ContributorsInfo` (người sửa cuối), SIG-01 sẽ không đạt. Chữ ký không thuộc phạm vi lần này nên mình không sửa, chỉ báo trước.
 
@@ -116,7 +116,7 @@ Danh sách đầy đủ: `GIOI_HAN.md`.
 ## 8. Chạy lại riêng bước 1, chỉ sau khi được cho phép
 
 1. Lưu và đóng mọi bản vẽ. Chép bộ công cụ mới đè lên bản cũ trên máy.
-2. Window > Preferences > Template: chụp màn hình template đang chọn, rồi chọn Construction Documentation (Millimeters).
+2. Window > Preferences > Template: chụp màn hình template đang chọn, rồi chọn Plan View (Millimeters) (file `Temp03b - AEC.skp`; "Construction Documentation" là tên style bên trong, không phải tên template).
 3. Tắt SketchUp, mở lại, tạo model mới từ template đó. Không vẽ gì.
 4. Mở Ruby Console, chạy `load '<thư mục công cụ>/chay.rb'`, chọn lệnh 1. Không chọn lệnh khác.
 5. Chụp màn hình hộp cảnh báo. So tọa độ với giá trị của template gốc. Đúng thì bấm OK và gõ `DONG`; khác thì bấm Cancel và dừng.
