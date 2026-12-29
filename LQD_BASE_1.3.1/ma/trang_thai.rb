@@ -163,8 +163,28 @@ module LqdBase
       end
 
       def don_vi
-        kq = g(@m, :options).map { |p| [can(p, :name), tung_cap(p)] }
+        kq = g(@m, :options).map { |p| [ten = can(p, :name), nhom_don_vi(ten, p)] }
         raise LoiDoc, 'không có nhóm tùy chọn nào' if kq.empty?
+        kq.sort_by(&:first)
+      end
+
+      # Lỗi vẫn là lỗi, chỉ thêm tên nhóm để biết nhóm nào không đọc được
+      def nhom_don_vi(ten, p)
+        ten == 'NamedOptions' ? named_options(p) : tung_cap(p)
+      rescue StandardError, NotImplementedError => e
+        raise LoiDoc, "nhóm #{ten}: #{e.message}"
+      end
+
+      # Riêng NamedOptions được phép rỗng: SketchUp 2022 thật luôn có nhóm này với 0 mục.
+      # Chỉ tin là rỗng khi duyệt xong không lỗi VÀ size trả về đúng số nguyên bằng số mục đã duyệt.
+      # Vẫn ghi tên nhóm kèm danh sách rỗng, nên có thêm mục là thấy đổi. Mọi nhóm khác rỗng vẫn là không đọc được
+      def named_options(p)
+        raise LoiDoc, 'each_pair không có trong bản SketchUp này' unless p.respond_to?(:each_pair)
+        kq = []
+        p.each_pair { |k, v| kq << [k.to_s, tho(v)] }
+        n = g(p, :size)
+        raise LoiDoc, "size trả về #{n.inspect}" unless n.is_a?(Integer)
+        raise LoiDoc, "size là #{n} nhưng duyệt được #{kq.size} mục" unless n == kq.size
         kq.sort_by(&:first)
       end
 

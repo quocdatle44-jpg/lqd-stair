@@ -1,0 +1,307 @@
+######## Phần 1. NamedOptions rỗng
+diff --git a/LQD_BASE_1.3.1/ma/trang_thai.rb b/LQD_BASE_1.3.1/ma/trang_thai.rb
+index b8e1d94..85eaea0 100644
+--- a/LQD_BASE_1.3.1/ma/trang_thai.rb
++++ b/LQD_BASE_1.3.1/ma/trang_thai.rb
+@@ -163,11 +163,31 @@ module LqdBase
+       end
+ 
+       def don_vi
+-        kq = g(@m, :options).map { |p| [can(p, :name), tung_cap(p)] }
++        kq = g(@m, :options).map { |p| [ten = can(p, :name), nhom_don_vi(ten, p)] }
+         raise LoiDoc, 'không có nhóm tùy chọn nào' if kq.empty?
+         kq.sort_by(&:first)
+       end
+ 
++      # Lỗi vẫn là lỗi, chỉ thêm tên nhóm để biết nhóm nào không đọc được
++      def nhom_don_vi(ten, p)
++        ten == 'NamedOptions' ? named_options(p) : tung_cap(p)
++      rescue StandardError, NotImplementedError => e
++        raise LoiDoc, "nhóm #{ten}: #{e.message}"
++      end
++
++      # Riêng NamedOptions được phép rỗng: SketchUp 2022 thật luôn có nhóm này với 0 mục.
++      # Chỉ tin là rỗng khi duyệt xong không lỗi VÀ size trả về đúng số nguyên bằng số mục đã duyệt.
++      # Vẫn ghi tên nhóm kèm danh sách rỗng, nên có thêm mục là thấy đổi. Mọi nhóm khác rỗng vẫn là không đọc được
++      def named_options(p)
++        raise LoiDoc, 'each_pair không có trong bản SketchUp này' unless p.respond_to?(:each_pair)
++        kq = []
++        p.each_pair { |k, v| kq << [k.to_s, tho(v)] }
++        n = g(p, :size)
++        raise LoiDoc, "size trả về #{n.inspect}" unless n.is_a?(Integer)
++        raise LoiDoc, "size là #{n} nhưng duyệt được #{kq.size} mục" unless n == kq.size
++        kq.sort_by(&:first)
++      end
++
+       # Group hoặc component đang mở để sửa. nil là không mở gì (đúng tài liệu)
+       def dang_sua
+         v = g(@m, :active_path)
+
+######## Phần 2. Thông báo và nhãn ô gõ DONG
+diff --git a/LQD_BASE_1.3.1/ma/model_dau.rb b/LQD_BASE_1.3.1/ma/model_dau.rb
+index 0191984..b730996 100644
+--- a/LQD_BASE_1.3.1/ma/model_dau.rb
++++ b/LQD_BASE_1.3.1/ma/model_dau.rb
+@@ -138,14 +138,46 @@ module LqdBase
+       { doi_tuong: m, moc: Moc.new(m), loai: Moc.on_dinh(m), tt: TrangThai.doc(m, true), thuoc_tinh: thuoc_tinh_model(m) }
+     end
+ 
+-    # Model đang mở vẫn y nguyên là model đã được xác nhận
+-    def self.khop?(c)
++    # Model đang mở phải vẫn y nguyên là model đã được xác nhận, không thì báo lỗi.
++    # Quyết định và lời thông báo dùng chung một lần đọc
++    def self.doi_khop!(c, khi)
++      x = chan_doan(c)
++      raise LoiSoHuu, cau_chan_doan(x, khi) unless x[:doi].empty? && x[:khong_doc].empty?
++    end
++
++    # Vì sao không còn khớp. Hai loại tách riêng, loại nào có cũng là không được dùng model:
++    #   doi: mục thực sự đã thay đổi. khong_doc: mục không đọc được, kèm nguyên nhân
++    def self.chan_doan(c)
++      kq = { doi: [], khong_doc: [] }
+       m = Sketchup.active_model
+-      return false unless c && m && m.equal?(c[:doi_tuong]) && !c[:loai].empty? && c[:loai].all? { |k| c[:moc].cung?(k, m) }
+-      so = TrangThai.so(c[:tt], TrangThai.doc(m, true))
+-      so[:doi].empty? && so[:khong_doc].empty? && c[:thuoc_tinh] == thuoc_tinh_model(m)
+-    rescue StandardError, NotImplementedError
+-      false # không đọc được thì không coi là còn y nguyên
++      return kq.merge(khong_doc: ['model đang mở: không có']) unless c && m
++      return kq.merge(khong_doc: ['dấu nhận biết model: không có loại nào ổn định']) if c[:loai].empty?
++      return kq.merge(doi: ['không còn là model đã hỏi']) unless m.equal?(c[:doi_tuong]) && c[:loai].all? { |k| c[:moc].cung?(k, m) }
++      nay = TrangThai.doc(m, true)
++      kq[:doi] = TrangThai.so(c[:tt], nay)[:doi].map { |k| TrangThai::TEN[k] || k }
++      kq[:khong_doc] = [c[:tt], nay].flat_map { |t| muc_khong_doc(t) }.uniq
++      kq[:doi] += doi_thuoc_tinh(c[:thuoc_tinh], thuoc_tinh_model(m))
++      kq
++    rescue StandardError, NotImplementedError => e
++      kq[:khong_doc] << "trạng thái model: #{e.message}" # không đọc được thì không coi là còn y nguyên
++      kq
++    end
++
++    def self.muc_khong_doc(tt)
++      tt.select { |_, v| v.is_a?(Hash) && v.key?(TrangThai::KHONG_DOC) }.map { |k, v| "#{TrangThai::TEN[k] || k}: #{v[TrangThai::KHONG_DOC].sub(/\ALqdBase::TrangThai::LoiDoc: /, '')}" }
++    end
++
++    def self.doi_thuoc_tinh(cu, moi)
++      return [] if cu == moi
++      ten = (cu.map(&:first) | moi.map(&:first)).reject { |t| cu.assoc(t) == moi.assoc(t) }
++      [ten.empty? ? 'thuộc tính của model' : "thuộc tính #{ten.join(', ')}"]
++    end
++
++    def self.cau_chan_doan(x, khi)
++      l = []
++      l << "Model đã thay đổi: #{x[:doi].join(', ')} (#{khi})." unless x[:doi].empty?
++      l << "Không đọc được #{x[:khong_doc].join('; ')}." unless x[:khong_doc].empty?
++      "#{l.join(' ')} Công cụ dừng và để nguyên model."
+     end
+   end
+ 
+@@ -166,7 +198,7 @@ module LqdBase
+         bao('Đã hủy. Model đang mở được để nguyên.')
+         return false
+       end
+-      raise LoiSoHuu, 'Model đang mở đã đổi trong lúc hỏi xác nhận. Công cụ đã dừng, để nguyên model này' unless ModelDau.khop?(dau)
++      ModelDau.doi_khop!(dau, 'đã đổi trong lúc hỏi xác nhận')
+       @cho_dung = dau
+       true
+     end
+@@ -185,7 +217,7 @@ module LqdBase
+             "Không chắc thì bấm Cancel, tự kiểm tra hoặc lưu model trước.\n\n" \
+             "OK để sang bước gõ xác nhận. Cancel để giữ nguyên model."
+       return false unless UI.messagebox(noi, MB_OKCANCEL) == IDOK
+-      r = UI.inputbox(["Gõ #{ModelDau::CHU} để cho phép đóng model này mà không lưu"], [''], 'LQD BASE: xác nhận')
++      r = UI.inputbox(["Gõ #{ModelDau::CHU}: ĐÓNG, KHÔNG LƯU model này"], [''], 'LQD BASE: xác nhận')
+       r.is_a?(Array) && r[0].to_s.strip.upcase == ModelDau::CHU
+     end
+ 
+@@ -193,7 +225,8 @@ module LqdBase
+     def dung_quyen_model_dau!
+       c = @cho_dung
+       @cho_dung = nil
+-      raise LoiSoHuu, 'Model đang mở chưa được bạn cho phép dùng làm bản nháp, hoặc đã đổi sau khi cho phép. Để nguyên model này' unless ModelDau.khop?(c)
++      raise LoiSoHuu, 'Model đang mở chưa được bạn cho phép dùng làm bản nháp. Để nguyên model này' unless c
++      ModelDau.doi_khop!(c, 'đã đổi sau khi cho phép')
+     end
+ 
+     # Phiên trước vừa kết thúc và phiên sau nối ngay: chuyển quyền trên model nghỉ do chính công cụ để lại
+
+######## Phần 3. Giả lập và bài thử
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/gia_lap.rb b/LQD_BASE_1.3.1/kiem_thu_gia_lap/gia_lap.rb
+index 96cd513..0a13b7b 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/gia_lap.rb
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/gia_lap.rb
+@@ -337,13 +337,21 @@ module Sketchup
+     def description; '' end
+   end
+   # ---- Trạng thái ngoài hình học ----
++  # Năm nhóm tùy chọn, khóa và giá trị lấy từ SketchUp 22.0.316 thật (ket_qua_sketchup_that/buoc_1_lan_2/soi_don_vi.json)
++  TUY_CHON = { 'UnitsOptions' => { 'LengthPrecision' => 0, 'LengthFormat' => 0, 'LengthUnit' => 2, 'LengthSnapEnabled' => true, 'LengthSnapLength' => 0.03937007874015748, 'AnglePrecision' => 1, 'AngleSnapEnabled' => true, 'SnapAngle' => 15.0, 'SuppressUnitsDisplay' => false, 'ForceInchDisplay' => false, 'AreaUnit' => 4, 'VolumeUnit' => 4, 'AreaPrecision' => 2, 'VolumePrecision' => 2 },
++                  'PageOptions' => { 'ShowTransition' => true, 'TransitionTime' => 2.0 },
++                  'SlideshowOptions' => { 'LoopSlideshow' => true, 'SlideTime' => 1.0 },
++                  'NamedOptions' => {},
++                  'PrintOptions' => { 'PrintWidth' => 8.5, 'PrintHeight' => 11.0, 'ComputeSizeFromScale' => false, 'SizeInPrint' => 1.0, 'SizeInModel' => 1.0, 'VectorMode' => false, 'FitToPage' => true, 'NumberOfPages' => 1, 'LineWeight' => 0.5, 'PixelsPerInch' => 150.0, 'SectionSlice' => false, 'ModelExtents' => true, 'PrintQuality' => 0, 'ScaleAdjustment' => 1.0, 'QualityAdjustment' => 1.0 } }.freeze
+   class Bang # rendering options, shadow info, một nhóm đơn vị
+     include Enumerable
+     attr_reader :name, :h
+     def initialize(m, n, h) @m, @name, @h = m, n, h end
+-    def each_pair(&b) @h.each_pair(&b) end
+-    def each(&b) @h.each_pair(&b) end
++    # @loi_duyet, @loi_size, @sz: cố ý làm API hỏng hoặc trả sai
++    def each_pair(&b) raise @loi_duyet, 'each_pair hỏng' if @loi_duyet; @h.each_pair(&b) end
++    def each(&b) each_pair(&b) end
+     def [](k) @h[k] end
++    def size; raise @loi_size, 'size hỏng' if @loi_size; @sz.nil? ? @h.size : (@sz == :nil ? nil : @sz) end
+     def []=(k, v) @h[k] = v; @m.doi end
+   end
+   class Style < Entity; attr_accessor :name, :description; def initialize(m, n) self.model = m; @name = n; @description = '' end end
+@@ -410,7 +418,7 @@ module Sketchup
+       @name = @description = ''; @styles = Styles.new(self); @pages = Pages.new(self); @axes = Axes.new
+       @rendering_options = Bang.new(self, 'ro', 'RenderMode' => 2, 'DisplayFog' => false, 'BackgroundColor' => Color.new(255, 255, 255), 'EdgeType' => 0)
+       @shadow_info = Bang.new(self, 'si', 'DisplayShadows' => false, 'Latitude' => 10.8, 'ShadowTime' => Time.at(1_000_000))
+-      @options = [Bang.new(self, 'UnitsOptions', 'LengthUnit' => 2, 'LengthPrecision' => 1), Bang.new(self, 'PageOptions', 'ShowTransition' => true)]
++      @options = TUY_CHON.map { |t, h| Bang.new(self, t, h.dup) }
+       Sketchup.dat_san(self) if ENV['LQD_META'] # chạy lại bài cũ với model giống template gốc hơn
+       @mod = false
+     end
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb
+index 0e9f592..ef3d1b6 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb
+@@ -571,5 +571,73 @@ if co_nhom?('M12')
+   end
+   File.write(File.join(RA, 'M12.md'), "# Báo cáo nhóm M12\n\n**GIẢ LẬP, Ruby #{RUBY_VERSION} ngoài SketchUp. KHÔNG PHẢI KIỂM THỬ SKETCHUP THẬT.** Mỗi bài ở A và B chạy qua hai lối vào: Kiểm môi trường và ca BASE đầu tiên.\n\n#{$m12.count { |x| x[4] == 'PASS' }}/#{$m12.size} PASS\n\n| Bài | Input | Mong đợi | Thực tế | Kết quả | Bằng chứng |\n|---|---|---|---|---|---|\n" + $m12.map { |x| "| #{x.map { |c| c.to_s.gsub('|', '/').tr("\n", ' ') }.join(' | ')} |\n" }.join)
+ end
++# ================= M13: nhóm tùy chọn, và thông báo phân biệt "đã đổi" với "không đọc được" =================
++if co_nhom?('M13')
++  tc = ->(m, ten) { m.options.find { |x| x.name == ten } }
++  DEM = { 'UnitsOptions' => 14, 'PageOptions' => 2, 'SlideshowOptions' => 2, 'NamedOptions' => 0, 'PrintOptions' => 15 }.freeze
++  dv = ->(m) { TT.doc(m, true)['don_vi'] }
++  hong = ->(v) { v.is_a?(Hash) && v.key?(TT::KHONG_DOC) }
++  # Làm hỏng một nhóm trước khi hỏi, rồi đi qua hai lối vào thật. Phải nói "Không đọc được đơn vị", không được nói "đã thay đổi"
++  tu_choi = lambda do |ten, vi, &pha|
++    kq = LOI_VAO.first(2).map do |loi, vao|
++      do_san; m_don; m = Sketchup.that; pha.call(m); m.instance_variable_set(:@mod, false); d0 = $da_dong.size; so = Dir.children(A).size; $sua.clear
++      vao.call; UI.chay_het; h = $hop.last.to_s
++      [loi, m.valid?, Sketchup.that.equal?(m), $da_dong.size == d0, $sua.empty?, hong[dv[m]], h.include?("Không đọc được đơn vị: nhóm #{ten[/\w+/]}: ") && h =~ vi ? true : false, !h.include?('đã thay đổi'), h.include?('để nguyên model'), Dir.children(A).size == so, nha_het?, h]
++    end
++    ok "M13 #{ten}: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng", kq.all? { |x| x[1..10].all? }, kq.inspect[0, 700]
++  end
++  nhom('M13') do
++    do_san; m_don; m = Sketchup.that
++    ok 'M13 Giả lập có đủ 5 nhóm với số mục như SketchUp thật: 14, 2, 2, 0, 15', m.options.map { |x| [x.name, x.size] }.to_h == DEM
++    v = dv[m]; ok 'M13 NamedOptions rỗng: đọc được, vẫn ghi tên nhóm kèm danh sách rỗng', !hong[v] && v.assoc('NamedOptions') == ['NamedOptions', []] && v.size == 5
++    LOI_VAO.first(2).each { |loi, vao| do_san; m_don; vao.call; UI.chay_het; ok "M13 NamedOptions rỗng, #{loi}: gõ DONG xong thì chạy tiếp tới cùng", $da_dong.any? && $hoi.size == 2 && $hop.last !~ /KHÔNG ĐẠT  |KHÔNG ĐẠT,|[Ll]ỗi|Không đọc được|đã thay đổi/, $hop.last.to_s[0, 300] }
++    do_san; m = Sketchup.that; a = TT.doc(m, true); tc[m, 'NamedOptions'].h['Moi'] = 5; b = TT.doc(m, true)
++    ok 'M13 NamedOptions có phần tử: đọc được, ghi đúng phần tử, và bị thấy là đã đổi so với lúc rỗng', b['don_vi'].assoc('NamedOptions') == ['NamedOptions', [['Moi', 5]]] && TT.so(a, b) == { doi: ['don_vi'], khong_doc: [] }
++    c = TT.doc(m, true); tc[m, 'NamedOptions'].h.clear; ok 'M13 NamedOptions đang có phần tử rồi thành rỗng: bị thấy là đã đổi', TT.so(c, TT.doc(m, true)) == { doi: ['don_vi'], khong_doc: [] }
++    LOI_VAO.first(2).each do |loi, vao|
++      do_san; m_don; m = Sketchup.that; tc[m, 'NamedOptions'].h['San'] = true; vao.call; UI.chay_het
++      ok "M13 NamedOptions có sẵn phần tử hợp lệ từ đầu, #{loi}: không bị chặn vì lý do này", $da_dong.any? && $hoi.size == 2, $hop.last.to_s[0, 300]
++    end
++    (DEM.keys - ['NamedOptions']).each { |t| tu_choi.call("#{t} rỗng", /danh sách rỗng/) { |x| tc[x, t].h.clear } }
++    [1, -1].each { |n| tu_choi.call("NamedOptions có size = #{n} nhưng duyệt được 0 mục", /size là #{n} nhưng duyệt được 0 mục/) { |x| tc[x, 'NamedOptions'].instance_variable_set(:@sz, n) } }
++    tu_choi.call('NamedOptions có size = 0 nhưng duyệt được 1 mục', /size là 0 nhưng duyệt được 1 mục/) { |x| tc[x, 'NamedOptions'].h['A'] = 1; tc[x, 'NamedOptions'].instance_variable_set(:@sz, 0) }
++    { 'nil' => :nil, 'số thực 0.0' => 0.0, 'chuỗi "0"' => '0', 'false' => false }.each { |t, n| tu_choi.call("NamedOptions có size trả về #{t}", /size trả về/) { |x| tc[x, 'NamedOptions'].instance_variable_set(:@sz, n) } }
++    [RuntimeError, NotImplementedError].each do |loai|
++      tu_choi.call("NamedOptions: size báo lỗi #{loai}", /size hỏng/) { |x| tc[x, 'NamedOptions'].instance_variable_set(:@loi_size, loai) }
++      DEM.each_key { |t| tu_choi.call("#{t}: each_pair báo lỗi #{loai}", /each_pair hỏng/) { |x| tc[x, t].instance_variable_set(:@loi_duyet, loai) } }
++    end
++    tu_choi.call('NamedOptions có giá trị kiểu lạ', /kiểu dữ liệu lạ/) { |x| tc[x, 'NamedOptions'].h['A'] = 1..2 }
++  end
++  nhom('M13b') do
++    DEM.each_key do |t|
++      hai = LOI_VAO.first(2).map do |loi, vao|
++        do_san; m_don; m = Sketchup.that; t0 = nil
++        $trong_hop = -> { h = tc[m, t].h; k = h.keys.first || 'Moi'; h[k] = h[k].is_a?(Integer) ? h[k] + 1 : (h[k] == true ? false : 7); m.instance_variable_set(:@mod, false); t0 = anh(m); $sua.clear }
++        vao.call; UI.chay_het; con_nguyen?(m, t0) && $hop.last.include?('Model đã thay đổi: đơn vị (đã đổi trong lúc hỏi xác nhận)') && !$hop.last.include?('Không đọc được')
++      end
++      ok "M13 Đổi một giá trị trong #{t} lúc đang hỏi, modified? vẫn false, cả hai lối vào: phát hiện, báo ĐÃ THAY ĐỔI và nêu đơn vị", hai.all?, $hop.last.to_s
++      do_san; l = chup_(CHI); nhip(1); m = Sketchup.that; $hop.clear; $da_dong = []; h = tc[m, t].h; h[h.keys.first || 'Moi'] = 99; m.instance_variable_set(:@mod, false); UI.chay_het
++      ok "M13 Đổi một giá trị trong #{t} giữa hai ca: dừng, không đóng, không sang ca sau", m.valid? && $da_dong.empty? && l.ho_so.size == 1 && $hop[0].include?('đơn vị')
++    end
++    # thông báo cho các mục khác
++    doi = { 'camera' => ->(m) { cam(m, eye: P3[5, 5, 5]) }, 'bóng đổ' => ->(m) { m.shadow_info.h['DisplayShadows'] = true }, 'thuộc tính DuAn' => ->(m) { m.set_attribute('DuAn', 'a', 1) }, 'không còn là model đã hỏi' => ->(_) { Sketchup.moi } }
++    doi.each { |ten, f| do_san; m_don; m = Sketchup.that; $trong_hop = -> { f.call(m); Sketchup.that.instance_variable_set(:@mod, false); $da_dong = [] }; LOI_VAO.values[0].call; ok "M13 Đổi #{ten} lúc đang hỏi: báo ĐÃ THAY ĐỔI, nêu đúng tên, không nói không đọc được", $hop.last.include?('Model đã thay đổi:') && $hop.last.include?(ten) && !$hop.last.include?('Không đọc được') && $da_dong.empty?, $hop.last }
++    do_san; m_don; m = Sketchup.that; $trong_hop = -> { cam(m, eye: P3[5, 5, 5]); tc[m, 'UnitsOptions'].h.clear; m.instance_variable_set(:@mod, false) }; LOI_VAO.values[0].call
++    ok 'M13 Vừa đổi camera vừa không đọc được đơn vị: báo cả hai, tách riêng', $hop.last =~ /Model đã thay đổi: camera .*Không đọc được đơn vị: nhóm UnitsOptions: danh sách rỗng/ && m.valid? && $da_dong.empty?, $hop.last
++    do_san; m_don; m = Sketchup.that; L.xin_model_dau!; tc[m, 'PageOptions'].h.clear; e = begin; L.bat_dau_phien!; rescue L::LoiSoHuu => x; x; end
++    ok 'M13 Không đọc được sau khi đã cho phép: phiên bị chặn, không nói là đã đổi', e.is_a?(L::LoiSoHuu) && e.message.include?('Không đọc được đơn vị') && !e.message.include?('đã thay đổi') && m.valid?
++    # quy tắc cũ của RenderingOptions, ShadowInfo
++    { 'kiểu hiển thị' => :rendering_options, 'bóng đổ' => :shadow_info }.each do |ten, ham|
++      do_san; m_don; m = Sketchup.that; m.send(ham).h.clear; a = TT.doc(m, true); vao = LOI_VAO.values[0]; vao.call
++      ok "M13 #{ham} rỗng: vẫn là không đọc được như trước, kể cả khi size = 0", hong[a[{ rendering_options: 'hien_thi', shadow_info: 'bong' }[ham]]] && $hop.last.include?("Không đọc được #{ten}: danh sách rỗng") && m.valid? && $da_dong.empty?, $hop.last
++      do_san; m_don; m = Sketchup.that; m.send(ham).instance_variable_set(:@loi_duyet, RuntimeError); vao.call
++      ok "M13 #{ham} báo lỗi khi duyệt: không đọc được, dừng", $hop.last.include?("Không đọc được #{ten}") && m.valid? && $da_dong.empty?, $hop.last
++      do_san; m = Sketchup.that; a = TT.doc(m, true); h = m.send(ham).h; h[h.keys[1]] = h[h.keys[1]] == false; ok "M13 #{ham} đổi một giá trị: phát hiện", TT.so(a, TT.doc(m, true))[:doi].size == 1
++    end
++    do_san; m_don; nhan = nil; LOI_VAO.values[0].call; nhan = $hoi[1]; UI.chay_het
++    ok 'M13 Nhãn ô gõ: ngắn hơn phần SketchUp thật hiện được (43 ký tự), có DONG, ĐÓNG và KHÔNG LƯU', nhan.size <= 34 && nhan.include?('DONG') && nhan.include?('ĐÓNG') && nhan.include?('KHÔNG LƯU'), nhan
++    ['DON', 'DONGG', 'D ONG', 'ĐÓNG', '', 'có'].each { |g| do_san; m_don; m = Sketchup.that; t0 = anh(m); $go = [g]; $sua.clear; LOI_VAO.values[0].call; ok "M13 Gõ \"#{g}\" thay vì DONG: vẫn là hủy", $hop.last.include?('Đã hủy') && con_nguyen?(m, t0) }
++  end
++end
+ $hoi_that = false
+ puts "TỔNG: #{$tong}"
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py
+index 57b5030..c5cc3fe 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py
+@@ -41,7 +41,7 @@ B=[
+ ('Mục không đọc được coi như trống',A,"          kq[:khong_doc] << ","          nil && kq[:khong_doc] << ",'M7k'),
+ ('Không hỏi người dùng',A,"      unless hoi_xac_nhan(ModelDau.khong_phan_biet(m), dau[:thuoc_tinh]) == true\n","      if false\n",'M9'),
+ ('Bỏ bước gõ chữ, chỉ còn nút OK',A,"      r.is_a?(Array) && r[0].to_s.strip.upcase == ModelDau::CHU\n","      true\n",'M8'),
+-('Không kiểm lại model sau khi hỏi',A,"unless ModelDau.khop?(dau)\n","if false\n",'M9'),
++('Không kiểm lại model sau khi hỏi',A,"      ModelDau.doi_khop!(dau, 'đã đổi trong lúc hỏi xác nhận')\n","",'M9'),
+ ('Phiên bắt đầu không cần quyền',S,"      dung_quyen_model_dau! # người dùng phải đã cho phép dùng đúng model này\n","",'M9'),
+ ('Quyền dùng lại được nhiều lần',A,"      c = @cho_dung\n      @cho_dung = nil\n","      c = @cho_dung\n",'M9'),
+ ('Chuyển quyền mà không kiểm model nghỉ',A,"      kiem_nghi!\n      @cho_dung = ModelDau","      @cho_dung = ModelDau",'M9'),
+@@ -63,6 +63,19 @@ B=[
+ ('Bỏ cảnh báo GeoReference',A,"            \"#{ModelDau.canh_bao_geo(thuoc_tinh)}\" \\\n","",'M12A'),
+ ('Hiện tọa độ mẫu thay vì tọa độ thật',A,"\"- #{k}: #{nd[k]}\"","\"- #{k}: #{k == 'Latitude' ? 40.018309 : nd[k]}\"",'M12A'),
+ ('Đếm VRayInfo là từ điển đặt sẵn',A,"      'temp' => { 'temp' => ->(v)","      'VRayInfo' => { 'version' => ->(_) { true } },\n      'temp' => { 'temp' => ->(v)",'M12B'),
++# Nhóm tùy chọn và thông báo đã đổi / không đọc được
++('Mọi nhóm rỗng đều được nhận',T,"ten == 'NamedOptions' ? named_options(p) : tung_cap(p)","named_options(p)",'M13'),
++('NamedOptions rỗng vẫn bị từ chối như cũ',T,"ten == 'NamedOptions' ? named_options(p) : tung_cap(p)","tung_cap(p)",'T1'),
++('Không so size với số mục đã duyệt',T,'unless n == kq.size',"unless true",'M13'),
++('Không kiểm kiểu của size',T,'unless n.is_a?(Integer)\n        raise LoiDoc, "size là #{n} nhưng duyệt được #{kq.size} mục" unless n == kq.size','unless true\n        raise LoiDoc, "size là #{n} nhưng duyệt được #{kq.size} mục" unless n.to_i == kq.size','M13'),
++('Lỗi khi duyệt NamedOptions thành danh sách rỗng',T,"        p.each_pair { |k, v| kq << [k.to_s, tho(v)] }\n        n = g(p, :size)","        (p.each_pair { |k, v| kq << [k.to_s, tho(v)] } rescue nil)\n        n = g(p, :size)",'M13'),
++('Bỏ NamedOptions rỗng khỏi ảnh chụp',T,"        raise LoiDoc, 'không có nhóm tùy chọn nào' if kq.empty?\n        kq.sort_by(&:first)","        raise LoiDoc, 'không có nhóm tùy chọn nào' if kq.empty?\n        kq.reject { |t, _| t == 'NamedOptions' }.sort_by(&:first)",'M13'),
++('RenderingOptions và ShadowInfo rỗng cũng được nhận',T,"      raise LoiDoc, 'danh sách rỗng' if kq.empty?\n","",'M13'),
++('Có mục không đọc được vẫn cho đi tiếp',A,"unless x[:doi].empty? && x[:khong_doc].empty?","unless x[:doi].empty?",'M13'),
++('Có mục đã đổi vẫn cho đi tiếp',A,"unless x[:doi].empty? && x[:khong_doc].empty?","unless x[:khong_doc].empty?",'M13'),
++('Gộp không đọc được vào đã thay đổi',A,"      kq[:khong_doc] = [c[:tt], nay].flat_map { |t| muc_khong_doc(t) }.uniq\n","      kq[:doi] += [c[:tt], nay].flat_map { |t| muc_khong_doc(t) }.uniq\n",'M13'),
++('Bỏ so từ điển thuộc tính khi kiểm lại',A,"      kq[:doi] += doi_thuoc_tinh(c[:thuoc_tinh], thuoc_tinh_model(m))\n","",'M12,M13'),
++('Nhãn ô gõ quay lại bản dài',A,"ĐÓNG, KHÔNG LƯU model này","để cho phép đóng model này mà không lưu",'M13'),
+ ]
+ src=open(f'{G}/ma/{S}',encoding='utf8').read()
+ line="      raise LoiSoHuu, \"Đã gọi đóng nhưng"
+
+######## Phần 4. Hướng dẫn
+diff --git a/LQD_BASE_1.3.1/HUONG_DAN.md b/LQD_BASE_1.3.1/HUONG_DAN.md
+index 1879dda..cf0f2ef 100644
+--- a/LQD_BASE_1.3.1/HUONG_DAN.md
++++ b/LQD_BASE_1.3.1/HUONG_DAN.md
+@@ -21,7 +21,7 @@ Dùng thẳng một template gốc của SketchUp không có hình người, kh
+ 
+ 1. Lưu và đóng mọi bản vẽ.
+ 2. Window > Preferences > Template. **Chụp màn hình** template đang chọn để sau này chọn lại.
+-3. Chọn **Construction Documentation (Millimeters)**, bấm OK. Template này trong file gốc không có hình người, vật liệu hay hệ phân loại.
++3. Chọn **Plan View (Millimeters)**, bấm OK. File của nó là `Temp03b - AEC.skp`; "Construction Documentation" chỉ là tên style bên trong, không phải tên template. Template này trong file gốc không có hình người, vật liệu hay hệ phân loại.
+ 4. Tắt SketchUp, mở lại, tạo model mới từ template đó. Không vẽ gì vào.
+ 
+ **Đừng dùng template tự lưu.** Template lưu lại khi V-Ray đang bật có thể mang theo dữ liệu V-Ray và sẽ bị từ chối. Đã gặp đúng trường hợp này trên máy thật ngày 29/12/2026.
+
+######## Phần 5. Danh sách API
+diff --git a/LQD_BASE_1.3.1/API_DA_XAC_MINH.md b/LQD_BASE_1.3.1/API_DA_XAC_MINH.md
+index ef4cfc2..7558ffa 100644
+--- a/LQD_BASE_1.3.1/API_DA_XAC_MINH.md
++++ b/LQD_BASE_1.3.1/API_DA_XAC_MINH.md
+@@ -20,7 +20,7 @@
+ | `Style` | `name` (6.0), `description` (6.0) |
+ | `RenderingOptions` | `each_pair` (6.0) |
+ | `ShadowInfo` | `each_pair` (6.0) |
+-| `OptionsProvider` | `name` (6.0), `each_pair` (6.0) |
++| `OptionsProvider` | `name` (6.0), `each_pair` (6.0), `size` (6.0) |
+ | `Layers` | `folders` (2021.0) |
+ | `Layer` | `name` (6.0), `visible?` (6.0), `color` (2014), `page_behavior` (6.0), `line_style` (2019), `folder` (2021.0) |
+ | `LayerFolder` | `name` (2021.0), `visible?` (2021.0), `visible_on_new_pages?` (2021.0), `folders` (2021.0) |
+

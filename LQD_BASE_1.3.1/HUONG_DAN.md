@@ -21,7 +21,7 @@ Dùng thẳng một template gốc của SketchUp không có hình người, kh�
 
 1. Lưu và đóng mọi bản vẽ.
 2. Window > Preferences > Template. **Chụp màn hình** template đang chọn để sau này chọn lại.
-3. Chọn **Construction Documentation (Millimeters)**, bấm OK. Template này trong file gốc không có hình người, vật liệu hay hệ phân loại.
+3. Chọn **Plan View (Millimeters)**, bấm OK. File của nó là `Temp03b - AEC.skp`; "Construction Documentation" chỉ là tên style bên trong, không phải tên template. Template này trong file gốc không có hình người, vật liệu hay hệ phân loại.
 4. Tắt SketchUp, mở lại, tạo model mới từ template đó. Không vẽ gì vào.
 
 **Đừng dùng template tự lưu.** Template lưu lại khi V-Ray đang bật có thể mang theo dữ liệu V-Ray và sẽ bị từ chối. Đã gặp đúng trường hợp này trên máy thật ngày 29/12/2026.

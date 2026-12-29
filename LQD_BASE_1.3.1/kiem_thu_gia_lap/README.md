@@ -7,6 +7,7 @@ Không cần để chạy công cụ. Không thay cho SketchUp thật.
 - `kiem5.rb`: 262 bài mới của 1.3.1. Mã bài T, S theo thiết kế; D, E, F theo lệnh triển khai.
   Nhóm M1 đến M11: 98 bài về model đang mở của người dùng, thêm sau rà soát.
   Nhóm M12: 81 bài về ba từ điển đặt sẵn. Phải gọi riêng bằng `M12`, và nó ghi thêm bảng `M12.md` vào thư mục tạm.
+  Nhóm M13: 61 bài về nhóm tùy chọn, thông báo và nhãn ô gõ. Gọi riêng bằng `M13`.
 - Đặt biến môi trường `LQD_META=1` để mọi model giả lập mới mang sẵn ba từ điển như template thật.
 - `kiem_nguoc.py`: gỡ từng lớp bảo vệ trong bản chép rồi chạy bài thử.
 

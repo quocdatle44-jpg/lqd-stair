@@ -1,0 +1,64 @@
+GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã sửa NamedOptions và thông báo sau commit c8d5b77 (báo cáo máy thật 814e8dd).
+Nhóm M13: nhóm tùy chọn, thông báo, nhãn ô gõ: 61 đạt, 0 hỏng
+
+ĐẠT  M13 Giả lập có đủ 5 nhóm với số mục như SketchUp thật: 14, 2, 2, 0, 15
+ĐẠT  M13 NamedOptions rỗng: đọc được, vẫn ghi tên nhóm kèm danh sách rỗng
+ĐẠT  M13 NamedOptions rỗng, Kiểm môi trường (lệnh 1): gõ DONG xong thì chạy tiếp tới cùng
+ĐẠT  M13 NamedOptions rỗng, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): gõ DONG xong thì chạy tiếp tới cùng
+ĐẠT  M13 NamedOptions có phần tử: đọc được, ghi đúng phần tử, và bị thấy là đã đổi so với lúc rỗng
+ĐẠT  M13 NamedOptions đang có phần tử rồi thành rỗng: bị thấy là đã đổi
+ĐẠT  M13 NamedOptions có sẵn phần tử hợp lệ từ đầu, Kiểm môi trường (lệnh 1): không bị chặn vì lý do này
+ĐẠT  M13 NamedOptions có sẵn phần tử hợp lệ từ đầu, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): không bị chặn vì lý do này
+ĐẠT  M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 PageOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 SlideshowOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 PrintOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 NamedOptions có size = 1 nhưng duyệt được 0 mục: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 NamedOptions có size = -1 nhưng duyệt được 0 mục: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 NamedOptions có size = 0 nhưng duyệt được 1 mục: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 NamedOptions có size trả về nil: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 NamedOptions có size trả về số thực 0.0: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 NamedOptions có size trả về chuỗi "0": không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 NamedOptions có size trả về false: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 NamedOptions: size báo lỗi RuntimeError: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 UnitsOptions: each_pair báo lỗi RuntimeError: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 PageOptions: each_pair báo lỗi RuntimeError: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 SlideshowOptions: each_pair báo lỗi RuntimeError: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 NamedOptions: each_pair báo lỗi RuntimeError: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 PrintOptions: each_pair báo lỗi RuntimeError: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 NamedOptions: size báo lỗi NotImplementedError: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 UnitsOptions: each_pair báo lỗi NotImplementedError: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 PageOptions: each_pair báo lỗi NotImplementedError: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 SlideshowOptions: each_pair báo lỗi NotImplementedError: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 NamedOptions: each_pair báo lỗi NotImplementedError: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 PrintOptions: each_pair báo lỗi NotImplementedError: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 NamedOptions có giá trị kiểu lạ: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+ĐẠT  M13 Đổi một giá trị trong UnitsOptions lúc đang hỏi, modified? vẫn false, cả hai lối vào: phát hiện, báo ĐÃ THAY ĐỔI và nêu đơn vị
+ĐẠT  M13 Đổi một giá trị trong UnitsOptions giữa hai ca: dừng, không đóng, không sang ca sau
+ĐẠT  M13 Đổi một giá trị trong PageOptions lúc đang hỏi, modified? vẫn false, cả hai lối vào: phát hiện, báo ĐÃ THAY ĐỔI và nêu đơn vị
+ĐẠT  M13 Đổi một giá trị trong PageOptions giữa hai ca: dừng, không đóng, không sang ca sau
+ĐẠT  M13 Đổi một giá trị trong SlideshowOptions lúc đang hỏi, modified? vẫn false, cả hai lối vào: phát hiện, báo ĐÃ THAY ĐỔI và nêu đơn vị
+ĐẠT  M13 Đổi một giá trị trong SlideshowOptions giữa hai ca: dừng, không đóng, không sang ca sau
+ĐẠT  M13 Đổi một giá trị trong NamedOptions lúc đang hỏi, modified? vẫn false, cả hai lối vào: phát hiện, báo ĐÃ THAY ĐỔI và nêu đơn vị
+ĐẠT  M13 Đổi một giá trị trong NamedOptions giữa hai ca: dừng, không đóng, không sang ca sau
+ĐẠT  M13 Đổi một giá trị trong PrintOptions lúc đang hỏi, modified? vẫn false, cả hai lối vào: phát hiện, báo ĐÃ THAY ĐỔI và nêu đơn vị
+ĐẠT  M13 Đổi một giá trị trong PrintOptions giữa hai ca: dừng, không đóng, không sang ca sau
+ĐẠT  M13 Đổi camera lúc đang hỏi: báo ĐÃ THAY ĐỔI, nêu đúng tên, không nói không đọc được
+ĐẠT  M13 Đổi bóng đổ lúc đang hỏi: báo ĐÃ THAY ĐỔI, nêu đúng tên, không nói không đọc được
+ĐẠT  M13 Đổi thuộc tính DuAn lúc đang hỏi: báo ĐÃ THAY ĐỔI, nêu đúng tên, không nói không đọc được
+ĐẠT  M13 Đổi không còn là model đã hỏi lúc đang hỏi: báo ĐÃ THAY ĐỔI, nêu đúng tên, không nói không đọc được
+ĐẠT  M13 Vừa đổi camera vừa không đọc được đơn vị: báo cả hai, tách riêng
+ĐẠT  M13 Không đọc được sau khi đã cho phép: phiên bị chặn, không nói là đã đổi
+ĐẠT  M13 rendering_options rỗng: vẫn là không đọc được như trước, kể cả khi size = 0
+ĐẠT  M13 rendering_options báo lỗi khi duyệt: không đọc được, dừng
+ĐẠT  M13 rendering_options đổi một giá trị: phát hiện
+ĐẠT  M13 shadow_info rỗng: vẫn là không đọc được như trước, kể cả khi size = 0
+ĐẠT  M13 shadow_info báo lỗi khi duyệt: không đọc được, dừng
+ĐẠT  M13 shadow_info đổi một giá trị: phát hiện
+ĐẠT  M13 Nhãn ô gõ: ngắn hơn phần SketchUp thật hiện được (43 ký tự), có DONG, ĐÓNG và KHÔNG LƯU
+ĐẠT  M13 Gõ "DON" thay vì DONG: vẫn là hủy
+ĐẠT  M13 Gõ "DONGG" thay vì DONG: vẫn là hủy
+ĐẠT  M13 Gõ "D ONG" thay vì DONG: vẫn là hủy
+ĐẠT  M13 Gõ "ĐÓNG" thay vì DONG: vẫn là hủy
+ĐẠT  M13 Gõ "" thay vì DONG: vẫn là hủy
+ĐẠT  M13 Gõ "có" thay vì DONG: vẫn là hủy

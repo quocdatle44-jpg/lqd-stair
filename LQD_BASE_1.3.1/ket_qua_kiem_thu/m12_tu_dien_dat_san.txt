@@ -1,4 +1,4 @@
-GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã sửa tiêu chí model trống sau commit 55b8d24.
+GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã sửa NamedOptions và thông báo sau commit c8d5b77 (báo cáo máy thật 814e8dd).
 Nhóm M12: ba từ điển đặt sẵn và cảnh báo GeoReference: 81 đạt, 0 hỏng
 
 ĐẠT  M12.1 Model chỉ có temp = 0: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết

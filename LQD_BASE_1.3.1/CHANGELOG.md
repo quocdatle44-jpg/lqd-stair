@@ -1,5 +1,12 @@
 # Changelog bộ công cụ LQD BASE
 
+## 1.3.1, sửa sau lần 2 lệnh 1 không đạt (commit 814e8dd), 29/12/2026
+- Lệnh 1 lần hai trên SketchUp 2022 thật dừng vì nhóm tùy chọn `NamedOptions` vốn có 0 mục bị coi là không đọc được. Nay riêng nhóm này được phép rỗng, khi duyệt không lỗi và `size` đúng là số nguyên bằng số mục đã duyệt. Mọi danh sách rỗng khác vẫn là không đọc được.
+- Thông báo tách riêng "Model đã thay đổi" và "Không đọc được", nêu tên mục. Có loại nào cũng vẫn dừng.
+- Rút ngắn nhãn ô gõ `DONG`.
+- Giả lập có đủ 5 nhóm tùy chọn như máy thật.
+- Sửa tên template trong hướng dẫn: Plan View (Millimeters).
+
 ## 1.3.1, sửa tiêu chí model trống sau commit 55b8d24, 29/12/2026
 - Bước 1 trên SketchUp 2022 thật không đạt: template gốc của SketchUp có sẵn từ điển thuộc tính, nên model trống nào cũng bị từ chối.
 - Bỏ qua đúng ba từ điển ở cấp model khi khớp từng khóa và kiểu: `temp`, `GeoReference`, `GSU_ContributorsInfo`. Mọi từ điển khác, kể cả V-Ray, vẫn bị từ chối.

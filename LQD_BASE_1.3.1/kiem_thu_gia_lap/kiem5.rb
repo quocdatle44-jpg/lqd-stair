@@ -571,5 +571,73 @@ if co_nhom?('M12')
   end
   File.write(File.join(RA, 'M12.md'), "# Báo cáo nhóm M12\n\n**GIẢ LẬP, Ruby #{RUBY_VERSION} ngoài SketchUp. KHÔNG PHẢI KIỂM THỬ SKETCHUP THẬT.** Mỗi bài ở A và B chạy qua hai lối vào: Kiểm môi trường và ca BASE đầu tiên.\n\n#{$m12.count { |x| x[4] == 'PASS' }}/#{$m12.size} PASS\n\n| Bài | Input | Mong đợi | Thực tế | Kết quả | Bằng chứng |\n|---|---|---|---|---|---|\n" + $m12.map { |x| "| #{x.map { |c| c.to_s.gsub('|', '/').tr("\n", ' ') }.join(' | ')} |\n" }.join)
 end
+# ================= M13: nhóm tùy chọn, và thông báo phân biệt "đã đổi" với "không đọc được" =================
+if co_nhom?('M13')
+  tc = ->(m, ten) { m.options.find { |x| x.name == ten } }
+  DEM = { 'UnitsOptions' => 14, 'PageOptions' => 2, 'SlideshowOptions' => 2, 'NamedOptions' => 0, 'PrintOptions' => 15 }.freeze
+  dv = ->(m) { TT.doc(m, true)['don_vi'] }
+  hong = ->(v) { v.is_a?(Hash) && v.key?(TT::KHONG_DOC) }
+  # Làm hỏng một nhóm trước khi hỏi, rồi đi qua hai lối vào thật. Phải nói "Không đọc được đơn vị", không được nói "đã thay đổi"
+  tu_choi = lambda do |ten, vi, &pha|
+    kq = LOI_VAO.first(2).map do |loi, vao|
+      do_san; m_don; m = Sketchup.that; pha.call(m); m.instance_variable_set(:@mod, false); d0 = $da_dong.size; so = Dir.children(A).size; $sua.clear
+      vao.call; UI.chay_het; h = $hop.last.to_s
+      [loi, m.valid?, Sketchup.that.equal?(m), $da_dong.size == d0, $sua.empty?, hong[dv[m]], h.include?("Không đọc được đơn vị: nhóm #{ten[/\w+/]}: ") && h =~ vi ? true : false, !h.include?('đã thay đổi'), h.include?('để nguyên model'), Dir.children(A).size == so, nha_het?, h]
+    end
+    ok "M13 #{ten}: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng", kq.all? { |x| x[1..10].all? }, kq.inspect[0, 700]
+  end
+  nhom('M13') do
+    do_san; m_don; m = Sketchup.that
+    ok 'M13 Giả lập có đủ 5 nhóm với số mục như SketchUp thật: 14, 2, 2, 0, 15', m.options.map { |x| [x.name, x.size] }.to_h == DEM
+    v = dv[m]; ok 'M13 NamedOptions rỗng: đọc được, vẫn ghi tên nhóm kèm danh sách rỗng', !hong[v] && v.assoc('NamedOptions') == ['NamedOptions', []] && v.size == 5
+    LOI_VAO.first(2).each { |loi, vao| do_san; m_don; vao.call; UI.chay_het; ok "M13 NamedOptions rỗng, #{loi}: gõ DONG xong thì chạy tiếp tới cùng", $da_dong.any? && $hoi.size == 2 && $hop.last !~ /KHÔNG ĐẠT  |KHÔNG ĐẠT,|[Ll]ỗi|Không đọc được|đã thay đổi/, $hop.last.to_s[0, 300] }
+    do_san; m = Sketchup.that; a = TT.doc(m, true); tc[m, 'NamedOptions'].h['Moi'] = 5; b = TT.doc(m, true)
+    ok 'M13 NamedOptions có phần tử: đọc được, ghi đúng phần tử, và bị thấy là đã đổi so với lúc rỗng', b['don_vi'].assoc('NamedOptions') == ['NamedOptions', [['Moi', 5]]] && TT.so(a, b) == { doi: ['don_vi'], khong_doc: [] }
+    c = TT.doc(m, true); tc[m, 'NamedOptions'].h.clear; ok 'M13 NamedOptions đang có phần tử rồi thành rỗng: bị thấy là đã đổi', TT.so(c, TT.doc(m, true)) == { doi: ['don_vi'], khong_doc: [] }
+    LOI_VAO.first(2).each do |loi, vao|
+      do_san; m_don; m = Sketchup.that; tc[m, 'NamedOptions'].h['San'] = true; vao.call; UI.chay_het
+      ok "M13 NamedOptions có sẵn phần tử hợp lệ từ đầu, #{loi}: không bị chặn vì lý do này", $da_dong.any? && $hoi.size == 2, $hop.last.to_s[0, 300]
+    end
+    (DEM.keys - ['NamedOptions']).each { |t| tu_choi.call("#{t} rỗng", /danh sách rỗng/) { |x| tc[x, t].h.clear } }
+    [1, -1].each { |n| tu_choi.call("NamedOptions có size = #{n} nhưng duyệt được 0 mục", /size là #{n} nhưng duyệt được 0 mục/) { |x| tc[x, 'NamedOptions'].instance_variable_set(:@sz, n) } }
+    tu_choi.call('NamedOptions có size = 0 nhưng duyệt được 1 mục', /size là 0 nhưng duyệt được 1 mục/) { |x| tc[x, 'NamedOptions'].h['A'] = 1; tc[x, 'NamedOptions'].instance_variable_set(:@sz, 0) }
+    { 'nil' => :nil, 'số thực 0.0' => 0.0, 'chuỗi "0"' => '0', 'false' => false }.each { |t, n| tu_choi.call("NamedOptions có size trả về #{t}", /size trả về/) { |x| tc[x, 'NamedOptions'].instance_variable_set(:@sz, n) } }
+    [RuntimeError, NotImplementedError].each do |loai|
+      tu_choi.call("NamedOptions: size báo lỗi #{loai}", /size hỏng/) { |x| tc[x, 'NamedOptions'].instance_variable_set(:@loi_size, loai) }
+      DEM.each_key { |t| tu_choi.call("#{t}: each_pair báo lỗi #{loai}", /each_pair hỏng/) { |x| tc[x, t].instance_variable_set(:@loi_duyet, loai) } }
+    end
+    tu_choi.call('NamedOptions có giá trị kiểu lạ', /kiểu dữ liệu lạ/) { |x| tc[x, 'NamedOptions'].h['A'] = 1..2 }
+  end
+  nhom('M13b') do
+    DEM.each_key do |t|
+      hai = LOI_VAO.first(2).map do |loi, vao|
+        do_san; m_don; m = Sketchup.that; t0 = nil
+        $trong_hop = -> { h = tc[m, t].h; k = h.keys.first || 'Moi'; h[k] = h[k].is_a?(Integer) ? h[k] + 1 : (h[k] == true ? false : 7); m.instance_variable_set(:@mod, false); t0 = anh(m); $sua.clear }
+        vao.call; UI.chay_het; con_nguyen?(m, t0) && $hop.last.include?('Model đã thay đổi: đơn vị (đã đổi trong lúc hỏi xác nhận)') && !$hop.last.include?('Không đọc được')
+      end
+      ok "M13 Đổi một giá trị trong #{t} lúc đang hỏi, modified? vẫn false, cả hai lối vào: phát hiện, báo ĐÃ THAY ĐỔI và nêu đơn vị", hai.all?, $hop.last.to_s
+      do_san; l = chup_(CHI); nhip(1); m = Sketchup.that; $hop.clear; $da_dong = []; h = tc[m, t].h; h[h.keys.first || 'Moi'] = 99; m.instance_variable_set(:@mod, false); UI.chay_het
+      ok "M13 Đổi một giá trị trong #{t} giữa hai ca: dừng, không đóng, không sang ca sau", m.valid? && $da_dong.empty? && l.ho_so.size == 1 && $hop[0].include?('đơn vị')
+    end
+    # thông báo cho các mục khác
+    doi = { 'camera' => ->(m) { cam(m, eye: P3[5, 5, 5]) }, 'bóng đổ' => ->(m) { m.shadow_info.h['DisplayShadows'] = true }, 'thuộc tính DuAn' => ->(m) { m.set_attribute('DuAn', 'a', 1) }, 'không còn là model đã hỏi' => ->(_) { Sketchup.moi } }
+    doi.each { |ten, f| do_san; m_don; m = Sketchup.that; $trong_hop = -> { f.call(m); Sketchup.that.instance_variable_set(:@mod, false); $da_dong = [] }; LOI_VAO.values[0].call; ok "M13 Đổi #{ten} lúc đang hỏi: báo ĐÃ THAY ĐỔI, nêu đúng tên, không nói không đọc được", $hop.last.include?('Model đã thay đổi:') && $hop.last.include?(ten) && !$hop.last.include?('Không đọc được') && $da_dong.empty?, $hop.last }
+    do_san; m_don; m = Sketchup.that; $trong_hop = -> { cam(m, eye: P3[5, 5, 5]); tc[m, 'UnitsOptions'].h.clear; m.instance_variable_set(:@mod, false) }; LOI_VAO.values[0].call
+    ok 'M13 Vừa đổi camera vừa không đọc được đơn vị: báo cả hai, tách riêng', $hop.last =~ /Model đã thay đổi: camera .*Không đọc được đơn vị: nhóm UnitsOptions: danh sách rỗng/ && m.valid? && $da_dong.empty?, $hop.last
+    do_san; m_don; m = Sketchup.that; L.xin_model_dau!; tc[m, 'PageOptions'].h.clear; e = begin; L.bat_dau_phien!; rescue L::LoiSoHuu => x; x; end
+    ok 'M13 Không đọc được sau khi đã cho phép: phiên bị chặn, không nói là đã đổi', e.is_a?(L::LoiSoHuu) && e.message.include?('Không đọc được đơn vị') && !e.message.include?('đã thay đổi') && m.valid?
+    # quy tắc cũ của RenderingOptions, ShadowInfo
+    { 'kiểu hiển thị' => :rendering_options, 'bóng đổ' => :shadow_info }.each do |ten, ham|
+      do_san; m_don; m = Sketchup.that; m.send(ham).h.clear; a = TT.doc(m, true); vao = LOI_VAO.values[0]; vao.call
+      ok "M13 #{ham} rỗng: vẫn là không đọc được như trước, kể cả khi size = 0", hong[a[{ rendering_options: 'hien_thi', shadow_info: 'bong' }[ham]]] && $hop.last.include?("Không đọc được #{ten}: danh sách rỗng") && m.valid? && $da_dong.empty?, $hop.last
+      do_san; m_don; m = Sketchup.that; m.send(ham).instance_variable_set(:@loi_duyet, RuntimeError); vao.call
+      ok "M13 #{ham} báo lỗi khi duyệt: không đọc được, dừng", $hop.last.include?("Không đọc được #{ten}") && m.valid? && $da_dong.empty?, $hop.last
+      do_san; m = Sketchup.that; a = TT.doc(m, true); h = m.send(ham).h; h[h.keys[1]] = h[h.keys[1]] == false; ok "M13 #{ham} đổi một giá trị: phát hiện", TT.so(a, TT.doc(m, true))[:doi].size == 1
+    end
+    do_san; m_don; nhan = nil; LOI_VAO.values[0].call; nhan = $hoi[1]; UI.chay_het
+    ok 'M13 Nhãn ô gõ: ngắn hơn phần SketchUp thật hiện được (43 ký tự), có DONG, ĐÓNG và KHÔNG LƯU', nhan.size <= 34 && nhan.include?('DONG') && nhan.include?('ĐÓNG') && nhan.include?('KHÔNG LƯU'), nhan
+    ['DON', 'DONGG', 'D ONG', 'ĐÓNG', '', 'có'].each { |g| do_san; m_don; m = Sketchup.that; t0 = anh(m); $go = [g]; $sua.clear; LOI_VAO.values[0].call; ok "M13 Gõ \"#{g}\" thay vì DONG: vẫn là hủy", $hop.last.include?('Đã hủy') && con_nguyen?(m, t0) }
+  end
+end
 $hoi_that = false
 puts "TỔNG: #{$tong}"

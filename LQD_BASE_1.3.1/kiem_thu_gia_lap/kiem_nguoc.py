@@ -41,7 +41,7 @@ B=[
 ('Mục không đọc được coi như trống',A,"          kq[:khong_doc] << ","          nil && kq[:khong_doc] << ",'M7k'),
 ('Không hỏi người dùng',A,"      unless hoi_xac_nhan(ModelDau.khong_phan_biet(m), dau[:thuoc_tinh]) == true\n","      if false\n",'M9'),
 ('Bỏ bước gõ chữ, chỉ còn nút OK',A,"      r.is_a?(Array) && r[0].to_s.strip.upcase == ModelDau::CHU\n","      true\n",'M8'),
-('Không kiểm lại model sau khi hỏi',A,"unless ModelDau.khop?(dau)\n","if false\n",'M9'),
+('Không kiểm lại model sau khi hỏi',A,"      ModelDau.doi_khop!(dau, 'đã đổi trong lúc hỏi xác nhận')\n","",'M9'),
 ('Phiên bắt đầu không cần quyền',S,"      dung_quyen_model_dau! # người dùng phải đã cho phép dùng đúng model này\n","",'M9'),
 ('Quyền dùng lại được nhiều lần',A,"      c = @cho_dung\n      @cho_dung = nil\n","      c = @cho_dung\n",'M9'),
 ('Chuyển quyền mà không kiểm model nghỉ',A,"      kiem_nghi!\n      @cho_dung = ModelDau","      @cho_dung = ModelDau",'M9'),
@@ -63,6 +63,19 @@ B=[
 ('Bỏ cảnh báo GeoReference',A,"            \"#{ModelDau.canh_bao_geo(thuoc_tinh)}\" \\\n","",'M12A'),
 ('Hiện tọa độ mẫu thay vì tọa độ thật',A,"\"- #{k}: #{nd[k]}\"","\"- #{k}: #{k == 'Latitude' ? 40.018309 : nd[k]}\"",'M12A'),
 ('Đếm VRayInfo là từ điển đặt sẵn',A,"      'temp' => { 'temp' => ->(v)","      'VRayInfo' => { 'version' => ->(_) { true } },\n      'temp' => { 'temp' => ->(v)",'M12B'),
+# Nhóm tùy chọn và thông báo đã đổi / không đọc được
+('Mọi nhóm rỗng đều được nhận',T,"ten == 'NamedOptions' ? named_options(p) : tung_cap(p)","named_options(p)",'M13'),
+('NamedOptions rỗng vẫn bị từ chối như cũ',T,"ten == 'NamedOptions' ? named_options(p) : tung_cap(p)","tung_cap(p)",'T1'),
+('Không so size với số mục đã duyệt',T,'unless n == kq.size',"unless true",'M13'),
+('Không kiểm kiểu của size',T,'unless n.is_a?(Integer)\n        raise LoiDoc, "size là #{n} nhưng duyệt được #{kq.size} mục" unless n == kq.size','unless true\n        raise LoiDoc, "size là #{n} nhưng duyệt được #{kq.size} mục" unless n.to_i == kq.size','M13'),
+('Lỗi khi duyệt NamedOptions thành danh sách rỗng',T,"        p.each_pair { |k, v| kq << [k.to_s, tho(v)] }\n        n = g(p, :size)","        (p.each_pair { |k, v| kq << [k.to_s, tho(v)] } rescue nil)\n        n = g(p, :size)",'M13'),
+('Bỏ NamedOptions rỗng khỏi ảnh chụp',T,"        raise LoiDoc, 'không có nhóm tùy chọn nào' if kq.empty?\n        kq.sort_by(&:first)","        raise LoiDoc, 'không có nhóm tùy chọn nào' if kq.empty?\n        kq.reject { |t, _| t == 'NamedOptions' }.sort_by(&:first)",'M13'),
+('RenderingOptions và ShadowInfo rỗng cũng được nhận',T,"      raise LoiDoc, 'danh sách rỗng' if kq.empty?\n","",'M13'),
+('Có mục không đọc được vẫn cho đi tiếp',A,"unless x[:doi].empty? && x[:khong_doc].empty?","unless x[:doi].empty?",'M13'),
+('Có mục đã đổi vẫn cho đi tiếp',A,"unless x[:doi].empty? && x[:khong_doc].empty?","unless x[:khong_doc].empty?",'M13'),
+('Gộp không đọc được vào đã thay đổi',A,"      kq[:khong_doc] = [c[:tt], nay].flat_map { |t| muc_khong_doc(t) }.uniq\n","      kq[:doi] += [c[:tt], nay].flat_map { |t| muc_khong_doc(t) }.uniq\n",'M13'),
+('Bỏ so từ điển thuộc tính khi kiểm lại',A,"      kq[:doi] += doi_thuoc_tinh(c[:thuoc_tinh], thuoc_tinh_model(m))\n","",'M12,M13'),
+('Nhãn ô gõ quay lại bản dài',A,"ĐÓNG, KHÔNG LƯU model này","để cho phép đóng model này mà không lưu",'M13'),
 ]
 src=open(f'{G}/ma/{S}',encoding='utf8').read()
 line="      raise LoiSoHuu, \"Đã gọi đóng nhưng"

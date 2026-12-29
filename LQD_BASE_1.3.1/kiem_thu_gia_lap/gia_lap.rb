@@ -337,13 +337,21 @@ module Sketchup
     def description; '' end
   end
   # ---- Trạng thái ngoài hình học ----
+  # Năm nhóm tùy chọn, khóa và giá trị lấy từ SketchUp 22.0.316 thật (ket_qua_sketchup_that/buoc_1_lan_2/soi_don_vi.json)
+  TUY_CHON = { 'UnitsOptions' => { 'LengthPrecision' => 0, 'LengthFormat' => 0, 'LengthUnit' => 2, 'LengthSnapEnabled' => true, 'LengthSnapLength' => 0.03937007874015748, 'AnglePrecision' => 1, 'AngleSnapEnabled' => true, 'SnapAngle' => 15.0, 'SuppressUnitsDisplay' => false, 'ForceInchDisplay' => false, 'AreaUnit' => 4, 'VolumeUnit' => 4, 'AreaPrecision' => 2, 'VolumePrecision' => 2 },
+                  'PageOptions' => { 'ShowTransition' => true, 'TransitionTime' => 2.0 },
+                  'SlideshowOptions' => { 'LoopSlideshow' => true, 'SlideTime' => 1.0 },
+                  'NamedOptions' => {},
+                  'PrintOptions' => { 'PrintWidth' => 8.5, 'PrintHeight' => 11.0, 'ComputeSizeFromScale' => false, 'SizeInPrint' => 1.0, 'SizeInModel' => 1.0, 'VectorMode' => false, 'FitToPage' => true, 'NumberOfPages' => 1, 'LineWeight' => 0.5, 'PixelsPerInch' => 150.0, 'SectionSlice' => false, 'ModelExtents' => true, 'PrintQuality' => 0, 'ScaleAdjustment' => 1.0, 'QualityAdjustment' => 1.0 } }.freeze
   class Bang # rendering options, shadow info, một nhóm đơn vị
     include Enumerable
     attr_reader :name, :h
     def initialize(m, n, h) @m, @name, @h = m, n, h end
-    def each_pair(&b) @h.each_pair(&b) end
-    def each(&b) @h.each_pair(&b) end
+    # @loi_duyet, @loi_size, @sz: cố ý làm API hỏng hoặc trả sai
+    def each_pair(&b) raise @loi_duyet, 'each_pair hỏng' if @loi_duyet; @h.each_pair(&b) end
+    def each(&b) each_pair(&b) end
     def [](k) @h[k] end
+    def size; raise @loi_size, 'size hỏng' if @loi_size; @sz.nil? ? @h.size : (@sz == :nil ? nil : @sz) end
     def []=(k, v) @h[k] = v; @m.doi end
   end
   class Style < Entity; attr_accessor :name, :description; def initialize(m, n) self.model = m; @name = n; @description = '' end end
@@ -410,7 +418,7 @@ module Sketchup
       @name = @description = ''; @styles = Styles.new(self); @pages = Pages.new(self); @axes = Axes.new
       @rendering_options = Bang.new(self, 'ro', 'RenderMode' => 2, 'DisplayFog' => false, 'BackgroundColor' => Color.new(255, 255, 255), 'EdgeType' => 0)
       @shadow_info = Bang.new(self, 'si', 'DisplayShadows' => false, 'Latitude' => 10.8, 'ShadowTime' => Time.at(1_000_000))
-      @options = [Bang.new(self, 'UnitsOptions', 'LengthUnit' => 2, 'LengthPrecision' => 1), Bang.new(self, 'PageOptions', 'ShowTransition' => true)]
+      @options = TUY_CHON.map { |t, h| Bang.new(self, t, h.dup) }
       Sketchup.dat_san(self) if ENV['LQD_META'] # chạy lại bài cũ với model giống template gốc hơn
       @mod = false
     end

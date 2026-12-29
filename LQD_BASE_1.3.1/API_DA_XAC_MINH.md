@@ -20,7 +20,7 @@
 | `Style` | `name` (6.0), `description` (6.0) |
 | `RenderingOptions` | `each_pair` (6.0) |
 | `ShadowInfo` | `each_pair` (6.0) |
-| `OptionsProvider` | `name` (6.0), `each_pair` (6.0) |
+| `OptionsProvider` | `name` (6.0), `each_pair` (6.0), `size` (6.0) |
 | `Layers` | `folders` (2021.0) |
 | `Layer` | `name` (6.0), `visible?` (6.0), `color` (2014), `page_behavior` (6.0), `line_style` (2019), `folder` (2021.0) |
 | `LayerFolder` | `name` (2021.0), `visible?` (2021.0), `visible_on_new_pages?` (2021.0), `folders` (2021.0) |

@@ -1,4 +1,4 @@
-GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã sửa tiêu chí model trống sau commit 55b8d24.
+GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã sửa NamedOptions và thông báo sau commit c8d5b77 (báo cáo máy thật 814e8dd).
 155 bài hồi quy: kiem3.rb: 27 đạt, 0 hỏng
 
 ĐẠT  A1 _truoc.skp hỏng: đúng ca đó LỖI, ca khác vẫn đạt

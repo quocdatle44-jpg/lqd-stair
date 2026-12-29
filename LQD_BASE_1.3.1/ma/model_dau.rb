@@ -138,14 +138,46 @@ module LqdBase
       { doi_tuong: m, moc: Moc.new(m), loai: Moc.on_dinh(m), tt: TrangThai.doc(m, true), thuoc_tinh: thuoc_tinh_model(m) }
     end
 
-    # Model đang mở vẫn y nguyên là model đã được xác nhận
-    def self.khop?(c)
+    # Model đang mở phải vẫn y nguyên là model đã được xác nhận, không thì báo lỗi.
+    # Quyết định và lời thông báo dùng chung một lần đọc
+    def self.doi_khop!(c, khi)
+      x = chan_doan(c)
+      raise LoiSoHuu, cau_chan_doan(x, khi) unless x[:doi].empty? && x[:khong_doc].empty?
+    end
+
+    # Vì sao không còn khớp. Hai loại tách riêng, loại nào có cũng là không được dùng model:
+    #   doi: mục thực sự đã thay đổi. khong_doc: mục không đọc được, kèm nguyên nhân
+    def self.chan_doan(c)
+      kq = { doi: [], khong_doc: [] }
       m = Sketchup.active_model
-      return false unless c && m && m.equal?(c[:doi_tuong]) && !c[:loai].empty? && c[:loai].all? { |k| c[:moc].cung?(k, m) }
-      so = TrangThai.so(c[:tt], TrangThai.doc(m, true))
-      so[:doi].empty? && so[:khong_doc].empty? && c[:thuoc_tinh] == thuoc_tinh_model(m)
-    rescue StandardError, NotImplementedError
-      false # không đọc được thì không coi là còn y nguyên
+      return kq.merge(khong_doc: ['model đang mở: không có']) unless c && m
+      return kq.merge(khong_doc: ['dấu nhận biết model: không có loại nào ổn định']) if c[:loai].empty?
+      return kq.merge(doi: ['không còn là model đã hỏi']) unless m.equal?(c[:doi_tuong]) && c[:loai].all? { |k| c[:moc].cung?(k, m) }
+      nay = TrangThai.doc(m, true)
+      kq[:doi] = TrangThai.so(c[:tt], nay)[:doi].map { |k| TrangThai::TEN[k] || k }
+      kq[:khong_doc] = [c[:tt], nay].flat_map { |t| muc_khong_doc(t) }.uniq
+      kq[:doi] += doi_thuoc_tinh(c[:thuoc_tinh], thuoc_tinh_model(m))
+      kq
+    rescue StandardError, NotImplementedError => e
+      kq[:khong_doc] << "trạng thái model: #{e.message}" # không đọc được thì không coi là còn y nguyên
+      kq
+    end
+
+    def self.muc_khong_doc(tt)
+      tt.select { |_, v| v.is_a?(Hash) && v.key?(TrangThai::KHONG_DOC) }.map { |k, v| "#{TrangThai::TEN[k] || k}: #{v[TrangThai::KHONG_DOC].sub(/\ALqdBase::TrangThai::LoiDoc: /, '')}" }
+    end
+
+    def self.doi_thuoc_tinh(cu, moi)
+      return [] if cu == moi
+      ten = (cu.map(&:first) | moi.map(&:first)).reject { |t| cu.assoc(t) == moi.assoc(t) }
+      [ten.empty? ? 'thuộc tính của model' : "thuộc tính #{ten.join(', ')}"]
+    end
+
+    def self.cau_chan_doan(x, khi)
+      l = []
+      l << "Model đã thay đổi: #{x[:doi].join(', ')} (#{khi})." unless x[:doi].empty?
+      l << "Không đọc được #{x[:khong_doc].join('; ')}." unless x[:khong_doc].empty?
+      "#{l.join(' ')} Công cụ dừng và để nguyên model."
     end
   end
 
@@ -166,7 +198,7 @@ module LqdBase
         bao('Đã hủy. Model đang mở được để nguyên.')
         return false
       end
-      raise LoiSoHuu, 'Model đang mở đã đổi trong lúc hỏi xác nhận. Công cụ đã dừng, để nguyên model này' unless ModelDau.khop?(dau)
+      ModelDau.doi_khop!(dau, 'đã đổi trong lúc hỏi xác nhận')
       @cho_dung = dau
       true
     end
@@ -185,7 +217,7 @@ module LqdBase
             "Không chắc thì bấm Cancel, tự kiểm tra hoặc lưu model trước.\n\n" \
             "OK để sang bước gõ xác nhận. Cancel để giữ nguyên model."
       return false unless UI.messagebox(noi, MB_OKCANCEL) == IDOK
-      r = UI.inputbox(["Gõ #{ModelDau::CHU} để cho phép đóng model này mà không lưu"], [''], 'LQD BASE: xác nhận')
+      r = UI.inputbox(["Gõ #{ModelDau::CHU}: ĐÓNG, KHÔNG LƯU model này"], [''], 'LQD BASE: xác nhận')
       r.is_a?(Array) && r[0].to_s.strip.upcase == ModelDau::CHU
     end
 
@@ -193,7 +225,8 @@ module LqdBase
     def dung_quyen_model_dau!
       c = @cho_dung
       @cho_dung = nil
-      raise LoiSoHuu, 'Model đang mở chưa được bạn cho phép dùng làm bản nháp, hoặc đã đổi sau khi cho phép. Để nguyên model này' unless ModelDau.khop?(c)
+      raise LoiSoHuu, 'Model đang mở chưa được bạn cho phép dùng làm bản nháp. Để nguyên model này' unless c
+      ModelDau.doi_khop!(c, 'đã đổi sau khi cho phép')
     end
 
     # Phiên trước vừa kết thúc và phiên sau nối ngay: chuyển quyền trên model nghỉ do chính công cụ để lại
