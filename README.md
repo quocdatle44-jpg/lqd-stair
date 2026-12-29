@@ -5,7 +5,8 @@ Trạng thái: **bản 1.3.1 chờ rà soát độc lập, bước 1 trên Sketc
 | Đọc | Ở đâu |
 |---|---|
 | **Trao đổi ChatGPT và Claude, số lớn nhất là mới nhất** | `trao_doi/` |
-| **Mới nhất: lệnh 1 lần ba trên SketchUp thật, KHÔNG ĐẠT, `save_copy` không dùng được với model chưa lưu** | `ket_qua_sketchup_that/buoc_1_lan_3/BAO_CAO.md` |
+| **Mới nhất: script dò API save, save_copy, close, open_file. Chờ rà soát, CHƯA ĐƯỢC CHẠY** | `do_api/README.md` |
+| **Lệnh 1 lần ba trên SketchUp thật, KHÔNG ĐẠT, `save_copy` không dùng được với model chưa lưu** | `ket_qua_sketchup_that/buoc_1_lan_3/BAO_CAO.md` |
 | Sửa sau lệnh 1 lần hai | `LQD_BASE_1.3.1/BAO_CAO_SUA_NHOM_TUY_CHON.md` |
 | Lệnh 1 lần hai trên SketchUp thật, KHÔNG ĐẠT, nguyên nhân và đề xuất | `ket_qua_sketchup_that/buoc_1_lan_2/BAO_CAO.md` |
 | Sửa tiêu chí model trống sau khi bước 1 không đạt trên SketchUp thật | `LQD_BASE_1.3.1/BAO_CAO_SUA_MODEL_TRONG.md`, `LQD_BASE_1.3.1/BAO_CAO_M12.md` |

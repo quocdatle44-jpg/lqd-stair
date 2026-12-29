@@ -1,0 +1,22 @@
+GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy toàn bộ bài thử. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn.
+
+BẮT ĐƯỢC | Không kiểm quyền trước khi đóng | 1 bài hỏng | 4 Gọi thẳng hàm đóng trên bản vẽ của người dùng: bị chặn
+BẮT ĐƯỢC | Không kiểm thay đổi giữa hai bước | 81 bài hỏng | 4 Vẽ thêm một đường, modified? vẫn như cũ sau 01_save_model_trong: dừng ngay, model còn nguyên
+BẮT ĐƯỢC | Bỏ so hình | 16 bài hỏng | 4 Vẽ thêm một đường, modified? vẫn như cũ sau 01_save_model_trong: dừng ngay, model còn nguyên
+BẮT ĐƯỢC | Bỏ kiểm mục không đọc được | 16 bài hỏng | 4 Không đọc được trạng thái sau 01_save_model_trong: dừng ngay, model còn nguyên
+BẮT ĐƯỢC | Bỏ kiểm model trống lúc đầu | 3 bài hỏng | 2 Model có một đường: không chạy, không tạo gì
+BẮT ĐƯỢC | Bỏ kiểm model trống trước khi mở | 1 bài hỏng | 3 Model mới sau khi đóng không trống: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+BẮT ĐƯỢC | Bỏ hỏi xác nhận | 9 bài hỏng | 1 Nhãn ô gõ là "Gõ DONG: KHÔNG LƯU"
+BẮT ĐƯỢC | Bỏ kiểm lại sau khi hỏi | 1 bài hỏng | 2 Model bị vẽ thêm khi hộp hỏi đang mở: không chạy, không tạo gì
+BẮT ĐƯỢC | Bỏ kiểm cờ modified trước khi mở đè | 1 bài hỏng | 3 Mở xong model có cờ sửa: không mở đè, tránh hộp hỏi lưu: dừng ở 10_mo_c2_khi_c1_dang_mo, để nguyên model
+BẮT ĐƯỢC | Bỏ kiểm giá trị trả về của save | 4 bài hỏng | 3 save trả về false: dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | Bỏ kiểm extension | 1 bài hỏng | 2 Còn extension khác: không chạy, không tạo gì
+BẮT ĐƯỢC | Bỏ kiểm SHA file BASE | 1 bài hỏng | 2 File BASE khác bản đã rà soát: không chạy, không tạo gì
+BẮT ĐƯỢC | Bỏ che LastModifiedByKey | 1 bài hỏng | 1 LastModifiedByKey được che trong nhật ký, vẫn thấy có mặt
+BẮT ĐƯỢC | Lỗi vẫn làm bước sau | 11 bài hỏng | 3 save báo lỗi: dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | Bỏ chặn timer gọi lại | 1 bài hỏng | 5 SketchUp gọi lại cùng một timer: bỏ qua
+BẮT ĐƯỢC | Không ghi trước khi làm | 1 bài hỏng | 1 Mỗi bước có dòng bat_dau ghi TRƯỚC khi làm
+BẮT ĐƯỢC | Mục nhẹ gồm cả tên model | 16 bài hỏng | 4 Đổi tên model sau 01_save_model_trong: dừng ngay, model còn nguyên
+BẮT ĐƯỢC | Không gỡ quan sát | 92 bài hỏng | 1 Chỉ đụng file trong thư mục riêng, gỡ quan sát, file có sẵn còn nguyên
+BẮT ĐƯỢC | Bỏ kiểm phiên bản | 1 bài hỏng | 2 SketchUp 2023: không chạy, không tạo gì
+19 / 19

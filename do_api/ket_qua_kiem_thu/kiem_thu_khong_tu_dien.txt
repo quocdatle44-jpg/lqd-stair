@@ -1,0 +1,131 @@
+GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Model mới sau khi đóng không có từ điển nào.
+
+ĐẠT  1 Chạy trọn 17 bước, đúng thứ tự
+ĐẠT  1 Chỉ đụng file trong thư mục riêng, gỡ quan sát, file có sẵn còn nguyên
+ĐẠT  1 Không bao giờ đóng model chưa có file
+ĐẠT  1 Không mở đè khi model đang mở còn cờ sửa
+ĐẠT  1 Mỗi bước có dòng bat_dau ghi TRƯỚC khi làm
+ĐẠT  1 Có số liệu của mọi mục cần đo
+ĐẠT  1 Đủ 6 file SKP và SHA256SUMS đúng
+ĐẠT  1 Mỗi lần mở đều so chữ ký với lúc save_copy
+ĐẠT  1 Nhãn ô gõ là "Gõ DONG: KHÔNG LƯU"
+ĐẠT  1 Hộp cảnh báo có đủ 7 giá trị GeoReference, nói sẽ lưu file và nhắc Recent files
+ĐẠT  1 LastModifiedByKey được che trong nhật ký, vẫn thấy có mặt
+ĐẠT  1 Sự kiện mở và tạo mới được ghi cùng tên bước
+ĐẠT  2 Model có một đường: không chạy, không tạo gì
+ĐẠT  2 Model đã có file: không chạy, không tạo gì
+ĐẠT  2 Model có từ điển V-Ray: không chạy, không tạo gì
+ĐẠT  2 Không đọc được trạng thái: không chạy, không tạo gì
+ĐẠT  2 Còn extension khác: không chạy, không tạo gì
+ĐẠT  2 Bấm Cancel: không chạy, không tạo gì
+ĐẠT  2 Gõ ["DON"]: không chạy, không tạo gì
+ĐẠT  2 Gõ [""]: không chạy, không tạo gì
+ĐẠT  2 Gõ ["ĐÓNG"]: không chạy, không tạo gì
+ĐẠT  2 Gõ false: không chạy, không tạo gì
+ĐẠT  2 Gõ nil: không chạy, không tạo gì
+ĐẠT  2 Model bị vẽ thêm khi hộp hỏi đang mở: không chạy, không tạo gì
+ĐẠT  2 Thiếu thư mục kết quả: không chạy, không tạo gì
+ĐẠT  2 SketchUp 2023: không chạy, không tạo gì
+ĐẠT  2 File BASE khác bản đã rà soát: không chạy, không tạo gì
+ĐẠT  2 Gọi lần hai khi đang chạy: từ chối
+ĐẠT  3 save báo lỗi: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 save trả về false: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 save trả về 0: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 save trả về "x": dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 save trả về true nhưng không có file: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 save_copy trả về false: dừng ở 02_save_copy_ngay_sau_save, để nguyên model
+ĐẠT  3 close báo lỗi: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  3 open_file trả về false: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 Mở xong model có cờ sửa: không mở đè, tránh hộp hỏi lưu: dừng ở 10_mo_c2_khi_c1_dang_mo, để nguyên model
+ĐẠT  3 Model mới sau khi đóng không trống: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 NotImplementedError từ save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 01_save_model_trong: dừng ngay, model còn nguyên
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 02_save_copy_ngay_sau_save: dừng ngay, model còn nguyên
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 03_ve_group: dừng ngay, model còn nguyên
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 04_save_copy_khi_dang_sua: dừng ngay, model còn nguyên
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 05_ve_them_group: dừng ngay, model còn nguyên
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 06_save_copy_lan_hai: dừng ngay, model còn nguyên
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 07_chep_c2_thanh_c3: dừng ngay, model còn nguyên
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 08_dong_khi_dang_sua: dừng ngay, model còn nguyên
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 09_mo_c1_tu_model_trong: dừng ngay, model còn nguyên
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 10_mo_c2_khi_c1_dang_mo: dừng ngay, model còn nguyên
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 11_dong_c2: dừng ngay, model còn nguyên
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 12_mo_lai_dung_file_c2: dừng ngay, model còn nguyên
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 13_mo_ban_sao_cung_noi_dung: dừng ngay, model còn nguyên
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 14_dong_c3: dừng ngay, model còn nguyên
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 15_save_model_moi_sau_khi_dong: dừng ngay, model còn nguyên
+ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 16_dong_p2: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 01_save_model_trong: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 02_save_copy_ngay_sau_save: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 03_ve_group: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 04_save_copy_khi_dang_sua: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 05_ve_them_group: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 06_save_copy_lan_hai: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 07_chep_c2_thanh_c3: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 08_dong_khi_dang_sua: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 09_mo_c1_tu_model_trong: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 10_mo_c2_khi_c1_dang_mo: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 11_dong_c2: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 12_mo_lai_dung_file_c2: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 13_mo_ban_sao_cung_noi_dung: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 14_dong_c3: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 15_save_model_moi_sau_khi_dong: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng mở bản vẽ của họ sau 16_dong_p2: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 01_save_model_trong: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 02_save_copy_ngay_sau_save: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 03_ve_group: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 04_save_copy_khi_dang_sua: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 05_ve_them_group: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 06_save_copy_lan_hai: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 07_chep_c2_thanh_c3: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 08_dong_khi_dang_sua: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 09_mo_c1_tu_model_trong: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 10_mo_c2_khi_c1_dang_mo: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 11_dong_c2: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 12_mo_lai_dung_file_c2: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 13_mo_ban_sao_cung_noi_dung: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 14_dong_c3: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 15_save_model_moi_sau_khi_dong: dừng ngay, model còn nguyên
+ĐẠT  4 Người dùng tạo model mới sau 16_dong_p2: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 01_save_model_trong: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 02_save_copy_ngay_sau_save: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 03_ve_group: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 04_save_copy_khi_dang_sua: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 05_ve_them_group: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 06_save_copy_lan_hai: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 07_chep_c2_thanh_c3: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 08_dong_khi_dang_sua: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 09_mo_c1_tu_model_trong: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 10_mo_c2_khi_c1_dang_mo: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 11_dong_c2: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 12_mo_lai_dung_file_c2: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 13_mo_ban_sao_cung_noi_dung: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 14_dong_c3: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 15_save_model_moi_sau_khi_dong: dừng ngay, model còn nguyên
+ĐẠT  4 Không đọc được trạng thái sau 16_dong_p2: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 01_save_model_trong: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 02_save_copy_ngay_sau_save: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 03_ve_group: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 04_save_copy_khi_dang_sua: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 05_ve_them_group: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 06_save_copy_lan_hai: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 07_chep_c2_thanh_c3: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 08_dong_khi_dang_sua: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 09_mo_c1_tu_model_trong: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 10_mo_c2_khi_c1_dang_mo: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 11_dong_c2: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 12_mo_lai_dung_file_c2: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 13_mo_ban_sao_cung_noi_dung: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 14_dong_c3: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 15_save_model_moi_sau_khi_dong: dừng ngay, model còn nguyên
+ĐẠT  4 Đổi tên model sau 16_dong_p2: dừng ngay, model còn nguyên
+ĐẠT  4 Gọi thẳng hàm đóng trên bản vẽ của người dùng: bị chặn
+ĐẠT  4 Gọi thẳng hàm mở đè trên bản vẽ của người dùng: bị chặn
+ĐẠT  4 Gọi thẳng hàm vẽ trên bản vẽ của người dùng: bị chặn
+ĐẠT  5 save làm xuất hiện GSU_ContributorsInfo: ghi rõ từ điển nào, chạy tiếp tới cùng
+ĐẠT  5 Camera đổi giữa hai bước: ghi lại, chạy tiếp
+ĐẠT  5 Mốc bị SketchUp dùng lại sau khi đóng: ghi đúng là vẫn khớp
+ĐẠT  5 SketchUp gọi lại cùng một timer: bỏ qua
+ĐẠT  5 File đã lưu bị đổi sau đó: thấy trong nhật ký
+ĐẠT  5 SketchUp khóa file đang mở, không đọc được SHA256: ghi lỗi đọc, vẫn chạy tới cùng
+TỔNG: {"ĐẠT"=>128}
