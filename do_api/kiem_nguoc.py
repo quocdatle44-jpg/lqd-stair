@@ -1,33 +1,80 @@
-# Kiểm ngược do_api.rb: gỡ từng lớp bảo vệ trong bản chép, chạy bài thử, phải có bài HỎNG
-# Chạy trong thư mục do_api: python3 kiem_nguoc.py <lệnh ruby 2.7> <thư mục tạm, SẼ GHI VÀO>
+# Kiểm ngược do_api.rb: gỡ từng lớp bảo vệ trong bản chép, chạy bài thử, phải có bài HỎNG. Dừng ở bài hỏng đầu tiên cho nhanh
+# Chạy trong thư mục do_api: python3 kiem_nguoc.py <lệnh ruby 2.7> <thư mục tạm, SẼ GHI VÀO> [lọc theo tên]
 import sys
 RB,TMP=sys.argv[1:3]
 import subprocess,os
 s=open('do_api.rb',encoding='utf8').read()
-B=[('Không kiểm quyền trước khi đóng',"        raise Dung, 'Model đang mở không phải file tạm của script, không đóng' unless cua_script?(m)\n".replace('        ','      ',1),""),
-('Không kiểm thay đổi giữa hai bước',"      kiem_yen!\n      @buoc = ten","      @buoc = ten"),
-('Bỏ so hình',"      nang << 'hình' unless d['chu_ky_doi'].empty?\n",""),
-('Bỏ kiểm mục không đọc được',"unless kd.empty?\n      nang","if false\n      nang"),
+B=[
+# Bắt đầu
+('Bỏ kiểm phiên bản',"unless Sketchup.version.to_i == 22","if false"),
+('Bỏ kiểm SHA file BASE',"unless sai.empty?","if false"),
+('Bỏ kiểm extension',"unless la.empty?\n      SHA","if false\n      SHA"),
 ('Bỏ kiểm model trống lúc đầu',"      m = Sketchup.active_model\n      kiem_trong!(m)\n","      m = Sketchup.active_model\n"),
-('Bỏ kiểm model trống trước khi mở',"      if tu_trong\n        kiem_trong!(m)\n","      if tu_trong\n"),
 ('Bỏ hỏi xác nhận',"unless xac_nhan(m, dau)","if false"),
 ('Bỏ kiểm lại sau khi hỏi',"      LqdBase::ModelDau.doi_khop!(dau, 'đã đổi trong lúc hỏi xác nhận')\n",""),
-('Bỏ kiểm cờ modified trước khi mở đè',"if m.modified?\n","if false\n"),
-('Bỏ kiểm giá trị trả về của save',"unless kq == true && File.size?(p)\n      kq","unless true\n      kq"),
-('Bỏ kiểm extension',"unless la.empty?","if false"),
-('Bỏ kiểm SHA file BASE',"unless sai.empty?","if false"),
+# API-01
+('API-01 Quay lại nhận mọi mã truthy',"unless @tra_ve.is_a?(Integer) && ma_thanh_cong.include?(@tra_ve)","unless @tra_ve"),
+('API-01 Không kiểm hằng số trước khi chạy',"unless ma_thanh_cong.any?","if false"),
+('API-01 Không kiểm kiểu số nguyên của mã',"unless @tra_ve.is_a?(Integer) && ma","unless ma"),
+('API-01 Không ghi mã gốc khi lỗi',"'tra_ve' => gon(@tra_ve), 'loi'","'tra_ve' => nil, 'loi'"),
+# API-02
+('API-02 Không đọc được SHA256 vẫn nhận file',"raise Dung, \"Không đọc được cỡ hoặc SHA256 của #{ten}: #{chu_loi(e)}\" if lan >= 5","return { 'co' => 1, 'sha256' => '' } if lan >= 5"),
+('API-02 Không thử lại khi file bị khóa thoáng qua',"if lan >= 5","if lan >= 1"),
+('API-02 Không kiểm file giữa hai bước',"      @ds_file.each_key { |t| kiem_file!(t) }\n",""),
+('API-02 Không kiểm file trước khi mở',"      khong_doi!(chup, 'ngay trước khi mở file')\n      kiem_file!(ten)\n","      khong_doi!(chup, 'ngay trước khi mở file')\n"),
+('API-02 Không kiểm file nguồn trước khi chép',"      kiem_file!(tu)\n",""),
+('API-02 Không so bản chép với nguồn',"unless @ds_file[den] == @ds_file[tu]","if false"),
+('API-02 Chỉ so cỡ',"unless nay == goc","unless nay['co'] == goc['co']"),
+('API-02 Không để ý file bị mất',"      raise Dung, \"Mất file #{ten}\" unless File.file?(duong(ten))\n      nay","      return unless File.file?(duong(ten))\n      nay"),
+# API-03
+('API-03 Không kiểm thay đổi giữa hai bước',"      khong_doi!(nay, 'giữa hai bước')\n",""),
+('API-03 Không kiểm model ngay trước khi đóng',"      khong_doi!(chup, 'ngay trước khi đóng')\n",""),
+('API-03 Không kiểm model ngay trước khi mở',"      khong_doi!(chup, 'ngay trước khi mở file')\n",""),
+('API-03 Không kiểm danh sách dự kiến của bước',"      raise Dung, \"Bước #{loai} làm đổi thứ không dự kiến: #{l.join(', ')}\" unless l.empty?\n",""),
+('API-03 Giữa hai bước lại bỏ qua camera',"    'xem' => { tt: [],","    'xem' => { tt: %w[camera],"),
+('API-03 Giữa hai bước lại bỏ qua modified',"    'xem' => { tt: [],","    'xem' => { tt: %w[modified],"),
+('API-03 Giữa hai bước bỏ qua từ điển',"    'xem' => { tt: [], td: []","    'xem' => { tt: [], td: %w[GSU_ContributorsInfo GeoReference temp]"),
+('API-03 save được đổi đơn vị',"tt: %w[duong_dan modified], td","tt: %w[duong_dan modified don_vi], td"),
+('API-03 Bỏ so hình giữa hai bước',"      l << 'hình' unless d['chu_ky_doi'].empty?\n",""),
+('API-03 Bỏ so vật liệu',"      l << 'vật liệu' unless d['vat_lieu_doi'].empty?\n",""),
+('API-03 Bỏ so đối tượng và mốc',"      unless phep[:danh_tinh]\n","      if false\n"),
+('API-03 Bỏ kiểm từ điển lạ',"      raise Dung, \"Có dữ liệu lạ trong model: #{c[:la].join('; ')}\" unless c[:la].empty?\n",""),
+('API-03 Bỏ kiểm mục không đọc được',"      raise Dung, \"Có mục không đọc được: #{kd.join('; ')}\" unless kd.empty?\n",""),
+('API-03 Bước vẽ không đòi đúng một group',"unless loai == 've' ? them_dung_mot_group?(@cuoi, sau) : d['chu_ky_doi'].empty?","unless loai == 've' || d['chu_ky_doi'].empty?"),
+('API-03 Không kiểm giá trị modified? sau bước',"if %w[save mo].include?(loai) && sua != false || loai == 've' && sua != true","if false"),
+# API-04
+('API-04 Không chờ model mới',"        unless cho.empty?\n","        if false\n"),
+('API-04 Chờ mãi không dừng',"if @lan_cho >= CHO_TOI_DA","if @lan_cho >= 300"),
+('API-04 Bỏ kiểm model mới trống khi chờ và khi yên',"      LqdBase::ModelDau.ly_do(c[:model])\n    end\n\n    # Khi","      []\n    end\n\n    # Khi","      return kiem_trong!(sau[:model]) if loai == 'dong'\n","      return if loai == 'dong'\n","      if tu_trong\n        kiem_trong!(m)\n","      if tu_trong\n"),
+('API-04 Coi nil của close là lỗi',"      @tra_ve = m.close(true)\n","      @tra_ve = m.close(true)\n      raise Dung, 'close trả về nil' if @tra_ve.nil?\n"),
+# API-05
+('API-05 Không kiểm quyền ghi',"unless File.writable?(NOI_GHI)","if false"),
+('API-05 Dùng lại thư mục cũ',"      raise Dung, \"Đã có thư mục #{@dich}, không dùng lại\" if File.exist?(@dich)\n","","      Dir.mkdir(@dich)\n","      FileUtils.mkdir_p(@dich)\n"),
+('API-05 Báo cáo thiếu tình trạng file',"'hien_tai' => thu { kiem_file!(t); 'khớp' }","'hien_tai' => 'khớp'"),
+('API-05 Bỏ câu giới hạn ở hộp cảnh báo',"            \"#{GIOI_HAN}\\n\" \\\n",""),
+# Chung
+('Không kiểm quyền trước khi đóng',"      raise Dung, 'Model đang mở không phải file tạm của script, không đóng' unless cua_script?(m)\n","","      raise Dung, 'Đang mở một file không phải của script' if c[:ngoai]\n","      return if c[:ngoai]\n"),
+('Bỏ kiểm giá trị trả về của save',"unless @tra_ve == true\n      nhan_file!(ten)\n    end\n\n    def sao","unless true\n      nhan_file!(ten)\n    end\n\n    def sao"),
+('Ghi nội dung bản vẽ của người dùng',"      return { model: m, ngoai: true } if file_ngoai?(m.path.to_s)\n","","      raise Dung, 'Đang mở một file không phải của script' if c[:ngoai]\n",""),
 ('Bỏ che LastModifiedByKey',"unless k == 'LastModifiedByKey'","if true"),
-('Lỗi vẫn làm bước sau',"      raise kq[1] if kq[1]\n",""),
+('Lỗi không phải UTF-8 làm hỏng nhật ký',".dup.force_encoding('UTF-8').scrub('?')",""),
+('Lỗi vẫn làm bước sau',"      raise loi if loi\n",""),
 ('Bỏ chặn timer gọi lại',"next if da || !@dang_chay","next if !@dang_chay"),
 ('Không ghi trước khi làm',"      ghi('bat_dau', nil)","      nil"),
-('Mục nhẹ gồm cả tên model',"%w[modified camera","%w[ten_mo_ta modified camera"),
 ('Không gỡ quan sát',"Sketchup.remove_observer(@quan_sat) if @quan_sat","nil"),
-('Bỏ kiểm phiên bản',"unless Sketchup.version.to_i == 22","if false")]
-os.makedirs(f'{TMP}/ban',exist_ok=True); n=0
-for t,a,b in B:
-    assert s.count(a)==1,(t,s.count(a)); f=f'{TMP}/ban/do_api.rb'; open(f,'w',encoding='utf8').write(s.replace(a,b))
-    try: r=subprocess.run([RB,'kiem_thu.rb','../LQD_BASE_1.3.1',f'{TMP}/chay',f],capture_output=True,text=True,timeout=120); o=r.stdout
-    except subprocess.TimeoutExpired as e: o=(e.stdout or b'').decode()
-    h=[l for l in o.split('\n') if l.startswith('HỎNG')]; du='TỔNG' in o; n+=bool(h)
-    print('BẮT ĐƯỢC' if h else ('DỪNG GIỮA CHỪNG' if not du else 'KHÔNG BẮT'),'|',t,'|',len(h),'bài hỏng |',(h[0][5:].split(' | ')[0] if h else r.stderr[:200]))
+]
+if len(sys.argv)>3: B=[x for x in B if any(c in x[0] for c in sys.argv[3:])]
+from concurrent.futures import ThreadPoolExecutor
+def chay(x):
+    k,(t,*doi)=x; d=f'{TMP}/ban{k}'; os.makedirs(d,exist_ok=True); f=f'{d}/do_api.rb'; m=s
+    for a,b in zip(doi[::2],doi[1::2]): # mỗi lớp là một hay nhiều cặp (cũ, mới)
+        assert m.count(a)==1,(t,m.count(a),a); m=m.replace(a,b)
+    open(f,'w',encoding='utf8').write(m)
+    try: r=subprocess.run([RB,'kiem_thu.rb','../LQD_BASE_1.3.1',f'{TMP}/chay{k}',f],capture_output=True,text=True,timeout=900,env={**os.environ,'DUNG_SOM':'1'}); o,e=r.stdout,r.stderr
+    except subprocess.TimeoutExpired as q: o,e=(q.stdout or b'').decode('utf8','replace'),'quá 900 giây'
+    h=[l for l in o.split('\n') if l.startswith('HỎNG')]
+    return bool(h),f"{'BẮT ĐƯỢC' if h else 'KHÔNG BẮT' if 'TỔNG' in o else 'DỪNG GIỮA CHỪNG'} | {t} | {h[0][5:].split(' | ')[0] if h else e[:200]}"
+with ThreadPoolExecutor(2) as ex:
+    n=0
+    for h,l in ex.map(chay,enumerate(B)): n+=h; print(l,flush=True)
 print(n,'/',len(B))

@@ -12,13 +12,19 @@ D = LqdDoApi
 
 # Giả lập theo điều đã thấy trên máy thật: save_copy đòi model đã lưu
 module Sketchup
+  # Giả lập của BASE không đưa definition của group vào model.definitions, SketchUp thật thì có (ComponentDefinition#group?)
+  class Entities
+    alias nhom_cu add_group
+    def add_group; nhom_cu.tap { |g| @model.definitions.instance_variable_get(:@l) << g.definition } end
+  end
   class Model
+    LOAD_STATUS_SUCCESS = 0; LOAD_STATUS_SUCCESS_MORE_RECENT = 1 # giá trị tự đặt: tài liệu không cho biết số thật
     alias sao_cu save_copy
     def save_copy(p)
       ($goi ||= []) << [:save_copy, p]
       raise ArgumentError, 'Model must be saved before copying.' if @path.empty?
-      return $save_copy_tra if defined?($save_copy_tra) && !$save_copy_tra.nil?
-      sao_cu(p)
+      return $save_copy_tra unless $save_copy_tra.nil?
+      sao_cu(p).tap { $sau_sao&.call(self, p) }
     end
 
     def save(p)
@@ -31,14 +37,19 @@ module Sketchup
       File.binwrite(p, Marshal.dump(self)); true
     end
     alias dong_cu close
-    def close(x) ($goi ||= []) << [:close, @path, x]; dong_cu(x) end
+    def close(x)
+      ($goi ||= []) << [:close, @path, x]
+      return dong_cu(x) && nil unless $dong_tre
+      # close trả về nil nhưng model mới tới trễ $dong_tre nhịp; trong lúc đó $luc_cho quyết định thấy gì
+      $con_tre = $dong_tre; $model_dong = self; nil
+    end
   end
   class << self
     alias mo_cu open_file
     def open_file(p, **k)
       ($goi ||= []) << [:open, p, that.path, that.modified?]
       return false if $open_hong
-      r = mo_cu(p, **k); $sau_mo&.call(that); r
+      mo_cu(p, **k); $sau_mo&.call(that); $ma_mo.nil? ? 0 : $ma_mo
     end
     def platform; :platform_win end
     def template; 'C:/x/Temp03b - AEC.skp' end
@@ -51,36 +62,45 @@ module UI
   def self.inputbox(n, *) $hoi << n; $go end
 end
 TONG = Hash.new(0)
-def ok(t, d, them = nil) TONG[d ? 'ĐẠT' : 'HỎNG'] += 1; puts "#{d ? 'ĐẠT ' : 'HỎNG'} #{t}#{" | #{them}" if !d && them}" end
+def ok(t, d, them = nil) TONG[d ? 'ĐẠT' : 'HỎNG'] += 1; puts "#{d ? 'ĐẠT ' : 'HỎNG'} #{t}#{" | #{them}" if !d && them}"; exit!(1) if !d && ENV['DUNG_SOM'] && $stdout.flush end
 def don
   UI::Q.clear; $goi = []; $hop.clear; $hoi.clear; $ok = 1; $go = ['DONG']; $da_dong = []
   $save_tra = $save_copy_tra = $loi_save = $sau_save = $sau_mo = $open_hong = $trong_hop = $loi_khi_dong = $template = $su_kien = nil
-  $dung_lai_moc = $save_copy_hong = nil; $dung_lai_doi_tuong = false
+  $dung_lai_moc = $save_copy_hong = $ma_mo = $sau_sao = $dong_tre = $con_tre = $model_dong = $an_model = $khoa_doc = nil; $dung_lai_doi_tuong = false
   Sketchup.moi # nhả file đang mở trước khi xóa, giả lập có khóa file như Windows
   FileUtils.rm_rf(D::NOI_GHI); Dir.mkdir(D::NOI_GHI); File.write("#{D::NOI_GHI}/cua_nguoi_dung.txt", 'x')
   Sketchup.instance_variable_set(:@x, [Ext.new('LQD_Stair')]); Sketchup.instance_variable_set(:@qs, [])
   D.instance_variable_set(:@dang_chay, false); D.instance_variable_set(:@ds_su_kien, nil)
   Sketchup.moi; Sketchup.dat_san(Sketchup.that); Sketchup.that.instance_variable_set(:@mod, false); Sketchup.that
 end
+# Mỗi nhịp trôi qua, model mới tới gần hơn một nhịp
+def troi
+  return unless $con_tre
+  $con_tre -= 1
+  return if $con_tre.positive?
+  m = $model_dong; $con_tre = $model_dong = nil; $an_model = false; m.dong_cu(true)
+end
+module Sketchup; class << self; alias am_cu active_model; def active_model; $an_model && $con_tre ? nil : am_cu end; end; end
 def tm; Dir.glob("#{D::NOI_GHI}/do_api_*").first end
 def nk; File.read("#{tm}/nhat_ky.jsonl", encoding: 'UTF-8').lines.map { |l| JSON.parse(l) } end
 # Chạy từng nhịp; khối nhận số nhịp đã chạy, để chen việc vào giữa hai bước
-def chay_het; n = 0; until UI::Q.empty? do UI::Q.shift.call; n += 1; yield n if block_given? end; n end
+def chay_het; n = 0; until UI::Q.empty? do troi; UI::Q.shift.call; n += 1; yield n if block_given? end; n end
 def tu_te; ($goi.select { |g| %i[save save_copy open].include?(g[0]) }.all? { |g| tm && g[1].start_with?("#{tm}/") }) && $goi.select { |g| g[0] == :close }.all? { |g| tm && g[1].start_with?("#{tm}/") && g[2] == true } && File.read("#{D::NOI_GHI}/cua_nguoi_dung.txt") == 'x' && Sketchup.quan_sat.empty? && !D.dang_chay end
 def buoc(n) D.viec[n - 1][0] end
+def xong_buoc?(k) D.instance_variable_get(:@xong)&.size == k && D.instance_variable_get(:@pha) == :truoc end
 def dung?(ten, chu) x = nk.last; x['loai'] == 'ket_thuc' && x['buoc'].include?(ten) && x['du_lieu']['loi'].to_s =~ chu && $hop.last.include?('DỪNG') && $hop.last.include?('để nguyên') end
 
 # ---- 1. Chạy trọn ----
 m0 = don; D.chay; chay_het; l = nk
-ok '1 Chạy trọn 17 bước, đúng thứ tự', l.select { |x| x['loai'] == 'xong' }.map { |x| x['buoc'] } == D.viec.map(&:first) && $hop.last.include?('xong 17/17'), $hop.last
+ok '1 Chạy trọn 17 bước, đúng thứ tự', l.select { |x| x['loai'] == 'xong' }.map { |x| x['buoc'] } == D.viec.map(&:first) && l.last['du_lieu']['ket_qua'] == 'XONG' && $hop.last.include?('xong 17/17'), $hop.last
 ok '1 Chỉ đụng file trong thư mục riêng, gỡ quan sát, file có sẵn còn nguyên', tu_te
 ok '1 Không bao giờ đóng model chưa có file', $goi.select { |g| g[0] == :close }.size == 4 && $goi.none? { |g| g[0] == :close && g[1].empty? }
 ok '1 Không mở đè khi model đang mở còn cờ sửa', $goi.select { |g| g[0] == :open }.size == 4 && $goi.none? { |g| g[0] == :open && g[3] }
-ok '1 Mỗi bước có dòng bat_dau ghi TRƯỚC khi làm', D.viec.all? { |t, _| a = l.index { |x| x['buoc'] == t && x['loai'] == 'bat_dau' }; b = l.index { |x| x['buoc'] == t && x['loai'] == 'xong' }; a && b && a < b }
-ok '1 Có số liệu của mọi mục cần đo', %w[cung_doi_tuong_model model_cu_con_valid moc_cu_van_khop moc_cu_con_song trang_thai_doi tu_dien_doi chu_ky_doi].all? { |k| l.select { |x| x['loai'] == 'xong' }.all? { |x| x['du_lieu']['so_voi_truoc_buoc'].key?(k) } }
+ok '1 Mỗi bước có dòng bat_dau ghi TRƯỚC khi làm', D.viec.all? { |t, _| a = l.index { |x| x['buoc'] == t && x['loai'] == 'bat_dau' }; b = l.index { |x| x['buoc'] == t && x['loai'] == 'ngay_sau_khi_goi' }; c = l.index { |x| x['buoc'] == t && x['loai'] == 'xong' }; a && b && c && a < b && b < c }
+ok '1 Có số liệu của mọi mục cần đo', %w[cung_doi_tuong_model model_cu_con_valid moc_cu_van_khop moc_cu_con_song trang_thai_doi tu_dien_doi chu_ky_doi].all? { |k| l.select { |x| x['loai'] == 'da_yen' }.all? { |x| x['du_lieu']['so_voi_truoc_buoc'].key?(k) } }
 ok '1 Đủ 6 file SKP và SHA256SUMS đúng', Dir.children(tm).grep(/skp\z/).sort == %w[c0.skp c1.skp c2.skp c3.skp p1.skp p2.skp].sort && File.read("#{tm}/SHA256SUMS.txt").lines.all? { |x| s, f = x.chomp.split('  ', 2); Digest::SHA256.file("#{tm}/#{f}").hexdigest == s }, Dir.children(tm).inspect
-mo = l.select { |x| x['loai'] == 'xong' && x['buoc'].include?('_mo_') }
-ok '1 Mỗi lần mở đều so chữ ký với lúc save_copy', mo.size == 4 && mo.all? { |x| x['du_lieu']['them'].key?('chu_ky_so_voi_luc_save_copy') }, mo.map { |x| x['buoc'] }.inspect
+mo = l.select { |x| x['loai'] == 'da_yen' && x['buoc'].include?('_mo_') }
+ok '1 Mỗi lần mở đều so chữ ký với lúc save_copy', mo.size == 4 && mo.all? { |x| x['du_lieu']['so_voi_luc_save_copy'].is_a?(Hash) && x['du_lieu']['so_voi_luc_save_copy']['chu_ky'] == [] }, mo.map { |x| x['buoc'] }.inspect
 ok '1 Nhãn ô gõ là "Gõ DONG: KHÔNG LƯU"', $hoi == [['Gõ DONG: KHÔNG LƯU']]
 ok '1 Hộp cảnh báo có đủ 7 giá trị GeoReference, nói sẽ lưu file và nhắc Recent files', LqdBase::ModelDau::KHUON['GeoReference'].keys.all? { |k| $hop[0].include?("- #{k}: ") } && $hop[0].include?('LƯU MODEL') && $hop[0].include?('Recent files')
 tho = File.read("#{tm}/nhat_ky.jsonl")
@@ -103,51 +123,151 @@ giu = D::SHA_BASE; D.send(:remove_const, :SHA_BASE); D.const_set(:SHA_BASE, giu.
 don; D.chay; so = $hop.size; D.chay; ok '2 Gọi lần hai khi đang chạy: từ chối', $hop.size == so + 1 && $hop.last.include?('Đang chạy') && Dir.glob("#{D::NOI_GHI}/do_api_*").size == 1; chay_het
 
 # ---- 3. API lỗi hoặc trả sai: dừng, không làm bước sau, không đóng ----
-loi = ->(t, b, chu, dong = 0, &pha) { don; pha.call; D.chay; chay_het; ok "3 #{t}: dừng ở #{buoc(b)}, để nguyên model", dung?(buoc(b), chu) && Sketchup.that.valid? && $goi.count { |g| g[0] == :close } == dong && tu_te && nk.last['du_lieu']['buoc_da_xong'].size == b - 1, $hop.last }
-loi.call('save báo lỗi', 1, /hỏng đĩa/) { $loi_save = 'hỏng đĩa' }
-[false, 0, 'x'].each { |v| loi.call("save trả về #{v.inspect}", 1, /save trả về/) { $save_tra = v } }
-loi.call('save trả về true nhưng không có file', 1, /save trả về true/) { $save_tra = true }
-loi.call('save_copy trả về false', 2, /save_copy trả về false/) { $save_copy_tra = false }
-loi.call('close báo lỗi', 8, /không đóng được/, 1) { $loi_khi_dong = RuntimeError.new('không đóng được') }
-loi.call('open_file trả về false', 9, /open_file trả về false/, 1) { $open_hong = true }
-loi.call('Mở xong model có cờ sửa: không mở đè, tránh hộp hỏi lưu', 10, /cờ modified/, 1) { $sau_mo = ->(m) { m.touch } }
-loi.call('Model mới sau khi đóng không trống', 9, /không phải model trống/, 1) { $template = ->(m) { m.entities.add_line([0, 0, 0], [1, 0, 0]) } }
-loi.call('NotImplementedError từ save', 1, /NotImplementedError/) { $loi_save = NotImplementedError.new('x') }
-
-# ---- 4. Người dùng hoặc plugin chen vào giữa hai bước ----
-chen = lambda do |t, chu, &pha|
-  (1..16).each do |k|
-    don; D.chay; m = nil; goi = nil
-    chay_het { |n| (pha.call; m = Sketchup.that; goi = $goi.size) if n == k }
-    ok "4 #{t} sau #{buoc(k)}: dừng ngay, model còn nguyên", nk.last['du_lieu']['loi'].to_s =~ chu && m.valid? && Sketchup.that.equal?(m) && $goi.size == goi && !D.dang_chay && Sketchup.quan_sat.empty? && $hop.last.include?('để nguyên'), $hop.last
-  end
+def con_dung?(b, chu, dong)
+  x = nk.last; bc = JSON.parse(File.read("#{tm}/bao_cao.json", encoding: 'UTF-8'))
+  dung?(buoc(b), chu) && Sketchup.that.valid? && $goi.count { |g| g[0] == :close } == dong && tu_te && x['du_lieu']['buoc_da_xong'].size == b - 1 &&
+    bc['ket_qua'] == 'DUNG' && bc['buoc_cuoi'].include?(buoc(b)) && bc.key?('model_dang_mo') && bc.key?('file_da_tao') && bc['gioi_han'].include?('Không phải 80 lần')
 end
-chen.call('Vẽ thêm một đường, modified? vẫn như cũ', /hình/) { m = Sketchup.that; c = m.modified?; m.entities.add_line([5, 5, 5], [9, 9, 9]); m.instance_variable_set(:@mod, c) }
-chen.call('Người dùng mở bản vẽ của họ', /Model đã đổi|Không/) { Sketchup.moi('D:/ban_ve_khach.skp') }
-chen.call('Người dùng tạo model mới', /Model đã đổi/) { Sketchup.moi }
-chen.call('Không đọc được trạng thái', /không đọc được/) { Sketchup.that.rendering_options.instance_variable_set(:@loi_duyet, RuntimeError) }
-chen.call('Đổi tên model', /ten_mo_ta/) { m = Sketchup.that; m.instance_variable_set(:@name, 'Nhà anh A') }
+loi = ->(t, b, chu, dong = 0, sau = nil, &pha) { don; pha.call; D.chay; chay_het(&sau); ok "3 #{t}: dừng ở #{buoc(b)}, để nguyên model", con_dung?(b, chu, dong), $hop.last }
+loi.call('save báo lỗi', 1, /hỏng đĩa/) { $loi_save = 'hỏng đĩa' }
+[false, 0, 'x', nil.to_a].each { |v| loi.call("save trả về #{v.inspect}", 1, /save trả về/) { $save_tra = v } }
+loi.call('save trả về true nhưng không có file', 1, /Không thấy p1.skp/) { $save_tra = true }
+loi.call('save làm đổi thứ ngoài dự kiến (tên model)', 1, /ten_mo_ta/) { $sau_save = ->(m) { m.instance_variable_set(:@name, 'x') } }
+loi.call('save làm đổi đơn vị', 1, /don_vi/) { $sau_save = ->(m) { m.options.first.h['LengthUnit'] = 4 } }
+loi.call('Sau save, modified? vẫn là true', 1, /modified\? là true/) { $sau_save = ->(m) { m.touch } }
+loi.call('save sinh từ điển lạ', 1, /VRayInfo/) { $sau_save = ->(m) { m.set_attribute('VRayInfo', 'v', 1); m.instance_variable_set(:@mod, false) } }
+loi.call('save sinh GSU_ContributorsInfo sai khuôn (thừa khóa)', 1, /thừa khóa La/) { $sau_save = ->(m) { (m.instance_variable_get(:@d) || m.instance_variable_set(:@d, {}))['GSU_ContributorsInfo'] = Sketchup::Dict.new('GSU_ContributorsInfo').tap { |x| x.h.merge!('LastModifiedByKey' => 'a', 'VersionKey' => 1, 'La' => 2) } } }
+loi.call('save_copy trả về false', 2, /save_copy trả về false/) { $save_copy_tra = false }
+loi.call('save_copy làm đổi hình', 2, /hình/) { $sau_sao = ->(m, _) { c = m.modified?; m.entities.add_line([5, 5, 5], [9, 9, 9]); m.instance_variable_set(:@mod, c) } }
+loi.call('Thông báo lỗi không phải UTF-8', 1, /Kh\?ng/) { $loi_save = "Kh\xF4ng ghi".dup.force_encoding('BINARY') }
+loi.call('NotImplementedError từ save', 1, /NotImplementedError/) { $loi_save = NotImplementedError.new('x') }
+loi.call('close báo lỗi', 8, /không đóng được/, 1) { $loi_khi_dong = RuntimeError.new('không đóng được') }
 
-# Lớp kiểm cuối ngay trong hàm đóng, mở, vẽ: gọi thẳng khi model đang mở không phải của script
+# API-01: mã trạng thái của open_file
+[2, 99, -1, true, 'ok', nil.to_a, 0.0, 1.0].each { |v| loi.call("API-01 open_file mở được nhưng trả về #{v.inspect}", 9, /chỉ chấp nhận \[0, 1\]/, 1) { $ma_mo = v } }
+loi.call('API-01 open_file trả về false', 9, /open_file trả về false/, 1) { $open_hong = true }
+ok '3 API-01 Mã gốc được ghi trong nhật ký', nk.find { |x| x['loai'] == 'loi' }['du_lieu']['tra_ve'] == 'false'
+[0, 1].each { |v| don; $ma_mo = v; D.chay; chay_het; ok "3 API-01 open_file trả về đúng mã thành công #{v}: chạy tiếp tới cùng", $hop.last.include?('17/17'), $hop.last }
+hs = %i[LOAD_STATUS_SUCCESS LOAD_STATUS_SUCCESS_MORE_RECENT].map { |h| [h, Sketchup::Model.const_get(h)] }
+dat = ->(h) { hs.each { |k, _| Sketchup::Model.send(:remove_const, k) if Sketchup::Model.const_defined?(k) }; h.each { |k, v| Sketchup::Model.const_set(k, v) } }
+dat.call([]); khong.call('API-01 SketchUp không có hằng số nào', /LOAD_STATUS_SUCCESS/) { |_| }
+dat.call([[hs[0][0], nil]]); khong.call('API-01 Hằng số không phải số nguyên', /LOAD_STATUS_SUCCESS/) { |_| }
+dat.call([hs[0]]); loi.call('API-01 Thiếu hằng số MORE_RECENT mà API trả về 1', 9, /chỉ chấp nhận \[0\]/, 1) { $ma_mo = 1 }
+dat.call(hs)
+
+# API-02: cỡ và SHA256 là hàng rào
+class << Digest::SHA256; alias file_cu file; def file(p) raise Errno::EACCES, p.to_s if $khoa_doc&.call(p.to_s); file_cu(p) end; end
+%w[p1.skp c0.skp c1.skp c2.skp c3.skp].zip([1, 2, 4, 6, 7]).each { |f, b| loi.call("API-02 Không đọc được SHA256 của #{f} khi vừa tạo", b, /Không đọc được cỡ hoặc SHA256 của #{f}/) { $khoa_doc = ->(p) { p.end_with?("/#{f}") } } }
+don; n = 0; $khoa_doc = ->(p) { p.end_with?('/p1.skp') && (n += 1) <= 3 }; D.chay; chay_het; ok '3 API-02 File chỉ bị khóa trong chốc lát: thử lại rồi chạy tới cùng', $hop.last.include?('17/17'), $hop.last
+pha_file = lambda do |t, f, k, chu, &pha|
+  don; D.chay; goi = nil; lam = false
+  chay_het { (pha.call("#{tm}/#{f}"); goi = $goi.size; lam = true) if !lam && xong_buoc?(k) }
+  bc = JSON.parse(File.read("#{tm}/bao_cao.json", encoding: 'UTF-8'))
+  ok "3 API-02 #{f} #{t} sau #{buoc(k)}: dừng trước bước sau, không gọi API nào nữa", lam && nk.last['du_lieu']['loi'] =~ chu && $goi.size == goi && bc['file_da_tao'][f]['hien_tai'].to_s =~ chu && Sketchup.that.valid?, $hop.last
+end
+them = ->(p) { File.open(p, 'ab') { |x| x.write('x') } }
+cung_co = ->(p) { d = File.binread(p); d.setbyte(d.size - 1, d.getbyte(d.size - 1) ^ 1); File.binwrite(p, d) }
+[['p1.skp', 3], ['c1.skp', 4], ['c2.skp', 6], ['c1.skp', 8], ['c2.skp', 9], ['c2.skp', 11], ['c3.skp', 12], ['p2.skp', 16]].each do |f, k|
+  pha_file.call('bị thêm byte', f, k, /đã bị thay đổi/, &them)
+  pha_file.call('bị đổi nội dung nhưng cùng cỡ', f, k, /đã bị thay đổi/, &cung_co)
+  $khong_khoa_file = true; pha_file.call('bị xóa', f, k, /Mất file/) { |p| File.delete(p) }; $khong_khoa_file = false
+end
+don; cp = FileUtils.method(:cp); FileUtils.define_singleton_method(:cp) { |a, b, **k| cp.call(a, b, **k); File.open(b, 'ab') { |x| x.write('x') } if b.to_s.end_with?('c3.skp') }
+D.chay; chay_het; FileUtils.define_singleton_method(:cp) { |a, b, **k| cp.call(a, b, **k) }
+ok '3 API-02 Bản chép khác file nguồn: dừng ở bước chép', con_dung?(7, /khác file nguồn/, 0), $hop.last
+# gọi thẳng hàm mở và chép, để biết chúng tự kiểm chứ không chỉ dựa vào lần kiểm giữa hai bước
+{ 'mở' => -> { D.mo('c1.skp', tu_trong: true) }, 'chép' => -> { D.chep('c1.skp', 'x.skp') } }.each do |t, f|
+  don; D.chay; chay_het { break if xong_buoc?(8) }; them.call("#{tm}/c1.skp"); g = $goi.size
+  e = begin; f.call; nil; rescue D::Dung => x; x; end
+  ok "3 API-02 Hàm #{t} tự kiểm SHA256 ngay trước khi làm", e && e.message.include?('đã bị thay đổi') && $goi.size == g && !File.exist?("#{tm}/x.skp")
+end
+
+# API-04: close trả về nil, model mới tới trễ hoặc không dùng được
+[1, 3, 9].each { |n| don; $dong_tre = n; D.chay; chay_het; ok "3 API-04 Model mới tới trễ #{n} nhịp: chờ rồi chạy tới cùng, không gọi open_file sớm", $hop.last.include?('17/17') && (n == 1 || nk.any? { |x| x['loai'] == 'cho_model_moi' }), $hop.last }
+don; $dong_tre = 3; $an_model = true; D.chay; chay_het { $an_model = true if $con_tre }; ok '3 API-04 active_model là nil trong lúc chờ: chờ tiếp', nk.any? { |x| x['loai'] == 'cho_model_moi' && x['du_lieu']['ly_do'] == ['chưa có model nào'] } && $hop.last.include?('17/17'), $hop.last
+loi.call('API-04 Model cũ không bao giờ đóng', 8, /chờ 10 nhịp.*model cũ vẫn đang mở/, 1) { $dong_tre = 500 }
+loi.call('API-04 Không bao giờ có model mới', 8, /chờ 10 nhịp.*chưa có model nào/, 1, ->(_) { $an_model = true if $con_tre }) { $dong_tre = 500 }
+$an_model = nil
+loi.call('API-04 Model mới có hình', 8, /chờ 10 nhịp.*Edge/, 1) { $template = ->(m) { m.entities.add_line([0, 0, 0], [1, 0, 0]) } }
+loi.call('API-04 Model mới có từ điển V-Ray', 8, /VRayInfo/, 1) { $template = ->(m) { m.set_attribute('VRayInfo', 'v', 1) } }
+loi.call('API-04 Model mới không đọc được', 8, /không đọc được/i, 1) { $template = ->(m) { m.rendering_options.instance_variable_set(:@loi_duyet, RuntimeError) } }
+loi.call('Mở xong model có cờ sửa', 9, /modified\? là true/, 1) { $sau_mo = ->(m) { m.touch } }
+
+# API-05: nơi ghi và báo cáo
+File.singleton_class.send(:alias_method, :ghi_cu, :writable?); File.define_singleton_method(:writable?) { |p| p == D::NOI_GHI ? false : ghi_cu(p) }
+khong.call('API-05 Thư mục kết quả không ghi được', /Không ghi được vào thư mục/) { |_| }; File.define_singleton_method(:writable?) { |p| ghi_cu(p) }
+t0 = Time.now; Time.singleton_class.send(:alias_method, :now_cu, :now); Time.define_singleton_method(:now) { t0 }
+don; Dir.mkdir("#{D::NOI_GHI}/do_api_#{t0.strftime('%Y%m%d_%H%M%S')}"); D.chay; ok '3 API-05 Thư mục chạy đã có: không chạy, không dùng lại', $hop.last.include?('Đã có thư mục') && $goi.empty? && Dir.children(tm).empty?, $hop.last
+Time.define_singleton_method(:now) { now_cu }
+don; D.chay; x = nk.first; chay_het
+ok '3 API-05 Dòng đầu nhật ký ghi thư mục, giới hạn, SHA256, phiên bản, mã thành công, thay đổi dự kiến; có trước mọi lệnh API', x['loai'] == 'moi_truong' && %w[thu_muc gioi_han sha_script sha_base sketchup ruby platform ma_open_file_thanh_cong du_kien_tung_buoc].all? { |k| x['du_lieu'].key?(k) } && x['du_lieu']['thu_muc'] == tm
+ok '3 API-05 Hộp cảnh báo và hộp kết thúc đều nói đây là một lần đo, không cấp quyền cho BASE', $hop[0].include?(tm) && [$hop[0], $hop.last].all? { |h| h.include?('Không phải 80 lần') && h.include?('Không cấp quyền') }
+bc = JSON.parse(File.read("#{tm}/bao_cao.json", encoding: 'UTF-8'))
+ok '3 API-05 Báo cáo có cỡ, SHA256 và tình trạng của đủ 6 file', bc['file_da_tao'].size == 6 && bc['file_da_tao'].values.all? { |v| v['luc_tao']['co'].positive? && v['luc_tao']['sha256'].size == 64 && v['hien_tai'] == 'khớp' }, bc['file_da_tao'].inspect
+
+# ---- 4. API-03: người dùng hoặc plugin làm đổi model ngoài các bước ----
+cam_moi = -> { Sketchup.that.active_view.camera = Sketchup::Camera.new(Geom::Point3d.new(1, 2, 3), Geom::Point3d.new(0, 0, 0), Geom::Vector3d.new(0, 0, 1), true) }
+giu_co = ->(f) { -> { m = Sketchup.that; c = m.modified?; f.call(m); m.instance_variable_set(:@mod, c) } }
+DOI = {
+  'Vẽ thêm một đường' => [/hình/, giu_co.(->(m) { m.entities.add_line([5, 5, 5], [9, 9, 9]) })],
+  'Đổi tên model' => [/ten_mo_ta/, giu_co.(->(m) { m.name = 'x' })],
+  'Đổi camera' => [/camera/, cam_moi],
+  'Đổi kiểu hiển thị' => [/hien_thi/, giu_co.(->(m) { m.rendering_options['RenderMode'] = 7 })],
+  'Đổi bóng' => [/bong/, giu_co.(->(m) { m.shadow_info['DisplayShadows'] = true })],
+  'Đổi đơn vị' => [/don_vi/, giu_co.(->(m) { m.options.first['LengthUnit'] = 4 })],
+  'Dời trục' => [/truc/, giu_co.(->(m) { m.axes.to_a = [Geom::Point3d.new(1, 0, 0)] + m.axes.to_a.drop(1) })],
+  'Đổi style' => [/style/, giu_co.(->(m) { m.styles.selected_style.name = 'khac' })],
+  'Lật cờ modified?' => [/modified/, -> { m = Sketchup.that; m.instance_variable_set(:@mod, !m.modified?) }],
+  'Từ điển đặt sẵn đổi giá trị hoặc xuất hiện' => [/từ điển GeoReference/, giu_co.(->(m) { Sketchup.dat_san(m); m.instance_variable_get(:@d)['GeoReference'].h['Latitude'] = 1.5 })],
+  'Từ điển lạ' => [/VRayInfo/, giu_co.(->(m) { m.set_attribute('VRayInfo', 'v', 1) })],
+  'Thêm vật liệu' => [/vật liệu/, giu_co.(->(m) { m.materials.add('Gỗ') })],
+  'Mục không đọc được' => [/không đọc được/, -> { Sketchup.that.rendering_options.instance_variable_set(:@loi_duyet, RuntimeError) }],
+  'Mở bản vẽ của người dùng' => [/không phải của script/, -> { Sketchup.moi('D:/khach_hang_bi_mat.skp') }],
+  'Tạo model mới' => [/đối tượng model|duong_dan/, -> { Sketchup.moi }]
+}.freeze
+DOI.each do |t, (chu, pha)|
+  hong = (1..16).reject do |k|
+    don; D.chay; m = goi = nil
+    chay_het { (pha.call; m = Sketchup.that; goi = $goi.size) if m.nil? && xong_buoc?(k) }
+    x = nk; g = x.select { |y| y['loai'] == 'giua_hai_buoc' }.last
+    x.last['du_lieu']['loi'].to_s =~ chu && m && m.valid? && Sketchup.that.equal?(m) && $goi.size == goi && tu_te && $hop.last.include?('để nguyên') && g && !File.read("#{tm}/nhat_ky.jsonl", encoding: 'UTF-8').include?('khach_hang')
+  end
+  ok "4 #{t}, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau", hong.empty?, "không dừng sau bước #{hong.inspect}: #{$hop.last}"
+end
+# chen vào giữa lúc gọi API và lúc model yên, ở các bước không thay model
+DOI.each do |t, (chu, pha)|
+  hong = [1, 2, 3, 4, 5, 6, 7, 15].reject do |k|
+    don; D.chay; m = nil
+    chay_het { (pha.call; m = Sketchup.that) if m.nil? && D.instance_variable_get(:@pha) == :cho && D.instance_variable_get(:@xong).size == k - 1 }
+    phep = D::DU_KIEN[D.viec[k - 1][1]]
+    # lật modified? sau save_copy là thay đổi đã khai trong danh sách của bước đó; bước kế tiếp vẫn chạy
+    next true if t == 'Lật cờ modified?' && phep[:tt].include?('modified') && D.viec[k - 1][1] == 'save_copy' && nk.any? { |y| y['loai'] == 'da_yen' && y['du_lieu']['so_voi_ngay_sau_khi_goi']['trang_thai_doi'].any? { |z| z[0] == '/modified' } }
+    x = nk.last['du_lieu']
+    x['loi'] && x['buoc_da_xong'].size == k - 1 && m.valid? && Sketchup.that.equal?(m)
+  end
+  ok "4 #{t}, chen ngay sau khi gọi API: bước đó không được tính là xong", hong.empty?, "lọt ở bước #{hong.inspect}: #{$hop.last}"
+end
+%w[close open].each do |lenh|
+  k = lenh == 'close' ? 8 : 10
+  don; D.chay; chay_het { break if xong_buoc?(k - 1) }; cam_moi.call; g = $goi.size
+  e = begin; lenh == 'close' ? D.dong : D.mo('c2.skp'); nil; rescue D::Dung => x; x; end
+  ok "4 API-03 Hàm #{lenh} tự kiểm lại model ngay trước khi gọi API", e && e.message.include?('camera') && $goi.size == g, e.inspect
+end
 { 'đóng' => -> { D.dong }, 'mở đè' => -> { D.mo('c1.skp') }, 'vẽ' => -> { D.ve([[0, 0, 0], [1, 0, 0], [0, 1, 0]]) } }.each do |t, f|
-  don; D.chay; chay_het { |n| (Sketchup.moi('D:/ban_ve_khach.skp'); break) if n == 6 }
+  don; D.chay; chay_het { (Sketchup.moi('D:/ban_ve_khach.skp'); break) if xong_buoc?(6) }
   m = Sketchup.that; g = $goi.size; e = begin; f.call; nil; rescue D::Dung => x; x; end
   ok "4 Gọi thẳng hàm #{t} trên bản vẽ của người dùng: bị chặn", e.is_a?(D::Dung) && m.valid? && Sketchup.that.equal?(m) && $goi.size == g && m.entities.to_a.empty?
 end
 
-# ---- 5. Thay đổi nhẹ được ghi lại và chạy tiếp ----
-don; $sau_save = ->(m) { (m.instance_variable_get(:@d) || m.instance_variable_set(:@d, {}))['GSU_ContributorsInfo'] = Sketchup::Dict.new('GSU_ContributorsInfo').tap { |x| x.h.merge!('LastModifiedByKey' => 'khac', 'VersionKey' => 1) } }
-Sketchup.that.instance_variable_get(:@d).delete('GSU_ContributorsInfo'); D.chay; chay_het
-b1 = nk.find { |x| x['buoc'] == buoc(1) && x['loai'] == 'xong' }
-ok '5 save làm xuất hiện GSU_ContributorsInfo: ghi rõ từ điển nào, chạy tiếp tới cùng', b1['du_lieu']['so_voi_truoc_buoc']['tu_dien_doi'].any? { |x| x[0].include?('GSU_ContributorsInfo') } && $hop.last.include?('17/17'), $hop.last
-don; D.chay; chay_het { |n| Sketchup.that.active_view.camera = Sketchup::Camera.new(Geom::Point3d.new(1, 2, 3), Geom::Point3d.new(0, 0, 0), Geom::Vector3d.new(0, 0, 1), true) if n == 4 }
-ok '5 Camera đổi giữa hai bước: ghi lại, chạy tiếp', nk.any? { |x| x['loai'] == 'giua_hai_buoc' && x['du_lieu']['doi']['trang_thai_doi'].any? { |y| y[0].start_with?('/camera') } } && $hop.last.include?('17/17'), $hop.last
-$dung_lai_doi_tuong = false; don; $dung_lai_moc = %i[entities]; D.chay; chay_het
-ok '5 Mốc bị SketchUp dùng lại sau khi đóng: ghi đúng là vẫn khớp', nk.find { |x| x['buoc'] == buoc(8) && x['loai'] == 'xong' }['du_lieu']['so_voi_truoc_buoc']['moc_cu_van_khop']['entities'] == true, $hop.last
-don; D.chay; q = UI::Q.first; UI::Q.shift; q.call; n = $goi.size; q.call; ok '5 SketchUp gọi lại cùng một timer: bỏ qua', $goi.size == n; chay_het
-don; D.chay; chay_het { |n| File.open("#{tm}/p1.skp", 'ab') { |f| f.write('x') } if n == 3 }
-ok '5 File đã lưu bị đổi sau đó: thấy trong nhật ký', nk.any? { |x| ((x['du_lieu'] || {})['file'] || {}).dig('p1.skp', 'noi_dung_doi_ngoai_y_muon') rescue false }
-class << Digest::SHA256; alias file_cu file; def file(p) raise Errno::EACCES, p.to_s if $khoa_doc && Sketchup.dang_mo.include?(p.to_s) && p.to_s.end_with?('.skp'); file_cu(p) end; end
-don; $khoa_doc = true; D.chay; chay_het; $khoa_doc = false
-ok '5 SketchUp khóa file đang mở, không đọc được SHA256: ghi lỗi đọc, vẫn chạy tới cùng', $hop.last.include?('17/17') && nk.any? { |x| ((x['du_lieu'] || {})['file'] || {}).dig('p1.skp', 'sha256').to_s.include?('EACCES') rescue false }, $hop.last
+# ---- 5. Điều cần đo thì được ghi lại, không làm dừng ----
+gsu = ->(m) { (m.instance_variable_get(:@d) || m.instance_variable_set(:@d, {}))['GSU_ContributorsInfo'] = Sketchup::Dict.new('GSU_ContributorsInfo').tap { |x| x.h.merge!('LastModifiedByKey' => "tk-#{rand(9**9)}", 'VersionKey' => 1) } }
+don; $sau_save = gsu; $sau_sao = ->(m, _) { gsu.call(m) }; Sketchup.that.instance_variable_get(:@d).delete('GSU_ContributorsInfo'); D.chay; chay_het
+b1 = nk.find { |x| x['buoc'] == buoc(1) && x['loai'] == 'da_yen' }
+ok '5 save và save_copy làm GSU_ContributorsInfo xuất hiện hoặc đổi: ghi rõ, che giá trị, chạy tới cùng', b1['du_lieu']['so_voi_truoc_buoc']['tu_dien_doi'].any? { |x| x[0].include?('GSU_ContributorsInfo') } && $hop.last.include?('17/17') && !File.read("#{tm}/nhat_ky.jsonl", encoding: 'UTF-8').include?('tk-'), $hop.last
+don; $sau_mo = ->(m) { m.instance_variable_get(:@entities).list.first&.instance_variable_set(:@name, 'khac'); m.active_view.camera = Sketchup::Camera.new(Geom::Point3d.new(7, 7, 7), Geom::Point3d.new(0, 0, 0), Geom::Vector3d.new(0, 0, 1), true) }; D.chay; chay_het
+b9 = nk.find { |x| x['buoc'] == buoc(9) && x['loai'] == 'da_yen' }
+ok '5 Model mở lại khác lúc save_copy: ghi rõ khác ở đâu, chạy tới cùng', b9 && b9['du_lieu']['so_voi_luc_save_copy']['trang_thai'].any? { |x| x[0].start_with?('/camera') } && $hop.last.include?('17/17'), $hop.last
+don; $dung_lai_moc = %i[entities]; D.chay; chay_het
+ok '5 Mốc bị SketchUp dùng lại sau khi đóng: ghi đúng là vẫn khớp', nk.find { |x| x['buoc'] == buoc(8) && x['loai'] == 'da_yen' }['du_lieu']['so_voi_truoc_buoc']['moc_cu_van_khop']['entities'] == true, $hop.last
+don; D.chay; q = UI::Q.shift; q.call; n = $goi.size; q.call; ok '5 SketchUp gọi lại cùng một timer: bỏ qua', $goi.size == n && UI::Q.size == 1; chay_het
 puts "TỔNG: #{TONG}"

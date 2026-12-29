@@ -6,9 +6,11 @@
 # An toàn:
 #   - Chỉ bắt đầu trên model mới, trống, đã được người dùng gõ DONG.
 #   - Chỉ save, mở, đóng những file do chính script tạo trong thư mục riêng, không ghi đè file nào.
-#   - Trước mỗi thao tác so lại model. Khác nội dung, khác đường dẫn hoặc không đọc được: dừng, để nguyên model.
+#   - Fail-closed: thay đổi nào không nằm trong danh sách dự kiến của đúng bước đó, file thử nào không khớp
+#     SHA256 và cỡ đã ghi, hoặc bất cứ thứ gì không đọc được: dừng, để nguyên model và file.
 #   - Không bao giờ đóng một model chưa có file. Bước nào lỗi thì ghi lỗi rồi dừng, không thử cách khác.
-# Mỗi bước chỉ làm một lần. Kết quả nói về lần đo đó, không chứng minh API luôn như vậy.
+# Đây là MỘT lần đo có giới hạn, mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1, không chứng minh API luôn
+# như vậy, và không cấp quyền chạy lệnh nào của BASE.
 require 'json'
 require 'digest'
 require 'fileutils'
@@ -18,7 +20,10 @@ module LqdDoApi
 
   BASE = 'C:/Temp/LQD_BASE_1.3.1'.freeze unless defined?(BASE)
   NOI_GHI = 'C:/Temp/LQD_KETQUA'.freeze unless defined?(NOI_GHI)
-  CHO = 1.0 # giây giữa hai bước, để lộ thay đổi và sự kiện đến trễ
+  CHO = 1.0 # giây giữa hai nhịp, để lộ thay đổi và sự kiện đến trễ
+  CHO_TOI_DA = 10 # số nhịp chờ model mới sau close(true)
+  GIOI_HAN = 'Một lần đo có giới hạn, mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. ' \
+             'Không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1.'.freeze
   CHU = 'DONG'.freeze
   NHAN = "Gõ #{CHU}: KHÔNG LƯU".freeze
   SHA_BASE = {
@@ -29,9 +34,18 @@ module LqdDoApi
     'so_huu' => 'e09495b820cb69f5c193ce206476a82d733f03fc4412352ab6633b8b6927fb92'
   }.freeze
 
-  # Mục khác đi mà vẫn được làm tiếp: SketchUp có thể tự đổi, và model là file tạm của script.
-  # Mọi mục còn lại (đường dẫn, hình, definition, scene, tag, chữ, tên...) khác là dừng
-  NHE = %w[modified camera style hien_thi bong truc don_vi].freeze
+  # Thay đổi được chờ đợi của TỪNG loại bước, so từ ngay trước bước tới khi model đã yên. Ngoài danh sách là dừng.
+  #   tt: mục trạng thái. td: từ điển cấp model. danh_tinh: đối tượng Ruby và ba mốc được phép thành cái khác.
+  # Giữa hai bước thì KHÔNG mục nào được đổi. dong và mo thay hẳn model nên không so với model cũ, mà kiểm hậu điều kiện.
+  GSU = 'GSU_ContributorsInfo'.freeze
+  DU_KIEN = {
+    'save' => { tt: %w[duong_dan modified], td: [GSU], danh_tinh: true }, # danh tính sau save là điều cần đo
+    'save_copy' => { tt: %w[modified], td: [GSU], danh_tinh: false },     # tài liệu không nói cờ modified? có đổi không
+    've' => { tt: %w[modified definition], td: [], danh_tinh: false },
+    'chep' => { tt: [], td: [], danh_tinh: false },
+    'xem' => { tt: [], td: [], danh_tinh: false },
+    'mo' => { tt: %w[camera], td: [], danh_tinh: false } # so từ ngay sau open_file tới khi yên: khung nhìn có thể dựng xong trễ
+  }.freeze
 
   class QuanSat < Sketchup::AppObserver
     def onNewModel(m) LqdDoApi.su_kien('onNewModel', m) end
@@ -46,6 +60,7 @@ module LqdDoApi
     def chay
       return bao('Đang chạy, không mở lần thứ hai.') if @dang_chay
       dieu_kien!
+      chon_thu_muc!
       m = Sketchup.active_model
       kiem_trong!(m)
       dau = LqdBase::ModelDau.dau(m)
@@ -58,11 +73,14 @@ module LqdDoApi
       @buoc = 'bat_dau'
       @xong = []
       @ds_file = {}
-      @chu_ky = {}
+      @luc_sao = {}
+      @pha = :truoc
+      @cho_path = nil
       @quan_sat = QuanSat.new
       Sketchup.add_observer(@quan_sat)
       @cuoi = chup
-      ghi('moi_truong', moi_truong)
+      ghi('moi_truong', moi_truong) # cũng là phép thử ghi được vào thư mục, trước mọi lệnh API
+      doc_duoc!(@cuoi)
       ghi('model_dau', mo_ta(@cuoi))
       @viec = viec
       hen
@@ -73,6 +91,7 @@ module LqdDoApi
 
     def dieu_kien!
       raise Dung, 'Chỉ chạy trên SketchUp 2022' unless Sketchup.version.to_i == 22
+      raise Dung, 'Không có hằng số LOAD_STATUS_SUCCESS dạng số nguyên, không biết mở file có thành công không' unless ma_thanh_cong.any?
       sai = SHA_BASE.reject { |f, s| File.file?("#{BASE}/ma/#{f}.rb") && Digest::SHA256.file("#{BASE}/ma/#{f}.rb").hexdigest == s }.keys
       raise Dung, "File BASE không đúng bản đã rà soát: #{sai.join(', ')}" unless sai.empty?
       la = Sketchup.extensions.select(&:loaded?).map { |x| x.name.to_s } - ['LQD_Stair']
@@ -90,7 +109,8 @@ module LqdDoApi
     def xac_nhan(m, dau)
       md = LqdBase::ModelDau
       noi = "DÒ API: SCRIPT SẼ LƯU MODEL TRỐNG NÀY THÀNH FILE TẠM, VẼ THỬ, RỒI ĐÓNG.\n\n" \
-            "Mọi file nằm trong một thư mục mới ở #{NOI_GHI}. Không file nào có sẵn bị ghi đè.\n" \
+            "Mọi file nằm trong thư mục mới #{@dich}. Không file nào có sẵn bị ghi đè.\n" \
+            "#{GIOI_HAN}\n" \
             "Danh sách file gần đây (Recent files) của SketchUp sẽ có thêm vài file của script.\n\n" \
             "Các mục sau không biết là của template hay do bạn đặt, và sẽ mất:\n#{md.khong_phan_biet(m).map { |t| "- #{t}" }.join("\n")}\n- Camera, đơn vị, kiểu hiển thị, bóng đổ\n\n" \
             "#{md.canh_bao_geo(dau[:thuoc_tinh])}" \
@@ -101,54 +121,60 @@ module LqdDoApi
       r.is_a?(Array) && r[0].to_s.strip.upcase == CHU
     end
 
+    # Chọn và kiểm nơi ghi trước khi hỏi, để hộp cảnh báo nêu đúng đường dẫn. Chưa tạo gì
+    def chon_thu_muc!
+      raise Dung, "Không có thư mục #{NOI_GHI}" unless File.directory?(NOI_GHI)
+      raise Dung, "Không ghi được vào thư mục #{NOI_GHI}" unless File.writable?(NOI_GHI)
+      @dich = "#{NOI_GHI}/do_api_#{Time.now.strftime('%Y%m%d_%H%M%S')}"
+      raise Dung, "Đã có thư mục #{@dich}, không dùng lại" if File.exist?(@dich)
+    end
+
     # mkdir báo lỗi nếu đã có, nên không bao giờ dùng lại thư mục cũ
     def mo_thu_muc
-      raise Dung, "Không có thư mục #{NOI_GHI}" unless File.directory?(NOI_GHI)
-      d = "#{NOI_GHI}/do_api_#{Time.now.strftime('%Y%m%d_%H%M%S')}"
-      Dir.mkdir(d)
-      @dir = d
+      Dir.mkdir(@dich)
+      @dir = @dich
     end
 
     # ---------- Các bước ----------
+    # [tên, loại, việc]
     def viec
       [
-        ['01_save_model_trong', -> { luu('p1.skp', trong: true) }],
-        ['02_save_copy_ngay_sau_save', -> { sao('c0.skp') }],
-        ['03_ve_group', -> { ve([[0, 0, 0], [40, 0, 0], [40, 30, 0], [0, 30, 0]]) }],
-        ['04_save_copy_khi_dang_sua', -> { sao('c1.skp') }],
-        ['05_ve_them_group', -> { ve([[60, 0, 0], [80, 0, 0], [80, 20, 0]]) }],
-        ['06_save_copy_lan_hai', -> { sao('c2.skp') }],
-        ['07_chep_c2_thanh_c3', -> { chep('c2.skp', 'c3.skp') }], # chép lúc c2 chưa mở
-        ['08_dong_khi_dang_sua', -> { dong }],
-        ['09_mo_c1_tu_model_trong', -> { mo('c1.skp', tu_trong: true) }],
-        ['10_mo_c2_khi_c1_dang_mo', -> { mo('c2.skp') }],
-        ['11_dong_c2', -> { dong }],
-        ['12_mo_lai_dung_file_c2', -> { mo('c2.skp', tu_trong: true) }],
-        ['13_mo_ban_sao_cung_noi_dung', -> { mo('c3.skp') }],
-        ['14_dong_c3', -> { dong }],
-        ['15_save_model_moi_sau_khi_dong', -> { luu('p2.skp', trong: true) }],
-        ['16_dong_p2', -> { dong }],
-        ['17_kiem_cuoi', -> { kiem_trong!(Sketchup.active_model); 'không làm gì, chỉ xem thay đổi đến trễ' }]
+        ['01_save_model_trong', 'save', -> { luu('p1.skp') }],
+        ['02_save_copy_ngay_sau_save', 'save_copy', -> { sao('c0.skp') }],
+        ['03_ve_group', 've', -> { ve([[0, 0, 0], [40, 0, 0], [40, 30, 0], [0, 30, 0]]) }],
+        ['04_save_copy_khi_dang_sua', 'save_copy', -> { sao('c1.skp') }],
+        ['05_ve_them_group', 've', -> { ve([[60, 0, 0], [80, 0, 0], [80, 20, 0]]) }],
+        ['06_save_copy_lan_hai', 'save_copy', -> { sao('c2.skp') }],
+        ['07_chep_c2_thanh_c3', 'chep', -> { chep('c2.skp', 'c3.skp') }], # chép lúc c2 chưa mở
+        ['08_dong_khi_dang_sua', 'dong', -> { dong }],
+        ['09_mo_c1_tu_model_trong', 'mo', -> { mo('c1.skp', tu_trong: true) }],
+        ['10_mo_c2_khi_c1_dang_mo', 'mo', -> { mo('c2.skp') }],
+        ['11_dong_c2', 'dong', -> { dong }],
+        ['12_mo_lai_dung_file_c2', 'mo', -> { mo('c2.skp', tu_trong: true) }],
+        ['13_mo_ban_sao_cung_noi_dung', 'mo', -> { mo('c3.skp') }],
+        ['14_dong_c3', 'dong', -> { dong }],
+        ['15_save_model_moi_sau_khi_dong', 'save', -> { luu('p2.skp') }],
+        ['16_dong_p2', 'dong', -> { dong }],
+        ['17_kiem_cuoi', 'xem', -> { kiem_trong!(Sketchup.active_model) }]
       ]
     end
 
-    def luu(ten, trong: false)
-      kiem_trong!(Sketchup.active_model) if trong
+    # @tra_ve được ghi ngay khi API trả về, nên giá trị gốc có trong nhật ký kể cả khi sau đó dừng
+    def luu(ten)
+      kiem_trong!(Sketchup.active_model)
       p = file_moi(ten)
-      kq = Sketchup.active_model.save(p)
-      nhan_file(ten)
       @cho_path = p
-      raise Dung, "save trả về #{kq.inspect}" unless kq == true && File.size?(p)
-      kq
+      @tra_ve = Sketchup.active_model.save(p)
+      raise Dung, "save trả về #{gon(@tra_ve)}" unless @tra_ve == true
+      nhan_file!(ten)
     end
 
     def sao(ten)
       p = file_moi(ten)
-      kq = Sketchup.active_model.save_copy(p)
-      nhan_file(ten)
-      raise Dung, "save_copy trả về #{kq.inspect}" unless kq == true && File.size?(p)
-      @chu_ky[ten] = chu_ky(Sketchup.active_model)
-      kq
+      @tra_ve = Sketchup.active_model.save_copy(p)
+      raise Dung, "save_copy trả về #{gon(@tra_ve)}" unless @tra_ve == true
+      nhan_file!(ten)
+      @luc_sao[ten] = chup
     end
 
     def ve(diem)
@@ -156,16 +182,18 @@ module LqdDoApi
       raise Dung, 'Chỉ vẽ vào file tạm của script' unless cua_script?(m)
       m.start_operation('Dò API', true)
       m.entities.add_group.entities.add_face(diem.map { |d| Geom::Point3d.new(*d) })
-      kq = m.commit_operation
-      raise Dung, "commit_operation trả về #{kq.inspect}" unless kq == true
-      kq
+      @tra_ve = m.commit_operation
+      raise Dung, "commit_operation trả về #{gon(@tra_ve)}" unless @tra_ve == true
     end
 
+    # Trên Windows, close làm việc của File > New và luôn trả về nil. Vì vậy nil không phải lỗi, và gọi xong
+    # cũng chưa có nghĩa là đã có model mới. Hậu điều kiện được chờ và kiểm ở san_sang và hau_kiem!
     def dong
       m = Sketchup.active_model
       raise Dung, 'Model đang mở không phải file tạm của script, không đóng' unless cua_script?(m)
+      khong_doi!(chup, 'ngay trước khi đóng')
       @cho_path = ''
-      m.close(true)
+      @tra_ve = m.close(true)
     end
 
     # Mở file thay model đang mở. Model đang mở phải trống thật, hoặc là file tạm chưa sửa: sửa rồi thì SketchUp sẽ hỏi lưu
@@ -175,25 +203,28 @@ module LqdDoApi
         kiem_trong!(m)
       else
         raise Dung, 'Model đang mở không phải file tạm của script' unless cua_script?(m)
-        raise Dung, 'File tạm vừa mở đã có cờ modified, mở đè sẽ làm SketchUp hỏi lưu' if m.modified?
+        raise Dung, 'File tạm đang mở có cờ modified, mở đè sẽ làm SketchUp hỏi lưu' if m.modified?
       end
+      khong_doi!(chup, 'ngay trước khi mở file')
+      kiem_file!(ten)
       p = duong(ten)
-      raise Dung, "Không phải file của script: #{ten}" unless @ds_file.key?(ten)
       @cho_path = p
-      kq = Sketchup.open_file(p, with_status: true)
-      nay = Sketchup.active_model
-      raise Dung, "open_file trả về #{kq.inspect}, model đang mở: #{nay ? File.basename(nay.path.to_s) : 'không có'}" unless kq && nay && chuan(nay.path) == chuan(p)
-      goc = @chu_ky[ten]
-      @them = { 'chu_ky_so_voi_luc_save_copy' => so_sau(goc, chu_ky(nay)) } if goc
-      kq
+      @tra_ve = Sketchup.open_file(p, with_status: true)
+      raise Dung, "open_file trả về #{gon(@tra_ve)}, chỉ chấp nhận #{ma_thanh_cong.inspect}" unless @tra_ve.is_a?(Integer) && ma_thanh_cong.include?(@tra_ve)
+    end
+
+    # Đọc từ chính SketchUp đang chạy. Bỏ hằng số không có hoặc không phải số nguyên
+    def ma_thanh_cong
+      %i[LOAD_STATUS_SUCCESS LOAD_STATUS_SUCCESS_MORE_RECENT].map { |h| Sketchup::Model.const_defined?(h) ? Sketchup::Model.const_get(h) : nil }.grep(Integer).uniq
     end
 
     def chep(tu, den)
+      kiem_file!(tu)
       p = file_moi(den)
       FileUtils.cp(duong(tu), p)
-      nhan_file(den)
-      @chu_ky[den] = @chu_ky[tu]
-      true
+      nhan_file!(den)
+      raise Dung, "Bản chép #{den} khác file nguồn #{tu}" unless @ds_file[den] == @ds_file[tu]
+      @luc_sao[den] = @luc_sao[tu]
     end
 
     # ---------- File ----------
@@ -205,31 +236,50 @@ module LqdDoApi
       p
     end
 
-    def nhan_file(ten)
-      return unless File.file?(duong(ten))
-      @ds_file[ten] = nil # ghi tên trước: SketchUp có thể đang khóa file, không tính được SHA256 thì vẫn là file của script
-      @ds_file[ten] = begin
-        Digest::SHA256.file(duong(ten)).hexdigest
-      rescue SystemCallError
-        nil
+    # Cỡ và SHA256. Thử vài lần vì SketchUp có thể nhả file hơi chậm; vẫn không được thì báo lỗi
+    def van_tay_file(ten)
+      lan = 0
+      begin
+        co = File.size(duong(ten))
+        raise Dung, "#{ten} rỗng" unless co.positive?
+        { 'co' => co, 'sha256' => Digest::SHA256.file(duong(ten)).hexdigest }
+      rescue SystemCallError, IOError => e
+        lan += 1
+        raise Dung, "Không đọc được cỡ hoặc SHA256 của #{ten}: #{chu_loi(e)}" if lan >= 5
+        sleep(0.1)
+        retry
       end
+    end
+
+    # Chỉ sau khi có đủ cỡ và SHA256 thì file mới được coi là của script
+    def nhan_file!(ten)
+      raise Dung, "Không thấy #{ten} sau khi tạo" unless File.file?(duong(ten))
+      @ds_file[ten] = van_tay_file(ten)
+    end
+
+    def kiem_file!(ten)
+      goc = @ds_file[ten]
+      raise Dung, "Không phải file của script: #{ten}" unless goc
+      raise Dung, "Mất file #{ten}" unless File.file?(duong(ten))
+      nay = van_tay_file(ten)
+      raise Dung, "File thử #{ten} đã bị thay đổi: cỡ #{goc['co']} thành #{nay['co']}, SHA256 #{goc['sha256'][0, 12]} thành #{nay['sha256'][0, 12]}" unless nay == goc
     end
 
     def chuan(p) File.expand_path(p.to_s.dup.force_encoding('UTF-8').tr('\\', '/')).downcase end
 
-    # Đúng đường dẫn đang chờ, và là file script đã tạo
+    # Đúng đường dẫn đang chờ, và là file script đã tạo, đã có cỡ và SHA256
     def cua_script?(m)
       p = m && m.path.to_s
       return false if p.nil? || p.empty? || @cho_path.to_s.empty?
       chuan(p) == chuan(@cho_path) && @ds_file.keys.any? { |t| chuan(duong(t)) == chuan(p) }
     end
 
-    # Mọi file trong thư mục: cỡ, SHA256, có mở để ghi được không (chỉ mở rồi đóng, không ghi)
+    # Để ghi nhật ký: mọi file trong thư mục, có khớp số đã ghi không, có mở để ghi được không (mở rồi đóng, không ghi gì)
     def cac_file
       Dir.children(@dir).sort.reject { |t| t.end_with?('.jsonl', '.json') }.map do |t|
         p = duong(t)
         r = { 'co' => thu { File.size(p) }, 'sha256' => thu { Digest::SHA256.file(p).hexdigest }, 'mo_ghi_duoc' => thu { File.open(p, 'rb+') { true } } }
-        r['noi_dung_doi_ngoai_y_muon'] = true if @ds_file[t] && r['sha256'] != @ds_file[t]
+        r['khop_luc_tao'] = @ds_file[t] ? @ds_file[t] == { 'co' => r['co'], 'sha256' => r['sha256'] } : 'không phải file script đã nhận'
         [t, r]
       end.to_h
     end
@@ -238,7 +288,8 @@ module LqdDoApi
     def chup
       m = Sketchup.active_model
       return { model: nil } unless m
-      { model: m, moc: LqdBase::Moc.new(m), tt: LqdBase::TrangThai.doc(m, true), td: thu { tu_dien(m) }, ck: thu { chu_ky(m) } }
+      return { model: m, ngoai: true } if file_ngoai?(m.path.to_s)
+      { model: m, model_path: thu { m.path.to_s }, moc: thu { LqdBase::Moc.new(m) }, tt: LqdBase::TrangThai.doc(m, true), td: thu { tu_dien(m) }, ck: thu { chu_ky(m) }, vl: thu { m.materials.map { |x| x.name.to_s }.sort }, la: thu { tu_dien_la(m) } }
     end
 
     def chu_ky(m)
@@ -247,6 +298,26 @@ module LqdDoApi
 
     def tu_dien(m)
       LqdBase::ModelDau.thuoc_tinh_model(m).map { |t, h| [t, h.map { |k, v| [k, [v.class.name, che(k, v)]] }.to_h] }.to_h
+    end
+
+    # Bản vẽ không nằm trong thư mục của script: chỉ biết là có, không đọc và không ghi tên hay nội dung
+    def file_ngoai?(p)
+      !p.empty? && !(@dir && chuan(p).start_with?("#{chuan(@dir)}/"))
+    end
+
+    # Từ điển ngoài ba khuôn SketchUp đặt sẵn, hoặc sai khuôn. Dùng đúng phép kiểm của BASE
+    def tu_dien_la(m)
+      d = LqdBase::TrangThai::Doc.new(m)
+      (d.g(m, :attribute_dictionaries) || []).map { |t| LqdBase::ModelDau.xet_tu_dien(d, m, t, 'model') }.compact
+    end
+
+    # Không đọc được mục nào, hoặc có từ điển lạ, thì không dùng lần chụp này để làm gì tiếp
+    def doc_duoc!(c)
+      raise Dung, 'Không còn model đang mở' unless c[:model]
+      raise Dung, 'Đang mở một file không phải của script' if c[:ngoai]
+      kd = LqdBase::TrangThai.khong_doc_duoc(c[:tt]) + [c[:td], c[:ck], c[:vl], c[:la], c[:moc]].grep(String)
+      raise Dung, "Có mục không đọc được: #{kd.join('; ')}" unless kd.empty?
+      raise Dung, "Có dữ liệu lạ trong model: #{c[:la].join('; ')}" unless c[:la].empty?
     end
 
     # Khóa này có thể nhận ra tài khoản. Chỉ ghi độ dài và một phần SHA256, vẫn so được bằng nhau hay không
@@ -258,6 +329,7 @@ module LqdDoApi
     def mo_ta(c)
       m = c[:model]
       return 'không có model đang mở' unless m
+      return 'một file không phải của script, không đọc nội dung' if c[:ngoai]
       { 'object_id' => m.object_id, 'path' => m.path.to_s, 'modified' => thu { m.modified? }, 'so_doi_tuong' => thu { m.entities.size },
         'nhom_tuy_chon' => thu { m.options.map { |p| [p.name, p.size] } }, 'tu_dien' => c[:td], 'khong_doc' => LqdBase::TrangThai.khong_doc_duoc(c[:tt]),
         'xet_model_trong' => LqdBase::ModelDau.ly_do(m) }
@@ -271,11 +343,18 @@ module LqdDoApi
     # cu, moi: hai lần chụp. Model cũ có thể đã đóng, nên chỉ hỏi nó những gì an toàn
     def so(cu, moi)
       return { 'cung_doi_tuong_model' => false, 'ghi_chu' => 'có lần chụp không có model' } unless cu[:model] && moi[:model]
+      return { 'ghi_chu' => 'một file không phải của script, không so' } if cu[:ngoai] || moi[:ngoai]
       { 'cung_doi_tuong_model' => cu[:model].equal?(moi[:model]),
         'model_cu_con_valid' => thu { cu[:model].valid? },
-        'moc_cu_van_khop' => LqdBase::Moc::LOAI.keys.map { |k| [k, thu { cu[:moc].cung?(k, moi[:model]) }] }.to_h,
+        'moc_cu_van_khop' => LqdBase::Moc::LOAI.keys.map { |k| [k, thu { cu[:moc].cung?(k, moi[:model]) ? true : false }] }.to_h,
         'moc_cu_con_song' => thu { cu[:moc].con_song? },
-        'trang_thai_doi' => so_sau(cu[:tt], moi[:tt]), 'tu_dien_doi' => so_sau(cu[:td], moi[:td]), 'chu_ky_doi' => so_sau(cu[:ck], moi[:ck]) }
+        'trang_thai_doi' => so_sau(bo_noi_dung(cu[:tt]), bo_noi_dung(moi[:tt])), 'vat_lieu_doi' => so_sau(cu[:vl], moi[:vl]), 'tu_dien_doi' => so_sau(cu[:td], moi[:td]), 'chu_ky_doi' => so_sau(cu[:ck], moi[:ck]) }
+    end
+
+    # noi_dung của BASE gộp cả hình lẫn từ điển thành một mã, nên không biết đổi vì cái nào. Hình, vật liệu và
+    # từ điển đã được so riêng, chi tiết hơn; tag và definition có mục riêng trong trạng thái
+    def bo_noi_dung(tt)
+      tt.reject { |k, _| k == 'noi_dung' }
     end
 
     # Từng chỗ khác nhau giữa hai cấu trúc. Rỗng là giống hệt
@@ -291,21 +370,68 @@ module LqdDoApi
       kq
     end
 
-    # Trước mỗi bước: từ bước trước tới giờ có gì đổi không. Đổi nhẹ thì ghi, đổi nội dung thì dừng
+    # Tên các mục khác nhau giữa hai lần chụp, trừ những mục được phép
+    def ngoai_du_kien(d, phep)
+      l = d['trang_thai_doi'].map { |x| x[0].split('/')[1] }.uniq - phep[:tt]
+      l += d['tu_dien_doi'].map { |x| x[0].split('/')[1] }.uniq.reject { |t| phep[:td].include?(t) }.map { |t| "từ điển #{t}" }
+      l << 'vật liệu' unless d['vat_lieu_doi'].empty?
+      unless phep[:danh_tinh]
+        l << 'đối tượng model' unless d['cung_doi_tuong_model'] == true
+        l.concat(d['moc_cu_van_khop'].reject { |_, v| v == true }.keys.map { |k| "mốc #{k}" })
+      end
+      l
+    end
+
+    # Giữa hai bước, và ngay trước khi đóng hay mở: không mục nào được khác lần chụp cuối
+    def khong_doi!(nay, luc)
+      doc_duoc!(nay)
+      d = so(@cuoi, nay)
+      l = ngoai_du_kien(d, DU_KIEN['xem'])
+      l << 'hình' unless d['chu_ky_doi'].empty?
+      raise Dung, "Model đã đổi ngoài các bước của script (#{luc}): #{l.join(', ')}" unless l.empty?
+    end
+
     def kiem_yen!
       nay = chup
-      d = so(@cuoi, nay)
-      ghi('giua_hai_buoc', 'doi' => d, 'su_kien' => lay_su_kien, 'file' => cac_file)
-      raise Dung, 'Không còn model đang mở' unless nay[:model]
-      kd = LqdBase::TrangThai.khong_doc_duoc(nay[:tt])
-      kd += [nay[:td], nay[:ck]].grep(String)
-      raise Dung, "Có mục không đọc được: #{kd.join('; ')}" unless kd.empty?
-      nang = d['trang_thai_doi'].map { |x| x[0].split('/')[1] }.uniq - NHE
-      nang << 'hình' unless d['chu_ky_doi'].empty?
-      nang << 'đối tượng model' unless d['cung_doi_tuong_model']
-      nang.concat(d['moc_cu_van_khop'].reject { |_, v| v == true }.keys.map { |k| "mốc #{k}" })
-      raise Dung, "Model đã đổi ngoài các bước của script: #{nang.uniq.join(', ')}" unless nang.empty?
+      ghi('giua_hai_buoc', 'doi' => so(@cuoi, nay), 'su_kien' => lay_su_kien, 'file' => cac_file) # ghi trước/sau rồi mới quyết định
+      khong_doi!(nay, 'giữa hai bước')
+      @ds_file.each_key { |t| kiem_file!(t) }
       @cuoi = nay
+    end
+
+    # Sau close(true): model mới đã xuất hiện và trống theo đủ 12 mục chưa. Trả về lý do phải chờ thêm.
+    # Hiện ra một model có đường dẫn khác thì không chờ: đó không phải model của script
+    def chua_san_sang(c)
+      return ['chưa có model nào'] unless c[:model]
+      p = c[:model].path.to_s
+      raise Dung, 'Sau khi đóng lại hiện ra một file khác, không phải model mới' if c[:ngoai] || !(p.empty? || chuan(p) == chuan(@cuoi[:model_path]))
+      return ['model cũ vẫn đang mở'] unless p.empty?
+      LqdBase::ModelDau.ly_do(c[:model])
+    end
+
+    # Khi model đã yên: chỉ những thay đổi dự kiến của đúng loại bước này, và đúng giá trị dự kiến
+    def hau_kiem!(loai, sau)
+      doc_duoc!(sau)
+      path = sau[:tt]['duong_dan']
+      dung = @cho_path.to_s.empty? ? path.empty? : chuan(path) == chuan(@cho_path)
+      raise Dung, "Sau bước này model đang mở là #{path.inspect}, không như dự kiến" unless dung
+      return kiem_trong!(sau[:model]) if loai == 'dong'
+      doc_duoc!(@ngay)
+      sua = sau[:tt]['modified']
+      raise Dung, "modified? là #{sua} sau bước #{loai}, không như dự kiến" if %w[save mo].include?(loai) && sua != false || loai == 've' && sua != true
+      goc = loai == 'mo' ? @ngay : @cuoi
+      d = so(goc, sau)
+      l = ngoai_du_kien(d, DU_KIEN.fetch(loai))
+      l << 'hình' unless loai == 've' ? them_dung_mot_group?(@cuoi, sau) : d['chu_ky_doi'].empty?
+      raise Dung, "Bước #{loai} làm đổi thứ không dự kiến: #{l.join(', ')}" unless l.empty?
+    end
+
+    # Mọi thứ cũ còn nguyên, và thêm đúng một group, một definition
+    def them_dung_mot_group?(cu, moi)
+      a = cu[:ck]
+      b = moi[:ck]
+      a['mat_roi'] == b['mat_roi'] && a['vat_lieu'] == b['vat_lieu'] && (a['doi_tuong'] - b['doi_tuong']).empty? &&
+        b['doi_tuong'].size == a['doi_tuong'].size + 1 && moi[:tt]['definition'].size == cu[:tt]['definition'].size + 1
     end
 
     # ---------- Hàng đợi ----------
@@ -315,41 +441,71 @@ module LqdDoApi
         next if da || !@dang_chay # SketchUp trước 2023.1 có thể gọi lại timer khi có hộp thoại
         da = true
         begin
-          @viec.empty? ? ket_thuc(nil) : (mot_buoc; hen)
+          @viec.empty? ? ket_thuc(nil) : (@pha == :truoc ? lam_buoc : cho_yen; hen)
         rescue Exception => e # rubocop:disable Lint/RescueException
           ket_thuc(e)
         end
       end
     end
 
-    def mot_buoc
-      ten, lam = @viec.first
+    # Nhịp thứ nhất của một bước: kiểm yên, gọi API, chụp ngay
+    def lam_buoc
+      ten, loai, lam = @viec.first
       @buoc = "truoc_#{ten}"
       kiem_yen!
       @buoc = ten
-      @them = nil
+      @tra_ve = '(chưa gọi hoặc API không trả về)'
       ghi('bat_dau', nil) # ghi trước khi làm, để biết đang ở đâu nếu SketchUp treo
       t = gio
-      kq = begin
-        [lam.call, nil]
+      loi = begin
+        lam.call
+        nil
       rescue StandardError, NotImplementedError => e
-        [nil, e]
+        e
       end
       ms = ((gio - t) * 1000).round(1)
+      @ngay = chup
+      ghi(loi ? 'loi' : 'ngay_sau_khi_goi', 'loai' => loai, 'tra_ve' => gon(@tra_ve), 'loi' => loi && chu_loi(loi), 'ms' => ms, 'su_kien' => lay_su_kien,
+                                            'model' => mo_ta(@ngay), 'so_voi_truoc_buoc' => so(@cuoi, @ngay), 'file' => cac_file)
+      raise loi if loi
+      @pha = :cho
+      @lan_cho = 0
+    end
+
+    # Nhịp thứ hai: chờ model yên, kiểm hậu điều kiện, rồi mới tính là xong
+    def cho_yen
+      ten, loai, = @viec.first
+      @lan_cho += 1
       sau = chup
-      ghi(kq[1] ? 'loi' : 'xong', 'tra_ve' => gon(kq[0]), 'loi' => kq[1] && "#{kq[1].class}: #{kq[1].message}", 'ms' => ms, 'su_kien' => lay_su_kien,
-                                  'model' => mo_ta(sau), 'so_voi_truoc_buoc' => so(@cuoi, sau), 'them' => @them, 'file' => cac_file)
-      raise kq[1] if kq[1]
-      path = sau[:model] && sau[:model].path.to_s
-      raise Dung, "Sau bước này model đang mở là #{path.inspect}, không như dự kiến" unless path && (@cho_path.empty? ? path.empty? : chuan(path) == chuan(@cho_path))
+      if loai == 'dong'
+        cho = chua_san_sang(sau)
+        unless cho.empty?
+          ghi('cho_model_moi', 'lan' => @lan_cho, 'ly_do' => cho, 'model' => mo_ta(sau), 'su_kien' => lay_su_kien)
+          raise Dung, "Đã chờ #{@lan_cho} nhịp sau close(true) mà chưa có model mới, trống: #{cho.join('; ')}" if @lan_cho >= CHO_TOI_DA
+          return
+        end
+      end
+      ghi('da_yen', 'loai' => loai, 'so_nhip_cho' => @lan_cho, 'su_kien' => lay_su_kien, 'model' => mo_ta(sau), 'so_voi_truoc_buoc' => so(@cuoi, sau),
+                    'so_voi_ngay_sau_khi_goi' => so(@ngay, sau), 'so_voi_luc_save_copy' => (so_luc_sao(sau) if loai == 'mo'), 'file' => cac_file)
+      hau_kiem!(loai, sau)
       @cuoi = sau
       @xong << ten
       @viec.shift
+      @pha = :truoc
+      ghi('xong', nil)
+    end
+
+    # Model mở từ file so với model nguồn lúc save_copy ra file đó. Chỉ ghi: khác nhau ở đây là kết quả đo,
+    # còn file thì đã khớp SHA256 trước khi mở
+    def so_luc_sao(c)
+      g = @luc_sao[File.basename(@cho_path)]
+      return 'không có lần chụp nguồn' unless g && c[:tt]
+      { 'trang_thai' => so_sau(bo_noi_dung(g[:tt]), bo_noi_dung(c[:tt])), 'tu_dien' => so_sau(g[:td], c[:td]), 'chu_ky' => so_sau(g[:ck], c[:ck]) }
     end
 
     def su_kien(ten, m)
       return unless @dang_chay
-      (@ds_su_kien ||= []) << { 'ten' => ten, 'buoc' => @buoc, 'luc' => gio.round(4), 'path' => thu { File.basename(m.path.to_s) }, 'la_model_dang_mo' => thu { m.equal?(Sketchup.active_model) } }
+      (@ds_su_kien ||= []) << { 'ten' => ten, 'buoc' => @buoc, 'luc' => gio.round(4), 'path' => thu { file_ngoai?(m.path.to_s) ? '(file không phải của script)' : File.basename(m.path.to_s) }, 'la_model_dang_mo' => thu { m.equal?(Sketchup.active_model) } }
     end
 
     def lay_su_kien
@@ -364,7 +520,12 @@ module LqdDoApi
     def thu
       yield
     rescue StandardError, NotImplementedError => e
-      "LỖI #{e.class}: #{e.message}"
+      "LỖI #{chu_loi(e)}"
+    end
+
+    # Thông báo lỗi của Windows có thể không phải UTF-8; để nguyên thì JSON không ghi được, mất nhật ký đúng lúc cần
+    def chu_loi(e)
+      "#{e.class}: #{e.message.to_s.dup.force_encoding('UTF-8').scrub('?')}"
     end
 
     def ghi(loai, data)
@@ -378,7 +539,8 @@ module LqdDoApi
 
     def moi_truong
       { 'sketchup' => Sketchup.version, 'ruby' => RUBY_VERSION, 'platform' => thu { Sketchup.platform.to_s }, 'sha_script' => Digest::SHA256.file(__FILE__).hexdigest,
-        'sha_base' => SHA_BASE, 'template' => thu { File.basename(Sketchup.template.to_s) }, 'extension_khac_da_nap' => 0 }
+        'sha_base' => SHA_BASE, 'template' => thu { File.basename(Sketchup.template.to_s) }, 'extension_khac_da_nap' => 0,
+        'thu_muc' => @dir, 'ma_open_file_thanh_cong' => ma_thanh_cong, 'du_kien_tung_buoc' => DU_KIEN, 'gioi_han' => GIOI_HAN }
     end
 
     # Đường ra duy nhất. Không đóng, không xóa gì: lỗi ở đâu thì để model và file nguyên ở đó
@@ -394,17 +556,34 @@ module LqdDoApi
       if chua_bat_dau
         return bao("DÒ API không chạy.\n#{e.message}\n\nModel được để nguyên.")
       end
-      loi = e && "#{e.class}: #{e.message}"
+      loi = e && chu_loi(e)
+      bc = thu { bao_cao(loi, e) }
       begin
-        ghi('ket_thuc', 'loi' => loi, 'noi_loi' => e && (e.backtrace || []).first(5), 'buoc_da_xong' => @xong, 'so_buoc' => viec.size)
-        tong = Dir.children(@dir).sort.map { |t| "#{Digest::SHA256.file(duong(t)).hexdigest}  #{t}\n" }.join
-        File.open("#{@dir}/SHA256SUMS.txt", File::WRONLY | File::CREAT | File::EXCL | File::BINARY) { |f| f.write(tong) }
+        ghi('ket_thuc', bc)
+        moi("#{@dir}/bao_cao.json", JSON.pretty_generate(bc))
+        moi("#{@dir}/SHA256SUMS.txt", Dir.children(@dir).sort.map { |t| "#{thu { Digest::SHA256.file(duong(t)).hexdigest }}  #{t}\n" }.join)
       rescue StandardError => x
-        loi = "#{loi} | Không ghi được phần kết: #{x.message}"
+        loi = "#{loi} | Không ghi được phần kết: #{chu_loi(x)}"
       end
-      bao(loi ? "DÒ API DỪNG ở bước #{@buoc}, xong #{@xong.size}/#{viec.size}.\n#{loi}\n\nModel đang mở được để nguyên.\nKết quả: #{@dir}" : "DÒ API xong #{@xong.size}/#{viec.size} bước.\nKết quả: #{@dir}")
+      bao("#{loi ? "DÒ API DỪNG ở bước #{@buoc}, xong #{@xong.size}/#{viec.size}.\n#{loi}\n\nModel đang mở được để nguyên." : "DÒ API xong #{@xong.size}/#{viec.size} bước."}\n" \
+          "Kết quả: #{@dir}\n\n#{GIOI_HAN}")
     ensure
-      @cuoi = @chu_ky = nil
+      @cuoi = @ngay = @luc_sao = nil
+    end
+
+    def moi(p, text)
+      File.open(p, File::WRONLY | File::CREAT | File::EXCL | File::BINARY) { |f| f.write(text.dup.force_encoding('BINARY')) }
+    end
+
+    # Dừng ở đâu, model nào đang mở, file nào đã tạo và còn khớp không
+    def bao_cao(loi, e)
+      m = thu { Sketchup.active_model }
+      { 'gioi_han' => GIOI_HAN, 'ket_qua' => loi ? 'DUNG' : 'XONG', 'loi' => loi, 'noi_loi' => e && (e.backtrace || []).first(5).map { |d| d.sub(__FILE__, 'do_api.rb') },
+        'buoc_cuoi' => @buoc, 'giai_doan' => @pha.to_s, 'buoc_da_xong' => @xong, 'so_buoc' => viec.size, 'thu_muc' => @dir,
+        'model_dang_mo' => m.is_a?(String) || m.nil? ? (m || 'không có model') : { 'path' => thu { cua_script?(m) || m.path.to_s.empty? ? m.path.to_s : '(file không phải của script, không ghi tên)' },
+                                                                                   'la_file_cua_script' => thu { cua_script?(m) }, 'modified' => thu { m.modified? }, 'so_doi_tuong' => thu { m.entities.size } },
+        'file_da_tao' => @ds_file.map { |t, g| [t, { 'luc_tao' => g, 'hien_tai' => thu { kiem_file!(t); 'khớp' } }] }.to_h,
+        'file_khac_trong_thu_muc' => thu { Dir.children(@dir).sort - @ds_file.keys } }
     end
 
     def bao(t)

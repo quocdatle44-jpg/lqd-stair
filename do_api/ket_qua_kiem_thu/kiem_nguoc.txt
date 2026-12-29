@@ -1,22 +1,53 @@
-GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy toàn bộ bài thử. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn.
+GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy bài thử tới bài hỏng đầu tiên. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn. 50/50.
+Dòng "API-03 Bỏ kiểm từ điển lạ": lượt đầu KHÔNG BẮT, vì lớp so danh sách dự kiến vẫn chặn thay. Đã thêm một bài riêng rồi chạy lại dòng đó.
 
-BẮT ĐƯỢC | Không kiểm quyền trước khi đóng | 1 bài hỏng | 4 Gọi thẳng hàm đóng trên bản vẽ của người dùng: bị chặn
-BẮT ĐƯỢC | Không kiểm thay đổi giữa hai bước | 81 bài hỏng | 4 Vẽ thêm một đường, modified? vẫn như cũ sau 01_save_model_trong: dừng ngay, model còn nguyên
-BẮT ĐƯỢC | Bỏ so hình | 16 bài hỏng | 4 Vẽ thêm một đường, modified? vẫn như cũ sau 01_save_model_trong: dừng ngay, model còn nguyên
-BẮT ĐƯỢC | Bỏ kiểm mục không đọc được | 16 bài hỏng | 4 Không đọc được trạng thái sau 01_save_model_trong: dừng ngay, model còn nguyên
-BẮT ĐƯỢC | Bỏ kiểm model trống lúc đầu | 3 bài hỏng | 2 Model có một đường: không chạy, không tạo gì
-BẮT ĐƯỢC | Bỏ kiểm model trống trước khi mở | 1 bài hỏng | 3 Model mới sau khi đóng không trống: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
-BẮT ĐƯỢC | Bỏ hỏi xác nhận | 9 bài hỏng | 1 Nhãn ô gõ là "Gõ DONG: KHÔNG LƯU"
-BẮT ĐƯỢC | Bỏ kiểm lại sau khi hỏi | 1 bài hỏng | 2 Model bị vẽ thêm khi hộp hỏi đang mở: không chạy, không tạo gì
-BẮT ĐƯỢC | Bỏ kiểm cờ modified trước khi mở đè | 1 bài hỏng | 3 Mở xong model có cờ sửa: không mở đè, tránh hộp hỏi lưu: dừng ở 10_mo_c2_khi_c1_dang_mo, để nguyên model
-BẮT ĐƯỢC | Bỏ kiểm giá trị trả về của save | 4 bài hỏng | 3 save trả về false: dừng ở 01_save_model_trong, để nguyên model
-BẮT ĐƯỢC | Bỏ kiểm extension | 1 bài hỏng | 2 Còn extension khác: không chạy, không tạo gì
-BẮT ĐƯỢC | Bỏ kiểm SHA file BASE | 1 bài hỏng | 2 File BASE khác bản đã rà soát: không chạy, không tạo gì
-BẮT ĐƯỢC | Bỏ che LastModifiedByKey | 1 bài hỏng | 1 LastModifiedByKey được che trong nhật ký, vẫn thấy có mặt
-BẮT ĐƯỢC | Lỗi vẫn làm bước sau | 11 bài hỏng | 3 save báo lỗi: dừng ở 01_save_model_trong, để nguyên model
-BẮT ĐƯỢC | Bỏ chặn timer gọi lại | 1 bài hỏng | 5 SketchUp gọi lại cùng một timer: bỏ qua
-BẮT ĐƯỢC | Không ghi trước khi làm | 1 bài hỏng | 1 Mỗi bước có dòng bat_dau ghi TRƯỚC khi làm
-BẮT ĐƯỢC | Mục nhẹ gồm cả tên model | 16 bài hỏng | 4 Đổi tên model sau 01_save_model_trong: dừng ngay, model còn nguyên
-BẮT ĐƯỢC | Không gỡ quan sát | 92 bài hỏng | 1 Chỉ đụng file trong thư mục riêng, gỡ quan sát, file có sẵn còn nguyên
-BẮT ĐƯỢC | Bỏ kiểm phiên bản | 1 bài hỏng | 2 SketchUp 2023: không chạy, không tạo gì
-19 / 19
+BẮT ĐƯỢC | Bỏ kiểm phiên bản | 2 SketchUp 2023: không chạy, không tạo gì
+BẮT ĐƯỢC | Bỏ kiểm SHA file BASE | 2 File BASE khác bản đã rà soát: không chạy, không tạo gì
+BẮT ĐƯỢC | Bỏ kiểm extension | 2 Còn extension khác: không chạy, không tạo gì
+BẮT ĐƯỢC | Bỏ kiểm model trống lúc đầu | 2 Model có một đường: không chạy, không tạo gì
+BẮT ĐƯỢC | Bỏ hỏi xác nhận | 1 Nhãn ô gõ là "Gõ DONG: KHÔNG LƯU"
+BẮT ĐƯỢC | Bỏ kiểm lại sau khi hỏi | 2 Model bị vẽ thêm khi hộp hỏi đang mở: không chạy, không tạo gì
+BẮT ĐƯỢC | API-01 Quay lại nhận mọi mã truthy | 3 API-01 open_file mở được nhưng trả về 2: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+BẮT ĐƯỢC | API-01 Không kiểm hằng số trước khi chạy | 2 API-01 SketchUp không có hằng số nào: không chạy, không tạo gì
+BẮT ĐƯỢC | API-01 Không kiểm kiểu số nguyên của mã | 3 API-01 open_file mở được nhưng trả về 0.0: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+BẮT ĐƯỢC | API-01 Không ghi mã gốc khi lỗi | 3 API-01 Mã gốc được ghi trong nhật ký
+BẮT ĐƯỢC | API-02 Không đọc được SHA256 vẫn nhận file | 3 API-02 Không đọc được SHA256 của p1.skp khi vừa tạo: dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | API-02 Không thử lại khi file bị khóa thoáng qua | 3 API-02 File chỉ bị khóa trong chốc lát: thử lại rồi chạy tới cùng
+BẮT ĐƯỢC | API-02 Không kiểm file giữa hai bước | 3 API-02 p1.skp bị thêm byte sau 03_ve_group: dừng trước bước sau, không gọi API nào nữa
+BẮT ĐƯỢC | API-02 Không kiểm file trước khi mở | 3 API-02 Hàm mở tự kiểm SHA256 ngay trước khi làm
+BẮT ĐƯỢC | API-02 Không kiểm file nguồn trước khi chép | 3 API-02 Hàm chép tự kiểm SHA256 ngay trước khi làm
+BẮT ĐƯỢC | API-02 Không so bản chép với nguồn | 3 API-02 Bản chép khác file nguồn: dừng ở bước chép
+BẮT ĐƯỢC | API-02 Chỉ so cỡ | 3 API-02 p1.skp bị đổi nội dung nhưng cùng cỡ sau 03_ve_group: dừng trước bước sau, không gọi API nào nữa
+BẮT ĐƯỢC | API-02 Không để ý file bị mất | 3 API-02 p1.skp bị xóa sau 03_ve_group: dừng trước bước sau, không gọi API nào nữa
+BẮT ĐƯỢC | API-03 Không kiểm thay đổi giữa hai bước | 4 Vẽ thêm một đường, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+BẮT ĐƯỢC | API-03 Không kiểm model ngay trước khi đóng | 4 API-03 Hàm close tự kiểm lại model ngay trước khi gọi API
+BẮT ĐƯỢC | API-03 Không kiểm model ngay trước khi mở | 4 API-03 Hàm open tự kiểm lại model ngay trước khi gọi API
+BẮT ĐƯỢC | API-03 Không kiểm danh sách dự kiến của bước | 3 save làm đổi thứ ngoài dự kiến (tên model): dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | API-03 Giữa hai bước lại bỏ qua camera | 4 Đổi camera, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+BẮT ĐƯỢC | API-03 Giữa hai bước lại bỏ qua modified | 4 Lật cờ modified?, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+BẮT ĐƯỢC | API-03 Giữa hai bước bỏ qua từ điển | 4 Từ điển đặt sẵn đổi giá trị hoặc xuất hiện, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+BẮT ĐƯỢC | API-03 save được đổi đơn vị | 3 save làm đổi đơn vị: dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | API-03 Bỏ so hình giữa hai bước | 4 Vẽ thêm một đường, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+BẮT ĐƯỢC | API-03 Bỏ so vật liệu | 4 Thêm vật liệu, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+BẮT ĐƯỢC | API-03 Bỏ so đối tượng và mốc | 4 Tạo model mới, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+BẮT ĐƯỢC | API-03 Bỏ kiểm từ điển lạ | 3 save sinh GSU_ContributorsInfo sai khuôn (thừa khóa): dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | API-03 Bỏ kiểm mục không đọc được | 3 API-04 Model mới không đọc được: dừng ở 08_dong_khi_dang_sua, để nguyên model
+BẮT ĐƯỢC | API-03 Bước vẽ không đòi đúng một group | 4 Vẽ thêm một đường, chen ngay sau khi gọi API: bước đó không được tính là xong
+BẮT ĐƯỢC | API-03 Không kiểm giá trị modified? sau bước | 3 Sau save, modified? vẫn là true: dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | API-04 Không chờ model mới | 3 API-04 Model mới tới trễ 3 nhịp: chờ rồi chạy tới cùng, không gọi open_file sớm
+BẮT ĐƯỢC | API-04 Chờ mãi không dừng | 3 API-04 Model cũ không bao giờ đóng: dừng ở 08_dong_khi_dang_sua, để nguyên model
+BẮT ĐƯỢC | API-04 Bỏ kiểm model mới trống khi chờ và khi yên | 3 API-04 Model mới có hình: dừng ở 08_dong_khi_dang_sua, để nguyên model
+BẮT ĐƯỢC | API-04 Coi nil của close là lỗi | 1 Chạy trọn 17 bước, đúng thứ tự
+BẮT ĐƯỢC | API-05 Không kiểm quyền ghi | 2 API-05 Thư mục kết quả không ghi được: không chạy, không tạo gì
+BẮT ĐƯỢC | API-05 Dùng lại thư mục cũ | 3 API-05 Thư mục chạy đã có: không chạy, không dùng lại
+BẮT ĐƯỢC | API-05 Báo cáo thiếu tình trạng file | 3 API-02 p1.skp bị thêm byte sau 03_ve_group: dừng trước bước sau, không gọi API nào nữa
+BẮT ĐƯỢC | API-05 Bỏ câu giới hạn ở hộp cảnh báo | 3 API-05 Hộp cảnh báo và hộp kết thúc đều nói đây là một lần đo, không cấp quyền cho BASE
+BẮT ĐƯỢC | Không kiểm quyền trước khi đóng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+BẮT ĐƯỢC | Bỏ kiểm giá trị trả về của save | 3 save trả về false: dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | Ghi nội dung bản vẽ của người dùng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+BẮT ĐƯỢC | Bỏ che LastModifiedByKey | 1 LastModifiedByKey được che trong nhật ký, vẫn thấy có mặt
+BẮT ĐƯỢC | Lỗi không phải UTF-8 làm hỏng nhật ký | 3 Thông báo lỗi không phải UTF-8: dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | Lỗi vẫn làm bước sau | 3 save báo lỗi: dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | Bỏ chặn timer gọi lại | 5 SketchUp gọi lại cùng một timer: bỏ qua
+BẮT ĐƯỢC | Không ghi trước khi làm | 1 Mỗi bước có dòng bat_dau ghi TRƯỚC khi làm
+BẮT ĐƯỢC | Không gỡ quan sát | 1 Chỉ đụng file trong thư mục riêng, gỡ quan sát, file có sẵn còn nguyên

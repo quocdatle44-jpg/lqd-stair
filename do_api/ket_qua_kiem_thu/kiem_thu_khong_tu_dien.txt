@@ -32,100 +32,118 @@ GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Model mới 
 ĐẠT  3 save trả về false: dừng ở 01_save_model_trong, để nguyên model
 ĐẠT  3 save trả về 0: dừng ở 01_save_model_trong, để nguyên model
 ĐẠT  3 save trả về "x": dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 save trả về []: dừng ở 01_save_model_trong, để nguyên model
 ĐẠT  3 save trả về true nhưng không có file: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 save làm đổi thứ ngoài dự kiến (tên model): dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 save làm đổi đơn vị: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 Sau save, modified? vẫn là true: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 save sinh từ điển lạ: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 save sinh GSU_ContributorsInfo sai khuôn (thừa khóa): dừng ở 01_save_model_trong, để nguyên model
 ĐẠT  3 save_copy trả về false: dừng ở 02_save_copy_ngay_sau_save, để nguyên model
-ĐẠT  3 close báo lỗi: dừng ở 08_dong_khi_dang_sua, để nguyên model
-ĐẠT  3 open_file trả về false: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
-ĐẠT  3 Mở xong model có cờ sửa: không mở đè, tránh hộp hỏi lưu: dừng ở 10_mo_c2_khi_c1_dang_mo, để nguyên model
-ĐẠT  3 Model mới sau khi đóng không trống: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 save_copy làm đổi hình: dừng ở 02_save_copy_ngay_sau_save, để nguyên model
+ĐẠT  3 Thông báo lỗi không phải UTF-8: dừng ở 01_save_model_trong, để nguyên model
 ĐẠT  3 NotImplementedError từ save: dừng ở 01_save_model_trong, để nguyên model
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 01_save_model_trong: dừng ngay, model còn nguyên
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 02_save_copy_ngay_sau_save: dừng ngay, model còn nguyên
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 03_ve_group: dừng ngay, model còn nguyên
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 04_save_copy_khi_dang_sua: dừng ngay, model còn nguyên
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 05_ve_them_group: dừng ngay, model còn nguyên
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 06_save_copy_lan_hai: dừng ngay, model còn nguyên
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 07_chep_c2_thanh_c3: dừng ngay, model còn nguyên
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 08_dong_khi_dang_sua: dừng ngay, model còn nguyên
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 09_mo_c1_tu_model_trong: dừng ngay, model còn nguyên
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 10_mo_c2_khi_c1_dang_mo: dừng ngay, model còn nguyên
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 11_dong_c2: dừng ngay, model còn nguyên
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 12_mo_lai_dung_file_c2: dừng ngay, model còn nguyên
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 13_mo_ban_sao_cung_noi_dung: dừng ngay, model còn nguyên
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 14_dong_c3: dừng ngay, model còn nguyên
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 15_save_model_moi_sau_khi_dong: dừng ngay, model còn nguyên
-ĐẠT  4 Vẽ thêm một đường, modified? vẫn như cũ sau 16_dong_p2: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 01_save_model_trong: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 02_save_copy_ngay_sau_save: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 03_ve_group: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 04_save_copy_khi_dang_sua: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 05_ve_them_group: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 06_save_copy_lan_hai: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 07_chep_c2_thanh_c3: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 08_dong_khi_dang_sua: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 09_mo_c1_tu_model_trong: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 10_mo_c2_khi_c1_dang_mo: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 11_dong_c2: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 12_mo_lai_dung_file_c2: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 13_mo_ban_sao_cung_noi_dung: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 14_dong_c3: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 15_save_model_moi_sau_khi_dong: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng mở bản vẽ của họ sau 16_dong_p2: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 01_save_model_trong: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 02_save_copy_ngay_sau_save: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 03_ve_group: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 04_save_copy_khi_dang_sua: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 05_ve_them_group: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 06_save_copy_lan_hai: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 07_chep_c2_thanh_c3: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 08_dong_khi_dang_sua: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 09_mo_c1_tu_model_trong: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 10_mo_c2_khi_c1_dang_mo: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 11_dong_c2: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 12_mo_lai_dung_file_c2: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 13_mo_ban_sao_cung_noi_dung: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 14_dong_c3: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 15_save_model_moi_sau_khi_dong: dừng ngay, model còn nguyên
-ĐẠT  4 Người dùng tạo model mới sau 16_dong_p2: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 01_save_model_trong: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 02_save_copy_ngay_sau_save: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 03_ve_group: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 04_save_copy_khi_dang_sua: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 05_ve_them_group: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 06_save_copy_lan_hai: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 07_chep_c2_thanh_c3: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 08_dong_khi_dang_sua: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 09_mo_c1_tu_model_trong: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 10_mo_c2_khi_c1_dang_mo: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 11_dong_c2: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 12_mo_lai_dung_file_c2: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 13_mo_ban_sao_cung_noi_dung: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 14_dong_c3: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 15_save_model_moi_sau_khi_dong: dừng ngay, model còn nguyên
-ĐẠT  4 Không đọc được trạng thái sau 16_dong_p2: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 01_save_model_trong: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 02_save_copy_ngay_sau_save: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 03_ve_group: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 04_save_copy_khi_dang_sua: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 05_ve_them_group: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 06_save_copy_lan_hai: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 07_chep_c2_thanh_c3: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 08_dong_khi_dang_sua: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 09_mo_c1_tu_model_trong: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 10_mo_c2_khi_c1_dang_mo: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 11_dong_c2: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 12_mo_lai_dung_file_c2: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 13_mo_ban_sao_cung_noi_dung: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 14_dong_c3: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 15_save_model_moi_sau_khi_dong: dừng ngay, model còn nguyên
-ĐẠT  4 Đổi tên model sau 16_dong_p2: dừng ngay, model còn nguyên
+ĐẠT  3 close báo lỗi: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  3 API-01 open_file mở được nhưng trả về 2: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 API-01 open_file mở được nhưng trả về 99: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 API-01 open_file mở được nhưng trả về -1: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 API-01 open_file mở được nhưng trả về true: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 API-01 open_file mở được nhưng trả về "ok": dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 API-01 open_file mở được nhưng trả về []: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 API-01 open_file mở được nhưng trả về 0.0: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 API-01 open_file mở được nhưng trả về 1.0: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 API-01 open_file trả về false: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 API-01 Mã gốc được ghi trong nhật ký
+ĐẠT  3 API-01 open_file trả về đúng mã thành công 0: chạy tiếp tới cùng
+ĐẠT  3 API-01 open_file trả về đúng mã thành công 1: chạy tiếp tới cùng
+ĐẠT  2 API-01 SketchUp không có hằng số nào: không chạy, không tạo gì
+ĐẠT  2 API-01 Hằng số không phải số nguyên: không chạy, không tạo gì
+ĐẠT  3 API-01 Thiếu hằng số MORE_RECENT mà API trả về 1: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 API-02 Không đọc được SHA256 của p1.skp khi vừa tạo: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 API-02 Không đọc được SHA256 của c0.skp khi vừa tạo: dừng ở 02_save_copy_ngay_sau_save, để nguyên model
+ĐẠT  3 API-02 Không đọc được SHA256 của c1.skp khi vừa tạo: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  3 API-02 Không đọc được SHA256 của c2.skp khi vừa tạo: dừng ở 06_save_copy_lan_hai, để nguyên model
+ĐẠT  3 API-02 Không đọc được SHA256 của c3.skp khi vừa tạo: dừng ở 07_chep_c2_thanh_c3, để nguyên model
+ĐẠT  3 API-02 File chỉ bị khóa trong chốc lát: thử lại rồi chạy tới cùng
+ĐẠT  3 API-02 p1.skp bị thêm byte sau 03_ve_group: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 p1.skp bị đổi nội dung nhưng cùng cỡ sau 03_ve_group: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 p1.skp bị xóa sau 03_ve_group: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c1.skp bị thêm byte sau 04_save_copy_khi_dang_sua: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c1.skp bị đổi nội dung nhưng cùng cỡ sau 04_save_copy_khi_dang_sua: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c1.skp bị xóa sau 04_save_copy_khi_dang_sua: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c2.skp bị thêm byte sau 06_save_copy_lan_hai: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c2.skp bị đổi nội dung nhưng cùng cỡ sau 06_save_copy_lan_hai: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c2.skp bị xóa sau 06_save_copy_lan_hai: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c1.skp bị thêm byte sau 08_dong_khi_dang_sua: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c1.skp bị đổi nội dung nhưng cùng cỡ sau 08_dong_khi_dang_sua: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c1.skp bị xóa sau 08_dong_khi_dang_sua: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c2.skp bị thêm byte sau 09_mo_c1_tu_model_trong: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c2.skp bị đổi nội dung nhưng cùng cỡ sau 09_mo_c1_tu_model_trong: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c2.skp bị xóa sau 09_mo_c1_tu_model_trong: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c2.skp bị thêm byte sau 11_dong_c2: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c2.skp bị đổi nội dung nhưng cùng cỡ sau 11_dong_c2: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c2.skp bị xóa sau 11_dong_c2: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c3.skp bị thêm byte sau 12_mo_lai_dung_file_c2: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c3.skp bị đổi nội dung nhưng cùng cỡ sau 12_mo_lai_dung_file_c2: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 c3.skp bị xóa sau 12_mo_lai_dung_file_c2: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 p2.skp bị thêm byte sau 16_dong_p2: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 p2.skp bị đổi nội dung nhưng cùng cỡ sau 16_dong_p2: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 p2.skp bị xóa sau 16_dong_p2: dừng trước bước sau, không gọi API nào nữa
+ĐẠT  3 API-02 Bản chép khác file nguồn: dừng ở bước chép
+ĐẠT  3 API-02 Hàm mở tự kiểm SHA256 ngay trước khi làm
+ĐẠT  3 API-02 Hàm chép tự kiểm SHA256 ngay trước khi làm
+ĐẠT  3 API-04 Model mới tới trễ 1 nhịp: chờ rồi chạy tới cùng, không gọi open_file sớm
+ĐẠT  3 API-04 Model mới tới trễ 3 nhịp: chờ rồi chạy tới cùng, không gọi open_file sớm
+ĐẠT  3 API-04 Model mới tới trễ 9 nhịp: chờ rồi chạy tới cùng, không gọi open_file sớm
+ĐẠT  3 API-04 active_model là nil trong lúc chờ: chờ tiếp
+ĐẠT  3 API-04 Model cũ không bao giờ đóng: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  3 API-04 Không bao giờ có model mới: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  3 API-04 Model mới có hình: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  3 API-04 Model mới có từ điển V-Ray: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  3 API-04 Model mới không đọc được: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  3 Mở xong model có cờ sửa: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  2 API-05 Thư mục kết quả không ghi được: không chạy, không tạo gì
+ĐẠT  3 API-05 Thư mục chạy đã có: không chạy, không dùng lại
+ĐẠT  3 API-05 Dòng đầu nhật ký ghi thư mục, giới hạn, SHA256, phiên bản, mã thành công, thay đổi dự kiến; có trước mọi lệnh API
+ĐẠT  3 API-05 Hộp cảnh báo và hộp kết thúc đều nói đây là một lần đo, không cấp quyền cho BASE
+ĐẠT  3 API-05 Báo cáo có cỡ, SHA256 và tình trạng của đủ 6 file
+ĐẠT  4 Vẽ thêm một đường, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 Đổi tên model, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 Đổi camera, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 Đổi kiểu hiển thị, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 Đổi bóng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 Đổi đơn vị, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 Dời trục, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 Đổi style, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 Lật cờ modified?, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 Từ điển đặt sẵn đổi giá trị hoặc xuất hiện, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 Từ điển lạ, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 Thêm vật liệu, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 Mục không đọc được, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 Tạo model mới, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 Vẽ thêm một đường, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 Đổi tên model, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 Đổi camera, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 Đổi kiểu hiển thị, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 Đổi bóng, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 Đổi đơn vị, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 Dời trục, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 Đổi style, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 Lật cờ modified?, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 Từ điển đặt sẵn đổi giá trị hoặc xuất hiện, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 Từ điển lạ, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 Thêm vật liệu, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 Mục không đọc được, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 Mở bản vẽ của người dùng, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 Tạo model mới, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 API-03 Hàm close tự kiểm lại model ngay trước khi gọi API
+ĐẠT  4 API-03 Hàm open tự kiểm lại model ngay trước khi gọi API
 ĐẠT  4 Gọi thẳng hàm đóng trên bản vẽ của người dùng: bị chặn
 ĐẠT  4 Gọi thẳng hàm mở đè trên bản vẽ của người dùng: bị chặn
 ĐẠT  4 Gọi thẳng hàm vẽ trên bản vẽ của người dùng: bị chặn
-ĐẠT  5 save làm xuất hiện GSU_ContributorsInfo: ghi rõ từ điển nào, chạy tiếp tới cùng
-ĐẠT  5 Camera đổi giữa hai bước: ghi lại, chạy tiếp
+ĐẠT  5 save và save_copy làm GSU_ContributorsInfo xuất hiện hoặc đổi: ghi rõ, che giá trị, chạy tới cùng
+ĐẠT  5 Model mở lại khác lúc save_copy: ghi rõ khác ở đâu, chạy tới cùng
 ĐẠT  5 Mốc bị SketchUp dùng lại sau khi đóng: ghi đúng là vẫn khớp
 ĐẠT  5 SketchUp gọi lại cùng một timer: bỏ qua
-ĐẠT  5 File đã lưu bị đổi sau đó: thấy trong nhật ký
-ĐẠT  5 SketchUp khóa file đang mở, không đọc được SHA256: ghi lỗi đọc, vẫn chạy tới cùng
-TỔNG: {"ĐẠT"=>128}
+TỔNG: {"ĐẠT"=>146}
