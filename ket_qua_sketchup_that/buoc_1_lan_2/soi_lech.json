@@ -1,0 +1,142 @@
+{
+  "so_ngay": {
+    "equal": true,
+    "object_id": [
+      520,
+      520
+    ],
+    "loai_on_dinh": [
+      "layer",
+      "style",
+      "entities"
+    ],
+    "moc": {
+      "layer": {
+        "cung": true,
+        "equal": true,
+        "bang": true,
+        "valid": true,
+        "lop": "Sketchup::Layer"
+      },
+      "style": {
+        "cung": true,
+        "equal": true,
+        "bang": true,
+        "valid": true,
+        "lop": "Sketchup::Style"
+      },
+      "entities": {
+        "cung": true,
+        "equal": true,
+        "bang": true,
+        "valid": "khong co ham",
+        "lop": "Sketchup::Entities"
+      }
+    },
+    "doi": [
+
+    ],
+    "khong_doc": [
+      "don_vi (LqdBase::TrangThai::LoiDoc: danh sách rỗng)"
+    ],
+    "thuoc_tinh": true,
+    "khop": false,
+    "modified": false
+  },
+  "sau_3_giay": {
+    "equal": true,
+    "object_id": [
+      520,
+      520
+    ],
+    "loai_on_dinh": [
+      "layer",
+      "style",
+      "entities"
+    ],
+    "moc": {
+      "layer": {
+        "cung": true,
+        "equal": true,
+        "bang": true,
+        "valid": true,
+        "lop": "Sketchup::Layer"
+      },
+      "style": {
+        "cung": true,
+        "equal": true,
+        "bang": true,
+        "valid": true,
+        "lop": "Sketchup::Style"
+      },
+      "entities": {
+        "cung": true,
+        "equal": true,
+        "bang": true,
+        "valid": "khong co ham",
+        "lop": "Sketchup::Entities"
+      }
+    },
+    "doi": [
+
+    ],
+    "khong_doc": [
+      "don_vi (LqdBase::TrangThai::LoiDoc: danh sách rỗng)"
+    ],
+    "thuoc_tinh": true,
+    "khop": false,
+    "modified": false
+  },
+  "hien_tai": {
+    "co": [
+
+    ],
+    "khong_doc": [
+
+    ]
+  },
+  "lan_cuoi": {
+    "equal": true,
+    "object_id": [
+      520,
+      520
+    ],
+    "loai_on_dinh": [
+      "layer",
+      "style",
+      "entities"
+    ],
+    "moc": {
+      "layer": {
+        "cung": true,
+        "equal": true,
+        "bang": true,
+        "valid": true,
+        "lop": "Sketchup::Layer"
+      },
+      "style": {
+        "cung": true,
+        "equal": true,
+        "bang": true,
+        "valid": true,
+        "lop": "Sketchup::Style"
+      },
+      "entities": {
+        "cung": true,
+        "equal": true,
+        "bang": true,
+        "valid": "khong co ham",
+        "lop": "Sketchup::Entities"
+      }
+    },
+    "doi": [
+
+    ],
+    "khong_doc": [
+      "don_vi (LqdBase::TrangThai::LoiDoc: danh sách rỗng)"
+    ],
+    "thuoc_tinh": true,
+    "khop": false,
+    "modified": false
+  }
+}

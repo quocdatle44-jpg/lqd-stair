@@ -4,7 +4,8 @@ Trạng thái: **bản 1.3.1 chờ rà soát độc lập, bước 1 trên Sketc
 
 | Đọc | Ở đâu |
 |---|---|
-| **Mới nhất: sửa tiêu chí model trống sau khi bước 1 không đạt trên SketchUp thật** | `LQD_BASE_1.3.1/BAO_CAO_SUA_MODEL_TRONG.md`, `LQD_BASE_1.3.1/BAO_CAO_M12.md` |
+| **Mới nhất: lệnh 1 lần hai trên SketchUp thật, KHÔNG ĐẠT, nguyên nhân và đề xuất** | `ket_qua_sketchup_that/buoc_1_lan_2/BAO_CAO.md` |
+| Sửa tiêu chí model trống sau khi bước 1 không đạt trên SketchUp thật | `LQD_BASE_1.3.1/BAO_CAO_SUA_MODEL_TRONG.md`, `LQD_BASE_1.3.1/BAO_CAO_M12.md` |
 | Sửa quyền sở hữu model đang mở | `LQD_BASE_1.3.1/BAO_CAO_SUA_SAU_RA_SOAT.md` |
 | Báo cáo của commit `a6f5afb` | `LQD_BASE_1.3.1/BAO_CAO_KIEM_THU_1.3.1.md` |
 | Điều phải chờ SketchUp 2022 thật | `LQD_BASE_1.3.1/GIOI_HAN.md` |

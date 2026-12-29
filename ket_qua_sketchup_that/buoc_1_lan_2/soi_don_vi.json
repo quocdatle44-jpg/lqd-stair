@@ -1,0 +1,241 @@
+{
+  "nhom": {
+    "UnitsOptions": {
+      "size": 14,
+      "keys": [
+        "LengthPrecision",
+        "LengthFormat",
+        "LengthUnit",
+        "LengthSnapEnabled",
+        "LengthSnapLength",
+        "AnglePrecision",
+        "AngleSnapEnabled",
+        "SnapAngle",
+        "SuppressUnitsDisplay",
+        "ForceInchDisplay",
+        "AreaUnit",
+        "VolumeUnit",
+        "AreaPrecision",
+        "VolumePrecision"
+      ],
+      "each_pair": [
+        [
+          "LengthPrecision",
+          "Integer",
+          "0"
+        ],
+        [
+          "LengthFormat",
+          "Integer",
+          "0"
+        ],
+        [
+          "LengthUnit",
+          "Integer",
+          "2"
+        ],
+        [
+          "LengthSnapEnabled",
+          "TrueClass",
+          "true"
+        ],
+        [
+          "LengthSnapLength",
+          "Float",
+          "0.03937007874015748"
+        ],
+        [
+          "AnglePrecision",
+          "Integer",
+          "1"
+        ],
+        [
+          "AngleSnapEnabled",
+          "TrueClass",
+          "true"
+        ],
+        [
+          "SnapAngle",
+          "Float",
+          "15.0"
+        ],
+        [
+          "SuppressUnitsDisplay",
+          "FalseClass",
+          "false"
+        ],
+        [
+          "ForceInchDisplay",
+          "FalseClass",
+          "false"
+        ],
+        [
+          "AreaUnit",
+          "Integer",
+          "4"
+        ],
+        [
+          "VolumeUnit",
+          "Integer",
+          "4"
+        ],
+        [
+          "AreaPrecision",
+          "Integer",
+          "2"
+        ],
+        [
+          "VolumePrecision",
+          "Integer",
+          "2"
+        ]
+      ]
+    },
+    "PageOptions": {
+      "size": 2,
+      "keys": [
+        "ShowTransition",
+        "TransitionTime"
+      ],
+      "each_pair": [
+        [
+          "ShowTransition",
+          "TrueClass",
+          "true"
+        ],
+        [
+          "TransitionTime",
+          "Float",
+          "2.0"
+        ]
+      ]
+    },
+    "SlideshowOptions": {
+      "size": 2,
+      "keys": [
+        "LoopSlideshow",
+        "SlideTime"
+      ],
+      "each_pair": [
+        [
+          "LoopSlideshow",
+          "TrueClass",
+          "true"
+        ],
+        [
+          "SlideTime",
+          "Float",
+          "1.0"
+        ]
+      ]
+    },
+    "NamedOptions": {
+      "size": 0,
+      "keys": [
+
+      ],
+      "each_pair": [
+
+      ]
+    },
+    "PrintOptions": {
+      "size": 15,
+      "keys": [
+        "PrintWidth",
+        "PrintHeight",
+        "ComputeSizeFromScale",
+        "SizeInPrint",
+        "SizeInModel",
+        "VectorMode",
+        "FitToPage",
+        "NumberOfPages",
+        "LineWeight",
+        "PixelsPerInch",
+        "SectionSlice",
+        "ModelExtents",
+        "PrintQuality",
+        "ScaleAdjustment",
+        "QualityAdjustment"
+      ],
+      "each_pair": [
+        [
+          "PrintWidth",
+          "Float",
+          "8.5"
+        ],
+        [
+          "PrintHeight",
+          "Float",
+          "11.0"
+        ],
+        [
+          "ComputeSizeFromScale",
+          "FalseClass",
+          "false"
+        ],
+        [
+          "SizeInPrint",
+          "Float",
+          "1.0"
+        ],
+        [
+          "SizeInModel",
+          "Float",
+          "1.0"
+        ],
+        [
+          "VectorMode",
+          "FalseClass",
+          "false"
+        ],
+        [
+          "FitToPage",
+          "TrueClass",
+          "true"
+        ],
+        [
+          "NumberOfPages",
+          "Integer",
+          "1"
+        ],
+        [
+          "LineWeight",
+          "Float",
+          "0.5"
+        ],
+        [
+          "PixelsPerInch",
+          "Float",
+          "150.0"
+        ],
+        [
+          "SectionSlice",
+          "FalseClass",
+          "false"
+        ],
+        [
+          "ModelExtents",
+          "TrueClass",
+          "true"
+        ],
+        [
+          "PrintQuality",
+          "Integer",
+          "0"
+        ],
+        [
+          "ScaleAdjustment",
+          "Float",
+          "1.0"
+        ],
+        [
+          "QualityAdjustment",
+          "Float",
+          "1.0"
+        ]
+      ]
+    }
+  },
+  "so_nhom": 5,
+  "modified": false
+}
