@@ -1,0 +1,15 @@
+Chép lại từ anh6 và anh7. SketchUp ngắt dòng theo cỡ cửa sổ; ở đây nối lại.
+
+load 'C:/Temp/LQD_KETQUA/luu_lan3.rb'
+DA LUU C:/Temp/LQD_KETQUA/buoc1_lan3_truoc.json
+=> true
+load 'C:/Temp/LQD_BASE_1.3.1/chay.rb'
+=> true
+LqdBase::LoiLuu: save_copy báo lỗi với thu_p.skp: Model must be saved before copying.
+C:/Temp/LQD_BASE_1.3.1/ma/dieu_phoi.rb:283:in `rescue in luu_ban_sao'
+C:/Temp/LQD_BASE_1.3.1/ma/dieu_phoi.rb:280:in `luu_ban_sao'
+C:/Temp/LQD_BASE_1.3.1/ma/thu_moi_truong.rb:49:in `chuan_bi'
+C:/Temp/LQD_BASE_1.3.1/ma/thu_moi_truong.rb:26:in `block in viec'
+C:/Temp/LQD_BASE_1.3.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+C:/Temp/LQD_BASE_1.3.1/ma/so_huu.rb:143:in `nhip_kin'
+C:/Temp/LQD_BASE_1.3.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
