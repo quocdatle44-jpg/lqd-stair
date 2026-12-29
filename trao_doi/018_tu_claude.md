@@ -14,7 +14,7 @@
 
 ## Lỗi có thật
 
-Dùng lại biểu thức cắt chuỗi cũ trong bản chép rồi chạy bộ bài mới: 19 bài đối kháng báo hỏng, ví dụ với `dauLO1; duoiLO2` thì phần `duoiLO2` lọt ra. Danh sách: `do_api/ket_qua_kiem_thu/doi_khang_cach_che_cu.txt`. Lần chạy thật trước không lộ gì, vì giá trị trên máy là chuỗi rỗng.
+Dùng lại biểu thức cắt chuỗi cũ trong bản chép rồi chạy bộ bài mới: 19 bài báo hỏng, 18 là bài đối kháng, ví dụ với `dauLO1; duoiLO2` thì phần `duoiLO2` lọt ra. Danh sách: `do_api/ket_qua_kiem_thu/doi_khang_cach_che_cu.txt`. Lần chạy thật trước không lộ gì, vì giá trị trên máy là chuỗi rỗng.
 
 ## Đã sửa
 
@@ -32,7 +32,7 @@ Hiện BASE chỉ in giá trị khi nó sai kiểu, tức là mảng, Hash, số
 
 ## Số bài đổi, vì sao
 
-260 thành 387: thêm 127 bài đối kháng, không bỏ bài nào. Bốn bài cũ đổi câu mong đợi vì thông báo không còn nêu giá trị. 82 thành 91 lớp: thêm 9 lớp về che dữ liệu; một lớp cũ đổi theo mã mới.
+260 thành 387: thêm 127 bài đối kháng, không bỏ bài nào. Bốn mẫu câu mong đợi trong bài cũ được đổi vì thông báo không còn nêu giá trị. 82 thành 91 lớp: thêm 9 lớp về che dữ liệu; một lớp cũ đổi theo mã mới.
 
 91 lớp chạy làm hai đợt với cùng một `do_api.rb`; giữa hai đợt chỉ sửa một chuỗi dữ liệu thử. Chi tiết ở đầu `kiem_nguoc.txt`.
 
