@@ -387,4 +387,167 @@ GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Model mới 
 ĐẠT  9 Hash nằm ở VersionKey: không lộ
 ĐẠT  9 Hash, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng
 ĐẠT  9 Câu báo không liên quan tới từ điển này được giữ nguyên
-TỔNG: {"ĐẠT"=>387}
+ĐẠT  10 API-08 chuỗi có dấu chấm phẩy, 7 chỗ x 4 loại ngoại lệ: có thật sự gặp ngoại lệ mang dữ liệu thử
+ĐẠT  10 API-08 chuỗi có dấu chấm phẩy, 7 chỗ x 4 loại ngoại lệ: hộp thoại và Console không chứa mảnh nào, độ dài hay SHA256
+ĐẠT  10 API-08 chuỗi có dấu chấm phẩy, 7 chỗ x 4 loại ngoại lệ: hộp thoại chỉ có loại ngoại lệ và câu cố định
+ĐẠT  10 API-08 chuỗi có dấu chấm phẩy, 7 chỗ x 4 loại ngoại lệ: model nguyên trạng
+ĐẠT  10 API-08 chuỗi có dấu chấm phẩy, 7 chỗ x 4 loại ngoại lệ: không tạo thư mục hay file
+ĐẠT  10 API-08 chuỗi có dấu chấm phẩy, 7 chỗ x 4 loại ngoại lệ: không gọi API nào, không hẹn timer, không để lại observer, không ở trạng thái đang chạy
+ĐẠT  10 API-08 chuỗi có ngoặc đóng, 7 chỗ x 4 loại ngoại lệ: có thật sự gặp ngoại lệ mang dữ liệu thử
+ĐẠT  10 API-08 chuỗi có ngoặc đóng, 7 chỗ x 4 loại ngoại lệ: hộp thoại và Console không chứa mảnh nào, độ dài hay SHA256
+ĐẠT  10 API-08 chuỗi có ngoặc đóng, 7 chỗ x 4 loại ngoại lệ: hộp thoại chỉ có loại ngoại lệ và câu cố định
+ĐẠT  10 API-08 chuỗi có ngoặc đóng, 7 chỗ x 4 loại ngoại lệ: model nguyên trạng
+ĐẠT  10 API-08 chuỗi có ngoặc đóng, 7 chỗ x 4 loại ngoại lệ: không tạo thư mục hay file
+ĐẠT  10 API-08 chuỗi có ngoặc đóng, 7 chỗ x 4 loại ngoại lệ: không gọi API nào, không hẹn timer, không để lại observer, không ở trạng thái đang chạy
+ĐẠT  10 API-08 chuỗi có ngoặc kép và gạch chéo, 7 chỗ x 4 loại ngoại lệ: có thật sự gặp ngoại lệ mang dữ liệu thử
+ĐẠT  10 API-08 chuỗi có ngoặc kép và gạch chéo, 7 chỗ x 4 loại ngoại lệ: hộp thoại và Console không chứa mảnh nào, độ dài hay SHA256
+ĐẠT  10 API-08 chuỗi có ngoặc kép và gạch chéo, 7 chỗ x 4 loại ngoại lệ: hộp thoại chỉ có loại ngoại lệ và câu cố định
+ĐẠT  10 API-08 chuỗi có ngoặc kép và gạch chéo, 7 chỗ x 4 loại ngoại lệ: model nguyên trạng
+ĐẠT  10 API-08 chuỗi có ngoặc kép và gạch chéo, 7 chỗ x 4 loại ngoại lệ: không tạo thư mục hay file
+ĐẠT  10 API-08 chuỗi có ngoặc kép và gạch chéo, 7 chỗ x 4 loại ngoại lệ: không gọi API nào, không hẹn timer, không để lại observer, không ở trạng thái đang chạy
+ĐẠT  10 API-08 chuỗi Unicode, 7 chỗ x 4 loại ngoại lệ: có thật sự gặp ngoại lệ mang dữ liệu thử
+ĐẠT  10 API-08 chuỗi Unicode, 7 chỗ x 4 loại ngoại lệ: hộp thoại và Console không chứa mảnh nào, độ dài hay SHA256
+ĐẠT  10 API-08 chuỗi Unicode, 7 chỗ x 4 loại ngoại lệ: hộp thoại chỉ có loại ngoại lệ và câu cố định
+ĐẠT  10 API-08 chuỗi Unicode, 7 chỗ x 4 loại ngoại lệ: model nguyên trạng
+ĐẠT  10 API-08 chuỗi Unicode, 7 chỗ x 4 loại ngoại lệ: không tạo thư mục hay file
+ĐẠT  10 API-08 chuỗi Unicode, 7 chỗ x 4 loại ngoại lệ: không gọi API nào, không hẹn timer, không để lại observer, không ở trạng thái đang chạy
+ĐẠT  10 API-08 chuỗi nhiều dòng, 7 chỗ x 4 loại ngoại lệ: có thật sự gặp ngoại lệ mang dữ liệu thử
+ĐẠT  10 API-08 chuỗi nhiều dòng, 7 chỗ x 4 loại ngoại lệ: hộp thoại và Console không chứa mảnh nào, độ dài hay SHA256
+ĐẠT  10 API-08 chuỗi nhiều dòng, 7 chỗ x 4 loại ngoại lệ: hộp thoại chỉ có loại ngoại lệ và câu cố định
+ĐẠT  10 API-08 chuỗi nhiều dòng, 7 chỗ x 4 loại ngoại lệ: model nguyên trạng
+ĐẠT  10 API-08 chuỗi nhiều dòng, 7 chỗ x 4 loại ngoại lệ: không tạo thư mục hay file
+ĐẠT  10 API-08 chuỗi nhiều dòng, 7 chỗ x 4 loại ngoại lệ: không gọi API nào, không hẹn timer, không để lại observer, không ở trạng thái đang chạy
+ĐẠT  10 API-08 chuỗi giả dạng câu báo, 7 chỗ x 4 loại ngoại lệ: có thật sự gặp ngoại lệ mang dữ liệu thử
+ĐẠT  10 API-08 chuỗi giả dạng câu báo, 7 chỗ x 4 loại ngoại lệ: hộp thoại và Console không chứa mảnh nào, độ dài hay SHA256
+ĐẠT  10 API-08 chuỗi giả dạng câu báo, 7 chỗ x 4 loại ngoại lệ: hộp thoại chỉ có loại ngoại lệ và câu cố định
+ĐẠT  10 API-08 chuỗi giả dạng câu báo, 7 chỗ x 4 loại ngoại lệ: model nguyên trạng
+ĐẠT  10 API-08 chuỗi giả dạng câu báo, 7 chỗ x 4 loại ngoại lệ: không tạo thư mục hay file
+ĐẠT  10 API-08 chuỗi giả dạng câu báo, 7 chỗ x 4 loại ngoại lệ: không gọi API nào, không hẹn timer, không để lại observer, không ở trạng thái đang chạy
+ĐẠT  10 API-08 mảng, 7 chỗ x 4 loại ngoại lệ: có thật sự gặp ngoại lệ mang dữ liệu thử
+ĐẠT  10 API-08 mảng, 7 chỗ x 4 loại ngoại lệ: hộp thoại và Console không chứa mảnh nào, độ dài hay SHA256
+ĐẠT  10 API-08 mảng, 7 chỗ x 4 loại ngoại lệ: hộp thoại chỉ có loại ngoại lệ và câu cố định
+ĐẠT  10 API-08 mảng, 7 chỗ x 4 loại ngoại lệ: model nguyên trạng
+ĐẠT  10 API-08 mảng, 7 chỗ x 4 loại ngoại lệ: không tạo thư mục hay file
+ĐẠT  10 API-08 mảng, 7 chỗ x 4 loại ngoại lệ: không gọi API nào, không hẹn timer, không để lại observer, không ở trạng thái đang chạy
+ĐẠT  10 API-08 Hash, 7 chỗ x 4 loại ngoại lệ: có thật sự gặp ngoại lệ mang dữ liệu thử
+ĐẠT  10 API-08 Hash, 7 chỗ x 4 loại ngoại lệ: hộp thoại và Console không chứa mảnh nào, độ dài hay SHA256
+ĐẠT  10 API-08 Hash, 7 chỗ x 4 loại ngoại lệ: hộp thoại chỉ có loại ngoại lệ và câu cố định
+ĐẠT  10 API-08 Hash, 7 chỗ x 4 loại ngoại lệ: model nguyên trạng
+ĐẠT  10 API-08 Hash, 7 chỗ x 4 loại ngoại lệ: không tạo thư mục hay file
+ĐẠT  10 API-08 Hash, 7 chỗ x 4 loại ngoại lệ: không gọi API nào, không hẹn timer, không để lại observer, không ở trạng thái đang chạy
+ĐẠT  10 API-08 chuỗi có tên từ điển và tên khóa, 7 chỗ x 4 loại ngoại lệ: có thật sự gặp ngoại lệ mang dữ liệu thử
+ĐẠT  10 API-08 chuỗi có tên từ điển và tên khóa, 7 chỗ x 4 loại ngoại lệ: hộp thoại và Console không chứa mảnh nào, độ dài hay SHA256
+ĐẠT  10 API-08 chuỗi có tên từ điển và tên khóa, 7 chỗ x 4 loại ngoại lệ: hộp thoại chỉ có loại ngoại lệ và câu cố định
+ĐẠT  10 API-08 chuỗi có tên từ điển và tên khóa, 7 chỗ x 4 loại ngoại lệ: model nguyên trạng
+ĐẠT  10 API-08 chuỗi có tên từ điển và tên khóa, 7 chỗ x 4 loại ngoại lệ: không tạo thư mục hay file
+ĐẠT  10 API-08 chuỗi có tên từ điển và tên khóa, 7 chỗ x 4 loại ngoại lệ: không gọi API nào, không hẹn timer, không để lại observer, không ở trạng thái đang chạy
+ĐẠT  10 API-08 Mỗi lý do có một câu cố định riêng
+ĐẠT  11 API-09 chuỗi có dấu chấm phẩy, RuntimeError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có dấu chấm phẩy, RuntimeError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có dấu chấm phẩy, RuntimeError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi có dấu chấm phẩy, ArgumentError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có dấu chấm phẩy, ArgumentError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có dấu chấm phẩy, ArgumentError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi có ngoặc đóng, RuntimeError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có ngoặc đóng, RuntimeError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có ngoặc đóng, RuntimeError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi có ngoặc đóng, ArgumentError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có ngoặc đóng, ArgumentError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có ngoặc đóng, ArgumentError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi có ngoặc kép và gạch chéo, RuntimeError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có ngoặc kép và gạch chéo, RuntimeError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có ngoặc kép và gạch chéo, RuntimeError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi có ngoặc kép và gạch chéo, ArgumentError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có ngoặc kép và gạch chéo, ArgumentError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có ngoặc kép và gạch chéo, ArgumentError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi Unicode, RuntimeError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi Unicode, RuntimeError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi Unicode, RuntimeError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi Unicode, ArgumentError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi Unicode, ArgumentError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi Unicode, ArgumentError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi nhiều dòng, RuntimeError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi nhiều dòng, RuntimeError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi nhiều dòng, RuntimeError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi nhiều dòng, ArgumentError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi nhiều dòng, ArgumentError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi nhiều dòng, ArgumentError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi giả dạng câu báo, RuntimeError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi giả dạng câu báo, RuntimeError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi giả dạng câu báo, RuntimeError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi giả dạng câu báo, ArgumentError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi giả dạng câu báo, ArgumentError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi giả dạng câu báo, ArgumentError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 mảng, RuntimeError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 mảng, RuntimeError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 mảng, RuntimeError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 mảng, ArgumentError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 mảng, ArgumentError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 mảng, ArgumentError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 Hash, RuntimeError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 Hash, RuntimeError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 Hash, RuntimeError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 Hash, ArgumentError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 Hash, ArgumentError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 Hash, ArgumentError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi có tên từ điển và tên khóa, RuntimeError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có tên từ điển và tên khóa, RuntimeError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có tên từ điển và tên khóa, RuntimeError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi có tên từ điển và tên khóa, ArgumentError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có tên từ điển và tên khóa, ArgumentError, chạy trọn: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có tên từ điển và tên khóa, ArgumentError, chạy trọn: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi có dấu chấm phẩy, RuntimeError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có dấu chấm phẩy, RuntimeError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có dấu chấm phẩy, RuntimeError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi có dấu chấm phẩy, ArgumentError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có dấu chấm phẩy, ArgumentError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có dấu chấm phẩy, ArgumentError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi có ngoặc đóng, RuntimeError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có ngoặc đóng, RuntimeError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có ngoặc đóng, RuntimeError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi có ngoặc đóng, ArgumentError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có ngoặc đóng, ArgumentError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có ngoặc đóng, ArgumentError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi có ngoặc kép và gạch chéo, RuntimeError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có ngoặc kép và gạch chéo, RuntimeError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có ngoặc kép và gạch chéo, RuntimeError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi có ngoặc kép và gạch chéo, ArgumentError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có ngoặc kép và gạch chéo, ArgumentError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có ngoặc kép và gạch chéo, ArgumentError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi Unicode, RuntimeError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi Unicode, RuntimeError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi Unicode, RuntimeError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi Unicode, ArgumentError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi Unicode, ArgumentError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi Unicode, ArgumentError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi nhiều dòng, RuntimeError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi nhiều dòng, RuntimeError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi nhiều dòng, RuntimeError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi nhiều dòng, ArgumentError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi nhiều dòng, ArgumentError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi nhiều dòng, ArgumentError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi giả dạng câu báo, RuntimeError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi giả dạng câu báo, RuntimeError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi giả dạng câu báo, RuntimeError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi giả dạng câu báo, ArgumentError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi giả dạng câu báo, ArgumentError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi giả dạng câu báo, ArgumentError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 mảng, RuntimeError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 mảng, RuntimeError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 mảng, RuntimeError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 mảng, ArgumentError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 mảng, ArgumentError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 mảng, ArgumentError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 Hash, RuntimeError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 Hash, RuntimeError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 Hash, RuntimeError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 Hash, ArgumentError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 Hash, ArgumentError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 Hash, ArgumentError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi có tên từ điển và tên khóa, RuntimeError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có tên từ điển và tên khóa, RuntimeError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có tên từ điển và tên khóa, RuntimeError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+ĐẠT  11 API-09 chuỗi có tên từ điển và tên khóa, ArgumentError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
+ĐẠT  11 API-09 chuỗi có tên từ điển và tên khóa, ArgumentError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
+ĐẠT  11 API-09 chuỗi có tên từ điển và tên khóa, ArgumentError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
+TỔNG: {"ĐẠT"=>550}

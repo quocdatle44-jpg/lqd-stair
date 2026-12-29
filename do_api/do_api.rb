@@ -16,7 +16,15 @@ require 'digest'
 require 'fileutils'
 
 module LqdDoApi
-  class Dung < StandardError; end
+  # ma: chọn câu cố định trong LY_DO_TRUOC cho hộp thoại khi script chưa bắt đầu
+  class Dung < StandardError
+    attr_reader :ma
+
+    def initialize(cau = nil, ma = nil)
+      super(cau)
+      @ma = ma
+    end
+  end
 
   BASE = 'C:/Temp/LQD_BASE_1.3.1'.freeze unless defined?(BASE)
   NOI_GHI = 'C:/Temp/LQD_KETQUA'.freeze unless defined?(NOI_GHI)
@@ -34,6 +42,23 @@ module LqdDoApi
     'model_dau' => '2b6ff7c03b5ea09b3a925bcf35a505cbc2cd319eb4a9409a451bc3ccb2c3baa5',
     'so_huu' => 'e09495b820cb69f5c193ce206476a82d733f03fc4412352ab6633b8b6927fb92'
   }.freeze
+
+  # Trước khi bắt đầu, hộp thoại chỉ nêu loại ngoại lệ và một câu cố định dưới đây. Không bao giờ nêu nội dung ngoại lệ
+  LY_DO_TRUOC = {
+    phien_ban: 'Script chỉ chạy trên SketchUp 2022.',
+    ma_mo_file: 'Không đọc được đủ hai mã thành công riêng biệt, dạng số nguyên, của open_file.',
+    file_base: 'File BASE không đúng bản đã rà soát.',
+    extension: 'Còn extension khác đang được nạp. Tắt hết trừ LQD_Stair rồi khởi động lại SketchUp.',
+    base_dang_chay: 'Công cụ BASE đang chạy.',
+    khong_thu_muc: 'Không có thư mục kết quả.',
+    khong_ghi_duoc: 'Không ghi được vào thư mục kết quả.',
+    trung_thu_muc: 'Thư mục của lần chạy đã có, không dùng lại.',
+    khong_model: 'Không có model đang mở.',
+    khong_trong: 'Model đang mở không phải model trống, hoặc có mục không đọc được.',
+    khong_doc: 'Không đọc được trạng thái model.',
+    da_doi: 'Model đã thay đổi hoặc không đọc được trong lúc hỏi xác nhận.'
+  }.freeze
+  LY_DO_KHAC = 'Lỗi trước khi bắt đầu; chi tiết đã được ẩn.'.freeze
 
   # Thay đổi được chờ đợi của TỪNG loại bước, so từ ngay trước bước tới khi model đã yên. Ngoài danh sách là dừng.
   #   tt: mục trạng thái. td: từ điển cấp model. danh_tinh: đối tượng Ruby và ba mốc được phép thành cái khác.
@@ -70,7 +95,7 @@ module LqdDoApi
       kiem_trong!(m)
       dau = LqdBase::ModelDau.dau(m)
       kd = LqdBase::TrangThai.khong_doc_duoc(dau[:tt])
-      raise Dung, "Không đọc được trạng thái model: #{kd.join('; ')}" unless kd.empty?
+      raise Dung.new("Không đọc được trạng thái model: #{kd.join('; ')}", :khong_doc) unless kd.empty?
       return bao('Đã hủy. Model được để nguyên, chưa tạo file nào.') unless xac_nhan(m, dau)
       LqdBase::ModelDau.doi_khop!(dau, 'đã đổi trong lúc hỏi xác nhận')
       mo_thu_muc
@@ -97,20 +122,20 @@ module LqdDoApi
     end
 
     def dieu_kien!
-      raise Dung, 'Chỉ chạy trên SketchUp 2022' unless Sketchup.version.to_i == 22
-      raise Dung, "Cần đủ hai mã thành công riêng biệt, dạng số nguyên, của open_file (#{HANG_SO_MA.join(', ')}). Đọc được: #{doc_ma.map { |h, v| "#{h} = #{v}" }.join(', ')}" unless ma_thanh_cong.size == HANG_SO_MA.size
+      raise Dung.new('Chỉ chạy trên SketchUp 2022', :phien_ban) unless Sketchup.version.to_i == 22
+      raise Dung.new("Cần đủ hai mã thành công riêng biệt, dạng số nguyên, của open_file (#{HANG_SO_MA.join(', ')}). Đọc được: #{doc_ma.map { |h, v| "#{h} = #{v}" }.join(', ')}", :ma_mo_file) unless ma_thanh_cong.size == HANG_SO_MA.size
       sai = SHA_BASE.reject { |f, s| File.file?("#{BASE}/ma/#{f}.rb") && Digest::SHA256.file("#{BASE}/ma/#{f}.rb").hexdigest == s }.keys
-      raise Dung, "File BASE không đúng bản đã rà soát: #{sai.join(', ')}" unless sai.empty?
+      raise Dung.new("File BASE không đúng bản đã rà soát: #{sai.join(', ')}", :file_base) unless sai.empty?
       la = Sketchup.extensions.select(&:loaded?).map { |x| x.name.to_s } - ['LQD_Stair']
-      raise Dung, "Còn #{la.size} extension khác đang được nạp. Tắt hết trừ LQD_Stair rồi khởi động lại SketchUp" unless la.empty?
+      raise Dung.new("Còn #{la.size} extension khác đang được nạp. Tắt hết trừ LQD_Stair rồi khởi động lại SketchUp", :extension) unless la.empty?
       SHA_BASE.each_key { |f| require "#{BASE}/ma/#{f}.rb" }
-      raise Dung, 'Công cụ BASE đang chạy' if LqdBase.respond_to?(:dang_chay) && LqdBase.dang_chay
+      raise Dung.new('Công cụ BASE đang chạy', :base_dang_chay) if LqdBase.respond_to?(:dang_chay) && LqdBase.dang_chay
     end
 
     def kiem_trong!(m)
-      raise Dung, 'Không có model đang mở' unless m
+      raise Dung.new('Không có model đang mở', :khong_model) unless m
       l = ly_do(m)
-      raise Dung, "Model đang mở không phải model trống:\n#{l.join("\n")}" unless l.empty?
+      raise Dung.new("Model đang mở không phải model trống:\n#{l.join("\n")}", :khong_trong) unless l.empty?
     end
 
     def xac_nhan(m, dau)
@@ -130,10 +155,10 @@ module LqdDoApi
 
     # Chọn và kiểm nơi ghi trước khi hỏi, để hộp cảnh báo nêu đúng đường dẫn. Chưa tạo gì
     def chon_thu_muc!
-      raise Dung, "Không có thư mục #{NOI_GHI}" unless File.directory?(NOI_GHI)
-      raise Dung, "Không ghi được vào thư mục #{NOI_GHI}" unless File.writable?(NOI_GHI)
+      raise Dung.new("Không có thư mục #{NOI_GHI}", :khong_thu_muc) unless File.directory?(NOI_GHI)
+      raise Dung.new("Không ghi được vào thư mục #{NOI_GHI}", :khong_ghi_duoc) unless File.writable?(NOI_GHI)
       @dich = "#{NOI_GHI}/do_api_#{Time.now.strftime('%Y%m%d_%H%M%S')}"
-      raise Dung, "Đã có thư mục #{@dich}, không dùng lại" if File.exist?(@dich)
+      raise Dung.new("Đã có thư mục #{@dich}, không dùng lại", :trung_thu_muc) if File.exist?(@dich)
     end
 
     # mkdir báo lỗi nếu đã có, nên không bao giờ dùng lại thư mục cũ
@@ -617,11 +642,11 @@ module LqdDoApi
       begin
         Sketchup.remove_observer(@quan_sat) if @quan_sat
       rescue StandardError => x
-        puts "Không gỡ được phần quan sát: #{x.message}"
+        puts "Không gỡ được phần quan sát (#{x.class}); chi tiết đã được ẩn." # không đưa nội dung lỗi ra Console
       end
       @quan_sat = nil
       if chua_bat_dau
-        return bao("DÒ API không chạy.\n#{e.message}\n\nModel được để nguyên.")
+        return bao("DÒ API không chạy.\n#{e.class}: #{ly_do_truoc(e)}\n\nModel được để nguyên.")
       end
       loi = e && chu_loi(e)
       bc = thu { bao_cao(loi, e) }
@@ -653,6 +678,13 @@ module LqdDoApi
                                                                                    'la_file_cua_script' => thu { cua_script?(m) }, 'modified' => thu { m.modified? }, 'so_doi_tuong' => thu { m.entities.size } },
         'file_da_tao' => @ds_file.map { |t, g| [t, { 'luc_tao' => g, 'hien_tai' => thu { kiem_file!(t); 'khớp' } }] }.to_h,
         'file_khac_trong_thu_muc' => thu { Dir.children(@dir).sort - @ds_file.keys } }
+    end
+
+    # Câu cố định theo mã. Không đọc nội dung của ngoại lệ
+    def ly_do_truoc(e)
+      ma = e.ma if e.is_a?(Dung)
+      ma = :da_doi if defined?(LqdBase::LoiSoHuu) && e.is_a?(LqdBase::LoiSoHuu) # doi_khop! sau khi hỏi xác nhận
+      LY_DO_TRUOC.fetch(ma, LY_DO_KHAC)
     end
 
     def bao(t)

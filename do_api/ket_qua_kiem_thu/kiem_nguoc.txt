@@ -1,5 +1,6 @@
-GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy bài thử tới bài hỏng đầu tiên. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn. 91/91.
-Chạy làm hai đợt (54 lớp rồi 37 lớp) với cùng một do_api.rb. Giữa hai đợt chỉ sửa một chuỗi dữ liệu thử ở nhóm 9; không lớp nào của đợt đầu bị bắt bởi bài dùng chuỗi đó.
+GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy bài thử tới bài hỏng đầu tiên. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn. 99/99.
+Cùng một do_api.rb cho mọi dòng. 31 lớp đầu chạy theo thứ tự bài thử gốc; các lớp sau chuyển nhóm 4 xuống cuối để nhanh hơn, vẫn đủ 550 bài. Đã chạy thứ tự mới với mã nguyên vẹn: 550 đạt.
+Dòng "API-09 Không bắt lỗi gỡ observer": lượt đầu lỗi vọt ra làm bài thử sập, chưa tính là bắt được. Đã cho bài thử ghi nhận trường hợp đó rồi chạy lại.
 
 BẮT ĐƯỢC | Bỏ kiểm phiên bản | 2 SketchUp 2023: không chạy, không tạo gì
 BẮT ĐƯỢC | Bỏ kiểm SHA file BASE | 2 File BASE khác bản đã rà soát: không chạy, không tạo gì
@@ -53,6 +54,14 @@ BẮT ĐƯỢC | Ghi sai encoding_default_external | 7 Encoding internal nil, ex
 BẮT ĐƯỢC | Script tự đổi encoding của Ruby | 7 Encoding internal "UTF-8", external UTF-8: dòng moi_truong ghi đúng, không chặn chạy, không bị script đổi
 BẮT ĐƯỢC | Ghi báo cáo phụ thuộc bảng mã mặc định | 7 Encoding.default_internal là #<Encoding:UTF-8>: báo cáo và SHA256SUMS được ghi đủ
 BẮT ĐƯỢC | Ghi đè báo cáo đã có | 7 Không ghi đè báo cáo đã có
+BẮT ĐƯỢC | API-08 Đưa nguyên văn ngoại lệ ra hộp thoại | 2 Model có một đường: không chạy, không tạo gì
+BẮT ĐƯỢC | API-08 Chỉ che khi có tên từ điển hoặc khóa | 2 Model có một đường: không chạy, không tạo gì
+BẮT ĐƯỢC | API-08 Ngoại lệ của script vẫn nêu nguyên văn | 2 Model có một đường: không chạy, không tạo gì
+BẮT ĐƯỢC | API-08 Ngoại lệ không rõ mã thì nêu nguyên văn | 10 API-08 chuỗi có dấu chấm phẩy, 7 chỗ x 4 loại ngoại lệ: hộp thoại và Console không chứa mảnh nào, độ dài hay SHA256
+BẮT ĐƯỢC | API-08 Nêu độ dài của nội dung bị ẩn | 10 API-08 chuỗi có dấu chấm phẩy, 7 chỗ x 4 loại ngoại lệ: hộp thoại và Console không chứa mảnh nào, độ dài hay SHA256
+BẮT ĐƯỢC | API-09 Đưa nguyên văn lỗi gỡ observer ra Console | 11 API-09 chuỗi có dấu chấm phẩy, RuntimeError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+BẮT ĐƯỢC | API-09 Chỉ che lỗi gỡ observer khi có tên từ điển | 11 API-09 chuỗi có dấu chấm phẩy, RuntimeError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+BẮT ĐƯỢC | API-09 Không bắt lỗi gỡ observer | 11 API-09 chuỗi có dấu chấm phẩy, RuntimeError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
 BẮT ĐƯỢC | Không kiểm quyền trước khi đóng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
 BẮT ĐƯỢC | Bỏ kiểm giá trị trả về của save | 3 save trả về false: dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | Ghi nội dung bản vẽ của người dùng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau

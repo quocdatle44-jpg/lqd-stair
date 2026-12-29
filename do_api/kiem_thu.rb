@@ -3,6 +3,7 @@
 # Chỉ kiểm: script làm đúng trình tự, dừng đúng lúc, không đụng model hay file của người khác.
 # ruby kiem_thu.rb <thư mục LQD_BASE_1.3.1> <thư mục tạm, SẼ BỊ XÓA> [đường dẫn do_api.rb khác]
 CC = File.expand_path(ARGV[0]); RA = File.expand_path(ARGV[1])
+require 'stringio'
 require File.join(CC, 'kiem_thu_gia_lap', 'gia_lap')
 FileUtils.rm_rf(RA); FileUtils.mkdir_p(RA)
 LQD_DO_API_THU = true
@@ -120,7 +121,14 @@ ok '1 LastModifiedByKey được che trong nhật ký, vẫn thấy có mặt', 
 ok '1 Sự kiện mở và tạo mới được ghi cùng tên bước', l.flat_map { |x| (x['du_lieu'] || {})['su_kien'] || [] rescue [] }.any? { |s| s['ten'] == 'onOpenModel' && s['buoc'] == buoc(9) }
 
 # ---- 2. Không được bắt đầu ----
-khong = ->(t, chu, &pha) { m = don; pha.call(m); D.chay; chay_het; ok "2 #{t}: không chạy, không tạo gì", tm.nil? && $goi.empty? && m.valid? && Sketchup.that.equal?(m) && $hop.last =~ chu, $hop.last }
+# Từ 019 (API-08), hộp thoại trước khi bắt đầu chỉ có loại ngoại lệ và câu cố định. Lý do chi tiết vì vậy được đối chiếu
+# với chính ngoại lệ, còn hộp thoại phải đúng dạng cố định
+class << D; alias ket_thuc_cu ket_thuc; def ket_thuc(e) $loi_goc = e; ket_thuc_cu(e) end; end
+hop_co_dinh = -> { $hop.last =~ /\ADÒ API không chạy\.\n([\w:]+): (.+)\n\nModel được để nguyên\.\z/ && $1 == $loi_goc.class.name && (D::LY_DO_TRUOC.values + [D::LY_DO_KHAC]).include?($2) }
+khong = lambda do |t, chu, &pha|
+  m = don; pha.call(m); $loi_goc = nil; D.chay; chay_het
+  ok "2 #{t}: không chạy, không tạo gì", tm.nil? && $goi.empty? && m.valid? && Sketchup.that.equal?(m) && ($loi_goc ? $loi_goc.message =~ chu && hop_co_dinh.call : $hop.last =~ chu), "#{$loi_goc&.message} | #{$hop.last}"
+end
 khong.call('Model có một đường', /không phải model trống/) { |m| m.entities.add_line([0, 0, 0], [1, 0, 0]); m.instance_variable_set(:@mod, false) }
 khong.call('Model đã có file', /không phải model trống/) { |m| m.instance_variable_set(:@path, 'D:/ban_ve.skp') }
 khong.call('Model có từ điển V-Ray', /VRayInfo/) { |m| m.set_attribute('VRayInfo', 'version', 1); m.instance_variable_set(:@mod, false) }
@@ -172,9 +180,9 @@ CHON_THU_MUC = D.method(:chon_thu_muc!).unbind
 dung_ngay = lambda do |t, chu|
   m = don; truoc = Dir.children(D::NOI_GHI); so_buoc = 0
   D.singleton_class.send(:define_method, :chon_thu_muc!) { so_buoc += 1; CHON_THU_MUC.bind(self).call } # đếm bước ngay sau dieu_kien!
-  D.chay; hen = UI::Q.size; chay_het
+  $loi_goc = nil; D.chay; hen = UI::Q.size; chay_het
   D.singleton_class.send(:define_method, :chon_thu_muc!, CHON_THU_MUC)
-  { 'dừng ở bước điều kiện, trước mọi bước khác' => so_buoc.zero? && $hop.size == 1 && $hop[0] =~ chu, 'không hiện hộp xác nhận hay ô gõ' => $hoi.empty? && $hop.none? { |h| h.include?('OK để sang bước gõ') },
+  { 'dừng ở bước điều kiện, trước mọi bước khác' => so_buoc.zero? && $hop.size == 1 && $loi_goc&.message =~ chu && hop_co_dinh.call, 'không hiện hộp xác nhận hay ô gõ' => $hoi.empty? && $hop.none? { |h| h.include?('OK để sang bước gõ') },
     'không tạo thư mục hay file nào' => tm.nil? && Dir.children(D::NOI_GHI) == truoc, 'không gọi API thử nghiệm nào, không hẹn timer' => $goi.empty? && hen.zero? && Sketchup.quan_sat.empty? && m.valid? && Sketchup.that.equal?(m) && !m.modified?
   }.each { |y, d| ok "2 API-07 #{t}: #{y}", d, $hop.inspect[0, 300] }
 end
@@ -229,7 +237,7 @@ loi.call('Mở xong model có cờ sửa', 9, /modified\? là true/, 1) { $sau_m
 File.singleton_class.send(:alias_method, :ghi_cu, :writable?); File.define_singleton_method(:writable?) { |p| p == D::NOI_GHI ? false : ghi_cu(p) }
 khong.call('API-05 Thư mục kết quả không ghi được', /Không ghi được vào thư mục/) { |_| }; File.define_singleton_method(:writable?) { |p| ghi_cu(p) }
 t0 = Time.now; Time.singleton_class.send(:alias_method, :now_cu, :now); Time.define_singleton_method(:now) { t0 }
-don; Dir.mkdir("#{D::NOI_GHI}/do_api_#{t0.strftime('%Y%m%d_%H%M%S')}"); D.chay; ok '3 API-05 Thư mục chạy đã có: không chạy, không dùng lại', $hop.last.include?('Đã có thư mục') && $goi.empty? && Dir.children(tm).empty?, $hop.last
+don; Dir.mkdir("#{D::NOI_GHI}/do_api_#{t0.strftime('%Y%m%d_%H%M%S')}"); D.chay; ok '3 API-05 Thư mục chạy đã có: không chạy, không dùng lại', $hop.last.include?(D::LY_DO_TRUOC[:trung_thu_muc]) && $goi.empty? && Dir.children(tm).empty?, $hop.last
 Time.define_singleton_method(:now) { now_cu }
 don; D.chay; x = nk.first; chay_het
 ok '3 API-05 Dòng đầu nhật ký ghi thư mục, giới hạn, SHA256, phiên bản, mã thành công, thay đổi dự kiến; có trước mọi lệnh API', x['loai'] == 'moi_truong' && %w[thu_muc gioi_han sha_script sha_base sketchup ruby platform ma_open_file_thanh_cong du_kien_tung_buoc].all? { |k| x['du_lieu'].key?(k) } && x['du_lieu']['thu_muc'] == tm
@@ -383,7 +391,7 @@ end
 DOI_KHANG = { 'chuỗi có dấu chấm phẩy' => 'dauLO1; duoiLO2', 'chuỗi có ngoặc đóng' => 'dauLO1)duoiLO2', 'chuỗi có ngoặc kép và gạch chéo' => "dauLO1\"giuaLO3\\duoiLO2/cuoiLO4", 'chuỗi Unicode' => 'NguyễnLỗ; Đặng)ThịLọt☃cuốiLộ',
               'chuỗi nhiều dòng' => "dauLO1\nduoiLO2\r\ncuoiLO4", 'chuỗi giả dạng câu báo' => 'dauLO1; VersionKey = 1000) duoiLO2; LastModifiedByKey = cuoiLO4', 'mảng' => ['dauLO1; duoiLO2', ['trongLO5)']],
               'Hash' => { 'khoaLO6' => 'dauLO1)duoiLO2', 'x' => { 'y' => 'trongLO5; z' } } }.freeze
-manh = ->(v) { (v.is_a?(Hash) ? v.to_a : [v]).flatten.flat_map { |x| x.is_a?(Hash) ? x.to_a.flatten : [x] }.flat_map { |x| x.to_s.split(/[^[:alnum:]]+/) }.select { |x| x.size > 4 && !%w[VersionKey LastModifiedByKey].include?(x) } }
+manh = ->(v) { (v.is_a?(Hash) ? v.to_a : [v]).flatten.flat_map { |x| x.is_a?(Hash) ? x.to_a.flatten : [x] }.flat_map { |x| x.to_s.split(/[^[:alnum:]]+/) }.select { |x| x.size > 4 && !%w[VersionKey LastModifiedByKey ContributorsInfo].include?(x) } }
 dau_ra = -> { $hop.join("\n") + $hoi.join + (tm ? Dir.glob("#{tm}/*.{jsonl,json,txt}").map { |f| File.read(f, encoding: 'UTF-8') }.join("\n") : '') }
 # không có mảnh nào, không có độ dài, không có SHA256 của giá trị ở bất kỳ dạng nào
 kin = lambda do |v, chu = dau_ra.call|
@@ -414,4 +422,50 @@ DOI_KHANG.each do |t, v|
   ok "9 #{t}, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng", manh.(v).any? { |x| goc.join.include?(x) } && kin.(v, sach.join("\n") + e.to_s) && sach.size == goc.size && e, sach.inspect
 end
 ok '9 Câu báo không liên quan tới từ điển này được giữ nguyên', (m = don; m.entities.add_line([0, 0, 0], [1, 0, 0]); D.ly_do(m) == LqdBase::ModelDau.ly_do(m) && D.ly_do(m).join.include?('Edge'))
+
+# ---- 10. API-08: lỗi trước khi bắt đầu không đưa nội dung ngoại lệ ra ngoài (019) ----
+bat_man_hinh = lambda do |&viec| # bắt mọi thứ in ra Console
+  cu_ra, cu_loi = $stdout, $stderr; $stdout = $stderr = StringIO.new
+  viec.call; $stdout.string
+ensure
+  $stdout, $stderr = cu_ra, cu_loi
+end
+NGOAI_LE = DOI_KHANG.merge('chuỗi có tên từ điển và tên khóa' => 'GSU_ContributorsInfo; LastModifiedByKey = dauLO1) duoiLO2').freeze
+thay = lambda do |doi_tuong, ham, moi, &viec| # thay tạm một hàm, luôn trả lại
+  lop = doi_tuong.singleton_class; cu = doi_tuong.method(ham); rieng = doi_tuong.singleton_methods(false).include?(ham)
+  lop.send(:define_method, ham, &moi); viec.call
+ensure
+  rieng ? lop.send(:define_method, ham, cu.unbind) : lop.send(:remove_method, ham)
+end
+# mọi chỗ có thể phát sinh ngoại lệ trước khi @dang_chay = true
+DIEM = { 'đọc extension' => [Sketchup, :extensions], 'kiểm model trống' => [LqdBase::ModelDau, :ly_do], 'chụp trạng thái model' => [LqdBase::ModelDau, :dau], 'hộp cảnh báo' => [LqdBase::ModelDau, :canh_bao_geo],
+         'ô gõ xác nhận' => [UI, :inputbox], 'kiểm lại sau khi hỏi' => [LqdBase::ModelDau, :doi_khop!], 'tạo thư mục' => [Dir, :mkdir] }.freeze
+LOAI = [RuntimeError, D::Dung, LqdBase::LoiSoHuu, NotImplementedError].freeze
+NGOAI_LE.each do |t, v|
+  kq = DIEM.to_a.product(LOAI).map do |(cho, (dt, ham)), loai|
+    m = don; truoc = Dir.children(D::NOI_GHI); so = Sketchup.dang_mo.size; $loi_goc = nil; ra = ''
+    thay.call(dt, ham, ->(*_) { raise loai, "lỗi: #{v}" }) { ra = bat_man_hinh.call { D.chay; chay_het } }
+    tat = "#{$hop.join("\n")}\n#{$hoi.join}\n#{ra}"
+    { 'có thật sự gặp ngoại lệ mang dữ liệu thử' => $loi_goc.is_a?(loai) && $loi_goc.message.include?(v.to_s), 'hộp thoại và Console không chứa mảnh nào, độ dài hay SHA256' => kin.(v, tat) && ra.empty?,
+      'hộp thoại chỉ có loại ngoại lệ và câu cố định' => hop_co_dinh.call, 'model nguyên trạng' => m.valid? && Sketchup.that.equal?(m) && !m.modified? && m.path.empty? && m.entities.to_a.empty? && Sketchup.dang_mo.size == so,
+      'không tạo thư mục hay file' => tm.nil? && Dir.children(D::NOI_GHI) == truoc, 'không gọi API nào, không hẹn timer, không để lại observer, không ở trạng thái đang chạy' => $goi.empty? && UI::Q.empty? && Sketchup.quan_sat.empty? && !D.dang_chay }.map { |k, d| [k, d ? nil : "#{cho}/#{loai}"] }.to_h
+  end
+  kq[0].each_key { |k| sai = kq.map { |x| x[k] }.compact; ok "10 API-08 #{t}, #{DIEM.size} chỗ x #{LOAI.size} loại ngoại lệ: #{k}", sai.empty?, sai.first(4).inspect }
+end
+ok '10 API-08 Mỗi lý do có một câu cố định riêng', D::LY_DO_TRUOC.values.uniq.size == D::LY_DO_TRUOC.size && D::LY_DO_TRUOC.values.none? { |x| x.include?("\n") || x.include?(D::NOI_GHI) } && !D::LY_DO_TRUOC.value?(D::LY_DO_KHAC)
+
+# ---- 11. API-09: lỗi khi gỡ observer không đưa nội dung ra Console (019) ----
+chay_thu = ->(&pha) { don; pha&.call; vang = nil; ra = bat_man_hinh.call { begin; D.chay; chay_het; rescue StandardError => e; vang = "lỗi vọt ra ngoài: #{e.class}"; end }; next [ra + vang, :vang] if vang; [ra, $goi.map(&:first), Dir.children(tm).sort, $hop.last.sub(/do_api_\d+_\d+/, ''), nk.last['du_lieu']['buoc_da_xong'].size, nk.last['du_lieu']['ket_qua'], Sketchup.that.valid?] }
+{ 'chạy trọn' => nil, 'dừng giữa chừng' => -> { $sau_sao = ->(m, _) { m.name = 'x' if m.modified? } } }.each do |luc, pha|
+  chuan = chay_thu.call(&pha)
+  NGOAI_LE.each do |t, v|
+    [RuntimeError, ArgumentError].each do |loai|
+      kq = nil; thay.call(Sketchup, :remove_observer, ->(_) { raise loai, "lỗi: #{v}" }) { kq = chay_thu.call(&pha) }
+      ra = kq[0]; tat = ra + dau_ra.call
+      ok "11 API-09 #{t}, #{loai}, #{luc}: Console chỉ có câu cố định và loại ngoại lệ", ra == "Không gỡ được phần quan sát (#{loai}); chi tiết đã được ẩn.\n", ra.inspect
+      ok "11 API-09 #{t}, #{loai}, #{luc}: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào", kin.(v, tat)
+      ok "11 API-09 #{t}, #{loai}, #{luc}: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model", kq[1..-1] == chuan[1..-1] && !D.dang_chay && UI::Q.empty?, kq[1..-1].inspect[0, 300]
+    end
+  end
+end
 puts "TỔNG: #{TONG}"

@@ -1,6 +1,6 @@
 # Kiểm ngược do_api.rb: gỡ từng lớp bảo vệ trong bản chép, chạy bài thử, phải có bài HỎNG. Dừng ở bài hỏng đầu tiên cho nhanh
 # Chạy trong thư mục do_api: python3 kiem_nguoc.py <lệnh ruby 2.7> <thư mục tạm, SẼ GHI VÀO> [lọc theo tên]
-import sys
+import sys,re
 RB,TMP=sys.argv[1:3]
 import subprocess,os
 s=open('do_api.rb',encoding='utf8').read()
@@ -49,7 +49,7 @@ B=[
 ('API-04 Coi nil của close là lỗi',"      @tra_ve = m.close(true)\n","      @tra_ve = m.close(true)\n      raise Dung, 'close trả về nil' if @tra_ve.nil?\n"),
 # API-05
 ('API-05 Không kiểm quyền ghi',"unless File.writable?(NOI_GHI)","if false"),
-('API-05 Dùng lại thư mục cũ',"      raise Dung, \"Đã có thư mục #{@dich}, không dùng lại\" if File.exist?(@dich)\n","","      Dir.mkdir(@dich)\n","      FileUtils.mkdir_p(@dich)\n"),
+('API-05 Dùng lại thư mục cũ',"      raise Dung.new(\"Đã có thư mục #{@dich}, không dùng lại\", :trung_thu_muc) if File.exist?(@dich)\n","","      Dir.mkdir(@dich)\n","      FileUtils.mkdir_p(@dich)\n"),
 ('API-05 Báo cáo thiếu tình trạng file',"'hien_tai' => thu { kiem_file!(t); 'khớp' }","'hien_tai' => 'khớp'"),
 ('API-05 Bỏ câu giới hạn ở hộp cảnh báo',"            \"#{GIOI_HAN}\\n\" \\\n",""),
 # API-06, API-07
@@ -64,6 +64,15 @@ B=[
 ('Script tự đổi encoding của Ruby',"      @buoc = 'bat_dau'\n","      @buoc = 'bat_dau'\n      Encoding.default_internal = nil\n"),
 ('Ghi báo cáo phụ thuộc bảng mã mặc định',"File.open(p, 'wbx')","File.open(p, File::WRONLY | File::CREAT | File::EXCL | File::BINARY)"),
 ('Ghi đè báo cáo đã có',"File.open(p, 'wbx')","File.open(p, 'wb')"),
+# API-08, API-09 (019)
+('API-08 Đưa nguyên văn ngoại lệ ra hộp thoại',"#{e.class}: #{ly_do_truoc(e)}","#{e.message}"),
+('API-08 Chỉ che khi có tên từ điển hoặc khóa',"#{e.class}: #{ly_do_truoc(e)}","#{e.class}: #{che_chu(e.message)}"),
+('API-08 Ngoại lệ của script vẫn nêu nguyên văn',"      ma = e.ma if e.is_a?(Dung)\n","      return e.message if e.is_a?(Dung)\n      ma = nil\n"),
+('API-08 Ngoại lệ không rõ mã thì nêu nguyên văn',"LY_DO_TRUOC.fetch(ma, LY_DO_KHAC)","LY_DO_TRUOC.fetch(ma) { e.message }"),
+('API-08 Nêu độ dài của nội dung bị ẩn',"LY_DO_TRUOC.fetch(ma, LY_DO_KHAC)","LY_DO_TRUOC.fetch(ma) { \"#{LY_DO_KHAC} dài #{e.message.size}\" }"),
+('API-09 Đưa nguyên văn lỗi gỡ observer ra Console',"(#{x.class}); chi tiết đã được ẩn.","#{x.message}"),
+('API-09 Chỉ che lỗi gỡ observer khi có tên từ điển',"(#{x.class}); chi tiết đã được ẩn.","#{che_chu(x.message)}"),
+('API-09 Không bắt lỗi gỡ observer',"      rescue StandardError => x\n        puts \"Không gỡ","      rescue NoMemoryError => x\n        puts \"Không gỡ"),
 # Chung
 ('Không kiểm quyền trước khi đóng',"      raise Dung, 'Model đang mở không phải file tạm của script, không đóng' unless cua_script?(m)\n","","      raise Dung, 'Đang mở một file không phải của script' if c[:ngoai]\n","      return if c[:ngoai]\n"),
 ('Bỏ kiểm giá trị trả về của save',"unless @tra_ve == true\n      nhan_file!(ten)\n    end\n\n    def sao","unless true\n      nhan_file!(ten)\n    end\n\n    def sao"),
@@ -107,13 +116,18 @@ B=[
 ('Không gỡ quan sát',"Sketchup.remove_observer(@quan_sat) if @quan_sat","nil"),
 ]
 if len(sys.argv)>3: B=[x for x in B if any(c in x[0] for c in sys.argv[3:])]
+# Nhóm 4 chiếm khoảng hai phần ba thời gian. Chuyển nó xuống cuối trong bản chép để dừng sớm hơn; vẫn đủ mọi bài
+os.makedirs(TMP,exist_ok=True); THU=f'{TMP}/kiem_thu_doi_thu_tu.rb'
+P=re.split(r'(?m)^(?=# ---- \d+\. )',open('kiem_thu.rb',encoding='utf8').read()); cuoi=P[-1].rindex('puts "TỔNG'); tong=P[-1][cuoi:]; P[-1]=P[-1][:cuoi]
+n4=[p for p in P if p.startswith('# ---- 4. ')]; assert len(n4)==1
+open(THU,'w',encoding='utf8').write(''.join([p for p in P if p is not n4[0]]+n4)+tong)
 from concurrent.futures import ThreadPoolExecutor
 def chay(x):
     k,(t,*doi)=x; d=f'{TMP}/ban{k}'; os.makedirs(d,exist_ok=True); f=f'{d}/do_api.rb'; m=s
     for a,b in zip(doi[::2],doi[1::2]): # mỗi lớp là một hay nhiều cặp (cũ, mới)
         assert m.count(a)==1,(t,m.count(a),a); m=m.replace(a,b)
     open(f,'w',encoding='utf8').write(m)
-    try: r=subprocess.run([RB,'kiem_thu.rb','../LQD_BASE_1.3.1',f'{TMP}/chay{k}',f],capture_output=True,text=True,timeout=900,env={**os.environ,'DUNG_SOM':'1'}); o,e=r.stdout,r.stderr
+    try: r=subprocess.run([RB,THU,'../LQD_BASE_1.3.1',f'{TMP}/chay{k}',f],capture_output=True,text=True,timeout=900,env={**os.environ,'DUNG_SOM':'1'}); o,e=r.stdout,r.stderr
     except subprocess.TimeoutExpired as q: o,e=(q.stdout or b'').decode('utf8','replace'),'quá 900 giây'
     h=[l for l in o.split('\n') if l.startswith('HỎNG')]
     return bool(h),f"{'BẮT ĐƯỢC' if h else 'KHÔNG BẮT' if 'TỔNG' in o else 'DỪNG GIỮA CHỪNG'} | {t} | {h[0][5:].split(' | ')[0] if h else e[:200]}"

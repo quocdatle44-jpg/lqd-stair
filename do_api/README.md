@@ -3,7 +3,7 @@
 **Trạng thái: CHƯA ĐƯỢC PHÉP CHẠY LẠI.**
 
 - Đã chạy **một lần** được phê duyệt trên SketchUp 2022 thật, ngày 29/12/2026, bằng bản ở commit `91a92cf`. Script dừng ở bước 4 trên 17, xong 3 bước. Lần phê duyệt đó đã dùng hết. Kết quả: `ket_qua_sketchup_that/do_api_lan_1/BAO_CAO.md`.
-- Bản hiện tại đã sửa theo lượt trao đổi 015 và 017, chờ rà soát độc lập. Muốn chạy phải có phê duyệt trực tiếp mới của chủ dự án.
+- Bản hiện tại đã sửa theo lượt trao đổi 015, 017 và 019, chờ rà soát độc lập. Muốn chạy phải có phê duyệt trực tiếp mới của chủ dự án.
 - Chưa có số liệu thật cho bước 5 đến 17: vẽ thêm rồi `save_copy` lần hai, `close(true)`, `open_file`.
 
 **Đây là một lần đo có giới hạn:** mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. Chạy xong cũng không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1. Hộp cảnh báo, hộp kết thúc, nhật ký và báo cáo đều ghi câu này.
@@ -115,6 +115,10 @@ Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_R
 3. Model trống theo đủ 12 mục của BASE.
 4. Người dùng xem hộp cảnh báo có đường dẫn đích và 7 giá trị GeoReference, bấm OK, rồi gõ `DONG`. Model được kiểm lại sau khi hỏi.
 
+**Khi không bắt đầu được**, hộp thoại chỉ nêu loại ngoại lệ và một câu cố định theo từng lý do (bảng `LY_DO_TRUOC`), không nêu nội dung ngoại lệ. Vì vậy hộp thoại không cho biết chi tiết, ví dụ có bao nhiêu extension còn bật hay model có gì bên trong. Khi đó chưa có thư mục, file hay lệnh API nào.
+
+**Khi không gỡ được observer lúc kết thúc**, Console chỉ có câu cố định và loại ngoại lệ. Việc kết thúc vẫn diễn ra như bình thường.
+
 Khi dừng, script không đóng model, không xóa file, không thử cách khác.
 
 ## Điều cần biết trước khi cho chạy
@@ -128,7 +132,7 @@ Khi dừng, script không đóng model, không xóa file, không thử cách kh�
 
 ## Bài thử
 
-387 bài đạt ở mỗi cấu hình (model mới giống template Plan View đã đo; và template khác mang sẵn cả ba từ điển). 91 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
+550 bài đạt ở mỗi cấu hình (model mới giống template Plan View đã đo; và template khác mang sẵn cả ba từ điển). 99 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
 
 **Tất cả là giả lập.** Chúng chỉ cho biết script làm đúng trình tự và dừng đúng lúc, không cho biết SketchUp thật chạy thế nào. Hai mã 0 và 1 của `open_file` khớp số đọc được trên máy thật. Giả lập mô phỏng đúng bốn bước đã đo; từ bước 5 trở đi là giả định.
 
