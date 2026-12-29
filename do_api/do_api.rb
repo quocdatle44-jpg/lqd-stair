@@ -24,6 +24,7 @@ module LqdDoApi
   CHO_TOI_DA = 10 # số nhịp chờ model mới sau close(true)
   GIOI_HAN = 'Một lần đo có giới hạn, mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. ' \
              'Không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1.'.freeze
+  HANG_SO_MA = %i[LOAD_STATUS_SUCCESS LOAD_STATUS_SUCCESS_MORE_RECENT].freeze # hai mã thành công của open_file theo tài liệu
   CHU = 'DONG'.freeze
   NHAN = "Gõ #{CHU}: KHÔNG LƯU".freeze
   SHA_BASE = {
@@ -91,7 +92,7 @@ module LqdDoApi
 
     def dieu_kien!
       raise Dung, 'Chỉ chạy trên SketchUp 2022' unless Sketchup.version.to_i == 22
-      raise Dung, 'Không có hằng số LOAD_STATUS_SUCCESS dạng số nguyên, không biết mở file có thành công không' unless ma_thanh_cong.any?
+      raise Dung, "Cần đủ hai mã thành công riêng biệt, dạng số nguyên, của open_file (#{HANG_SO_MA.join(', ')}). Đọc được: #{doc_ma.map { |h, v| "#{h} = #{v}" }.join(', ')}" unless ma_thanh_cong.size == HANG_SO_MA.size
       sai = SHA_BASE.reject { |f, s| File.file?("#{BASE}/ma/#{f}.rb") && Digest::SHA256.file("#{BASE}/ma/#{f}.rb").hexdigest == s }.keys
       raise Dung, "File BASE không đúng bản đã rà soát: #{sai.join(', ')}" unless sai.empty?
       la = Sketchup.extensions.select(&:loaded?).map { |x| x.name.to_s } - ['LQD_Stair']
@@ -213,9 +214,15 @@ module LqdDoApi
       raise Dung, "open_file trả về #{gon(@tra_ve)}, chỉ chấp nhận #{ma_thanh_cong.inspect}" unless @tra_ve.is_a?(Integer) && ma_thanh_cong.include?(@tra_ve)
     end
 
-    # Đọc từ chính SketchUp đang chạy. Bỏ hằng số không có hoặc không phải số nguyên
+    # Đọc từ chính SketchUp đang chạy. Bỏ hằng số không có hoặc không phải số nguyên, và bỏ mã trùng, nên chỉ đủ
+    # hai phần tử khi cả hai hằng số đều dùng được. dieu_kien! đòi đủ hai trước khi bắt đầu
     def ma_thanh_cong
-      %i[LOAD_STATUS_SUCCESS LOAD_STATUS_SUCCESS_MORE_RECENT].map { |h| Sketchup::Model.const_defined?(h) ? Sketchup::Model.const_get(h) : nil }.grep(Integer).uniq
+      HANG_SO_MA.map { |h| Sketchup::Model.const_defined?(h) ? Sketchup::Model.const_get(h) : nil }.grep(Integer).uniq
+    end
+
+    # Để báo lỗi cho rõ thiếu hằng số nào
+    def doc_ma
+      HANG_SO_MA.map { |h| [h, Sketchup::Model.const_defined?(h) ? gon(Sketchup::Model.const_get(h)) : 'không có'] }
     end
 
     def chep(tu, den)
@@ -357,9 +364,10 @@ module LqdDoApi
       tt.reject { |k, _| k == 'noi_dung' }
     end
 
-    # Từng chỗ khác nhau giữa hai cấu trúc. Rỗng là giống hệt
+    # Từng chỗ khác nhau giữa hai cấu trúc, luôn đủ, không giới hạn số lượng: kết quả này vừa là số đo vừa dùng để
+    # quyết định dừng. Rỗng là giống hệt
     def so_sau(a, b, cho = '', kq = [])
-      return kq if a == b || kq.size >= 200
+      return kq if a == b
       if a.is_a?(Hash) && b.is_a?(Hash)
         (a.keys | b.keys).each { |k| so_sau(a.fetch(k, '(không có)'), b.fetch(k, '(không có)'), "#{cho}/#{k}", kq) }
       elsif a.is_a?(Array) && b.is_a?(Array) && a.size == b.size
@@ -571,8 +579,10 @@ module LqdDoApi
       @cuoi = @ngay = @luc_sao = nil
     end
 
+    # 'wbx' chứ không phải File::BINARY: cờ số không đổi bảng mã, nên nếu Encoding.default_internal là UTF-8 thì ghi chữ
+    # tiếng Việt sẽ báo lỗi và để lại báo cáo rỗng. x: báo lỗi nếu file đã có
     def moi(p, text)
-      File.open(p, File::WRONLY | File::CREAT | File::EXCL | File::BINARY) { |f| f.write(text.dup.force_encoding('BINARY')) }
+      File.open(p, 'wbx') { |f| f.write(text.dup.force_encoding('BINARY')) }
     end
 
     # Dừng ở đâu, model nào đang mở, file nào đã tạo và còn khớp không

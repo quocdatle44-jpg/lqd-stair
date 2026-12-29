@@ -14,7 +14,7 @@ B=[
 ('Bỏ kiểm lại sau khi hỏi',"      LqdBase::ModelDau.doi_khop!(dau, 'đã đổi trong lúc hỏi xác nhận')\n",""),
 # API-01
 ('API-01 Quay lại nhận mọi mã truthy',"unless @tra_ve.is_a?(Integer) && ma_thanh_cong.include?(@tra_ve)","unless @tra_ve"),
-('API-01 Không kiểm hằng số trước khi chạy',"unless ma_thanh_cong.any?","if false"),
+('API-01 Không kiểm hằng số trước khi chạy',"unless ma_thanh_cong.size == HANG_SO_MA.size","if false"),
 ('API-01 Không kiểm kiểu số nguyên của mã',"unless @tra_ve.is_a?(Integer) && ma","unless ma"),
 ('API-01 Không ghi mã gốc khi lỗi',"'tra_ve' => gon(@tra_ve), 'loi'","'tra_ve' => nil, 'loi'"),
 # API-02
@@ -52,6 +52,13 @@ B=[
 ('API-05 Dùng lại thư mục cũ',"      raise Dung, \"Đã có thư mục #{@dich}, không dùng lại\" if File.exist?(@dich)\n","","      Dir.mkdir(@dich)\n","      FileUtils.mkdir_p(@dich)\n"),
 ('API-05 Báo cáo thiếu tình trạng file',"'hien_tai' => thu { kiem_file!(t); 'khớp' }","'hien_tai' => 'khớp'"),
 ('API-05 Bỏ câu giới hạn ở hộp cảnh báo',"            \"#{GIOI_HAN}\\n\" \\\n",""),
+# API-06, API-07
+('API-06 Lại cắt ở 200 khác biệt',"      return kq if a == b\n","      return kq if a == b || kq.size >= 200\n"),
+('API-07 Lại chỉ đòi một hằng số',"unless ma_thanh_cong.size == HANG_SO_MA.size","unless ma_thanh_cong.any?"),
+('API-07 Chấp nhận hai mã trùng nhau',".grep(Integer).uniq",".grep(Integer)"),
+('API-07 Không lọc kiểu số nguyên của hằng số',".grep(Integer).uniq",".compact.uniq"),
+('Ghi báo cáo phụ thuộc bảng mã mặc định',"File.open(p, 'wbx')","File.open(p, File::WRONLY | File::CREAT | File::EXCL | File::BINARY)"),
+('Ghi đè báo cáo đã có',"File.open(p, 'wbx')","File.open(p, 'wb')"),
 # Chung
 ('Không kiểm quyền trước khi đóng',"      raise Dung, 'Model đang mở không phải file tạm của script, không đóng' unless cua_script?(m)\n","","      raise Dung, 'Đang mở một file không phải của script' if c[:ngoai]\n","      return if c[:ngoai]\n"),
 ('Bỏ kiểm giá trị trả về của save',"unless @tra_ve == true\n      nhan_file!(ten)\n    end\n\n    def sao","unless true\n      nhan_file!(ten)\n    end\n\n    def sao"),

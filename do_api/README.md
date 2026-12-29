@@ -1,6 +1,6 @@
 # Dò API SketchUp 2022: save, save_copy, close, open_file
 
-**Trạng thái: bản sửa theo API-01 đến API-05, chờ rà soát. CHƯA ĐƯỢC PHÉP CHẠY trên SketchUp thật.** Chưa có số liệu nào từ máy thật.
+**Trạng thái: bản sửa theo API-01 đến API-07, chờ rà soát. CHƯA ĐƯỢC PHÉP CHẠY trên SketchUp thật.** Chưa có số liệu nào từ máy thật.
 
 **Đây là một lần đo có giới hạn:** mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. Chạy xong cũng không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1. Hộp cảnh báo, hộp kết thúc, nhật ký và báo cáo đều ghi câu này.
 
@@ -50,6 +50,7 @@ So từ ngay trước bước tới khi model yên. Thay đổi nào không có 
 - **Đối tượng và mốc sau `save`** được phép đổi vì đó chính là điều cần đo. Lúc đó model vẫn được nhận ra bằng đường dẫn, hình và SHA256 của file.
 - **`modified?` sau `save_copy`**: tài liệu không nói có đổi không.
 - **`GSU_ContributorsInfo`** vẫn phải đúng khuôn của BASE.
+- **So sánh luôn đủ, không giới hạn số khác biệt** (API-06). Nhật ký ghi mọi chỗ khác nhau, và quyết định dừng dựa trên toàn bộ danh sách đó.
 - Model mở lại khác lúc `save_copy` thì **chỉ ghi, không dừng**: đó là kết quả cần đo, và file đã khớp SHA256 trước khi mở.
 
 ## `Model#close(true)` trên Windows
@@ -61,7 +62,7 @@ So từ ngay trước bước tới khi model yên. Thay đổi nào không có 
 
 ## `Sketchup.open_file(..., with_status: true)`
 
-Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_RECENT`, đọc từ chính SketchUp đang chạy và phải là Integer. `true`, số khác, hay bất cứ thứ gì khác đều bị coi là không thành công: ghi mã gốc rồi dừng. Không có hằng số `LOAD_STATUS_*` nào thì script không bắt đầu.
+Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_RECENT`, đọc từ chính SketchUp đang chạy và phải là Integer. `true`, số khác, hay bất cứ thứ gì khác đều bị coi là không thành công: ghi mã gốc rồi dừng. **Trước khi bắt đầu, phải đọc được đủ cả hai hằng số, đều là Integer và khác nhau** (API-07). Thiếu một, sai kiểu hoặc trùng giá trị thì script không bắt đầu, không tạo file nào, và báo rõ đọc được gì ở từng hằng số.
 
 ## File thử
 
@@ -77,7 +78,7 @@ Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_R
 
 ## Điều kiện để bắt đầu
 
-1. SketchUp 2022, có hằng số `LOAD_STATUS_*`, 5 file BASE đúng SHA256, không extension nào khác LQD_Stair được nạp.
+1. SketchUp 2022, có đủ hai hằng số `LOAD_STATUS_SUCCESS` và `LOAD_STATUS_SUCCESS_MORE_RECENT`, 5 file BASE đúng SHA256, không extension nào khác LQD_Stair được nạp.
 2. `C:/Temp/LQD_KETQUA` tồn tại và ghi được. Thư mục chạy là thư mục mới, không trùng. Ghi dòng nhật ký đầu tiên thành công thì mới gọi API.
 3. Model trống theo đủ 12 mục của BASE.
 4. Người dùng xem hộp cảnh báo có đường dẫn đích và 7 giá trị GeoReference, bấm OK, rồi gõ `DONG`. Model được kiểm lại sau khi hỏi.
@@ -95,7 +96,7 @@ Khi dừng, script không đóng model, không xóa file, không thử cách kh�
 
 ## Bài thử
 
-146 bài đạt ở mỗi cấu hình (model mới có và không có từ điển đặt sẵn). 50 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
+162 bài đạt ở mỗi cấu hình (model mới có và không có từ điển đặt sẵn). 56 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
 
 **Tất cả là giả lập.** Chúng chỉ cho biết script làm đúng trình tự và dừng đúng lúc, không cho biết SketchUp thật chạy thế nào. Hai mã 0 và 1 trong bài thử là giá trị tự đặt; tài liệu không cho biết số thật.
 

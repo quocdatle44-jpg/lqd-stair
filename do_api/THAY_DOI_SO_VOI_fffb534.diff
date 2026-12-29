@@ -1,0 +1,181 @@
+diff --git a/do_api/README.md b/do_api/README.md
+--- a/do_api/README.md
++++ b/do_api/README.md
+@@ -1,6 +1,6 @@
+ # Dò API SketchUp 2022: save, save_copy, close, open_file
+ 
+-**Trạng thái: bản sửa theo API-01 đến API-05, chờ rà soát. CHƯA ĐƯỢC PHÉP CHẠY trên SketchUp thật.** Chưa có số liệu nào từ máy thật.
++**Trạng thái: bản sửa theo API-01 đến API-07, chờ rà soát. CHƯA ĐƯỢC PHÉP CHẠY trên SketchUp thật.** Chưa có số liệu nào từ máy thật.
+ 
+ **Đây là một lần đo có giới hạn:** mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. Chạy xong cũng không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1. Hộp cảnh báo, hộp kết thúc, nhật ký và báo cáo đều ghi câu này.
+ 
+@@ -50,6 +50,7 @@
+ - **Đối tượng và mốc sau `save`** được phép đổi vì đó chính là điều cần đo. Lúc đó model vẫn được nhận ra bằng đường dẫn, hình và SHA256 của file.
+ - **`modified?` sau `save_copy`**: tài liệu không nói có đổi không.
+ - **`GSU_ContributorsInfo`** vẫn phải đúng khuôn của BASE.
++- **So sánh luôn đủ, không giới hạn số khác biệt** (API-06). Nhật ký ghi mọi chỗ khác nhau, và quyết định dừng dựa trên toàn bộ danh sách đó.
+ - Model mở lại khác lúc `save_copy` thì **chỉ ghi, không dừng**: đó là kết quả cần đo, và file đã khớp SHA256 trước khi mở.
+ 
+ ## `Model#close(true)` trên Windows
+@@ -61,7 +62,7 @@
+ 
+ ## `Sketchup.open_file(..., with_status: true)`
+ 
+-Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_RECENT`, đọc từ chính SketchUp đang chạy và phải là Integer. `true`, số khác, hay bất cứ thứ gì khác đều bị coi là không thành công: ghi mã gốc rồi dừng. Không có hằng số `LOAD_STATUS_*` nào thì script không bắt đầu.
++Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_RECENT`, đọc từ chính SketchUp đang chạy và phải là Integer. `true`, số khác, hay bất cứ thứ gì khác đều bị coi là không thành công: ghi mã gốc rồi dừng. **Trước khi bắt đầu, phải đọc được đủ cả hai hằng số, đều là Integer và khác nhau** (API-07). Thiếu một, sai kiểu hoặc trùng giá trị thì script không bắt đầu, không tạo file nào, và báo rõ đọc được gì ở từng hằng số.
+ 
+ ## File thử
+ 
+@@ -77,7 +78,7 @@
+ 
+ ## Điều kiện để bắt đầu
+ 
+-1. SketchUp 2022, có hằng số `LOAD_STATUS_*`, 5 file BASE đúng SHA256, không extension nào khác LQD_Stair được nạp.
++1. SketchUp 2022, có đủ hai hằng số `LOAD_STATUS_SUCCESS` và `LOAD_STATUS_SUCCESS_MORE_RECENT`, 5 file BASE đúng SHA256, không extension nào khác LQD_Stair được nạp.
+ 2. `C:/Temp/LQD_KETQUA` tồn tại và ghi được. Thư mục chạy là thư mục mới, không trùng. Ghi dòng nhật ký đầu tiên thành công thì mới gọi API.
+ 3. Model trống theo đủ 12 mục của BASE.
+ 4. Người dùng xem hộp cảnh báo có đường dẫn đích và 7 giá trị GeoReference, bấm OK, rồi gõ `DONG`. Model được kiểm lại sau khi hỏi.
+@@ -95,7 +96,7 @@
+ 
+ ## Bài thử
+ 
+-146 bài đạt ở mỗi cấu hình (model mới có và không có từ điển đặt sẵn). 50 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
++162 bài đạt ở mỗi cấu hình (model mới có và không có từ điển đặt sẵn). 56 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
+ 
+ **Tất cả là giả lập.** Chúng chỉ cho biết script làm đúng trình tự và dừng đúng lúc, không cho biết SketchUp thật chạy thế nào. Hai mã 0 và 1 trong bài thử là giá trị tự đặt; tài liệu không cho biết số thật.
+ 
+diff --git a/do_api/do_api.rb b/do_api/do_api.rb
+--- a/do_api/do_api.rb
++++ b/do_api/do_api.rb
+@@ -24,6 +24,7 @@
+   CHO_TOI_DA = 10 # số nhịp chờ model mới sau close(true)
+   GIOI_HAN = 'Một lần đo có giới hạn, mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. ' \
+              'Không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1.'.freeze
++  HANG_SO_MA = %i[LOAD_STATUS_SUCCESS LOAD_STATUS_SUCCESS_MORE_RECENT].freeze # hai mã thành công của open_file theo tài liệu
+   CHU = 'DONG'.freeze
+   NHAN = "Gõ #{CHU}: KHÔNG LƯU".freeze
+   SHA_BASE = {
+@@ -91,7 +92,7 @@
+ 
+     def dieu_kien!
+       raise Dung, 'Chỉ chạy trên SketchUp 2022' unless Sketchup.version.to_i == 22
+-      raise Dung, 'Không có hằng số LOAD_STATUS_SUCCESS dạng số nguyên, không biết mở file có thành công không' unless ma_thanh_cong.any?
++      raise Dung, "Cần đủ hai mã thành công riêng biệt, dạng số nguyên, của open_file (#{HANG_SO_MA.join(', ')}). Đọc được: #{doc_ma.map { |h, v| "#{h} = #{v}" }.join(', ')}" unless ma_thanh_cong.size == HANG_SO_MA.size
+       sai = SHA_BASE.reject { |f, s| File.file?("#{BASE}/ma/#{f}.rb") && Digest::SHA256.file("#{BASE}/ma/#{f}.rb").hexdigest == s }.keys
+       raise Dung, "File BASE không đúng bản đã rà soát: #{sai.join(', ')}" unless sai.empty?
+       la = Sketchup.extensions.select(&:loaded?).map { |x| x.name.to_s } - ['LQD_Stair']
+@@ -213,11 +214,17 @@
+       raise Dung, "open_file trả về #{gon(@tra_ve)}, chỉ chấp nhận #{ma_thanh_cong.inspect}" unless @tra_ve.is_a?(Integer) && ma_thanh_cong.include?(@tra_ve)
+     end
+ 
+-    # Đọc từ chính SketchUp đang chạy. Bỏ hằng số không có hoặc không phải số nguyên
++    # Đọc từ chính SketchUp đang chạy. Bỏ hằng số không có hoặc không phải số nguyên, và bỏ mã trùng, nên chỉ đủ
++    # hai phần tử khi cả hai hằng số đều dùng được. dieu_kien! đòi đủ hai trước khi bắt đầu
+     def ma_thanh_cong
+-      %i[LOAD_STATUS_SUCCESS LOAD_STATUS_SUCCESS_MORE_RECENT].map { |h| Sketchup::Model.const_defined?(h) ? Sketchup::Model.const_get(h) : nil }.grep(Integer).uniq
++      HANG_SO_MA.map { |h| Sketchup::Model.const_defined?(h) ? Sketchup::Model.const_get(h) : nil }.grep(Integer).uniq
+     end
+ 
++    # Để báo lỗi cho rõ thiếu hằng số nào
++    def doc_ma
++      HANG_SO_MA.map { |h| [h, Sketchup::Model.const_defined?(h) ? gon(Sketchup::Model.const_get(h)) : 'không có'] }
++    end
++
+     def chep(tu, den)
+       kiem_file!(tu)
+       p = file_moi(den)
+@@ -357,9 +364,10 @@
+       tt.reject { |k, _| k == 'noi_dung' }
+     end
+ 
+-    # Từng chỗ khác nhau giữa hai cấu trúc. Rỗng là giống hệt
++    # Từng chỗ khác nhau giữa hai cấu trúc, luôn đủ, không giới hạn số lượng: kết quả này vừa là số đo vừa dùng để
++    # quyết định dừng. Rỗng là giống hệt
+     def so_sau(a, b, cho = '', kq = [])
+-      return kq if a == b || kq.size >= 200
++      return kq if a == b
+       if a.is_a?(Hash) && b.is_a?(Hash)
+         (a.keys | b.keys).each { |k| so_sau(a.fetch(k, '(không có)'), b.fetch(k, '(không có)'), "#{cho}/#{k}", kq) }
+       elsif a.is_a?(Array) && b.is_a?(Array) && a.size == b.size
+@@ -571,8 +579,10 @@
+       @cuoi = @ngay = @luc_sao = nil
+     end
+ 
++    # 'wbx' chứ không phải File::BINARY: cờ số không đổi bảng mã, nên nếu Encoding.default_internal là UTF-8 thì ghi chữ
++    # tiếng Việt sẽ báo lỗi và để lại báo cáo rỗng. x: báo lỗi nếu file đã có
+     def moi(p, text)
+-      File.open(p, File::WRONLY | File::CREAT | File::EXCL | File::BINARY) { |f| f.write(text.dup.force_encoding('BINARY')) }
++      File.open(p, 'wbx') { |f| f.write(text.dup.force_encoding('BINARY')) }
+     end
+ 
+     # Dừng ở đâu, model nào đang mở, file nào đã tạo và còn khớp không
+diff --git a/do_api/kiem_nguoc.py b/do_api/kiem_nguoc.py
+--- a/do_api/kiem_nguoc.py
++++ b/do_api/kiem_nguoc.py
+@@ -14,7 +14,7 @@
+ ('Bỏ kiểm lại sau khi hỏi',"      LqdBase::ModelDau.doi_khop!(dau, 'đã đổi trong lúc hỏi xác nhận')\n",""),
+ # API-01
+ ('API-01 Quay lại nhận mọi mã truthy',"unless @tra_ve.is_a?(Integer) && ma_thanh_cong.include?(@tra_ve)","unless @tra_ve"),
+-('API-01 Không kiểm hằng số trước khi chạy',"unless ma_thanh_cong.any?","if false"),
++('API-01 Không kiểm hằng số trước khi chạy',"unless ma_thanh_cong.size == HANG_SO_MA.size","if false"),
+ ('API-01 Không kiểm kiểu số nguyên của mã',"unless @tra_ve.is_a?(Integer) && ma","unless ma"),
+ ('API-01 Không ghi mã gốc khi lỗi',"'tra_ve' => gon(@tra_ve), 'loi'","'tra_ve' => nil, 'loi'"),
+ # API-02
+@@ -52,6 +52,13 @@
+ ('API-05 Dùng lại thư mục cũ',"      raise Dung, \"Đã có thư mục #{@dich}, không dùng lại\" if File.exist?(@dich)\n","","      Dir.mkdir(@dich)\n","      FileUtils.mkdir_p(@dich)\n"),
+ ('API-05 Báo cáo thiếu tình trạng file',"'hien_tai' => thu { kiem_file!(t); 'khớp' }","'hien_tai' => 'khớp'"),
+ ('API-05 Bỏ câu giới hạn ở hộp cảnh báo',"            \"#{GIOI_HAN}\\n\" \\\n",""),
++# API-06, API-07
++('API-06 Lại cắt ở 200 khác biệt',"      return kq if a == b\n","      return kq if a == b || kq.size >= 200\n"),
++('API-07 Lại chỉ đòi một hằng số',"unless ma_thanh_cong.size == HANG_SO_MA.size","unless ma_thanh_cong.any?"),
++('API-07 Chấp nhận hai mã trùng nhau',".grep(Integer).uniq",".grep(Integer)"),
++('API-07 Không lọc kiểu số nguyên của hằng số',".grep(Integer).uniq",".compact.uniq"),
++('Ghi báo cáo phụ thuộc bảng mã mặc định',"File.open(p, 'wbx')","File.open(p, File::WRONLY | File::CREAT | File::EXCL | File::BINARY)"),
++('Ghi đè báo cáo đã có',"File.open(p, 'wbx')","File.open(p, 'wb')"),
+ # Chung
+ ('Không kiểm quyền trước khi đóng',"      raise Dung, 'Model đang mở không phải file tạm của script, không đóng' unless cua_script?(m)\n","","      raise Dung, 'Đang mở một file không phải của script' if c[:ngoai]\n","      return if c[:ngoai]\n"),
+ ('Bỏ kiểm giá trị trả về của save',"unless @tra_ve == true\n      nhan_file!(ten)\n    end\n\n    def sao","unless true\n      nhan_file!(ten)\n    end\n\n    def sao"),
+diff --git a/do_api/kiem_thu.rb b/do_api/kiem_thu.rb
+--- a/do_api/kiem_thu.rb
++++ b/do_api/kiem_thu.rb
+@@ -152,7 +152,12 @@
+ dat = ->(h) { hs.each { |k, _| Sketchup::Model.send(:remove_const, k) if Sketchup::Model.const_defined?(k) }; h.each { |k, v| Sketchup::Model.const_set(k, v) } }
+ dat.call([]); khong.call('API-01 SketchUp không có hằng số nào', /LOAD_STATUS_SUCCESS/) { |_| }
+ dat.call([[hs[0][0], nil]]); khong.call('API-01 Hằng số không phải số nguyên', /LOAD_STATUS_SUCCESS/) { |_| }
+-dat.call([hs[0]]); loi.call('API-01 Thiếu hằng số MORE_RECENT mà API trả về 1', 9, /chỉ chấp nhận \[0\]/, 1) { $ma_mo = 1 }
++# API-07: phải đủ cả hai mã, là số nguyên, khác nhau
++dat.call([hs[0]]); khong.call('API-07 Thiếu hằng số MORE_RECENT', /đủ hai mã.*LOAD_STATUS_SUCCESS = 0, LOAD_STATUS_SUCCESS_MORE_RECENT = không có/) { |_| }
++dat.call([hs[1]]); khong.call('API-07 Thiếu hằng số SUCCESS', /đủ hai mã.*LOAD_STATUS_SUCCESS = không có, LOAD_STATUS_SUCCESS_MORE_RECENT = 1/) { |_| }
++[nil, true, '1', 1.0].each { |v| dat.call([hs[0], [hs[1][0], v]]); khong.call("API-07 MORE_RECENT là #{v.inspect}, SUCCESS vẫn đúng", /đủ hai mã/) { |_| } }
++dat.call([[hs[0][0], '0'], hs[1]]); khong.call('API-07 SUCCESS là chuỗi, MORE_RECENT vẫn đúng', /đủ hai mã/) { |_| }
++dat.call([hs[0], [hs[1][0], hs[0][1]]]); khong.call('API-07 Hai hằng số trùng giá trị', /đủ hai mã/) { |_| }
+ dat.call(hs)
+ 
+ # API-02: cỡ và SHA256 là hàng rào
+@@ -270,4 +275,26 @@
+ don; $dung_lai_moc = %i[entities]; D.chay; chay_het
+ ok '5 Mốc bị SketchUp dùng lại sau khi đóng: ghi đúng là vẫn khớp', nk.find { |x| x['buoc'] == buoc(8) && x['loai'] == 'da_yen' }['du_lieu']['so_voi_truoc_buoc']['moc_cu_van_khop']['entities'] == true, $hop.last
+ don; D.chay; q = UI::Q.shift; q.call; n = $goi.size; q.call; ok '5 SketchUp gọi lại cùng một timer: bỏ qua', $goi.size == n && UI::Q.size == 1; chay_het
++
++# ---- 6. API-06: so sánh không được cắt bớt ----
++nhieu = ->(n, x) { { 'definition' => Array.new(n) { |i| i + x }, 'truc' => x } } # mục được phép đứng trước, mục cấm đứng sau
++[199, 200, 201, 5000].each { |n| kq = D.so_sau(nhieu.(n, 0), nhieu.(n, 1)); ok "6 API-06 #{n} khác biệt rồi thêm một: trả về đủ #{n + 1}, có mục cuối", kq.size == n + 1 && kq.last == ['/truc', 0, 1], kq.size }
++d = { 'trang_thai_doi' => D.so_sau(nhieu.(5000, 0), nhieu.(5000, 1)), 'tu_dien_doi' => [], 'vat_lieu_doi' => [] }
++ok '6 API-06 Mục cấm đứng sau 5000 khác biệt được phép: vẫn bị phát hiện', D.ngoai_du_kien(d, { tt: %w[definition], td: [], danh_tinh: true }) == ['truc']
++# chạy trọn: 300 mục hiển thị đổi khi mở lại file, trục (đọc sau hiển thị) cũng đổi. Nhật ký phải có đủ
++don
++dem = ->(m) { m.rendering_options.h.keys.grep(/\AThu/).each { |k| m.rendering_options.h[k] = 1 }; m.axes.to_a = [Geom::Point3d.new(1, 0, 0)] + m.axes.to_a.drop(1) }
++300.times { |i| Sketchup.that.rendering_options.h[format('Thu%03d', i)] = 0 }; $sau_mo = dem; D.chay; chay_het
++x = nk.find { |y| y['buoc'] == buoc(9) && y['loai'] == 'da_yen' }; x &&= x['du_lieu']['so_voi_luc_save_copy']['trang_thai'].map(&:first)
++ok '6 API-06 Nhật ký thật sự ghi đủ 300 mục hiển thị và mục trục phía sau, chạy tới cùng', x && x.count { |t| t.start_with?('/hien_thi/') } == 300 && x.any? { |t| t.start_with?('/truc') } && $hop.last.include?('17/17'), "#{x&.size} | #{$hop.last}"
++
++# ---- 7. Ghi báo cáo không phụ thuộc bảng mã mặc định của Ruby ----
++cu_ma = Encoding.default_internal; im = $VERBOSE; $VERBOSE = nil
++[nil, Encoding::UTF_8].each do |e|
++  Encoding.default_internal = e; don; D.chay; chay_het
++  ok "7 Encoding.default_internal là #{e.inspect}: báo cáo và SHA256SUMS được ghi đủ", $hop.last.include?('17/17') && !$hop.last.include?('Không ghi được') && File.size?("#{tm}/bao_cao.json") && File.size?("#{tm}/SHA256SUMS.txt") && JSON.parse(File.binread("#{tm}/bao_cao.json").force_encoding('UTF-8'))['ket_qua'] == 'XONG', $hop.last
++end
++Encoding.default_internal = cu_ma; $VERBOSE = im
++don; D.chay; chay_het; e = begin; D.moi("#{tm}/bao_cao.json", 'x'); nil; rescue Errno::EEXIST => x; x; end
++ok '7 Không ghi đè báo cáo đã có', e && File.size("#{tm}/bao_cao.json") > 1
+ puts "TỔNG: #{TONG}"

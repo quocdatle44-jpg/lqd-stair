@@ -152,7 +152,12 @@ hs = %i[LOAD_STATUS_SUCCESS LOAD_STATUS_SUCCESS_MORE_RECENT].map { |h| [h, Sketc
 dat = ->(h) { hs.each { |k, _| Sketchup::Model.send(:remove_const, k) if Sketchup::Model.const_defined?(k) }; h.each { |k, v| Sketchup::Model.const_set(k, v) } }
 dat.call([]); khong.call('API-01 SketchUp không có hằng số nào', /LOAD_STATUS_SUCCESS/) { |_| }
 dat.call([[hs[0][0], nil]]); khong.call('API-01 Hằng số không phải số nguyên', /LOAD_STATUS_SUCCESS/) { |_| }
-dat.call([hs[0]]); loi.call('API-01 Thiếu hằng số MORE_RECENT mà API trả về 1', 9, /chỉ chấp nhận \[0\]/, 1) { $ma_mo = 1 }
+# API-07: phải đủ cả hai mã, là số nguyên, khác nhau
+dat.call([hs[0]]); khong.call('API-07 Thiếu hằng số MORE_RECENT', /đủ hai mã.*LOAD_STATUS_SUCCESS = 0, LOAD_STATUS_SUCCESS_MORE_RECENT = không có/) { |_| }
+dat.call([hs[1]]); khong.call('API-07 Thiếu hằng số SUCCESS', /đủ hai mã.*LOAD_STATUS_SUCCESS = không có, LOAD_STATUS_SUCCESS_MORE_RECENT = 1/) { |_| }
+[nil, true, '1', 1.0].each { |v| dat.call([hs[0], [hs[1][0], v]]); khong.call("API-07 MORE_RECENT là #{v.inspect}, SUCCESS vẫn đúng", /đủ hai mã/) { |_| } }
+dat.call([[hs[0][0], '0'], hs[1]]); khong.call('API-07 SUCCESS là chuỗi, MORE_RECENT vẫn đúng', /đủ hai mã/) { |_| }
+dat.call([hs[0], [hs[1][0], hs[0][1]]]); khong.call('API-07 Hai hằng số trùng giá trị', /đủ hai mã/) { |_| }
 dat.call(hs)
 
 # API-02: cỡ và SHA256 là hàng rào
@@ -270,4 +275,26 @@ ok '5 Model mở lại khác lúc save_copy: ghi rõ khác ở đâu, chạy t�
 don; $dung_lai_moc = %i[entities]; D.chay; chay_het
 ok '5 Mốc bị SketchUp dùng lại sau khi đóng: ghi đúng là vẫn khớp', nk.find { |x| x['buoc'] == buoc(8) && x['loai'] == 'da_yen' }['du_lieu']['so_voi_truoc_buoc']['moc_cu_van_khop']['entities'] == true, $hop.last
 don; D.chay; q = UI::Q.shift; q.call; n = $goi.size; q.call; ok '5 SketchUp gọi lại cùng một timer: bỏ qua', $goi.size == n && UI::Q.size == 1; chay_het
+
+# ---- 6. API-06: so sánh không được cắt bớt ----
+nhieu = ->(n, x) { { 'definition' => Array.new(n) { |i| i + x }, 'truc' => x } } # mục được phép đứng trước, mục cấm đứng sau
+[199, 200, 201, 5000].each { |n| kq = D.so_sau(nhieu.(n, 0), nhieu.(n, 1)); ok "6 API-06 #{n} khác biệt rồi thêm một: trả về đủ #{n + 1}, có mục cuối", kq.size == n + 1 && kq.last == ['/truc', 0, 1], kq.size }
+d = { 'trang_thai_doi' => D.so_sau(nhieu.(5000, 0), nhieu.(5000, 1)), 'tu_dien_doi' => [], 'vat_lieu_doi' => [] }
+ok '6 API-06 Mục cấm đứng sau 5000 khác biệt được phép: vẫn bị phát hiện', D.ngoai_du_kien(d, { tt: %w[definition], td: [], danh_tinh: true }) == ['truc']
+# chạy trọn: 300 mục hiển thị đổi khi mở lại file, trục (đọc sau hiển thị) cũng đổi. Nhật ký phải có đủ
+don
+dem = ->(m) { m.rendering_options.h.keys.grep(/\AThu/).each { |k| m.rendering_options.h[k] = 1 }; m.axes.to_a = [Geom::Point3d.new(1, 0, 0)] + m.axes.to_a.drop(1) }
+300.times { |i| Sketchup.that.rendering_options.h[format('Thu%03d', i)] = 0 }; $sau_mo = dem; D.chay; chay_het
+x = nk.find { |y| y['buoc'] == buoc(9) && y['loai'] == 'da_yen' }; x &&= x['du_lieu']['so_voi_luc_save_copy']['trang_thai'].map(&:first)
+ok '6 API-06 Nhật ký thật sự ghi đủ 300 mục hiển thị và mục trục phía sau, chạy tới cùng', x && x.count { |t| t.start_with?('/hien_thi/') } == 300 && x.any? { |t| t.start_with?('/truc') } && $hop.last.include?('17/17'), "#{x&.size} | #{$hop.last}"
+
+# ---- 7. Ghi báo cáo không phụ thuộc bảng mã mặc định của Ruby ----
+cu_ma = Encoding.default_internal; im = $VERBOSE; $VERBOSE = nil
+[nil, Encoding::UTF_8].each do |e|
+  Encoding.default_internal = e; don; D.chay; chay_het
+  ok "7 Encoding.default_internal là #{e.inspect}: báo cáo và SHA256SUMS được ghi đủ", $hop.last.include?('17/17') && !$hop.last.include?('Không ghi được') && File.size?("#{tm}/bao_cao.json") && File.size?("#{tm}/SHA256SUMS.txt") && JSON.parse(File.binread("#{tm}/bao_cao.json").force_encoding('UTF-8'))['ket_qua'] == 'XONG', $hop.last
+end
+Encoding.default_internal = cu_ma; $VERBOSE = im
+don; D.chay; chay_het; e = begin; D.moi("#{tm}/bao_cao.json", 'x'); nil; rescue Errno::EEXIST => x; x; end
+ok '7 Không ghi đè báo cáo đã có', e && File.size("#{tm}/bao_cao.json") > 1
 puts "TỔNG: #{TONG}"
