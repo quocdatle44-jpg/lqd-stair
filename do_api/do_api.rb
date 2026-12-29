@@ -67,6 +67,7 @@ module LqdDoApi
   NGUOI_SUA = 'LastModifiedByKey'.freeze
   # Khuôn riêng của script cho từ điển này, vì save_copy trên máy thật tạo nó với LastModifiedByKey rỗng, VersionKey 1000.
   # VersionKey khác số đã đo thì dừng để xem xét. Khuôn của BASE không đổi, và vẫn được dùng để kiểm model trống
+  CAU_LOI_GSU = "nội dung có nhắc từ điển #{GSU} hoặc khóa của nó nên đã được ẩn, xem mục tu_dien trong nhật ký".freeze
   KHUON_GSU = { NGUOI_SUA => ->(v) { v.is_a?(String) }, 'VersionKey' => ->(v) { v.is_a?(Integer) && v == 1000 } }.freeze
   DU_KIEN = {
     'save' => { tt: %w[duong_dan modified], td: [GSU], danh_tinh: true }, # danh tính sau save là điều cần đo
@@ -107,6 +108,7 @@ module LqdDoApi
       @pha = :truoc
       @cho_path = nil
       @ma_che = {}
+      @ma_khoa = {}
       @quan_sat = QuanSat.new
       Sketchup.add_observer(@quan_sat)
       @cuoi = chup
@@ -327,15 +329,38 @@ module LqdDoApi
       m = Sketchup.active_model
       return { model: nil } unless m
       return { model: m, ngoai: true } if file_ngoai?(m.path.to_s)
-      { model: m, model_path: thu { m.path.to_s }, moc: thu { LqdBase::Moc.new(m) }, tt: LqdBase::TrangThai.doc(m, true), td: thu { tu_dien(m) }, ck: thu { chu_ky(m) }, vl: thu { m.materials.map { |x| x.name.to_s }.sort }, la: thu { tu_dien_la(m) } }
+      { model: m, model_path: thu { m.path.to_s }, moc: thu { LqdBase::Moc.new(m) }, tt: che_loi_doc(LqdBase::TrangThai.doc(m, true)), td: thu { tu_dien(m) }, ck: thu { chu_ky(m) }, vl: thu { m.materials.map { |x| x.name.to_s }.sort }, la: thu { tu_dien_la(m) } }
     end
 
     def chu_ky(m)
-      LqdBase::ChuKy.doc(m).reject { |k, _| k == 'thuoc_tinh_model' }
+      che_ck(LqdBase::ChuKy.doc(m).reject { |k, _| k == 'thuoc_tinh_model' })
+    end
+
+    # Từ điển này nếu nằm ở group, mặt hay definition thì cũng che như ở model
+    def che_ck(x)
+      case x
+      when Array then x.map { |y| che_ck(y) }
+      when Hash then x.map { |k, v| [k, k == GSU && v.is_a?(Hash) ? v.map { |a, b| [nhan_khoa(k, a), che(k, a, b)] }.to_h : che_ck(v)] }.to_h
+      else x
+      end
+    end
+
+    # Mục không đọc được mang theo nguyên văn lỗi của SketchUp, nên theo cùng quy tắc với chu_loi
+    def che_loi_doc(tt)
+      kd = LqdBase::TrangThai::KHONG_DOC
+      tt.map { |k, v| [k, v.is_a?(Hash) && v.key?(kd) ? v.merge(kd => che_chu(v[kd], CAU_LOI_GSU)) : v] }.to_h
     end
 
     def tu_dien(m)
-      LqdBase::ModelDau.thuoc_tinh_model(m).map { |t, h| [t, h.map { |k, v| [k, [v.class.name, che(t, k, v)]] }.to_h] }.to_h
+      LqdBase::ModelDau.thuoc_tinh_model(m).map { |t, h| [t, h.map { |k, v| [nhan_khoa(t, k), [v.class.name, che(t, k, v)]] }.to_h] }.to_h
+    end
+
+    # Tên khóa thừa của GSU_ContributorsInfo có thể mang thông tin cá nhân, nên thay bằng nhãn trung tính.
+    # Mỗi tên một số riêng trong cả lần chạy, nên thêm, xóa hay đổi tên khóa vẫn thấy là khác
+    def nhan_khoa(t, k)
+      return k unless t == GSU && !KHUON_GSU.key?(k)
+      @ma_khoa ||= {}
+      "khóa_thừa_#{@ma_khoa[k] ||= @ma_khoa.size + 1}"
     end
 
     # Bản vẽ không nằm trong thư mục của script: chỉ biết là có, không đọc và không ghi tên hay nội dung
@@ -349,11 +374,11 @@ module LqdDoApi
       (d.g(m, :attribute_dictionaries) || []).map { |t| d.can(t, :name) == GSU ? sai_gsu(d, t) : che_chu(LqdBase::ModelDau.xet_tu_dien(d, m, t, 'model')) }.compact
     end
 
-    # nil là đúng khuôn. Chỉ nêu tên khóa và kiểu dữ liệu; riêng VersionKey là số nguyên thì nêu số
+    # nil là đúng khuôn. Chỉ nêu tên hai khóa chuẩn, kiểu dữ liệu và số khóa thừa; riêng VersionKey là số nguyên thì nêu số
     def sai_gsu(d, t)
       nd = LqdBase::ModelDau.doc_tu_dien(d, t)
       sai = []
-      sai << "thừa khóa #{(nd.keys - KHUON_GSU.keys).join(', ')}" unless (nd.keys - KHUON_GSU.keys).empty?
+      sai << "thừa #{(nd.keys - KHUON_GSU.keys).size} khóa" unless (nd.keys - KHUON_GSU.keys).empty?
       sai << "thiếu khóa #{(KHUON_GSU.keys - nd.keys).join(', ')}" unless (KHUON_GSU.keys - nd.keys).empty?
       KHUON_GSU.each { |k, dung| sai << (k != NGUOI_SUA && nd[k].is_a?(Integer) ? "#{k} = #{nd[k]}" : "#{k} có kiểu #{nd[k].class}") if nd.key?(k) && !dung.call(nd[k]) }
       sai << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?
@@ -362,8 +387,8 @@ module LqdDoApi
 
     # Câu báo của BASE có thể nêu nguyên giá trị khi sai khuôn. Câu nào nhắc tới từ điển này hoặc khóa này thì bỏ TOÀN BỘ,
     # thay bằng câu cố định. Không cắt, không tìm chỗ bắt đầu hay kết thúc của giá trị: giá trị có thể chứa mọi ký tự
-    def che_chu(s)
-      s && (s.include?(GSU) || s.include?(NGUOI_SUA)) ? "từ điển #{GSU} không đúng khuôn, không nêu giá trị" : s
+    def che_chu(s, cau = "từ điển #{GSU} không đúng khuôn, không nêu giá trị")
+      s && (s.include?(GSU) || s.include?(NGUOI_SUA)) ? cau : s
     end
 
     # Lý do BASE không coi là model trống, đã che. Mọi chỗ của script dùng hàm này, không gọi thẳng hàm của BASE.
@@ -372,12 +397,14 @@ module LqdDoApi
       LqdBase::ModelDau.ly_do(m).map { |x| (y = che_chu(x)).equal?(x) ? x : "#{y} (#{kieu_gsu(m)})" }
     end
 
-    # Chỉ tên khóa và kiểu dữ liệu
+    # Chỉ tên hai khóa chuẩn, nhãn của khóa thừa, kiểu dữ liệu, có từ điển con hay không
     def kieu_gsu(m)
       d = LqdBase::TrangThai::Doc.new(m)
       t = (d.g(m, :attribute_dictionaries) || []).find { |x| d.can(x, :name) == GSU }
       return 'không nằm ở model' unless t
-      LqdBase::ModelDau.doc_tu_dien(d, t).map { |k, v| "#{k}: #{v.class}#{' rỗng' if v == ''}" }.join(', ')
+      l = LqdBase::ModelDau.doc_tu_dien(d, t).map { |k, v| "#{nhan_khoa(GSU, k)}: #{v.class}#{' rỗng' if v == ''}" }
+      l << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?
+      l.join(', ')
     rescue StandardError, NotImplementedError
       'không đọc được kiểu'
     end
@@ -410,7 +437,8 @@ module LqdDoApi
 
     # Chỉ ghi nguyên văn giá trị đơn giản. inspect của đối tượng lớn có thể lộ dữ liệu trong model
     def gon(v)
-      [nil, true, false].include?(v) || v.is_a?(Integer) || v.is_a?(String) ? v.inspect : "(#{v.class})"
+      return che_chu(v.inspect, CAU_LOI_GSU) if v.is_a?(String)
+      [nil, true, false].include?(v) || v.is_a?(Integer) ? v.inspect : "(#{v.class})"
     end
 
     # cu, moi: hai lần chụp. Model cũ có thể đã đóng, nên chỉ hỏi nó những gì an toàn
@@ -615,8 +643,10 @@ module LqdDoApi
     end
 
     # Thông báo lỗi của Windows có thể không phải UTF-8; để nguyên thì JSON không ghi được, mất nhật ký đúng lúc cần
+    # Nội dung có nhắc GSU_ContributorsInfo hoặc LastModifiedByKey thì ẩn toàn bộ, chỉ giữ loại ngoại lệ (021, API-10).
+    # Mọi kênh đều lấy lỗi qua hàm này: nhật ký, báo cáo, hộp kết thúc
     def chu_loi(e)
-      "#{e.class}: #{e.message.to_s.dup.force_encoding('UTF-8').scrub('?')}"
+      "#{e.class}: #{che_chu(e.message.to_s.dup.force_encoding('UTF-8').scrub('?'), CAU_LOI_GSU)}"
     end
 
     def ghi(loai, data)
@@ -660,7 +690,7 @@ module LqdDoApi
       bao("#{loi ? "DÒ API DỪNG ở bước #{@buoc}, xong #{@xong.size}/#{viec.size}.\n#{loi}\n\nModel đang mở được để nguyên." : "DÒ API xong #{@xong.size}/#{viec.size} bước."}\n" \
           "Kết quả: #{@dir}\n\n#{GIOI_HAN}")
     ensure
-      @cuoi = @ngay = @luc_sao = @ma_che = @td_dau = nil
+      @cuoi = @ngay = @luc_sao = @ma_che = @ma_khoa = @td_dau = nil
     end
 
     # 'wbx' chứ không phải File::BINARY: cờ số không đổi bảng mã, nên nếu Encoding.default_internal là UTF-8 thì ghi chữ

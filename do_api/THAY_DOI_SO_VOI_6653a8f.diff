@@ -1,0 +1,583 @@
+diff --git a/do_api/README.md b/do_api/README.md
+index 941fc88..e178101 100644
+--- a/do_api/README.md
++++ b/do_api/README.md
+@@ -3,7 +3,7 @@
+ **Trạng thái: CHƯA ĐƯỢC PHÉP CHẠY LẠI.**
+ 
+ - Đã chạy **một lần** được phê duyệt trên SketchUp 2022 thật, ngày 29/12/2026, bằng bản ở commit `91a92cf`. Script dừng ở bước 4 trên 17, xong 3 bước. Lần phê duyệt đó đã dùng hết. Kết quả: `ket_qua_sketchup_that/do_api_lan_1/BAO_CAO.md`.
+-- Bản hiện tại đã sửa theo lượt trao đổi 015, 017 và 019, chờ rà soát độc lập. Muốn chạy phải có phê duyệt trực tiếp mới của chủ dự án.
++- Bản hiện tại đã sửa theo lượt trao đổi 015, 017, 019 và 021, chờ rà soát độc lập. Muốn chạy phải có phê duyệt trực tiếp mới của chủ dự án.
+ - Chưa có số liệu thật cho bước 5 đến 17: vẽ thêm rồi `save_copy` lần hai, `close(true)`, `open_file`.
+ 
+ **Đây là một lần đo có giới hạn:** mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. Chạy xong cũng không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1. Hộp cảnh báo, hộp kết thúc, nhật ký và báo cáo đều ghi câu này.
+@@ -79,8 +79,10 @@ Trên máy thật, `save_copy` khi model đang sửa thêm từ điển này và
+ 
+ **Che giá trị:** nhật ký, báo cáo và hộp thông báo chỉ cho biết `LastModifiedByKey` rỗng hay không, kiểu dữ liệu, và số thứ tự trong lần chạy để thấy có đổi không. Không ghi giá trị, độ dài hay SHA256 của nó.
+ 
+-- Câu báo của BASE có thể in nguyên giá trị khi sai khuôn. Câu nào nhắc tới từ điển hoặc khóa này thì script bỏ **toàn bộ câu đó**, thay bằng câu cố định kèm tên khóa và kiểu dữ liệu. Không cắt chuỗi, vì giá trị có thể chứa mọi ký tự.
++- Câu báo của BASE có thể in nguyên giá trị khi sai khuôn. Câu nào nhắc tới từ điển hoặc khóa này thì script bỏ **toàn bộ câu đó**, thay bằng câu cố định kèm tên hai khóa chuẩn, nhãn của khóa thừa và kiểu dữ liệu. Không cắt chuỗi, vì giá trị có thể chứa mọi ký tự.
+ - Trong từ điển này, giá trị của khóa thừa và của `VersionKey` sai kiểu cũng bị che. Chỉ `VersionKey` là số nguyên mới được ghi số.
++- **Lỗi trong lúc chạy** (API-10): thông báo lỗi của API được giữ nguyên văn để chẩn đoán, **trừ khi** có nhắc `GSU_ContributorsInfo` hoặc `LastModifiedByKey`. Khi đó toàn bộ nội dung được thay bằng một câu cố định, chỉ giữ loại ngoại lệ, ở mọi nơi: nhật ký, báo cáo, hộp kết thúc. Quy tắc này áp dụng cả cho lỗi do chính script báo. Lý do cụ thể khi đó xem trong `nhat_ky.jsonl`: mục `tu_dien`, `tu_dien_doi` và `xet_model_trong`.
++- **Tên khóa thừa** (API-11) có thể mang thông tin cá nhân, nên được thay bằng `khóa_thừa_1`, `khóa_thừa_2`... Trong một lần chạy, mỗi tên có một số riêng, nên thêm, xóa hay đổi tên khóa vẫn bị phát hiện. Hai khóa chuẩn vẫn ghi đúng tên. Từ điển này nằm ở group, mặt hay definition cũng được che như vậy.
+ - Che không làm mất việc dừng: số lý do từ chối giữ nguyên.
+ 
+ ## `Model#close(true)` trên Windows
+@@ -92,7 +94,7 @@ Trên máy thật, `save_copy` khi model đang sửa thêm từ điển này và
+ 
+ ## `Sketchup.open_file(..., with_status: true)`
+ 
+-Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_RECENT`, đọc từ chính SketchUp đang chạy và phải là Integer. `true`, số khác, hay bất cứ thứ gì khác đều bị coi là không thành công: ghi mã gốc rồi dừng. **Trước khi bắt đầu, phải đọc được đủ cả hai hằng số, đều là Integer và khác nhau** (API-07). Thiếu một, sai kiểu hoặc trùng giá trị thì script không bắt đầu, không tạo file nào, và báo rõ đọc được gì ở từng hằng số.
++Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_RECENT`, đọc từ chính SketchUp đang chạy và phải là Integer. `true`, số khác, hay bất cứ thứ gì khác đều bị coi là không thành công: ghi mã gốc rồi dừng. **Trước khi bắt đầu, phải đọc được đủ cả hai hằng số, đều là Integer và khác nhau** (API-07). Thiếu một, sai kiểu hoặc trùng giá trị thì script không bắt đầu, không tạo file nào. Hộp thoại chỉ hiện câu cố định "Không đọc được đủ hai mã thành công riêng biệt, dạng số nguyên, của open_file.", không nêu hằng số nào sai hay giá trị đọc được.
+ 
+ ## File thử
+ 
+@@ -115,7 +117,7 @@ Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_R
+ 3. Model trống theo đủ 12 mục của BASE.
+ 4. Người dùng xem hộp cảnh báo có đường dẫn đích và 7 giá trị GeoReference, bấm OK, rồi gõ `DONG`. Model được kiểm lại sau khi hỏi.
+ 
+-**Khi không bắt đầu được**, hộp thoại chỉ nêu loại ngoại lệ và một câu cố định theo từng lý do (bảng `LY_DO_TRUOC`), không nêu nội dung ngoại lệ. Vì vậy hộp thoại không cho biết chi tiết, ví dụ có bao nhiêu extension còn bật hay model có gì bên trong. Khi đó chưa có thư mục, file hay lệnh API nào.
++**Khi không bắt đầu được**, hộp thoại chỉ nêu loại ngoại lệ và một câu cố định theo từng lý do (bảng `LY_DO_TRUOC`), không nêu nội dung ngoại lệ, đường dẫn hay giá trị đọc được. Vì vậy hộp thoại không cho biết chi tiết, ví dụ có bao nhiêu extension còn bật hay model có gì bên trong. Khi đó chưa có thư mục, file hay lệnh API nào.
+ 
+ **Khi không gỡ được observer lúc kết thúc**, Console chỉ có câu cố định và loại ngoại lệ. Việc kết thúc vẫn diễn ra như bình thường.
+ 
+@@ -132,7 +134,7 @@ Khi dừng, script không đóng model, không xóa file, không thử cách kh
+ 
+ ## Bài thử
+ 
+-550 bài đạt ở mỗi cấu hình (model mới giống template Plan View đã đo; và template khác mang sẵn cả ba từ điển). 99 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
++883 bài đạt ở mỗi cấu hình (model mới giống template Plan View đã đo; và template khác mang sẵn cả ba từ điển). 135 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
+ 
+ **Tất cả là giả lập.** Chúng chỉ cho biết script làm đúng trình tự và dừng đúng lúc, không cho biết SketchUp thật chạy thế nào. Hai mã 0 và 1 của `open_file` khớp số đọc được trên máy thật. Giả lập mô phỏng đúng bốn bước đã đo; từ bước 5 trở đi là giả định.
+ 
+diff --git a/do_api/do_api.rb b/do_api/do_api.rb
+index af19677..b3c3df1 100644
+--- a/do_api/do_api.rb
++++ b/do_api/do_api.rb
+@@ -67,6 +67,7 @@ module LqdDoApi
+   NGUOI_SUA = 'LastModifiedByKey'.freeze
+   # Khuôn riêng của script cho từ điển này, vì save_copy trên máy thật tạo nó với LastModifiedByKey rỗng, VersionKey 1000.
+   # VersionKey khác số đã đo thì dừng để xem xét. Khuôn của BASE không đổi, và vẫn được dùng để kiểm model trống
++  CAU_LOI_GSU = "nội dung có nhắc từ điển #{GSU} hoặc khóa của nó nên đã được ẩn, xem mục tu_dien trong nhật ký".freeze
+   KHUON_GSU = { NGUOI_SUA => ->(v) { v.is_a?(String) }, 'VersionKey' => ->(v) { v.is_a?(Integer) && v == 1000 } }.freeze
+   DU_KIEN = {
+     'save' => { tt: %w[duong_dan modified], td: [GSU], danh_tinh: true }, # danh tính sau save là điều cần đo
+@@ -107,6 +108,7 @@ module LqdDoApi
+       @pha = :truoc
+       @cho_path = nil
+       @ma_che = {}
++      @ma_khoa = {}
+       @quan_sat = QuanSat.new
+       Sketchup.add_observer(@quan_sat)
+       @cuoi = chup
+@@ -327,15 +329,38 @@ module LqdDoApi
+       m = Sketchup.active_model
+       return { model: nil } unless m
+       return { model: m, ngoai: true } if file_ngoai?(m.path.to_s)
+-      { model: m, model_path: thu { m.path.to_s }, moc: thu { LqdBase::Moc.new(m) }, tt: LqdBase::TrangThai.doc(m, true), td: thu { tu_dien(m) }, ck: thu { chu_ky(m) }, vl: thu { m.materials.map { |x| x.name.to_s }.sort }, la: thu { tu_dien_la(m) } }
++      { model: m, model_path: thu { m.path.to_s }, moc: thu { LqdBase::Moc.new(m) }, tt: che_loi_doc(LqdBase::TrangThai.doc(m, true)), td: thu { tu_dien(m) }, ck: thu { chu_ky(m) }, vl: thu { m.materials.map { |x| x.name.to_s }.sort }, la: thu { tu_dien_la(m) } }
+     end
+ 
+     def chu_ky(m)
+-      LqdBase::ChuKy.doc(m).reject { |k, _| k == 'thuoc_tinh_model' }
++      che_ck(LqdBase::ChuKy.doc(m).reject { |k, _| k == 'thuoc_tinh_model' })
++    end
++
++    # Từ điển này nếu nằm ở group, mặt hay definition thì cũng che như ở model
++    def che_ck(x)
++      case x
++      when Array then x.map { |y| che_ck(y) }
++      when Hash then x.map { |k, v| [k, k == GSU && v.is_a?(Hash) ? v.map { |a, b| [nhan_khoa(k, a), che(k, a, b)] }.to_h : che_ck(v)] }.to_h
++      else x
++      end
++    end
++
++    # Mục không đọc được mang theo nguyên văn lỗi của SketchUp, nên theo cùng quy tắc với chu_loi
++    def che_loi_doc(tt)
++      kd = LqdBase::TrangThai::KHONG_DOC
++      tt.map { |k, v| [k, v.is_a?(Hash) && v.key?(kd) ? v.merge(kd => che_chu(v[kd], CAU_LOI_GSU)) : v] }.to_h
+     end
+ 
+     def tu_dien(m)
+-      LqdBase::ModelDau.thuoc_tinh_model(m).map { |t, h| [t, h.map { |k, v| [k, [v.class.name, che(t, k, v)]] }.to_h] }.to_h
++      LqdBase::ModelDau.thuoc_tinh_model(m).map { |t, h| [t, h.map { |k, v| [nhan_khoa(t, k), [v.class.name, che(t, k, v)]] }.to_h] }.to_h
++    end
++
++    # Tên khóa thừa của GSU_ContributorsInfo có thể mang thông tin cá nhân, nên thay bằng nhãn trung tính.
++    # Mỗi tên một số riêng trong cả lần chạy, nên thêm, xóa hay đổi tên khóa vẫn thấy là khác
++    def nhan_khoa(t, k)
++      return k unless t == GSU && !KHUON_GSU.key?(k)
++      @ma_khoa ||= {}
++      "khóa_thừa_#{@ma_khoa[k] ||= @ma_khoa.size + 1}"
+     end
+ 
+     # Bản vẽ không nằm trong thư mục của script: chỉ biết là có, không đọc và không ghi tên hay nội dung
+@@ -349,11 +374,11 @@ module LqdDoApi
+       (d.g(m, :attribute_dictionaries) || []).map { |t| d.can(t, :name) == GSU ? sai_gsu(d, t) : che_chu(LqdBase::ModelDau.xet_tu_dien(d, m, t, 'model')) }.compact
+     end
+ 
+-    # nil là đúng khuôn. Chỉ nêu tên khóa và kiểu dữ liệu; riêng VersionKey là số nguyên thì nêu số
++    # nil là đúng khuôn. Chỉ nêu tên hai khóa chuẩn, kiểu dữ liệu và số khóa thừa; riêng VersionKey là số nguyên thì nêu số
+     def sai_gsu(d, t)
+       nd = LqdBase::ModelDau.doc_tu_dien(d, t)
+       sai = []
+-      sai << "thừa khóa #{(nd.keys - KHUON_GSU.keys).join(', ')}" unless (nd.keys - KHUON_GSU.keys).empty?
++      sai << "thừa #{(nd.keys - KHUON_GSU.keys).size} khóa" unless (nd.keys - KHUON_GSU.keys).empty?
+       sai << "thiếu khóa #{(KHUON_GSU.keys - nd.keys).join(', ')}" unless (KHUON_GSU.keys - nd.keys).empty?
+       KHUON_GSU.each { |k, dung| sai << (k != NGUOI_SUA && nd[k].is_a?(Integer) ? "#{k} = #{nd[k]}" : "#{k} có kiểu #{nd[k].class}") if nd.key?(k) && !dung.call(nd[k]) }
+       sai << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?
+@@ -362,8 +387,8 @@ module LqdDoApi
+ 
+     # Câu báo của BASE có thể nêu nguyên giá trị khi sai khuôn. Câu nào nhắc tới từ điển này hoặc khóa này thì bỏ TOÀN BỘ,
+     # thay bằng câu cố định. Không cắt, không tìm chỗ bắt đầu hay kết thúc của giá trị: giá trị có thể chứa mọi ký tự
+-    def che_chu(s)
+-      s && (s.include?(GSU) || s.include?(NGUOI_SUA)) ? "từ điển #{GSU} không đúng khuôn, không nêu giá trị" : s
++    def che_chu(s, cau = "từ điển #{GSU} không đúng khuôn, không nêu giá trị")
++      s && (s.include?(GSU) || s.include?(NGUOI_SUA)) ? cau : s
+     end
+ 
+     # Lý do BASE không coi là model trống, đã che. Mọi chỗ của script dùng hàm này, không gọi thẳng hàm của BASE.
+@@ -372,12 +397,14 @@ module LqdDoApi
+       LqdBase::ModelDau.ly_do(m).map { |x| (y = che_chu(x)).equal?(x) ? x : "#{y} (#{kieu_gsu(m)})" }
+     end
+ 
+-    # Chỉ tên khóa và kiểu dữ liệu
++    # Chỉ tên hai khóa chuẩn, nhãn của khóa thừa, kiểu dữ liệu, có từ điển con hay không
+     def kieu_gsu(m)
+       d = LqdBase::TrangThai::Doc.new(m)
+       t = (d.g(m, :attribute_dictionaries) || []).find { |x| d.can(x, :name) == GSU }
+       return 'không nằm ở model' unless t
+-      LqdBase::ModelDau.doc_tu_dien(d, t).map { |k, v| "#{k}: #{v.class}#{' rỗng' if v == ''}" }.join(', ')
++      l = LqdBase::ModelDau.doc_tu_dien(d, t).map { |k, v| "#{nhan_khoa(GSU, k)}: #{v.class}#{' rỗng' if v == ''}" }
++      l << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?
++      l.join(', ')
+     rescue StandardError, NotImplementedError
+       'không đọc được kiểu'
+     end
+@@ -410,7 +437,8 @@ module LqdDoApi
+ 
+     # Chỉ ghi nguyên văn giá trị đơn giản. inspect của đối tượng lớn có thể lộ dữ liệu trong model
+     def gon(v)
+-      [nil, true, false].include?(v) || v.is_a?(Integer) || v.is_a?(String) ? v.inspect : "(#{v.class})"
++      return che_chu(v.inspect, CAU_LOI_GSU) if v.is_a?(String)
++      [nil, true, false].include?(v) || v.is_a?(Integer) ? v.inspect : "(#{v.class})"
+     end
+ 
+     # cu, moi: hai lần chụp. Model cũ có thể đã đóng, nên chỉ hỏi nó những gì an toàn
+@@ -615,8 +643,10 @@ module LqdDoApi
+     end
+ 
+     # Thông báo lỗi của Windows có thể không phải UTF-8; để nguyên thì JSON không ghi được, mất nhật ký đúng lúc cần
++    # Nội dung có nhắc GSU_ContributorsInfo hoặc LastModifiedByKey thì ẩn toàn bộ, chỉ giữ loại ngoại lệ (021, API-10).
++    # Mọi kênh đều lấy lỗi qua hàm này: nhật ký, báo cáo, hộp kết thúc
+     def chu_loi(e)
+-      "#{e.class}: #{e.message.to_s.dup.force_encoding('UTF-8').scrub('?')}"
++      "#{e.class}: #{che_chu(e.message.to_s.dup.force_encoding('UTF-8').scrub('?'), CAU_LOI_GSU)}"
+     end
+ 
+     def ghi(loai, data)
+@@ -660,7 +690,7 @@ module LqdDoApi
+       bao("#{loi ? "DÒ API DỪNG ở bước #{@buoc}, xong #{@xong.size}/#{viec.size}.\n#{loi}\n\nModel đang mở được để nguyên." : "DÒ API xong #{@xong.size}/#{viec.size} bước."}\n" \
+           "Kết quả: #{@dir}\n\n#{GIOI_HAN}")
+     ensure
+-      @cuoi = @ngay = @luc_sao = @ma_che = @td_dau = nil
++      @cuoi = @ngay = @luc_sao = @ma_che = @ma_khoa = @td_dau = nil
+     end
+ 
+     # 'wbx' chứ không phải File::BINARY: cờ số không đổi bảng mã, nên nếu Encoding.default_internal là UTF-8 thì ghi chữ
+diff --git a/do_api/kiem_nguoc.py b/do_api/kiem_nguoc.py
+index 690cdcc..f52fefc 100644
+--- a/do_api/kiem_nguoc.py
++++ b/do_api/kiem_nguoc.py
+@@ -4,6 +4,7 @@ import sys,re
+ RB,TMP=sys.argv[1:3]
+ import subprocess,os
+ s=open('do_api.rb',encoding='utf8').read()
++MA='phien_ban ma_mo_file file_base extension base_dang_chay khong_thu_muc khong_ghi_duoc trung_thu_muc khong_model khong_trong khong_doc'.split()
+ B=[
+ # Bắt đầu
+ ('Bỏ kiểm phiên bản',"unless Sketchup.version.to_i == 22","if false"),
+@@ -73,6 +74,35 @@ B=[
+ ('API-09 Đưa nguyên văn lỗi gỡ observer ra Console',"(#{x.class}); chi tiết đã được ẩn.","#{x.message}"),
+ ('API-09 Chỉ che lỗi gỡ observer khi có tên từ điển',"(#{x.class}); chi tiết đã được ẩn.","#{che_chu(x.message)}"),
+ ('API-09 Không bắt lỗi gỡ observer',"      rescue StandardError => x\n        puts \"Không gỡ","      rescue NoMemoryError => x\n        puts \"Không gỡ"),
++# API-10 (021)
++('API-10 Không ẩn trong chu_loi',"#{e.class}: #{che_chu(e.message.to_s.dup.force_encoding('UTF-8').scrub('?'), CAU_LOI_GSU)}","#{e.class}: #{e.message.to_s.dup.force_encoding('UTF-8').scrub('?')}"),
++('API-10 Cắt tới dấu chấm phẩy thay vì ẩn toàn bộ',"scrub('?'), CAU_LOI_GSU)}","scrub('?').sub(/(GSU_ContributorsInfo|LastModifiedByKey).*?(?=;|\\)|\\n|\\z)/, '(ẩn)'), CAU_LOI_GSU)}"),
++('API-10 Nêu độ dài của nội dung đã ẩn',"scrub('?'), CAU_LOI_GSU)}","scrub('?'), \"#{CAU_LOI_GSU} dài #{e.message.size}\")}"),
++('API-10 Nêu SHA256 của nội dung đã ẩn',"scrub('?'), CAU_LOI_GSU)}","scrub('?'), \"#{CAU_LOI_GSU} #{Digest::SHA256.hexdigest(e.message)[0, 12]}\")}"),
++('API-10 Mất loại ngoại lệ khi ẩn',"\"#{e.class}: #{che_chu(e.m","\"#{e.class unless che_chu(e.message, nil).nil?}: #{che_chu(e.m"),
++('API-10 Ẩn cả lỗi bình thường',"#{che_chu(e.message.to_s.dup.force_encoding('UTF-8').scrub('?'), CAU_LOI_GSU)}","#{CAU_LOI_GSU}"),
++('API-10 Chỉ ẩn ở hộp kết thúc',"scrub('?'), CAU_LOI_GSU)}","scrub('?'), e.message.to_s)}","DỪNG ở bước #{@buoc}, xong #{@xong.size}/#{viec.size}.\\n#{loi}\\n","DỪNG ở bước #{@buoc}, xong #{@xong.size}/#{viec.size}.\\n#{che_chu(loi, CAU_LOI_GSU)}\\n"),
++('API-10 Hàm thu không đi qua chu_loi',"\"LỖI #{chu_loi(e)}\"","\"LỖI #{e.class}: #{e.message}\""),
++('API-10 Lỗi khi ghi phần kết không đi qua chu_loi',"Không ghi được phần kết: #{chu_loi(x)}","Không ghi được phần kết: #{x.class}: #{x.message}"),
++('API-10 Lỗi đọc trạng thái model ghi nguyên văn',"v.merge(kd => che_chu(v[kd], CAU_LOI_GSU))","v"),
++('API-10 Giá trị trả về dạng chuỗi ghi nguyên văn',"      return che_chu(v.inspect, CAU_LOI_GSU) if v.is_a?(String)\n","      return v.inspect if v.is_a?(String)\n"),
++# API-11 (021)
++('API-11 Nhật ký giữ nguyên tên khóa thừa',"h.map { |k, v| [nhan_khoa(t, k), [","h.map { |k, v| [k, ["),
++('API-11 sai_gsu nêu tên khóa thừa',"thừa #{(nd.keys - KHUON_GSU.keys).size} khóa","thừa khóa #{(nd.keys - KHUON_GSU.keys).join(', ')}"),
++('API-11 kieu_gsu nêu tên khóa thừa',"\"#{nhan_khoa(GSU, k)}: ","\"#{k}: "),
++('API-11 Mọi khóa thừa chung một nhãn, không thấy đổi tên',"khóa_thừa_#{@ma_khoa[k] ||= @ma_khoa.size + 1}","khóa_thừa_1"),
++('API-11 Bỏ hẳn khóa thừa khỏi nhật ký',"h.map { |k, v| [nhan_khoa(t, k), [v.class.name, che(t, k, v)]] }","h.select { |k, _| t != GSU || KHUON_GSU.key?(k) }.map { |k, v| [k, [v.class.name, che(t, k, v)]] }"),
++('API-11 Nhãn là SHA256 của tên khóa',"khóa_thừa_#{@ma_khoa[k] ||= @ma_khoa.size + 1}","khóa_thừa_#{Digest::SHA256.hexdigest(k)[0, 12]}"),
++('API-11 Hai khóa chuẩn cũng bị thay nhãn',"return k unless t == GSU && !KHUON_GSU.key?(k)","return k unless t == GSU"),
++('API-11 Từ điển nằm ở group ghi nguyên văn',"      che_ck(LqdBase::ChuKy.doc(m)","      (LqdBase::ChuKy.doc(m)"),
++('API-11 Nhật ký không nói có từ điển con',"      l << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?\n",""),
++# API-12 (021)
++*[(f'API-12 {a} gắn nhầm mã {b}',f", :{a})",f", :{b})") for a,b in zip(MA,MA[1:]+MA[:1])],
++('API-12 LoiSoHuu gắn nhầm mã',"ma = :da_doi if","ma = :khong_doc if"),
++('API-12 Bỏ ánh xạ LoiSoHuu',"      ma = :da_doi if","      ma = ma if"),
++('API-12 Hai câu trong bảng đổi chỗ cho nhau',"khong_thu_muc: '","tam_doi: '","khong_ghi_duoc: '","khong_thu_muc: '","tam_doi: '","khong_ghi_duoc: '"),
++('API-12 Sửa chữ một câu trong bảng',"base_dang_chay: 'Công cụ BASE đang chạy.'","base_dang_chay: 'BASE đang chạy.'"),
++('API-12 Mã lạ dùng câu của mã khác',"LY_DO_TRUOC.fetch(ma, LY_DO_KHAC)","LY_DO_TRUOC.fetch(ma, LY_DO_TRUOC[:khong_doc])"),
+ # Chung
+ ('Không kiểm quyền trước khi đóng',"      raise Dung, 'Model đang mở không phải file tạm của script, không đóng' unless cua_script?(m)\n","","      raise Dung, 'Đang mở một file không phải của script' if c[:ngoai]\n","      return if c[:ngoai]\n"),
+ ('Bỏ kiểm giá trị trả về của save',"unless @tra_ve == true\n      nhan_file!(ten)\n    end\n\n    def sao","unless true\n      nhan_file!(ten)\n    end\n\n    def sao"),
+@@ -91,10 +121,10 @@ B=[
+ ('GSU Bỏ qua từ điển con',"      sai << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?\n",""),
+ ('GSU Lộ giá trị trong thông báo sai khuôn',"\"#{k} có kiểu #{nd[k].class}\"","\"#{k} có kiểu #{nd[k].class} #{nd[k].inspect}\""),
+ ('GSU Không che câu báo của BASE', '(s.include?(GSU) || s.include?(NGUOI_SUA))', 'false'),
+-('Che Quay lại biểu thức cắt chuỗi của bản 9b8e737', '? "từ điển #{GSU} không đúng khuôn, không nêu giá trị" : s', '? s.gsub(/#{NGUOI_SUA} = .*?(?=; |\\)\\z|\\n|\\z)/m, "#{NGUOI_SUA} = (đã che)") : s'),
++('Che Quay lại biểu thức cắt chuỗi của bản 9b8e737', '? cau : s', '? s.gsub(/#{NGUOI_SUA} = .*?(?=; |\\)\\z|\\n|\\z)/m, "#{NGUOI_SUA} = (đã che)") : s'),
+ ('Che Chỉ nhận ra tên từ điển, không nhận ra tên khóa', '(s.include?(GSU) || s.include?(NGUOI_SUA))', 's.include?(GSU)'),
+ ('Che Bỏ luôn dòng bị che, mất việc dừng', 'ly_do(m).map { |x| (y = che_chu(x)).equal?(x) ? x : "#{y} (#{kieu_gsu(m)})" }', 'ly_do(m).select { |x| che_chu(x).equal?(x) }'),
+-('Che Kèm giá trị vào phần kiểu', '"#{k}: #{v.class}#{\' rỗng\' if v == \'\'}"', '"#{k}: #{v.class} #{v}"'),
++('Che Kèm giá trị vào phần kiểu', '#{v.class}#{\' rỗng\' if v == \'\'}"', '#{v.class} #{v}"'),
+ ('Che Hộp báo model trống dùng thẳng câu của BASE', '      l = ly_do(m)\n', '      l = LqdBase::ModelDau.ly_do(m)\n'),
+ ('Che Nhật ký dùng thẳng câu của BASE', "'xet_model_trong' => ly_do(m) }", "'xet_model_trong' => LqdBase::ModelDau.ly_do(m) }"),
+ ('Che Chờ model mới dùng thẳng câu của BASE', '      ly_do(c[:model])\n    end', '      LqdBase::ModelDau.ly_do(c[:model])\n    end'),
+@@ -116,17 +146,22 @@ B=[
+ ('Không gỡ quan sát',"Sketchup.remove_observer(@quan_sat) if @quan_sat","nil"),
+ ]
+ if len(sys.argv)>3: B=[x for x in B if any(c in x[0] for c in sys.argv[3:])]
+-# Nhóm 4 chiếm khoảng hai phần ba thời gian. Chuyển nó xuống cuối trong bản chép để dừng sớm hơn; vẫn đủ mọi bài
+-os.makedirs(TMP,exist_ok=True); THU=f'{TMP}/kiem_thu_doi_thu_tu.rb'
++# Mỗi lớp có bản bài thử riêng: nhóm đã bắt được nó lần trước (hoặc nhóm viết cho nó) chạy đầu tiên, nhóm 4 rất lâu nên
++# xuống cuối. Chỉ đổi thứ tự, vẫn đủ mọi bài.
++os.makedirs(TMP,exist_ok=True)
+ P=re.split(r'(?m)^(?=# ---- \d+\. )',open('kiem_thu.rb',encoding='utf8').read()); cuoi=P[-1].rindex('puts "TỔNG'); tong=P[-1][cuoi:]; P[-1]=P[-1][:cuoi]
+-n4=[p for p in P if p.startswith('# ---- 4. ')]; assert len(n4)==1
+-open(THU,'w',encoding='utf8').write(''.join([p for p in P if p is not n4[0]]+n4)+tong)
++so=lambda p: int(re.match(r'# ---- (\d+)',p)[1])
++truoc={l.split(' | ')[1]: int(l.split(' | ')[2].split()[0]) for l in open('ket_qua_kiem_thu/kiem_nguoc.txt',encoding='utf8') if l.startswith('BẮT ĐƯỢC')}
++def xep(t):
++    n=next((v for k,v in {'API-10':12,'API-11':13,'API-12':14}.items() if t.startswith(k)),truoc.get(t,1))
++    q=sorted(P[2:],key=lambda p:(so(p)!=n,so(p)==4,so(p))); return ''.join(P[:2]+q)+tong
++assert so(P[1])==0
+ from concurrent.futures import ThreadPoolExecutor
+ def chay(x):
+     k,(t,*doi)=x; d=f'{TMP}/ban{k}'; os.makedirs(d,exist_ok=True); f=f'{d}/do_api.rb'; m=s
+     for a,b in zip(doi[::2],doi[1::2]): # mỗi lớp là một hay nhiều cặp (cũ, mới)
+         assert m.count(a)==1,(t,m.count(a),a); m=m.replace(a,b)
+-    open(f,'w',encoding='utf8').write(m)
++    open(f,'w',encoding='utf8').write(m); THU=f'{d}/kiem_thu.rb'; open(THU,'w',encoding='utf8').write(xep(t))
+     try: r=subprocess.run([RB,THU,'../LQD_BASE_1.3.1',f'{TMP}/chay{k}',f],capture_output=True,text=True,timeout=900,env={**os.environ,'DUNG_SOM':'1'}); o,e=r.stdout,r.stderr
+     except subprocess.TimeoutExpired as q: o,e=(q.stdout or b'').decode('utf8','replace'),'quá 900 giây'
+     h=[l for l in o.split('\n') if l.startswith('HỎNG')]
+diff --git a/do_api/kiem_thu.rb b/do_api/kiem_thu.rb
+index 0ec0163..e0b54ff 100644
+--- a/do_api/kiem_thu.rb
++++ b/do_api/kiem_thu.rb
+@@ -101,7 +101,56 @@ def chay_het; n = 0; until UI::Q.empty? do troi; UI::Q.shift.call; n += 1; yield
+ def tu_te; ($goi.select { |g| %i[save save_copy open].include?(g[0]) }.all? { |g| tm && g[1].start_with?("#{tm}/") }) && $goi.select { |g| g[0] == :close }.all? { |g| tm && g[1].start_with?("#{tm}/") && g[2] == true } && File.read("#{D::NOI_GHI}/cua_nguoi_dung.txt") == 'x' && Sketchup.quan_sat.empty? && !D.dang_chay end
+ def buoc(n) D.viec[n - 1][0] end
+ def xong_buoc?(k) D.instance_variable_get(:@xong)&.size == k && D.instance_variable_get(:@pha) == :truoc end
+-def dung?(ten, chu) x = nk.last; x['loai'] == 'ket_thuc' && x['buoc'].include?(ten) && x['du_lieu']['loi'].to_s =~ chu && $hop.last.include?('DỪNG') && $hop.last.include?('để nguyên') end
++# Từ 021 (API-10), lỗi có nhắc GSU_ContributorsInfo hoặc LastModifiedByKey bị ẩn toàn bộ. Khi đó lý do chi tiết được đối
++# chiếu với chính ngoại lệ, còn lỗi được ghi phải đúng y câu cố định
++CAU_AN = 'nội dung có nhắc từ điển GSU_ContributorsInfo hoặc khóa của nó nên đã được ẩn, xem mục tu_dien trong nhật ký'
++def loi_dung?(l, chu) g = $loi_goc; g && g.message.to_s =~ /GSU_ContributorsInfo|LastModifiedByKey/ ? l == "#{g.class}: #{CAU_AN}" && g.message =~ chu : l =~ chu end
++def dung?(ten, chu) x = nk.last; x['loai'] == 'ket_thuc' && x['buoc'].include?(ten) && loi_dung?(x['du_lieu']['loi'].to_s, chu) && $hop.last.include?('DỪNG') && $hop.last.include?('để nguyên') end
++
++# ---- 0. Đồ dùng chung của các nhóm ----
++%w[ghi chu_ky trang_thai model_dau so_huu].each { |f| require "#{CC}/ma/#{f}.rb" }
++# Từ 019 (API-08), hộp thoại trước khi bắt đầu chỉ có loại ngoại lệ và câu cố định. Lý do chi tiết vì vậy được đối chiếu
++# với chính ngoại lệ, còn hộp thoại phải đúng dạng cố định
++class << D; alias ket_thuc_cu ket_thuc; def ket_thuc(e) $loi_goc = e; ket_thuc_cu(e) end; end
++hop_co_dinh = -> { $hop.last =~ /\ADÒ API không chạy\.\n([\w:]+): (.+)\n\nModel được để nguyên\.\z/ && $1 == $loi_goc.class.name && (D::LY_DO_TRUOC.values + [D::LY_DO_KHAC]).include?($2) }
++khong = lambda do |t, chu, &pha|
++  m = don; pha.call(m); $loi_goc = nil; D.chay; chay_het
++  ok "2 #{t}: không chạy, không tạo gì", tm.nil? && $goi.empty? && m.valid? && Sketchup.that.equal?(m) && ($loi_goc ? $loi_goc.message =~ chu && hop_co_dinh.call : $hop.last =~ chu), "#{$loi_goc&.message} | #{$hop.last}"
++end
++def con_dung?(b, chu, dong)
++  x = nk.last; bc = JSON.parse(File.read("#{tm}/bao_cao.json", encoding: 'UTF-8'))
++  dung?(buoc(b), chu) && Sketchup.that.valid? && $goi.count { |g| g[0] == :close } == dong && tu_te && x['du_lieu']['buoc_da_xong'].size == b - 1 &&
++    bc['ket_qua'] == 'DUNG' && bc['buoc_cuoi'].include?(buoc(b)) && bc.key?('model_dang_mo') && bc.key?('file_da_tao') && bc['gioi_han'].include?('Không phải 80 lần')
++end
++loi = ->(t, b, chu, dong = 0, sau = nil, &pha) { don; pha.call; D.chay; chay_het(&sau); ok "3 #{t}: dừng ở #{buoc(b)}, để nguyên model", con_dung?(b, chu, dong), $hop.last }
++GSU = 'GSU_ContributorsInfo'
++doc_file = ->(f) { Marshal.load(File.binread("#{tm}/#{f}")).instance_variable_get(:@d) || {} }
++log = -> { File.read("#{tm}/nhat_ky.jsonl", encoding: 'UTF-8') + File.read("#{tm}/bao_cao.json", encoding: 'UTF-8') + $hop.join }
++yen = ->(k) { nk.find { |x| x['buoc'] == buoc(k) && x['loai'] == 'da_yen' }&.fetch('du_lieu') }
++DOI_KHANG = { 'chuỗi có dấu chấm phẩy' => 'dauLO1; duoiLO2', 'chuỗi có ngoặc đóng' => 'dauLO1)duoiLO2', 'chuỗi có ngoặc kép và gạch chéo' => "dauLO1\"giuaLO3\\duoiLO2/cuoiLO4", 'chuỗi Unicode' => 'NguyễnLỗ; Đặng)ThịLọt☃cuốiLộ',
++              'chuỗi nhiều dòng' => "dauLO1\nduoiLO2\r\ncuoiLO4", 'chuỗi giả dạng câu báo' => 'dauLO1; VersionKey = 1000) duoiLO2; LastModifiedByKey = cuoiLO4', 'mảng' => ['dauLO1; duoiLO2', ['trongLO5)']],
++              'Hash' => { 'khoaLO6' => 'dauLO1)duoiLO2', 'x' => { 'y' => 'trongLO5; z' } } }.freeze
++manh = ->(v) { (v.is_a?(Hash) ? v.to_a : [v]).flatten.flat_map { |x| x.is_a?(Hash) ? x.to_a.flatten : [x] }.flat_map { |x| x.to_s.split(/[^[:alnum:]]+/) }.select { |x| x.size > 4 && !%w[VersionKey LastModifiedByKey ContributorsInfo].include?(x) } }
++dau_ra = -> { $hop.join("\n") + $hoi.join + (tm ? Dir.glob("#{tm}/*.{jsonl,json,txt}").map { |f| File.read(f, encoding: 'UTF-8') }.join("\n") : '') }
++# không có mảnh nào, không có độ dài, không có SHA256 của giá trị ở bất kỳ dạng nào
++kin = lambda do |v, chu = dau_ra.call|
++  dang = [v.to_s, v.inspect, JSON.generate([v])[1..-2]]
++  manh.(v).size >= 2 && manh.(v).none? { |x| chu.include?(x) } && dang.none? { |x| chu.include?(Digest::SHA256.hexdigest(x)[0, 8]) } && dang.none? { |x| chu =~ /dài #{x.size}\b/ } && chu !~ /dài \d/
++end
++bat_man_hinh = lambda do |&viec| # bắt mọi thứ in ra Console
++  cu_ra, cu_loi = $stdout, $stderr; $stdout = $stderr = StringIO.new
++  viec.call; $stdout.string
++ensure
++  $stdout, $stderr = cu_ra, cu_loi
++end
++NGOAI_LE = DOI_KHANG.merge('chuỗi có tên từ điển và tên khóa' => 'GSU_ContributorsInfo; LastModifiedByKey = dauLO1) duoiLO2').freeze
++thay = lambda do |doi_tuong, ham, moi, &viec| # thay tạm một hàm, luôn trả lại
++  lop = doi_tuong.singleton_class; cu = doi_tuong.method(ham); rieng = doi_tuong.singleton_methods(false).include?(ham)
++  lop.send(:define_method, ham, &moi); viec.call
++ensure
++  rieng ? lop.send(:define_method, ham, cu.unbind) : lop.send(:remove_method, ham)
++end
++chay_ngay = -> { D.chay; chay_het }
+ 
+ # ---- 1. Chạy trọn ----
+ m0 = don; D.chay; chay_het; l = nk
+@@ -121,14 +170,6 @@ ok '1 LastModifiedByKey được che trong nhật ký, vẫn thấy có mặt',
+ ok '1 Sự kiện mở và tạo mới được ghi cùng tên bước', l.flat_map { |x| (x['du_lieu'] || {})['su_kien'] || [] rescue [] }.any? { |s| s['ten'] == 'onOpenModel' && s['buoc'] == buoc(9) }
+ 
+ # ---- 2. Không được bắt đầu ----
+-# Từ 019 (API-08), hộp thoại trước khi bắt đầu chỉ có loại ngoại lệ và câu cố định. Lý do chi tiết vì vậy được đối chiếu
+-# với chính ngoại lệ, còn hộp thoại phải đúng dạng cố định
+-class << D; alias ket_thuc_cu ket_thuc; def ket_thuc(e) $loi_goc = e; ket_thuc_cu(e) end; end
+-hop_co_dinh = -> { $hop.last =~ /\ADÒ API không chạy\.\n([\w:]+): (.+)\n\nModel được để nguyên\.\z/ && $1 == $loi_goc.class.name && (D::LY_DO_TRUOC.values + [D::LY_DO_KHAC]).include?($2) }
+-khong = lambda do |t, chu, &pha|
+-  m = don; pha.call(m); $loi_goc = nil; D.chay; chay_het
+-  ok "2 #{t}: không chạy, không tạo gì", tm.nil? && $goi.empty? && m.valid? && Sketchup.that.equal?(m) && ($loi_goc ? $loi_goc.message =~ chu && hop_co_dinh.call : $hop.last =~ chu), "#{$loi_goc&.message} | #{$hop.last}"
+-end
+ khong.call('Model có một đường', /không phải model trống/) { |m| m.entities.add_line([0, 0, 0], [1, 0, 0]); m.instance_variable_set(:@mod, false) }
+ khong.call('Model đã có file', /không phải model trống/) { |m| m.instance_variable_set(:@path, 'D:/ban_ve.skp') }
+ khong.call('Model có từ điển V-Ray', /VRayInfo/) { |m| m.set_attribute('VRayInfo', 'version', 1); m.instance_variable_set(:@mod, false) }
+@@ -143,12 +184,6 @@ giu = D::SHA_BASE; D.send(:remove_const, :SHA_BASE); D.const_set(:SHA_BASE, giu.
+ don; D.chay; so = $hop.size; D.chay; ok '2 Gọi lần hai khi đang chạy: từ chối', $hop.size == so + 1 && $hop.last.include?('Đang chạy') && Dir.glob("#{D::NOI_GHI}/do_api_*").size == 1; chay_het
+ 
+ # ---- 3. API lỗi hoặc trả sai: dừng, không làm bước sau, không đóng ----
+-def con_dung?(b, chu, dong)
+-  x = nk.last; bc = JSON.parse(File.read("#{tm}/bao_cao.json", encoding: 'UTF-8'))
+-  dung?(buoc(b), chu) && Sketchup.that.valid? && $goi.count { |g| g[0] == :close } == dong && tu_te && x['du_lieu']['buoc_da_xong'].size == b - 1 &&
+-    bc['ket_qua'] == 'DUNG' && bc['buoc_cuoi'].include?(buoc(b)) && bc.key?('model_dang_mo') && bc.key?('file_da_tao') && bc['gioi_han'].include?('Không phải 80 lần')
+-end
+-loi = ->(t, b, chu, dong = 0, sau = nil, &pha) { don; pha.call; D.chay; chay_het(&sau); ok "3 #{t}: dừng ở #{buoc(b)}, để nguyên model", con_dung?(b, chu, dong), $hop.last }
+ loi.call('save báo lỗi', 1, /hỏng đĩa/) { $loi_save = 'hỏng đĩa' }
+ [false, 0, 'x', nil.to_a].each { |v| loi.call("save trả về #{v.inspect}", 1, /save trả về/) { $save_tra = v } }
+ loi.call('save trả về true nhưng không có file', 1, /Không thấy p1.skp/) { $save_tra = true }
+@@ -156,7 +191,7 @@ loi.call('save làm đổi thứ ngoài dự kiến (tên model)', 1, /ten_mo_ta
+ loi.call('save làm đổi đơn vị', 1, /don_vi/) { $sau_save = ->(m) { m.options.first.h['LengthUnit'] = 4 } }
+ loi.call('Sau save, modified? vẫn là true', 1, /modified\? là true/) { $sau_save = ->(m) { m.touch } }
+ loi.call('save sinh từ điển lạ', 1, /VRayInfo/) { $sau_save = ->(m) { m.set_attribute('VRayInfo', 'v', 1); m.instance_variable_set(:@mod, false) } }
+-loi.call('save sinh GSU_ContributorsInfo sai khuôn (thừa khóa)', 1, /thừa khóa La/) { $sau_save = ->(m) { (m.instance_variable_get(:@d) || m.instance_variable_set(:@d, {}))['GSU_ContributorsInfo'] = Sketchup::Dict.new('GSU_ContributorsInfo').tap { |x| x.h.merge!('LastModifiedByKey' => 'a', 'VersionKey' => 1, 'La' => 2) } } }
++loi.call('save sinh GSU_ContributorsInfo sai khuôn (thừa khóa)', 1, /thừa 1 khóa/) { $sau_save = ->(m) { (m.instance_variable_get(:@d) || m.instance_variable_set(:@d, {}))['GSU_ContributorsInfo'] = Sketchup::Dict.new('GSU_ContributorsInfo').tap { |x| x.h.merge!('LastModifiedByKey' => 'a', 'VersionKey' => 1, 'La' => 2) } } }
+ loi.call('save_copy trả về false', 2, /save_copy trả về false/) { $save_copy_tra = false }
+ loi.call('save_copy làm đổi hình', 2, /hình/) { $sau_sao = ->(m, _) { c = m.modified?; m.entities.add_line([5, 5, 5], [9, 9, 9]); m.instance_variable_set(:@mod, c) } }
+ loi.call('Thông báo lỗi không phải UTF-8', 1, /Kh\?ng/) { $loi_save = "Kh\xF4ng ghi".dup.force_encoding('BINARY') }
+@@ -271,7 +306,7 @@ DOI.each do |t, (chu, pha)|
+     don; D.chay; m = goi = nil
+     chay_het { (pha.call; m = Sketchup.that; goi = $goi.size) if m.nil? && xong_buoc?(k) }
+     x = nk; g = x.select { |y| y['loai'] == 'giua_hai_buoc' }.last
+-    x.last['du_lieu']['loi'].to_s =~ chu && m && m.valid? && Sketchup.that.equal?(m) && $goi.size == goi && tu_te && $hop.last.include?('để nguyên') && g && !File.read("#{tm}/nhat_ky.jsonl", encoding: 'UTF-8').include?('khach_hang')
++    loi_dung?(x.last['du_lieu']['loi'].to_s, chu) && m && m.valid? && Sketchup.that.equal?(m) && $goi.size == goi && tu_te && $hop.last.include?('để nguyên') && g && !File.read("#{tm}/nhat_ky.jsonl", encoding: 'UTF-8').include?('khach_hang')
+   end
+   ok "4 #{t}, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau", hong.empty?, "không dừng sau bước #{hong.inspect}: #{$hop.last}"
+ end
+@@ -346,10 +381,6 @@ don; D.chay; chay_het; e = begin; D.moi("#{tm}/bao_cao.json", 'x'); nil; rescue
+ ok '7 Không ghi đè báo cáo đã có', e && File.size("#{tm}/bao_cao.json") > 1
+ 
+ # ---- 8. GSU_ContributorsInfo: khuôn riêng, đúng bước, che giá trị (015, mục 2) ----
+-GSU = 'GSU_ContributorsInfo'
+-doc_file = ->(f) { Marshal.load(File.binread("#{tm}/#{f}")).instance_variable_get(:@d) || {} }
+-log = -> { File.read("#{tm}/nhat_ky.jsonl", encoding: 'UTF-8') + File.read("#{tm}/bao_cao.json", encoding: 'UTF-8') + $hop.join }
+-yen = ->(k) { nk.find { |x| x['buoc'] == buoc(k) && x['loai'] == 'da_yen' }&.fetch('du_lieu') }
+ don; D.chay; chay_het; b4 = yen.(4)
+ ok '8 Giống lần chạy thật: bước 4 chỉ có GSU_ContributorsInfo đổi, LastModifiedByKey rỗng, VersionKey 1000, modified? vẫn true, chạy tiếp tới cùng', b4 && b4['so_voi_truoc_buoc'].values_at('trang_thai_doi', 'vat_lieu_doi', 'chu_ky_doi') == [[], [], []] && b4['so_voi_truoc_buoc']['tu_dien_doi'].all? { |x| x[0].start_with?("/#{GSU}") } && b4['model']['modified'] == true && b4['model']['tu_dien'][GSU] == { 'LastModifiedByKey' => ['String', '(đã che, rỗng)'], 'VersionKey' => ['Integer', 1000] } && $hop.last.include?('17/17'), $hop.last
+ ok '8 Từ điển rỗng tên nằm trong file bản sao lúc đang sửa, không có trong file save và bản sao lúc chưa sửa', doc_file.('c1.skp')[GSU]&.h == { 'LastModifiedByKey' => '', 'VersionKey' => 1000 } && (ENV['LQD_META'] || (!doc_file.('p1.skp').key?(GSU) && !doc_file.('c0.skp').key?(GSU)))
+@@ -363,7 +394,7 @@ sai = { 'LastModifiedByKey là nil' => [{ 'LastModifiedByKey' => nil, 'VersionKe
+         'thiếu VersionKey' => [{ 'LastModifiedByKey' => '' }, /thiếu khóa VersionKey/], 'VersionKey là chuỗi' => [{ 'LastModifiedByKey' => '', 'VersionKey' => '1000' }, /VersionKey có kiểu String/],
+         'VersionKey là số thực' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1000.0 }, /VersionKey có kiểu Float/], 'VersionKey là nil' => [{ 'LastModifiedByKey' => '', 'VersionKey' => nil }, /VersionKey có kiểu NilClass/],
+         'VersionKey là 999' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 999 }, /VersionKey = 999/], 'VersionKey là 1001' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1001 }, /VersionKey = 1001/],
+-        'thừa khóa' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1000, 'La' => 1 }, /thừa khóa La/], 'có từ điển con' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1000 }, /có từ điển con/, [Sketchup::Dict.new('con')]] }
++        'thừa khóa' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1000, 'La' => 1 }, /thừa 1 khóa/], 'có từ điển con' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1000 }, /có từ điển con/, [Sketchup::Dict.new('con')]] }
+ sai.each do |t, (h, chu, con)|
+   loi.call("GSU #{t}, ở save", 1, chu) { $sau_save = ->(m) { m.gsu(h, con) } }
+   loi.call("GSU #{t}, ở save_copy khi đang sửa", 4, chu) { $sau_sao = ->(m, _) { m.gsu(h, con) if m.modified? } }
+@@ -388,16 +419,6 @@ ok '8 Từ điển khác đi khi mở file, vẫn đúng khuôn: ghi là khác,
+ end
+ 
+ # ---- 9. Dữ liệu đối kháng: không phần nào của LastModifiedByKey lọt ra ngoài (017, mục 2) ----
+-DOI_KHANG = { 'chuỗi có dấu chấm phẩy' => 'dauLO1; duoiLO2', 'chuỗi có ngoặc đóng' => 'dauLO1)duoiLO2', 'chuỗi có ngoặc kép và gạch chéo' => "dauLO1\"giuaLO3\\duoiLO2/cuoiLO4", 'chuỗi Unicode' => 'NguyễnLỗ; Đặng)ThịLọt☃cuốiLộ',
+-              'chuỗi nhiều dòng' => "dauLO1\nduoiLO2\r\ncuoiLO4", 'chuỗi giả dạng câu báo' => 'dauLO1; VersionKey = 1000) duoiLO2; LastModifiedByKey = cuoiLO4', 'mảng' => ['dauLO1; duoiLO2', ['trongLO5)']],
+-              'Hash' => { 'khoaLO6' => 'dauLO1)duoiLO2', 'x' => { 'y' => 'trongLO5; z' } } }.freeze
+-manh = ->(v) { (v.is_a?(Hash) ? v.to_a : [v]).flatten.flat_map { |x| x.is_a?(Hash) ? x.to_a.flatten : [x] }.flat_map { |x| x.to_s.split(/[^[:alnum:]]+/) }.select { |x| x.size > 4 && !%w[VersionKey LastModifiedByKey ContributorsInfo].include?(x) } }
+-dau_ra = -> { $hop.join("\n") + $hoi.join + (tm ? Dir.glob("#{tm}/*.{jsonl,json,txt}").map { |f| File.read(f, encoding: 'UTF-8') }.join("\n") : '') }
+-# không có mảnh nào, không có độ dài, không có SHA256 của giá trị ở bất kỳ dạng nào
+-kin = lambda do |v, chu = dau_ra.call|
+-  dang = [v.to_s, v.inspect, JSON.generate([v])[1..-2]]
+-  manh.(v).size >= 2 && manh.(v).none? { |x| chu.include?(x) } && dang.none? { |x| chu.include?(Digest::SHA256.hexdigest(x)[0, 8]) } && dang.none? { |x| chu =~ /dài #{x.size}\b/ } && chu !~ /dài \d/
+-end
+ DOI_KHANG.each do |t, v|
+   # mảng và Hash tự nó đã sai kiểu. Chuỗi thì đúng kiểu, nên cho sai khuôn ở VersionKey để script phải dừng và phải nêu lý do
+   h = { 'LastModifiedByKey' => v, 'VersionKey' => v.is_a?(String) ? 999 : 1000 }
+@@ -407,7 +428,7 @@ DOI_KHANG.each do |t, v|
+     loi.call("9 #{t}, #{cho}", b, /GSU_ContributorsInfo/, dong) { pha.call }
+     ok "9 #{t}, #{cho}: hộp thoại, nhật ký, báo cáo không lộ mảnh nào, độ dài hay SHA256", kin.(v)
+   end
+-  loi.call("9 #{t} nằm ở khóa thừa", 1, /thừa khóa La/) { $sau_save = ->(m) { m.gsu('LastModifiedByKey' => '', 'VersionKey' => 1000, 'La' => v) } }; ok "9 #{t} nằm ở khóa thừa: không lộ", kin.(v)
++  loi.call("9 #{t} nằm ở khóa thừa", 1, /thừa 1 khóa/) { $sau_save = ->(m) { m.gsu('LastModifiedByKey' => '', 'VersionKey' => 1000, 'La' => v) } }; ok "9 #{t} nằm ở khóa thừa: không lộ", kin.(v)
+   loi.call("9 #{t} nằm ở VersionKey", 1, /VersionKey có kiểu/) { $sau_save = ->(m) { m.gsu('LastModifiedByKey' => '', 'VersionKey' => v) } }; ok "9 #{t} nằm ở VersionKey: không lộ", kin.(v)
+   if v.is_a?(String)
+     don; $sau_sao = ->(m, _) { m.gsu('LastModifiedByKey' => v, 'VersionKey' => 1000) }; D.chay; chay_het
+@@ -424,19 +445,6 @@ end
+ ok '9 Câu báo không liên quan tới từ điển này được giữ nguyên', (m = don; m.entities.add_line([0, 0, 0], [1, 0, 0]); D.ly_do(m) == LqdBase::ModelDau.ly_do(m) && D.ly_do(m).join.include?('Edge'))
+ 
+ # ---- 10. API-08: lỗi trước khi bắt đầu không đưa nội dung ngoại lệ ra ngoài (019) ----
+-bat_man_hinh = lambda do |&viec| # bắt mọi thứ in ra Console
+-  cu_ra, cu_loi = $stdout, $stderr; $stdout = $stderr = StringIO.new
+-  viec.call; $stdout.string
+-ensure
+-  $stdout, $stderr = cu_ra, cu_loi
+-end
+-NGOAI_LE = DOI_KHANG.merge('chuỗi có tên từ điển và tên khóa' => 'GSU_ContributorsInfo; LastModifiedByKey = dauLO1) duoiLO2').freeze
+-thay = lambda do |doi_tuong, ham, moi, &viec| # thay tạm một hàm, luôn trả lại
+-  lop = doi_tuong.singleton_class; cu = doi_tuong.method(ham); rieng = doi_tuong.singleton_methods(false).include?(ham)
+-  lop.send(:define_method, ham, &moi); viec.call
+-ensure
+-  rieng ? lop.send(:define_method, ham, cu.unbind) : lop.send(:remove_method, ham)
+-end
+ # mọi chỗ có thể phát sinh ngoại lệ trước khi @dang_chay = true
+ DIEM = { 'đọc extension' => [Sketchup, :extensions], 'kiểm model trống' => [LqdBase::ModelDau, :ly_do], 'chụp trạng thái model' => [LqdBase::ModelDau, :dau], 'hộp cảnh báo' => [LqdBase::ModelDau, :canh_bao_geo],
+          'ô gõ xác nhận' => [UI, :inputbox], 'kiểm lại sau khi hỏi' => [LqdBase::ModelDau, :doi_khop!], 'tạo thư mục' => [Dir, :mkdir] }.freeze
+@@ -468,4 +476,132 @@ chay_thu = ->(&pha) { don; pha&.call; vang = nil; ra = bat_man_hinh.call { begin
+     end
+   end
+ end
++# ---- 12. API-10: lỗi trong lúc chạy có nhắc GSU thì ẩn toàn bộ, ở mọi kênh (021) ----
++RIENG = DOI_KHANG.select { |_, v| v.is_a?(String) }.merge('chuỗi đứng trước tên' => nil).freeze
++CO_TEN = { 'tên từ điển' => 'GSU_ContributorsInfo', 'tên khóa' => 'LastModifiedByKey', 'cả hai tên' => 'GSU_ContributorsInfo, LastModifiedByKey' }.freeze
++THUONG = 'Model must be saved before copying.'
++# mỗi đường: [bước dừng, nil là không dừng; khối nhận câu lỗi rồi chạy]
++nem_o = ->(dt, ham, k) { lambda { |c| cu = dt.method(ham); thay.call(dt, ham, ->(*a, **o) { D.instance_variable_get(:@xong)&.size == k - 1 && D.dang_chay ? raise(RuntimeError, c) : (o.empty? ? cu.call(*a) : cu.call(*a, **o)) }, &chay_ngay) } }
++DUONG = {
++  'API save' => [1, ->(c) { $loi_save = RuntimeError.new(c); chay_ngay.call }], 'API save_copy' => [2, ->(c) { $sau_sao = ->(*_) { raise ArgumentError, c }; chay_ngay.call }],
++  'API close' => [8, ->(c) { $loi_khi_dong = RuntimeError.new(c); chay_ngay.call }], 'API open_file' => [9, ->(c) { $sau_mo = ->(_) { raise IOError, c }; chay_ngay.call }],
++  'NotImplementedError của API' => [1, ->(c) { $loi_save = NotImplementedError.new(c); chay_ngay.call }],
++  'lam_buoc, trước khi gọi API' => [3, nem_o.(D, :kiem_yen!, 3)], 'cho_yen, sau khi gọi API' => [4, nem_o.(D, :hau_kiem!, 4)],
++  'thu, lỗi chỉ được ghi lại' => [nil, ->(c) { thay.call(Sketchup, :platform, -> { raise RuntimeError, c }, &chay_ngay) }],
++  'thu, lỗi trong lúc lập báo cáo' => [nil, ->(c) { thay.call(D, :cua_script?, ->(m) { D.dang_chay ? !m.path.empty? : raise(RuntimeError, c) }, &chay_ngay) }],
++  'đọc trạng thái model' => [1, ->(c) { $sau_save = ->(m) { m.active_view.define_singleton_method(:camera) { raise c } }; thay.call(Marshal, :dump, ->(_) { 'giả lập' }, &chay_ngay) }],
++  'đọc cỡ file' => [1, ->(c) { cu = File.method(:size); thay.call(File, :size, ->(p) { p.to_s.end_with?('p1.skp') ? raise(IOError, c) : cu.call(p) }, &chay_ngay) }],
++  'ket_thuc, không ghi được báo cáo' => [nil, ->(c) { thay.call(D, :moi, ->(*_) { raise IOError, c }, &chay_ngay) }],
++  'ket_thuc, dừng vì một lỗi rồi lại không ghi được báo cáo' => [1, ->(c) { $loi_save = RuntimeError.new(c); thay.call(D, :moi, ->(*_) { raise IOError, c }, &chay_ngay) }]
++}.freeze
++do_mot = lambda do |f, c|
++  don; ra = bat_man_hinh.call { f.call(c) }; x = nk
++  { tat: ra + dau_ra.call, hop: $hop.last, nk: x, loi: x.last['du_lieu']['loi'], goi: $goi.map(&:first), xong: x.last['du_lieu']['buoc_da_xong'], cuoi: x.last['buoc'], file: Dir.children(tm).sort, song: Sketchup.that.valid? && !D.dang_chay && Sketchup.quan_sat.empty? }
++end
++DUONG.each do |duong, (b, f)|
++  goc = do_mot.call(f, THUONG)
++  so_lan = goc[:tat].scan(THUONG).size
++  ok "12 API-10 #{duong}, lỗi bình thường: giữ nguyên văn \"#{THUONG}\"#{' trong nhật ký, báo cáo và hộp kết thúc' if b && goc[:file].include?('bao_cao.json')}", so_lan.positive? && !goc[:tat].include?(CAU_AN) && (b.nil? || (goc[:cuoi].include?(buoc(b)) && goc[:loi].include?(THUONG) && goc[:hop].include?(THUONG) && goc[:nk].to_s.include?(THUONG) && (!goc[:file].include?('bao_cao.json') || File.read("#{tm}/bao_cao.json", encoding: 'UTF-8').include?(THUONG)))), goc[:hop]
++  CO_TEN.each do |ten, n|
++    kq = RIENG.map do |t, v|
++      c = v ? "#{n} = #{v}" : "dauLO1) duoiLO2; #{n}"
++      x = do_mot.call(f, c)
++      { 'nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256' => kin.(v || 'dauLO1) duoiLO2', x[:tat]) && !x[:tat].include?(Digest::SHA256.hexdigest(c)[0, 8]),
++        'thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường' => x[:tat].scan(CAU_AN).size == so_lan && x[:loi].to_s.gsub(CAU_AN, THUONG) == goc[:loi].to_s.sub(/\A(.*?): .*Không đọc được cỡ.*\z/m, "\\1: #{THUONG}").sub(/\A(\S+): Có mục không đọc được.*\z/m, "\\1: #{THUONG}"),
++        'dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường' => %i[goi xong cuoi file song].all? { |k| x[k] == goc[k] } }.map { |k, d| [k, d ? nil : "#{t}: #{x[:loi]} #{x[:tat].scan(CAU_AN).size}/#{so_lan}"] }.to_h
++    end
++    kq[0].each_key { |k| sai = kq.map { |x| x[k] }.compact; ok "12 API-10 #{duong}, lỗi có #{ten}, #{RIENG.size} dạng chuỗi: #{k}", sai.empty?, sai.first(2).inspect[0, 500] }
++  end
++end
++RIENG.each do |t, v|
++  next unless v
++  don; $save_tra = "GSU_ContributorsInfo #{v}"; ra = bat_man_hinh.call(&chay_ngay)
++  ok "12 API-10 save trả về một chuỗi có nhắc từ điển, #{t}: dừng, không lộ ở mục tra_ve hay ở lỗi", dung?(buoc(1), /save trả về/) && kin.(v, ra + dau_ra.call), $hop.last
++end
++
++# ---- 13. API-11: tên khóa thừa của GSU_ContributorsInfo không ra ngoài, nhưng vẫn bị phát hiện (021) ----
++KHOA_LA = { 'giống thông tin cá nhân' => 'nguyenLO1.vanLO2@congtyLO3.vn', 'Unicode' => 'NguyễnLỗ ThịLọt☃', 'có dấu chấm phẩy' => 'dauLO1; duoiLO2', 'có dấu ngoặc' => 'dauLO1)giuaLO3(duoiLO2]', 'có ngoặc kép và gạch chéo' => "dauLO1\"giuaLO3\\duoiLO2/cuoiLO4",
++            'nhiều dòng' => "dauLO1\nduoiLO2\r\ncuoiLO4", 'giả dạng câu báo' => 'dauLO1, VersionKey: duoiLO2; LastModifiedByKey: cuoiLO4' }.freeze
++CHUAN = { 'LastModifiedByKey' => '', 'VersionKey' => 1000 }.freeze
++KHOA_LA.each do |t, k|
++  h = CHUAN.merge(k => 'gtriLO7')
++  { 'lúc save' => [1, 0, -> { $sau_save = ->(m) { m.gsu(h) } }], 'lúc save_copy' => [4, 0, -> { $sau_sao = ->(m, _) { m.gsu(h) if m.modified? } }],
++    'trong model mới sau close' => [8, 1, -> { $template = ->(m) { m.gsu(h) } }], 'lúc open_file' => [9, 1, -> { $sau_mo = ->(m) { m.gsu(h) } }] }.each do |cho, (b, dong, pha)|
++    don; pha.call; ra = bat_man_hinh.call(&chay_ngay); x = nk
++    ok "13 API-11 Tên khóa #{t}, #{cho}: vẫn bị từ chối, dừng đúng bước", con_dung?(b, b == 8 ? /GSU_ContributorsInfo không đúng khuôn/ : /thừa 1 khóa/, dong), $hop.last
++    ok "13 API-11 Tên khóa #{t}, #{cho}: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị", kin.(k, ra + dau_ra.call) && !dau_ra.call.include?('LO7')
++    td = x.map { |y| (y['du_lieu'] || {})['model'] }.compact.map { |y| y['tu_dien'] && y['tu_dien'][GSU] }.compact.last
++    ok "13 API-11 Tên khóa #{t}, #{cho}: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính", td && td.keys == ['LastModifiedByKey', 'VersionKey', 'khóa_thừa_1'] && td['VersionKey'] == ['Integer', 1000] && td['LastModifiedByKey'] == ['String', '(đã che, rỗng)'], td.inspect
++  end
++  m = don; m.gsu(h); ra = bat_man_hinh.call(&chay_ngay)
++  ok "13 API-11 Tên khóa #{t}, có sẵn lúc bắt đầu: không chạy, không lộ", tm.nil? && $goi.empty? && $loi_goc.ma == :khong_trong && kin.(k, ra + dau_ra.call)
++  d = LqdBase::TrangThai::Doc.new(m); tdg = m.attribute_dictionaries.find { |x| x.name == GSU }
++  D.instance_variable_set(:@ma_khoa, nil)
++  ok "13 API-11 Tên khóa #{t}: sai_gsu, kieu_gsu, ly_do nêu đúng nội dung trung tính", D.sai_gsu(d, tdg) == 'từ điển GSU_ContributorsInfo khác khuôn (thừa 1 khóa)' && D.kieu_gsu(m) == 'LastModifiedByKey: String rỗng, VersionKey: Integer, khóa_thừa_1: String' && kin.(k, D.ly_do(m).join) && D.ly_do(m).size == LqdBase::ModelDau.ly_do(m).size, [D.sai_gsu(d, tdg), D.kieu_gsu(m)].inspect
++  don; $sau_mo = ->(x) { g = x.entities.to_a.find { |e| e.is_a?(Sketchup::Group) }; g.instance_variable_set(:@d, { GSU => Sketchup::Dict.new(GSU).tap { |y| y.h.merge!('LastModifiedByKey' => "ma#{k}", k => 'gtriLO7') } }) if g }; ra = bat_man_hinh.call(&chay_ngay)
++  ok "13 API-11 Tên khóa #{t}, từ điển nằm ở group trong file vừa mở: nhật ký thấy khác, không lộ", $goi.map(&:first).include?(:open) && File.read("#{tm}/nhat_ky.jsonl", encoding: 'UTF-8').include?('khóa_thừa_1') && kin.(k, ra + dau_ra.call) && !dau_ra.call.include?('LO7'), $hop.last
++end
++# kiểm thẳng sai_gsu: chu_loi che cả câu, nên nếu chỉ xem các kênh thì không biết chính hàm này có lộ giá trị hay không
++DOI_KHANG.flat_map { |t, v| [[t, 'VersionKey', v]] + (v.is_a?(String) ? [] : [[t, 'LastModifiedByKey', v]]) }.each do |t, k, v|
++  m = don; m.gsu(CHUAN.merge(k => v)); c = D.sai_gsu(LqdBase::TrangThai::Doc.new(m), m.attribute_dictionaries.find { |x| x.name == GSU })
++  ok "13 API-11 sai_gsu, #{t} ở #{k}: chỉ nêu tên khóa chuẩn và kiểu, không nêu giá trị", c == "từ điển GSU_ContributorsInfo khác khuôn (#{k} có kiểu #{v.class})" && kin.(v, c), c
++end
++hai = lambda do |a, b| # hai lần chụp trong cùng một lần chạy, chỉ khác nhau ở từ điển
++  m = don; D.instance_variable_set(:@ma_che, {}); D.instance_variable_set(:@ma_khoa, {})
++  m.gsu(a); x = D.chup; m.gsu(b); y = D.chup; [D.so(x, y)['tu_dien_doi'], D.ngoai_du_kien(D.so(x, y), D::DU_KIEN['xem']), x, y]
++end
++T1, T2 = 'tenLO1 mot', 'tenLO2 hai'
++{ 'thêm khóa thừa' => [CHUAN, CHUAN.merge(T1 => 1)], 'xóa khóa thừa' => [CHUAN.merge(T1 => 1), CHUAN], 'đổi tên khóa thừa, giữ giá trị' => [CHUAN.merge(T1 => 1), CHUAN.merge(T2 => 1)], 'thêm khóa thừa thứ hai' => [CHUAN.merge(T1 => 1), CHUAN.merge(T1 => 1, T2 => 1)],
++  'xóa một trong hai khóa thừa' => [CHUAN.merge(T1 => 1, T2 => 1), CHUAN.merge(T2 => 1)], 'đổi giá trị khóa thừa' => [CHUAN.merge(T1 => 1), CHUAN.merge(T1 => 2)], 'đổi tên thành đúng chữ khóa_thừa_1' => [CHUAN.merge(T1 => 1), CHUAN.merge('khóa_thừa_1' => 1)],
++  'xóa khóa chuẩn' => [CHUAN, { 'VersionKey' => 1000 }], 'đổi VersionKey' => [CHUAN, CHUAN.merge('VersionKey' => 1001)], 'đổi LastModifiedByKey' => [CHUAN, CHUAN.merge('LastModifiedByKey' => 'x')] }.each do |t, (a, b)|
++  d, l, x, y = hai.(a, b)
++  ok "13 API-11 So hai lần chụp, #{t}: vẫn phát hiện, không nêu tên khóa", !d.empty? && l == ["từ điển #{GSU}"] && ![d, x[:td], y[:td], x[:la], y[:la]].to_s.match?(/tenLO/), d.inspect
++end
++ok '13 API-11 So hai lần chụp giống hệt, kể cả khóa thừa đổi thứ tự: không báo khác', hai.(CHUAN.merge(T1 => 1, T2 => 2), { T2 => 2, T1 => 1 }.merge(CHUAN))[0].empty?
++loi.call('API-11 Hai khóa thừa: đếm đúng', 1, /thừa 2 khóa\)/) { $sau_save = ->(m) { m.gsu(CHUAN.merge(T1 => 1, T2 => 2)) } }
++loi.call('API-11 Từ điển con', 1, /có từ điển con/) { $sau_save = ->(m) { m.gsu(CHUAN, [Sketchup::Dict.new('con')]) } }
++ok '13 API-11 Có từ điển con: lý do vẫn thấy được trong nhật ký', nk.any? { |x| ((x['du_lieu'] || {})['model'] || {})['xet_model_trong'].to_s.include?('có từ điển con') }
++
++# ---- 14. API-12: đúng từng mã lý do và từng câu (021) ----
++# Chép tay ở đây, không lấy từ bảng của script
++CAU = {
++  phien_ban: 'Script chỉ chạy trên SketchUp 2022.', ma_mo_file: 'Không đọc được đủ hai mã thành công riêng biệt, dạng số nguyên, của open_file.', file_base: 'File BASE không đúng bản đã rà soát.',
++  extension: 'Còn extension khác đang được nạp. Tắt hết trừ LQD_Stair rồi khởi động lại SketchUp.', base_dang_chay: 'Công cụ BASE đang chạy.', khong_thu_muc: 'Không có thư mục kết quả.', khong_ghi_duoc: 'Không ghi được vào thư mục kết quả.',
++  trung_thu_muc: 'Thư mục của lần chạy đã có, không dùng lại.', khong_model: 'Không có model đang mở.', khong_trong: 'Model đang mở không phải model trống, hoặc có mục không đọc được.', khong_doc: 'Không đọc được trạng thái model.',
++  da_doi: 'Model đã thay đổi hoặc không đọc được trong lúc hỏi xác nhận.'
++}.freeze
++CAU_KHAC = 'Lỗi trước khi bắt đầu; chi tiết đã được ẩn.'
++doi_hang = lambda do |mod, ten, gt, &viec|
++  cu = mod.const_get(ten); mod.send(:remove_const, ten); mod.const_set(ten, gt); viec.call
++ensure
++  mod.send(:remove_const, ten); mod.const_set(ten, cu)
++end
++tinh_huong = {
++  phien_ban: ->(_) { thay.call(Sketchup, :version, -> { '23.0.LO1' }, &chay_ngay) },
++  ma_mo_file: ->(_) { doi_hang.call(Sketchup::Model, :LOAD_STATUS_SUCCESS, 'riengLO1', &chay_ngay) },
++  file_base: ->(_) { doi_hang.call(D, :SHA_BASE, D::SHA_BASE.merge('chu_ky' => 'riengLO1'), &chay_ngay) },
++  extension: ->(_) { Sketchup.extensions << Ext.new('riengLO1'); chay_ngay.call },
++  base_dang_chay: ->(_) { co = LqdBase.respond_to?(:dang_chay); LqdBase.define_singleton_method(:dang_chay) { false } unless co; begin; thay.call(LqdBase, :dang_chay, -> { true }, &chay_ngay); ensure LqdBase.singleton_class.send(:remove_method, :dang_chay) unless co; end },
++  khong_thu_muc: ->(_) { FileUtils.rm_rf(D::NOI_GHI); chay_ngay.call },
++  khong_ghi_duoc: ->(_) { thay.call(File, :writable?, ->(_) { false }, &chay_ngay) },
++  trung_thu_muc: ->(_) { t = Time.now; Dir.mkdir("#{D::NOI_GHI}/do_api_#{t.strftime('%Y%m%d_%H%M%S')}"); thay.call(Time, :now, -> { t }, &chay_ngay) },
++  khong_model: ->(_) { thay.call(Sketchup, :active_model, -> { nil }, &chay_ngay) },
++  khong_trong: ->(m) { m.set_attribute('riengLO1', 'riengLO2', 1); m.instance_variable_set(:@mod, false); chay_ngay.call },
++  khong_doc: ->(m) { m.active_view.define_singleton_method(:camera) { raise 'riengLO1' }; chay_ngay.call },
++  da_doi: ->(m) { $trong_hop = -> { m.name = 'riengLO1'; $trong_hop = nil }; chay_ngay.call }
++}
++ok '14 API-12 Bảng có đúng 12 mã, đúng từng câu đã quy định, và có tình huống thử cho từng mã', D::LY_DO_TRUOC == CAU && D::LY_DO_KHAC == CAU_KHAC && tinh_huong.keys == CAU.keys && CAU.size == 12
++tinh_huong.each do |ma, f|
++  m = don; tr = nil; ra = bat_man_hinh.call { tr = Dir.children(D::NOI_GHI).sort; f.call(m) }; g = $loi_goc
++  ok "14 API-12 #{ma}: tình huống thật tạo đúng mã", ma == :da_doi ? g.instance_of?(LqdBase::LoiSoHuu) : g.instance_of?(D::Dung) && g.ma == ma, "#{g.class} #{g.respond_to?(:ma) && g.ma.inspect} #{g&.message}"
++  ok "14 API-12 #{ma}: hộp thoại đúng nguyên câu của mã đó", $hop.last == "DÒ API không chạy.\n#{ma == :da_doi ? 'LqdBase::LoiSoHuu' : 'LqdDoApi::Dung'}: #{CAU[ma]}\n\nModel được để nguyên.", $hop.last
++  ok "14 API-12 #{ma}: hộp thoại và Console không có nội dung ngoại lệ, đường dẫn hay dữ liệu riêng", ra.empty? && !$hop.last.match?(/LO\d/) && !$hop.last.include?(D::NOI_GHI) && !$hop.last.match?(%r{[A-Za-z]:/|/home|/tmp}), $hop.last
++  sau = File.directory?(D::NOI_GHI) ? Dir.children(D::NOI_GHI).sort : []
++  thua = ma == :trung_thu_muc ? sau.reject { |x| Dir.exist?("#{D::NOI_GHI}/#{x}") && Dir.empty?("#{D::NOI_GHI}/#{x}") } - tr : ma == :khong_thu_muc ? sau : sau - tr
++  ok "14 API-12 #{ma}: không tạo thư mục, file, không gọi API, không hẹn timer, không để lại observer", thua.empty? && $goi.empty? && UI::Q.empty? && Sketchup.quan_sat.empty? && !D.dang_chay && m.valid?, thua.inspect
++end
++{ 'mã không có trong bảng' => D::Dung.new('riengLO1', :khong_co_ma_nay), 'Dung không kèm mã' => D::Dung.new('riengLO1'), 'mã là chuỗi thay vì ký hiệu' => D::Dung.new('riengLO1', 'extension'), 'ngoại lệ khác' => RuntimeError.new('riengLO1'),
++  'NotImplementedError' => NotImplementedError.new('riengLO1') }.each { |t, e| ok "14 API-12 #{t}: đúng câu LY_DO_KHAC", D.ly_do_truoc(e) == CAU_KHAC, D.ly_do_truoc(e) }
++CAU.each { |ma, c| ok "14 API-12 ly_do_truoc với mã #{ma}: đúng câu, không phụ thuộc nội dung ngoại lệ", D.ly_do_truoc(D::Dung.new('riengLO1', ma)) == c }
++[LqdBase::LoiSoHuu, LqdBase::LoiDongModel].each { |x| ok "14 API-12 #{x}: đúng câu của da_doi", D.ly_do_truoc(x.new('riengLO1')) == CAU[:da_doi] }
+ puts "TỔNG: #{TONG}"

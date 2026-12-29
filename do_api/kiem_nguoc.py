@@ -4,6 +4,7 @@ import sys,re
 RB,TMP=sys.argv[1:3]
 import subprocess,os
 s=open('do_api.rb',encoding='utf8').read()
+MA='phien_ban ma_mo_file file_base extension base_dang_chay khong_thu_muc khong_ghi_duoc trung_thu_muc khong_model khong_trong khong_doc'.split()
 B=[
 # Bắt đầu
 ('Bỏ kiểm phiên bản',"unless Sketchup.version.to_i == 22","if false"),
@@ -73,6 +74,35 @@ B=[
 ('API-09 Đưa nguyên văn lỗi gỡ observer ra Console',"(#{x.class}); chi tiết đã được ẩn.","#{x.message}"),
 ('API-09 Chỉ che lỗi gỡ observer khi có tên từ điển',"(#{x.class}); chi tiết đã được ẩn.","#{che_chu(x.message)}"),
 ('API-09 Không bắt lỗi gỡ observer',"      rescue StandardError => x\n        puts \"Không gỡ","      rescue NoMemoryError => x\n        puts \"Không gỡ"),
+# API-10 (021)
+('API-10 Không ẩn trong chu_loi',"#{e.class}: #{che_chu(e.message.to_s.dup.force_encoding('UTF-8').scrub('?'), CAU_LOI_GSU)}","#{e.class}: #{e.message.to_s.dup.force_encoding('UTF-8').scrub('?')}"),
+('API-10 Cắt tới dấu chấm phẩy thay vì ẩn toàn bộ',"scrub('?'), CAU_LOI_GSU)}","scrub('?').sub(/(GSU_ContributorsInfo|LastModifiedByKey).*?(?=;|\\)|\\n|\\z)/, '(ẩn)'), CAU_LOI_GSU)}"),
+('API-10 Nêu độ dài của nội dung đã ẩn',"scrub('?'), CAU_LOI_GSU)}","scrub('?'), \"#{CAU_LOI_GSU} dài #{e.message.size}\")}"),
+('API-10 Nêu SHA256 của nội dung đã ẩn',"scrub('?'), CAU_LOI_GSU)}","scrub('?'), \"#{CAU_LOI_GSU} #{Digest::SHA256.hexdigest(e.message)[0, 12]}\")}"),
+('API-10 Mất loại ngoại lệ khi ẩn',"\"#{e.class}: #{che_chu(e.m","\"#{e.class unless che_chu(e.message, nil).nil?}: #{che_chu(e.m"),
+('API-10 Ẩn cả lỗi bình thường',"#{che_chu(e.message.to_s.dup.force_encoding('UTF-8').scrub('?'), CAU_LOI_GSU)}","#{CAU_LOI_GSU}"),
+('API-10 Chỉ ẩn ở hộp kết thúc',"scrub('?'), CAU_LOI_GSU)}","scrub('?'), e.message.to_s)}","DỪNG ở bước #{@buoc}, xong #{@xong.size}/#{viec.size}.\\n#{loi}\\n","DỪNG ở bước #{@buoc}, xong #{@xong.size}/#{viec.size}.\\n#{che_chu(loi, CAU_LOI_GSU)}\\n"),
+('API-10 Hàm thu không đi qua chu_loi',"\"LỖI #{chu_loi(e)}\"","\"LỖI #{e.class}: #{e.message}\""),
+('API-10 Lỗi khi ghi phần kết không đi qua chu_loi',"Không ghi được phần kết: #{chu_loi(x)}","Không ghi được phần kết: #{x.class}: #{x.message}"),
+('API-10 Lỗi đọc trạng thái model ghi nguyên văn',"v.merge(kd => che_chu(v[kd], CAU_LOI_GSU))","v"),
+('API-10 Giá trị trả về dạng chuỗi ghi nguyên văn',"      return che_chu(v.inspect, CAU_LOI_GSU) if v.is_a?(String)\n","      return v.inspect if v.is_a?(String)\n"),
+# API-11 (021)
+('API-11 Nhật ký giữ nguyên tên khóa thừa',"h.map { |k, v| [nhan_khoa(t, k), [","h.map { |k, v| [k, ["),
+('API-11 sai_gsu nêu tên khóa thừa',"thừa #{(nd.keys - KHUON_GSU.keys).size} khóa","thừa khóa #{(nd.keys - KHUON_GSU.keys).join(', ')}"),
+('API-11 kieu_gsu nêu tên khóa thừa',"\"#{nhan_khoa(GSU, k)}: ","\"#{k}: "),
+('API-11 Mọi khóa thừa chung một nhãn, không thấy đổi tên',"khóa_thừa_#{@ma_khoa[k] ||= @ma_khoa.size + 1}","khóa_thừa_1"),
+('API-11 Bỏ hẳn khóa thừa khỏi nhật ký',"h.map { |k, v| [nhan_khoa(t, k), [v.class.name, che(t, k, v)]] }","h.select { |k, _| t != GSU || KHUON_GSU.key?(k) }.map { |k, v| [k, [v.class.name, che(t, k, v)]] }"),
+('API-11 Nhãn là SHA256 của tên khóa',"khóa_thừa_#{@ma_khoa[k] ||= @ma_khoa.size + 1}","khóa_thừa_#{Digest::SHA256.hexdigest(k)[0, 12]}"),
+('API-11 Hai khóa chuẩn cũng bị thay nhãn',"return k unless t == GSU && !KHUON_GSU.key?(k)","return k unless t == GSU"),
+('API-11 Từ điển nằm ở group ghi nguyên văn',"      che_ck(LqdBase::ChuKy.doc(m)","      (LqdBase::ChuKy.doc(m)"),
+('API-11 Nhật ký không nói có từ điển con',"      l << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?\n",""),
+# API-12 (021)
+*[(f'API-12 {a} gắn nhầm mã {b}',f", :{a})",f", :{b})") for a,b in zip(MA,MA[1:]+MA[:1])],
+('API-12 LoiSoHuu gắn nhầm mã',"ma = :da_doi if","ma = :khong_doc if"),
+('API-12 Bỏ ánh xạ LoiSoHuu',"      ma = :da_doi if","      ma = ma if"),
+('API-12 Hai câu trong bảng đổi chỗ cho nhau',"khong_thu_muc: '","tam_doi: '","khong_ghi_duoc: '","khong_thu_muc: '","tam_doi: '","khong_ghi_duoc: '"),
+('API-12 Sửa chữ một câu trong bảng',"base_dang_chay: 'Công cụ BASE đang chạy.'","base_dang_chay: 'BASE đang chạy.'"),
+('API-12 Mã lạ dùng câu của mã khác',"LY_DO_TRUOC.fetch(ma, LY_DO_KHAC)","LY_DO_TRUOC.fetch(ma, LY_DO_TRUOC[:khong_doc])"),
 # Chung
 ('Không kiểm quyền trước khi đóng',"      raise Dung, 'Model đang mở không phải file tạm của script, không đóng' unless cua_script?(m)\n","","      raise Dung, 'Đang mở một file không phải của script' if c[:ngoai]\n","      return if c[:ngoai]\n"),
 ('Bỏ kiểm giá trị trả về của save',"unless @tra_ve == true\n      nhan_file!(ten)\n    end\n\n    def sao","unless true\n      nhan_file!(ten)\n    end\n\n    def sao"),
@@ -91,10 +121,10 @@ B=[
 ('GSU Bỏ qua từ điển con',"      sai << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?\n",""),
 ('GSU Lộ giá trị trong thông báo sai khuôn',"\"#{k} có kiểu #{nd[k].class}\"","\"#{k} có kiểu #{nd[k].class} #{nd[k].inspect}\""),
 ('GSU Không che câu báo của BASE', '(s.include?(GSU) || s.include?(NGUOI_SUA))', 'false'),
-('Che Quay lại biểu thức cắt chuỗi của bản 9b8e737', '? "từ điển #{GSU} không đúng khuôn, không nêu giá trị" : s', '? s.gsub(/#{NGUOI_SUA} = .*?(?=; |\\)\\z|\\n|\\z)/m, "#{NGUOI_SUA} = (đã che)") : s'),
+('Che Quay lại biểu thức cắt chuỗi của bản 9b8e737', '? cau : s', '? s.gsub(/#{NGUOI_SUA} = .*?(?=; |\\)\\z|\\n|\\z)/m, "#{NGUOI_SUA} = (đã che)") : s'),
 ('Che Chỉ nhận ra tên từ điển, không nhận ra tên khóa', '(s.include?(GSU) || s.include?(NGUOI_SUA))', 's.include?(GSU)'),
 ('Che Bỏ luôn dòng bị che, mất việc dừng', 'ly_do(m).map { |x| (y = che_chu(x)).equal?(x) ? x : "#{y} (#{kieu_gsu(m)})" }', 'ly_do(m).select { |x| che_chu(x).equal?(x) }'),
-('Che Kèm giá trị vào phần kiểu', '"#{k}: #{v.class}#{\' rỗng\' if v == \'\'}"', '"#{k}: #{v.class} #{v}"'),
+('Che Kèm giá trị vào phần kiểu', '#{v.class}#{\' rỗng\' if v == \'\'}"', '#{v.class} #{v}"'),
 ('Che Hộp báo model trống dùng thẳng câu của BASE', '      l = ly_do(m)\n', '      l = LqdBase::ModelDau.ly_do(m)\n'),
 ('Che Nhật ký dùng thẳng câu của BASE', "'xet_model_trong' => ly_do(m) }", "'xet_model_trong' => LqdBase::ModelDau.ly_do(m) }"),
 ('Che Chờ model mới dùng thẳng câu của BASE', '      ly_do(c[:model])\n    end', '      LqdBase::ModelDau.ly_do(c[:model])\n    end'),
@@ -116,17 +146,22 @@ B=[
 ('Không gỡ quan sát',"Sketchup.remove_observer(@quan_sat) if @quan_sat","nil"),
 ]
 if len(sys.argv)>3: B=[x for x in B if any(c in x[0] for c in sys.argv[3:])]
-# Nhóm 4 chiếm khoảng hai phần ba thời gian. Chuyển nó xuống cuối trong bản chép để dừng sớm hơn; vẫn đủ mọi bài
-os.makedirs(TMP,exist_ok=True); THU=f'{TMP}/kiem_thu_doi_thu_tu.rb'
+# Mỗi lớp có bản bài thử riêng: nhóm đã bắt được nó lần trước (hoặc nhóm viết cho nó) chạy đầu tiên, nhóm 4 rất lâu nên
+# xuống cuối. Chỉ đổi thứ tự, vẫn đủ mọi bài.
+os.makedirs(TMP,exist_ok=True)
 P=re.split(r'(?m)^(?=# ---- \d+\. )',open('kiem_thu.rb',encoding='utf8').read()); cuoi=P[-1].rindex('puts "TỔNG'); tong=P[-1][cuoi:]; P[-1]=P[-1][:cuoi]
-n4=[p for p in P if p.startswith('# ---- 4. ')]; assert len(n4)==1
-open(THU,'w',encoding='utf8').write(''.join([p for p in P if p is not n4[0]]+n4)+tong)
+so=lambda p: int(re.match(r'# ---- (\d+)',p)[1])
+truoc={l.split(' | ')[1]: int(l.split(' | ')[2].split()[0]) for l in open('ket_qua_kiem_thu/kiem_nguoc.txt',encoding='utf8') if l.startswith('BẮT ĐƯỢC')}
+def xep(t):
+    n=next((v for k,v in {'API-10':12,'API-11':13,'API-12':14}.items() if t.startswith(k)),truoc.get(t,1))
+    q=sorted(P[2:],key=lambda p:(so(p)!=n,so(p)==4,so(p))); return ''.join(P[:2]+q)+tong
+assert so(P[1])==0
 from concurrent.futures import ThreadPoolExecutor
 def chay(x):
     k,(t,*doi)=x; d=f'{TMP}/ban{k}'; os.makedirs(d,exist_ok=True); f=f'{d}/do_api.rb'; m=s
     for a,b in zip(doi[::2],doi[1::2]): # mỗi lớp là một hay nhiều cặp (cũ, mới)
         assert m.count(a)==1,(t,m.count(a),a); m=m.replace(a,b)
-    open(f,'w',encoding='utf8').write(m)
+    open(f,'w',encoding='utf8').write(m); THU=f'{d}/kiem_thu.rb'; open(THU,'w',encoding='utf8').write(xep(t))
     try: r=subprocess.run([RB,THU,'../LQD_BASE_1.3.1',f'{TMP}/chay{k}',f],capture_output=True,text=True,timeout=900,env={**os.environ,'DUNG_SOM':'1'}); o,e=r.stdout,r.stderr
     except subprocess.TimeoutExpired as q: o,e=(q.stdout or b'').decode('utf8','replace'),'quá 900 giây'
     h=[l for l in o.split('\n') if l.startswith('HỎNG')]

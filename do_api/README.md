@@ -3,7 +3,7 @@
 **Trạng thái: CHƯA ĐƯỢC PHÉP CHẠY LẠI.**
 
 - Đã chạy **một lần** được phê duyệt trên SketchUp 2022 thật, ngày 29/12/2026, bằng bản ở commit `91a92cf`. Script dừng ở bước 4 trên 17, xong 3 bước. Lần phê duyệt đó đã dùng hết. Kết quả: `ket_qua_sketchup_that/do_api_lan_1/BAO_CAO.md`.
-- Bản hiện tại đã sửa theo lượt trao đổi 015, 017 và 019, chờ rà soát độc lập. Muốn chạy phải có phê duyệt trực tiếp mới của chủ dự án.
+- Bản hiện tại đã sửa theo lượt trao đổi 015, 017, 019 và 021, chờ rà soát độc lập. Muốn chạy phải có phê duyệt trực tiếp mới của chủ dự án.
 - Chưa có số liệu thật cho bước 5 đến 17: vẽ thêm rồi `save_copy` lần hai, `close(true)`, `open_file`.
 
 **Đây là một lần đo có giới hạn:** mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. Chạy xong cũng không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1. Hộp cảnh báo, hộp kết thúc, nhật ký và báo cáo đều ghi câu này.
@@ -79,8 +79,10 @@ Trên máy thật, `save_copy` khi model đang sửa thêm từ điển này và
 
 **Che giá trị:** nhật ký, báo cáo và hộp thông báo chỉ cho biết `LastModifiedByKey` rỗng hay không, kiểu dữ liệu, và số thứ tự trong lần chạy để thấy có đổi không. Không ghi giá trị, độ dài hay SHA256 của nó.
 
-- Câu báo của BASE có thể in nguyên giá trị khi sai khuôn. Câu nào nhắc tới từ điển hoặc khóa này thì script bỏ **toàn bộ câu đó**, thay bằng câu cố định kèm tên khóa và kiểu dữ liệu. Không cắt chuỗi, vì giá trị có thể chứa mọi ký tự.
+- Câu báo của BASE có thể in nguyên giá trị khi sai khuôn. Câu nào nhắc tới từ điển hoặc khóa này thì script bỏ **toàn bộ câu đó**, thay bằng câu cố định kèm tên hai khóa chuẩn, nhãn của khóa thừa và kiểu dữ liệu. Không cắt chuỗi, vì giá trị có thể chứa mọi ký tự.
 - Trong từ điển này, giá trị của khóa thừa và của `VersionKey` sai kiểu cũng bị che. Chỉ `VersionKey` là số nguyên mới được ghi số.
+- **Lỗi trong lúc chạy** (API-10): thông báo lỗi của API được giữ nguyên văn để chẩn đoán, **trừ khi** có nhắc `GSU_ContributorsInfo` hoặc `LastModifiedByKey`. Khi đó toàn bộ nội dung được thay bằng một câu cố định, chỉ giữ loại ngoại lệ, ở mọi nơi: nhật ký, báo cáo, hộp kết thúc. Quy tắc này áp dụng cả cho lỗi do chính script báo. Lý do cụ thể khi đó xem trong `nhat_ky.jsonl`: mục `tu_dien`, `tu_dien_doi` và `xet_model_trong`.
+- **Tên khóa thừa** (API-11) có thể mang thông tin cá nhân, nên được thay bằng `khóa_thừa_1`, `khóa_thừa_2`... Trong một lần chạy, mỗi tên có một số riêng, nên thêm, xóa hay đổi tên khóa vẫn bị phát hiện. Hai khóa chuẩn vẫn ghi đúng tên. Từ điển này nằm ở group, mặt hay definition cũng được che như vậy.
 - Che không làm mất việc dừng: số lý do từ chối giữ nguyên.
 
 ## `Model#close(true)` trên Windows
@@ -92,7 +94,7 @@ Trên máy thật, `save_copy` khi model đang sửa thêm từ điển này và
 
 ## `Sketchup.open_file(..., with_status: true)`
 
-Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_RECENT`, đọc từ chính SketchUp đang chạy và phải là Integer. `true`, số khác, hay bất cứ thứ gì khác đều bị coi là không thành công: ghi mã gốc rồi dừng. **Trước khi bắt đầu, phải đọc được đủ cả hai hằng số, đều là Integer và khác nhau** (API-07). Thiếu một, sai kiểu hoặc trùng giá trị thì script không bắt đầu, không tạo file nào, và báo rõ đọc được gì ở từng hằng số.
+Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_RECENT`, đọc từ chính SketchUp đang chạy và phải là Integer. `true`, số khác, hay bất cứ thứ gì khác đều bị coi là không thành công: ghi mã gốc rồi dừng. **Trước khi bắt đầu, phải đọc được đủ cả hai hằng số, đều là Integer và khác nhau** (API-07). Thiếu một, sai kiểu hoặc trùng giá trị thì script không bắt đầu, không tạo file nào. Hộp thoại chỉ hiện câu cố định "Không đọc được đủ hai mã thành công riêng biệt, dạng số nguyên, của open_file.", không nêu hằng số nào sai hay giá trị đọc được.
 
 ## File thử
 
@@ -115,7 +117,7 @@ Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_R
 3. Model trống theo đủ 12 mục của BASE.
 4. Người dùng xem hộp cảnh báo có đường dẫn đích và 7 giá trị GeoReference, bấm OK, rồi gõ `DONG`. Model được kiểm lại sau khi hỏi.
 
-**Khi không bắt đầu được**, hộp thoại chỉ nêu loại ngoại lệ và một câu cố định theo từng lý do (bảng `LY_DO_TRUOC`), không nêu nội dung ngoại lệ. Vì vậy hộp thoại không cho biết chi tiết, ví dụ có bao nhiêu extension còn bật hay model có gì bên trong. Khi đó chưa có thư mục, file hay lệnh API nào.
+**Khi không bắt đầu được**, hộp thoại chỉ nêu loại ngoại lệ và một câu cố định theo từng lý do (bảng `LY_DO_TRUOC`), không nêu nội dung ngoại lệ, đường dẫn hay giá trị đọc được. Vì vậy hộp thoại không cho biết chi tiết, ví dụ có bao nhiêu extension còn bật hay model có gì bên trong. Khi đó chưa có thư mục, file hay lệnh API nào.
 
 **Khi không gỡ được observer lúc kết thúc**, Console chỉ có câu cố định và loại ngoại lệ. Việc kết thúc vẫn diễn ra như bình thường.
 
@@ -132,7 +134,7 @@ Khi dừng, script không đóng model, không xóa file, không thử cách kh�
 
 ## Bài thử
 
-550 bài đạt ở mỗi cấu hình (model mới giống template Plan View đã đo; và template khác mang sẵn cả ba từ điển). 99 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
+883 bài đạt ở mỗi cấu hình (model mới giống template Plan View đã đo; và template khác mang sẵn cả ba từ điển). 135 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
 
 **Tất cả là giả lập.** Chúng chỉ cho biết script làm đúng trình tự và dừng đúng lúc, không cho biết SketchUp thật chạy thế nào. Hai mã 0 và 1 của `open_file` khớp số đọc được trên máy thật. Giả lập mô phỏng đúng bốn bước đã đo; từ bước 5 trở đi là giả định.
 

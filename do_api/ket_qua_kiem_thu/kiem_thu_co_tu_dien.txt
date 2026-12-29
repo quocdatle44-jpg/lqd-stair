@@ -550,4 +550,337 @@ GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. LQD_META=1: 
 ĐẠT  11 API-09 chuỗi có tên từ điển và tên khóa, ArgumentError, dừng giữa chừng: Console chỉ có câu cố định và loại ngoại lệ
 ĐẠT  11 API-09 chuỗi có tên từ điển và tên khóa, ArgumentError, dừng giữa chừng: Console, hộp thoại, nhật ký, báo cáo không chứa mảnh nào
 ĐẠT  11 API-09 chuỗi có tên từ điển và tên khóa, ArgumentError, dừng giữa chừng: kết thúc như khi gỡ được: cùng lệnh API, cùng file, cùng kết quả, không đóng thêm model
-TỔNG: {"ĐẠT"=>550}
+ĐẠT  12 API-10 API save, lỗi bình thường: giữ nguyên văn "Model must be saved before copying." trong nhật ký, báo cáo và hộp kết thúc
+ĐẠT  12 API-10 API save, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 API save, lỗi có tên từ điển, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 API save, lỗi có tên từ điển, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 API save, lỗi có tên khóa, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 API save, lỗi có tên khóa, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 API save, lỗi có tên khóa, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 API save, lỗi có cả hai tên, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 API save, lỗi có cả hai tên, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 API save, lỗi có cả hai tên, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 API save_copy, lỗi bình thường: giữ nguyên văn "Model must be saved before copying." trong nhật ký, báo cáo và hộp kết thúc
+ĐẠT  12 API-10 API save_copy, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 API save_copy, lỗi có tên từ điển, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 API save_copy, lỗi có tên từ điển, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 API save_copy, lỗi có tên khóa, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 API save_copy, lỗi có tên khóa, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 API save_copy, lỗi có tên khóa, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 API save_copy, lỗi có cả hai tên, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 API save_copy, lỗi có cả hai tên, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 API save_copy, lỗi có cả hai tên, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 API close, lỗi bình thường: giữ nguyên văn "Model must be saved before copying." trong nhật ký, báo cáo và hộp kết thúc
+ĐẠT  12 API-10 API close, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 API close, lỗi có tên từ điển, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 API close, lỗi có tên từ điển, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 API close, lỗi có tên khóa, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 API close, lỗi có tên khóa, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 API close, lỗi có tên khóa, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 API close, lỗi có cả hai tên, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 API close, lỗi có cả hai tên, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 API close, lỗi có cả hai tên, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 API open_file, lỗi bình thường: giữ nguyên văn "Model must be saved before copying." trong nhật ký, báo cáo và hộp kết thúc
+ĐẠT  12 API-10 API open_file, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 API open_file, lỗi có tên từ điển, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 API open_file, lỗi có tên từ điển, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 API open_file, lỗi có tên khóa, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 API open_file, lỗi có tên khóa, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 API open_file, lỗi có tên khóa, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 API open_file, lỗi có cả hai tên, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 API open_file, lỗi có cả hai tên, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 API open_file, lỗi có cả hai tên, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 NotImplementedError của API, lỗi bình thường: giữ nguyên văn "Model must be saved before copying." trong nhật ký, báo cáo và hộp kết thúc
+ĐẠT  12 API-10 NotImplementedError của API, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 NotImplementedError của API, lỗi có tên từ điển, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 NotImplementedError của API, lỗi có tên từ điển, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 NotImplementedError của API, lỗi có tên khóa, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 NotImplementedError của API, lỗi có tên khóa, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 NotImplementedError của API, lỗi có tên khóa, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 NotImplementedError của API, lỗi có cả hai tên, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 NotImplementedError của API, lỗi có cả hai tên, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 NotImplementedError của API, lỗi có cả hai tên, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 lam_buoc, trước khi gọi API, lỗi bình thường: giữ nguyên văn "Model must be saved before copying." trong nhật ký, báo cáo và hộp kết thúc
+ĐẠT  12 API-10 lam_buoc, trước khi gọi API, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 lam_buoc, trước khi gọi API, lỗi có tên từ điển, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 lam_buoc, trước khi gọi API, lỗi có tên từ điển, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 lam_buoc, trước khi gọi API, lỗi có tên khóa, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 lam_buoc, trước khi gọi API, lỗi có tên khóa, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 lam_buoc, trước khi gọi API, lỗi có tên khóa, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 lam_buoc, trước khi gọi API, lỗi có cả hai tên, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 lam_buoc, trước khi gọi API, lỗi có cả hai tên, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 lam_buoc, trước khi gọi API, lỗi có cả hai tên, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 cho_yen, sau khi gọi API, lỗi bình thường: giữ nguyên văn "Model must be saved before copying." trong nhật ký, báo cáo và hộp kết thúc
+ĐẠT  12 API-10 cho_yen, sau khi gọi API, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 cho_yen, sau khi gọi API, lỗi có tên từ điển, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 cho_yen, sau khi gọi API, lỗi có tên từ điển, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 cho_yen, sau khi gọi API, lỗi có tên khóa, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 cho_yen, sau khi gọi API, lỗi có tên khóa, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 cho_yen, sau khi gọi API, lỗi có tên khóa, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 cho_yen, sau khi gọi API, lỗi có cả hai tên, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 cho_yen, sau khi gọi API, lỗi có cả hai tên, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 cho_yen, sau khi gọi API, lỗi có cả hai tên, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 thu, lỗi chỉ được ghi lại, lỗi bình thường: giữ nguyên văn "Model must be saved before copying."
+ĐẠT  12 API-10 thu, lỗi chỉ được ghi lại, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 thu, lỗi chỉ được ghi lại, lỗi có tên từ điển, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 thu, lỗi chỉ được ghi lại, lỗi có tên từ điển, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 thu, lỗi chỉ được ghi lại, lỗi có tên khóa, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 thu, lỗi chỉ được ghi lại, lỗi có tên khóa, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 thu, lỗi chỉ được ghi lại, lỗi có tên khóa, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 thu, lỗi chỉ được ghi lại, lỗi có cả hai tên, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 thu, lỗi chỉ được ghi lại, lỗi có cả hai tên, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 thu, lỗi chỉ được ghi lại, lỗi có cả hai tên, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 thu, lỗi trong lúc lập báo cáo, lỗi bình thường: giữ nguyên văn "Model must be saved before copying."
+ĐẠT  12 API-10 thu, lỗi trong lúc lập báo cáo, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 thu, lỗi trong lúc lập báo cáo, lỗi có tên từ điển, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 thu, lỗi trong lúc lập báo cáo, lỗi có tên từ điển, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 thu, lỗi trong lúc lập báo cáo, lỗi có tên khóa, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 thu, lỗi trong lúc lập báo cáo, lỗi có tên khóa, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 thu, lỗi trong lúc lập báo cáo, lỗi có tên khóa, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 thu, lỗi trong lúc lập báo cáo, lỗi có cả hai tên, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 thu, lỗi trong lúc lập báo cáo, lỗi có cả hai tên, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 thu, lỗi trong lúc lập báo cáo, lỗi có cả hai tên, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 đọc trạng thái model, lỗi bình thường: giữ nguyên văn "Model must be saved before copying." trong nhật ký, báo cáo và hộp kết thúc
+ĐẠT  12 API-10 đọc trạng thái model, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 đọc trạng thái model, lỗi có tên từ điển, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 đọc trạng thái model, lỗi có tên từ điển, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 đọc trạng thái model, lỗi có tên khóa, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 đọc trạng thái model, lỗi có tên khóa, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 đọc trạng thái model, lỗi có tên khóa, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 đọc trạng thái model, lỗi có cả hai tên, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 đọc trạng thái model, lỗi có cả hai tên, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 đọc trạng thái model, lỗi có cả hai tên, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 đọc cỡ file, lỗi bình thường: giữ nguyên văn "Model must be saved before copying." trong nhật ký, báo cáo và hộp kết thúc
+ĐẠT  12 API-10 đọc cỡ file, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 đọc cỡ file, lỗi có tên từ điển, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 đọc cỡ file, lỗi có tên từ điển, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 đọc cỡ file, lỗi có tên khóa, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 đọc cỡ file, lỗi có tên khóa, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 đọc cỡ file, lỗi có tên khóa, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 đọc cỡ file, lỗi có cả hai tên, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 đọc cỡ file, lỗi có cả hai tên, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 đọc cỡ file, lỗi có cả hai tên, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 ket_thuc, không ghi được báo cáo, lỗi bình thường: giữ nguyên văn "Model must be saved before copying."
+ĐẠT  12 API-10 ket_thuc, không ghi được báo cáo, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 ket_thuc, không ghi được báo cáo, lỗi có tên từ điển, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 ket_thuc, không ghi được báo cáo, lỗi có tên từ điển, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 ket_thuc, không ghi được báo cáo, lỗi có tên khóa, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 ket_thuc, không ghi được báo cáo, lỗi có tên khóa, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 ket_thuc, không ghi được báo cáo, lỗi có tên khóa, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 ket_thuc, không ghi được báo cáo, lỗi có cả hai tên, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 ket_thuc, không ghi được báo cáo, lỗi có cả hai tên, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 ket_thuc, không ghi được báo cáo, lỗi có cả hai tên, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 ket_thuc, dừng vì một lỗi rồi lại không ghi được báo cáo, lỗi bình thường: giữ nguyên văn "Model must be saved before copying."
+ĐẠT  12 API-10 ket_thuc, dừng vì một lỗi rồi lại không ghi được báo cáo, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 ket_thuc, dừng vì một lỗi rồi lại không ghi được báo cáo, lỗi có tên từ điển, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 ket_thuc, dừng vì một lỗi rồi lại không ghi được báo cáo, lỗi có tên từ điển, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 ket_thuc, dừng vì một lỗi rồi lại không ghi được báo cáo, lỗi có tên khóa, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 ket_thuc, dừng vì một lỗi rồi lại không ghi được báo cáo, lỗi có tên khóa, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 ket_thuc, dừng vì một lỗi rồi lại không ghi được báo cáo, lỗi có tên khóa, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 ket_thuc, dừng vì một lỗi rồi lại không ghi được báo cáo, lỗi có cả hai tên, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+ĐẠT  12 API-10 ket_thuc, dừng vì một lỗi rồi lại không ghi được báo cáo, lỗi có cả hai tên, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+ĐẠT  12 API-10 ket_thuc, dừng vì một lỗi rồi lại không ghi được báo cáo, lỗi có cả hai tên, 7 dạng chuỗi: dừng đúng bước, cùng lệnh API, cùng file như lỗi bình thường
+ĐẠT  12 API-10 save trả về một chuỗi có nhắc từ điển, chuỗi có dấu chấm phẩy: dừng, không lộ ở mục tra_ve hay ở lỗi
+ĐẠT  12 API-10 save trả về một chuỗi có nhắc từ điển, chuỗi có ngoặc đóng: dừng, không lộ ở mục tra_ve hay ở lỗi
+ĐẠT  12 API-10 save trả về một chuỗi có nhắc từ điển, chuỗi có ngoặc kép và gạch chéo: dừng, không lộ ở mục tra_ve hay ở lỗi
+ĐẠT  12 API-10 save trả về một chuỗi có nhắc từ điển, chuỗi Unicode: dừng, không lộ ở mục tra_ve hay ở lỗi
+ĐẠT  12 API-10 save trả về một chuỗi có nhắc từ điển, chuỗi nhiều dòng: dừng, không lộ ở mục tra_ve hay ở lỗi
+ĐẠT  12 API-10 save trả về một chuỗi có nhắc từ điển, chuỗi giả dạng câu báo: dừng, không lộ ở mục tra_ve hay ở lỗi
+ĐẠT  13 API-11 Tên khóa giống thông tin cá nhân, lúc save: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa giống thông tin cá nhân, lúc save: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa giống thông tin cá nhân, lúc save: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa giống thông tin cá nhân, lúc save_copy: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa giống thông tin cá nhân, lúc save_copy: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa giống thông tin cá nhân, lúc save_copy: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa giống thông tin cá nhân, trong model mới sau close: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa giống thông tin cá nhân, trong model mới sau close: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa giống thông tin cá nhân, trong model mới sau close: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa giống thông tin cá nhân, lúc open_file: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa giống thông tin cá nhân, lúc open_file: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa giống thông tin cá nhân, lúc open_file: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa giống thông tin cá nhân, có sẵn lúc bắt đầu: không chạy, không lộ
+ĐẠT  13 API-11 Tên khóa giống thông tin cá nhân: sai_gsu, kieu_gsu, ly_do nêu đúng nội dung trung tính
+ĐẠT  13 API-11 Tên khóa giống thông tin cá nhân, từ điển nằm ở group trong file vừa mở: nhật ký thấy khác, không lộ
+ĐẠT  13 API-11 Tên khóa Unicode, lúc save: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa Unicode, lúc save: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa Unicode, lúc save: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa Unicode, lúc save_copy: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa Unicode, lúc save_copy: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa Unicode, lúc save_copy: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa Unicode, trong model mới sau close: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa Unicode, trong model mới sau close: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa Unicode, trong model mới sau close: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa Unicode, lúc open_file: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa Unicode, lúc open_file: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa Unicode, lúc open_file: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa Unicode, có sẵn lúc bắt đầu: không chạy, không lộ
+ĐẠT  13 API-11 Tên khóa Unicode: sai_gsu, kieu_gsu, ly_do nêu đúng nội dung trung tính
+ĐẠT  13 API-11 Tên khóa Unicode, từ điển nằm ở group trong file vừa mở: nhật ký thấy khác, không lộ
+ĐẠT  13 API-11 Tên khóa có dấu chấm phẩy, lúc save: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa có dấu chấm phẩy, lúc save: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa có dấu chấm phẩy, lúc save: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa có dấu chấm phẩy, lúc save_copy: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa có dấu chấm phẩy, lúc save_copy: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa có dấu chấm phẩy, lúc save_copy: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa có dấu chấm phẩy, trong model mới sau close: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa có dấu chấm phẩy, trong model mới sau close: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa có dấu chấm phẩy, trong model mới sau close: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa có dấu chấm phẩy, lúc open_file: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa có dấu chấm phẩy, lúc open_file: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa có dấu chấm phẩy, lúc open_file: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa có dấu chấm phẩy, có sẵn lúc bắt đầu: không chạy, không lộ
+ĐẠT  13 API-11 Tên khóa có dấu chấm phẩy: sai_gsu, kieu_gsu, ly_do nêu đúng nội dung trung tính
+ĐẠT  13 API-11 Tên khóa có dấu chấm phẩy, từ điển nằm ở group trong file vừa mở: nhật ký thấy khác, không lộ
+ĐẠT  13 API-11 Tên khóa có dấu ngoặc, lúc save: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa có dấu ngoặc, lúc save: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa có dấu ngoặc, lúc save: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa có dấu ngoặc, lúc save_copy: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa có dấu ngoặc, lúc save_copy: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa có dấu ngoặc, lúc save_copy: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa có dấu ngoặc, trong model mới sau close: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa có dấu ngoặc, trong model mới sau close: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa có dấu ngoặc, trong model mới sau close: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa có dấu ngoặc, lúc open_file: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa có dấu ngoặc, lúc open_file: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa có dấu ngoặc, lúc open_file: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa có dấu ngoặc, có sẵn lúc bắt đầu: không chạy, không lộ
+ĐẠT  13 API-11 Tên khóa có dấu ngoặc: sai_gsu, kieu_gsu, ly_do nêu đúng nội dung trung tính
+ĐẠT  13 API-11 Tên khóa có dấu ngoặc, từ điển nằm ở group trong file vừa mở: nhật ký thấy khác, không lộ
+ĐẠT  13 API-11 Tên khóa có ngoặc kép và gạch chéo, lúc save: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa có ngoặc kép và gạch chéo, lúc save: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa có ngoặc kép và gạch chéo, lúc save: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa có ngoặc kép và gạch chéo, lúc save_copy: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa có ngoặc kép và gạch chéo, lúc save_copy: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa có ngoặc kép và gạch chéo, lúc save_copy: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa có ngoặc kép và gạch chéo, trong model mới sau close: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa có ngoặc kép và gạch chéo, trong model mới sau close: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa có ngoặc kép và gạch chéo, trong model mới sau close: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa có ngoặc kép và gạch chéo, lúc open_file: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa có ngoặc kép và gạch chéo, lúc open_file: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa có ngoặc kép và gạch chéo, lúc open_file: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa có ngoặc kép và gạch chéo, có sẵn lúc bắt đầu: không chạy, không lộ
+ĐẠT  13 API-11 Tên khóa có ngoặc kép và gạch chéo: sai_gsu, kieu_gsu, ly_do nêu đúng nội dung trung tính
+ĐẠT  13 API-11 Tên khóa có ngoặc kép và gạch chéo, từ điển nằm ở group trong file vừa mở: nhật ký thấy khác, không lộ
+ĐẠT  13 API-11 Tên khóa nhiều dòng, lúc save: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa nhiều dòng, lúc save: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa nhiều dòng, lúc save: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa nhiều dòng, lúc save_copy: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa nhiều dòng, lúc save_copy: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa nhiều dòng, lúc save_copy: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa nhiều dòng, trong model mới sau close: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa nhiều dòng, trong model mới sau close: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa nhiều dòng, trong model mới sau close: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa nhiều dòng, lúc open_file: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa nhiều dòng, lúc open_file: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa nhiều dòng, lúc open_file: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa nhiều dòng, có sẵn lúc bắt đầu: không chạy, không lộ
+ĐẠT  13 API-11 Tên khóa nhiều dòng: sai_gsu, kieu_gsu, ly_do nêu đúng nội dung trung tính
+ĐẠT  13 API-11 Tên khóa nhiều dòng, từ điển nằm ở group trong file vừa mở: nhật ký thấy khác, không lộ
+ĐẠT  13 API-11 Tên khóa giả dạng câu báo, lúc save: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa giả dạng câu báo, lúc save: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa giả dạng câu báo, lúc save: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa giả dạng câu báo, lúc save_copy: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa giả dạng câu báo, lúc save_copy: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa giả dạng câu báo, lúc save_copy: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa giả dạng câu báo, trong model mới sau close: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa giả dạng câu báo, trong model mới sau close: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa giả dạng câu báo, trong model mới sau close: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa giả dạng câu báo, lúc open_file: vẫn bị từ chối, dừng đúng bước
+ĐẠT  13 API-11 Tên khóa giả dạng câu báo, lúc open_file: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+ĐẠT  13 API-11 Tên khóa giả dạng câu báo, lúc open_file: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+ĐẠT  13 API-11 Tên khóa giả dạng câu báo, có sẵn lúc bắt đầu: không chạy, không lộ
+ĐẠT  13 API-11 Tên khóa giả dạng câu báo: sai_gsu, kieu_gsu, ly_do nêu đúng nội dung trung tính
+ĐẠT  13 API-11 Tên khóa giả dạng câu báo, từ điển nằm ở group trong file vừa mở: nhật ký thấy khác, không lộ
+ĐẠT  13 API-11 sai_gsu, chuỗi có dấu chấm phẩy ở VersionKey: chỉ nêu tên khóa chuẩn và kiểu, không nêu giá trị
+ĐẠT  13 API-11 sai_gsu, chuỗi có ngoặc đóng ở VersionKey: chỉ nêu tên khóa chuẩn và kiểu, không nêu giá trị
+ĐẠT  13 API-11 sai_gsu, chuỗi có ngoặc kép và gạch chéo ở VersionKey: chỉ nêu tên khóa chuẩn và kiểu, không nêu giá trị
+ĐẠT  13 API-11 sai_gsu, chuỗi Unicode ở VersionKey: chỉ nêu tên khóa chuẩn và kiểu, không nêu giá trị
+ĐẠT  13 API-11 sai_gsu, chuỗi nhiều dòng ở VersionKey: chỉ nêu tên khóa chuẩn và kiểu, không nêu giá trị
+ĐẠT  13 API-11 sai_gsu, chuỗi giả dạng câu báo ở VersionKey: chỉ nêu tên khóa chuẩn và kiểu, không nêu giá trị
+ĐẠT  13 API-11 sai_gsu, mảng ở VersionKey: chỉ nêu tên khóa chuẩn và kiểu, không nêu giá trị
+ĐẠT  13 API-11 sai_gsu, mảng ở LastModifiedByKey: chỉ nêu tên khóa chuẩn và kiểu, không nêu giá trị
+ĐẠT  13 API-11 sai_gsu, Hash ở VersionKey: chỉ nêu tên khóa chuẩn và kiểu, không nêu giá trị
+ĐẠT  13 API-11 sai_gsu, Hash ở LastModifiedByKey: chỉ nêu tên khóa chuẩn và kiểu, không nêu giá trị
+ĐẠT  13 API-11 So hai lần chụp, thêm khóa thừa: vẫn phát hiện, không nêu tên khóa
+ĐẠT  13 API-11 So hai lần chụp, xóa khóa thừa: vẫn phát hiện, không nêu tên khóa
+ĐẠT  13 API-11 So hai lần chụp, đổi tên khóa thừa, giữ giá trị: vẫn phát hiện, không nêu tên khóa
+ĐẠT  13 API-11 So hai lần chụp, thêm khóa thừa thứ hai: vẫn phát hiện, không nêu tên khóa
+ĐẠT  13 API-11 So hai lần chụp, xóa một trong hai khóa thừa: vẫn phát hiện, không nêu tên khóa
+ĐẠT  13 API-11 So hai lần chụp, đổi giá trị khóa thừa: vẫn phát hiện, không nêu tên khóa
+ĐẠT  13 API-11 So hai lần chụp, đổi tên thành đúng chữ khóa_thừa_1: vẫn phát hiện, không nêu tên khóa
+ĐẠT  13 API-11 So hai lần chụp, xóa khóa chuẩn: vẫn phát hiện, không nêu tên khóa
+ĐẠT  13 API-11 So hai lần chụp, đổi VersionKey: vẫn phát hiện, không nêu tên khóa
+ĐẠT  13 API-11 So hai lần chụp, đổi LastModifiedByKey: vẫn phát hiện, không nêu tên khóa
+ĐẠT  13 API-11 So hai lần chụp giống hệt, kể cả khóa thừa đổi thứ tự: không báo khác
+ĐẠT  3 API-11 Hai khóa thừa: đếm đúng: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 API-11 Từ điển con: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  13 API-11 Có từ điển con: lý do vẫn thấy được trong nhật ký
+ĐẠT  14 API-12 Bảng có đúng 12 mã, đúng từng câu đã quy định, và có tình huống thử cho từng mã
+ĐẠT  14 API-12 phien_ban: tình huống thật tạo đúng mã
+ĐẠT  14 API-12 phien_ban: hộp thoại đúng nguyên câu của mã đó
+ĐẠT  14 API-12 phien_ban: hộp thoại và Console không có nội dung ngoại lệ, đường dẫn hay dữ liệu riêng
+ĐẠT  14 API-12 phien_ban: không tạo thư mục, file, không gọi API, không hẹn timer, không để lại observer
+ĐẠT  14 API-12 ma_mo_file: tình huống thật tạo đúng mã
+ĐẠT  14 API-12 ma_mo_file: hộp thoại đúng nguyên câu của mã đó
+ĐẠT  14 API-12 ma_mo_file: hộp thoại và Console không có nội dung ngoại lệ, đường dẫn hay dữ liệu riêng
+ĐẠT  14 API-12 ma_mo_file: không tạo thư mục, file, không gọi API, không hẹn timer, không để lại observer
+ĐẠT  14 API-12 file_base: tình huống thật tạo đúng mã
+ĐẠT  14 API-12 file_base: hộp thoại đúng nguyên câu của mã đó
+ĐẠT  14 API-12 file_base: hộp thoại và Console không có nội dung ngoại lệ, đường dẫn hay dữ liệu riêng
+ĐẠT  14 API-12 file_base: không tạo thư mục, file, không gọi API, không hẹn timer, không để lại observer
+ĐẠT  14 API-12 extension: tình huống thật tạo đúng mã
+ĐẠT  14 API-12 extension: hộp thoại đúng nguyên câu của mã đó
+ĐẠT  14 API-12 extension: hộp thoại và Console không có nội dung ngoại lệ, đường dẫn hay dữ liệu riêng
+ĐẠT  14 API-12 extension: không tạo thư mục, file, không gọi API, không hẹn timer, không để lại observer
+ĐẠT  14 API-12 base_dang_chay: tình huống thật tạo đúng mã
+ĐẠT  14 API-12 base_dang_chay: hộp thoại đúng nguyên câu của mã đó
+ĐẠT  14 API-12 base_dang_chay: hộp thoại và Console không có nội dung ngoại lệ, đường dẫn hay dữ liệu riêng
+ĐẠT  14 API-12 base_dang_chay: không tạo thư mục, file, không gọi API, không hẹn timer, không để lại observer
+ĐẠT  14 API-12 khong_thu_muc: tình huống thật tạo đúng mã
+ĐẠT  14 API-12 khong_thu_muc: hộp thoại đúng nguyên câu của mã đó
+ĐẠT  14 API-12 khong_thu_muc: hộp thoại và Console không có nội dung ngoại lệ, đường dẫn hay dữ liệu riêng
+ĐẠT  14 API-12 khong_thu_muc: không tạo thư mục, file, không gọi API, không hẹn timer, không để lại observer
+ĐẠT  14 API-12 khong_ghi_duoc: tình huống thật tạo đúng mã
+ĐẠT  14 API-12 khong_ghi_duoc: hộp thoại đúng nguyên câu của mã đó
+ĐẠT  14 API-12 khong_ghi_duoc: hộp thoại và Console không có nội dung ngoại lệ, đường dẫn hay dữ liệu riêng
+ĐẠT  14 API-12 khong_ghi_duoc: không tạo thư mục, file, không gọi API, không hẹn timer, không để lại observer
+ĐẠT  14 API-12 trung_thu_muc: tình huống thật tạo đúng mã
+ĐẠT  14 API-12 trung_thu_muc: hộp thoại đúng nguyên câu của mã đó
+ĐẠT  14 API-12 trung_thu_muc: hộp thoại và Console không có nội dung ngoại lệ, đường dẫn hay dữ liệu riêng
+ĐẠT  14 API-12 trung_thu_muc: không tạo thư mục, file, không gọi API, không hẹn timer, không để lại observer
+ĐẠT  14 API-12 khong_model: tình huống thật tạo đúng mã
+ĐẠT  14 API-12 khong_model: hộp thoại đúng nguyên câu của mã đó
+ĐẠT  14 API-12 khong_model: hộp thoại và Console không có nội dung ngoại lệ, đường dẫn hay dữ liệu riêng
+ĐẠT  14 API-12 khong_model: không tạo thư mục, file, không gọi API, không hẹn timer, không để lại observer
+ĐẠT  14 API-12 khong_trong: tình huống thật tạo đúng mã
+ĐẠT  14 API-12 khong_trong: hộp thoại đúng nguyên câu của mã đó
+ĐẠT  14 API-12 khong_trong: hộp thoại và Console không có nội dung ngoại lệ, đường dẫn hay dữ liệu riêng
+ĐẠT  14 API-12 khong_trong: không tạo thư mục, file, không gọi API, không hẹn timer, không để lại observer
+ĐẠT  14 API-12 khong_doc: tình huống thật tạo đúng mã
+ĐẠT  14 API-12 khong_doc: hộp thoại đúng nguyên câu của mã đó
+ĐẠT  14 API-12 khong_doc: hộp thoại và Console không có nội dung ngoại lệ, đường dẫn hay dữ liệu riêng
+ĐẠT  14 API-12 khong_doc: không tạo thư mục, file, không gọi API, không hẹn timer, không để lại observer
+ĐẠT  14 API-12 da_doi: tình huống thật tạo đúng mã
+ĐẠT  14 API-12 da_doi: hộp thoại đúng nguyên câu của mã đó
+ĐẠT  14 API-12 da_doi: hộp thoại và Console không có nội dung ngoại lệ, đường dẫn hay dữ liệu riêng
+ĐẠT  14 API-12 da_doi: không tạo thư mục, file, không gọi API, không hẹn timer, không để lại observer
+ĐẠT  14 API-12 mã không có trong bảng: đúng câu LY_DO_KHAC
+ĐẠT  14 API-12 Dung không kèm mã: đúng câu LY_DO_KHAC
+ĐẠT  14 API-12 mã là chuỗi thay vì ký hiệu: đúng câu LY_DO_KHAC
+ĐẠT  14 API-12 ngoại lệ khác: đúng câu LY_DO_KHAC
+ĐẠT  14 API-12 NotImplementedError: đúng câu LY_DO_KHAC
+ĐẠT  14 API-12 ly_do_truoc với mã phien_ban: đúng câu, không phụ thuộc nội dung ngoại lệ
+ĐẠT  14 API-12 ly_do_truoc với mã ma_mo_file: đúng câu, không phụ thuộc nội dung ngoại lệ
+ĐẠT  14 API-12 ly_do_truoc với mã file_base: đúng câu, không phụ thuộc nội dung ngoại lệ
+ĐẠT  14 API-12 ly_do_truoc với mã extension: đúng câu, không phụ thuộc nội dung ngoại lệ
+ĐẠT  14 API-12 ly_do_truoc với mã base_dang_chay: đúng câu, không phụ thuộc nội dung ngoại lệ
+ĐẠT  14 API-12 ly_do_truoc với mã khong_thu_muc: đúng câu, không phụ thuộc nội dung ngoại lệ
+ĐẠT  14 API-12 ly_do_truoc với mã khong_ghi_duoc: đúng câu, không phụ thuộc nội dung ngoại lệ
+ĐẠT  14 API-12 ly_do_truoc với mã trung_thu_muc: đúng câu, không phụ thuộc nội dung ngoại lệ
+ĐẠT  14 API-12 ly_do_truoc với mã khong_model: đúng câu, không phụ thuộc nội dung ngoại lệ
+ĐẠT  14 API-12 ly_do_truoc với mã khong_trong: đúng câu, không phụ thuộc nội dung ngoại lệ
+ĐẠT  14 API-12 ly_do_truoc với mã khong_doc: đúng câu, không phụ thuộc nội dung ngoại lệ
+ĐẠT  14 API-12 ly_do_truoc với mã da_doi: đúng câu, không phụ thuộc nội dung ngoại lệ
+ĐẠT  14 API-12 LqdBase::LoiSoHuu: đúng câu của da_doi
+ĐẠT  14 API-12 LqdBase::LoiDongModel: đúng câu của da_doi
+TỔNG: {"ĐẠT"=>883}

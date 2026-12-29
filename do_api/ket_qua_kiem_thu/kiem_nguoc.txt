@@ -1,6 +1,7 @@
-GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy bài thử tới bài hỏng đầu tiên. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn. 99/99.
-Cùng một do_api.rb cho mọi dòng. 31 lớp đầu chạy theo thứ tự bài thử gốc; các lớp sau chuyển nhóm 4 xuống cuối để nhanh hơn, vẫn đủ 550 bài. Đã chạy thứ tự mới với mã nguyên vẹn: 550 đạt.
-Dòng "API-09 Không bắt lỗi gỡ observer": lượt đầu lỗi vọt ra làm bài thử sập, chưa tính là bắt được. Đã cho bài thử ghi nhận trường hợp đó rồi chạy lại.
+GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy bài thử tới bài hỏng đầu tiên. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn. 135/135.
+Cùng một do_api.rb cho mọi dòng. Với mỗi lớp, nhóm bài liên quan chạy trước để nhanh hơn, vẫn đủ mọi bài. Mỗi nhóm, trừ nhóm 4 luôn chạy cuối, đã chạy riêng trên mã nguyên vẹn, đều không có bài hỏng, nên đổi thứ tự không tạo ra bài hỏng giả.
+Lượt đầu, các lớp API-11 và phần lớn API-12 dừng giữa chừng vì bài thử thiếu một hàm dùng chung khi đổi thứ tự, không tính là bắt được. Đã chuyển hàm đó lên nhóm 0 rồi chạy lại toàn bộ API-11, API-12.
+Lớp "GSU Lộ giá trị trong thông báo sai khuôn" lượt đầu KHÔNG BỊ BẮT, vì chu_loi nay đã che cả câu. Đã thêm 10 bài kiểm thẳng sai_gsu rồi chạy lại.
 
 BẮT ĐƯỢC | Bỏ kiểm phiên bản | 2 SketchUp 2023: không chạy, không tạo gì
 BẮT ĐƯỢC | Bỏ kiểm SHA file BASE | 2 File BASE khác bản đã rà soát: không chạy, không tạo gì
@@ -62,6 +63,42 @@ BẮT ĐƯỢC | API-08 Nêu độ dài của nội dung bị ẩn | 10 API-08 c
 BẮT ĐƯỢC | API-09 Đưa nguyên văn lỗi gỡ observer ra Console | 11 API-09 chuỗi có dấu chấm phẩy, RuntimeError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
 BẮT ĐƯỢC | API-09 Chỉ che lỗi gỡ observer khi có tên từ điển | 11 API-09 chuỗi có dấu chấm phẩy, RuntimeError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
 BẮT ĐƯỢC | API-09 Không bắt lỗi gỡ observer | 11 API-09 chuỗi có dấu chấm phẩy, RuntimeError, chạy trọn: Console chỉ có câu cố định và loại ngoại lệ
+BẮT ĐƯỢC | API-10 Không ẩn trong chu_loi | 12 API-10 API save, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+BẮT ĐƯỢC | API-10 Cắt tới dấu chấm phẩy thay vì ẩn toàn bộ | 12 API-10 API save, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+BẮT ĐƯỢC | API-10 Nêu độ dài của nội dung đã ẩn | 12 API-10 API save, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+BẮT ĐƯỢC | API-10 Nêu SHA256 của nội dung đã ẩn | 12 API-10 API save, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+BẮT ĐƯỢC | API-10 Mất loại ngoại lệ khi ẩn | 12 API-10 API save, lỗi có tên từ điển, 7 dạng chuỗi: thay toàn bộ nội dung bằng câu cố định, giữ loại ngoại lệ, đủ ở mọi chỗ như lỗi bình thường
+BẮT ĐƯỢC | API-10 Ẩn cả lỗi bình thường | 12 API-10 API save, lỗi bình thường: giữ nguyên văn "Model must be saved before copying." trong nhật ký, báo cáo và hộp kết thúc
+BẮT ĐƯỢC | API-10 Chỉ ẩn ở hộp kết thúc | 12 API-10 API save, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+BẮT ĐƯỢC | API-10 Hàm thu không đi qua chu_loi | 12 API-10 thu, lỗi chỉ được ghi lại, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+BẮT ĐƯỢC | API-10 Lỗi khi ghi phần kết không đi qua chu_loi | 12 API-10 ket_thuc, không ghi được báo cáo, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+BẮT ĐƯỢC | API-10 Lỗi đọc trạng thái model ghi nguyên văn | 12 API-10 đọc trạng thái model, lỗi có tên từ điển, 7 dạng chuỗi: nhật ký, báo cáo, hộp kết thúc, Console không có mảnh nào, độ dài hay SHA256
+BẮT ĐƯỢC | API-10 Giá trị trả về dạng chuỗi ghi nguyên văn | 12 API-10 save trả về một chuỗi có nhắc từ điển, chuỗi có dấu chấm phẩy: dừng, không lộ ở mục tra_ve hay ở lỗi
+BẮT ĐƯỢC | API-11 Nhật ký giữ nguyên tên khóa thừa | 13 API-11 Tên khóa giống thông tin cá nhân, lúc save: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+BẮT ĐƯỢC | API-11 sai_gsu nêu tên khóa thừa | 13 API-11 Tên khóa giống thông tin cá nhân, lúc save: vẫn bị từ chối, dừng đúng bước
+BẮT ĐƯỢC | API-11 kieu_gsu nêu tên khóa thừa | 13 API-11 Tên khóa giống thông tin cá nhân, lúc save: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+BẮT ĐƯỢC | API-11 Mọi khóa thừa chung một nhãn, không thấy đổi tên | 13 API-11 So hai lần chụp, đổi tên khóa thừa, giữ giá trị: vẫn phát hiện, không nêu tên khóa
+BẮT ĐƯỢC | API-11 Bỏ hẳn khóa thừa khỏi nhật ký | 13 API-11 Tên khóa giống thông tin cá nhân, lúc save: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+BẮT ĐƯỢC | API-11 Nhãn là SHA256 của tên khóa | 13 API-11 Tên khóa giống thông tin cá nhân, lúc save: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào của tên hay giá trị
+BẮT ĐƯỢC | API-11 Hai khóa chuẩn cũng bị thay nhãn | 13 API-11 Tên khóa giống thông tin cá nhân, lúc save: nhật ký ghi hai khóa chuẩn đúng tên và một nhãn trung tính
+BẮT ĐƯỢC | API-11 Từ điển nằm ở group ghi nguyên văn | 13 API-11 Tên khóa giống thông tin cá nhân, từ điển nằm ở group trong file vừa mở: nhật ký thấy khác, không lộ
+BẮT ĐƯỢC | API-11 Nhật ký không nói có từ điển con | 13 API-11 Có từ điển con: lý do vẫn thấy được trong nhật ký
+BẮT ĐƯỢC | API-12 phien_ban gắn nhầm mã ma_mo_file | 14 API-12 phien_ban: tình huống thật tạo đúng mã
+BẮT ĐƯỢC | API-12 ma_mo_file gắn nhầm mã file_base | 14 API-12 ma_mo_file: tình huống thật tạo đúng mã
+BẮT ĐƯỢC | API-12 file_base gắn nhầm mã extension | 14 API-12 file_base: tình huống thật tạo đúng mã
+BẮT ĐƯỢC | API-12 extension gắn nhầm mã base_dang_chay | 14 API-12 extension: tình huống thật tạo đúng mã
+BẮT ĐƯỢC | API-12 base_dang_chay gắn nhầm mã khong_thu_muc | 14 API-12 base_dang_chay: tình huống thật tạo đúng mã
+BẮT ĐƯỢC | API-12 khong_thu_muc gắn nhầm mã khong_ghi_duoc | 14 API-12 khong_thu_muc: tình huống thật tạo đúng mã
+BẮT ĐƯỢC | API-12 khong_ghi_duoc gắn nhầm mã trung_thu_muc | 14 API-12 khong_ghi_duoc: tình huống thật tạo đúng mã
+BẮT ĐƯỢC | API-12 trung_thu_muc gắn nhầm mã khong_model | 14 API-12 trung_thu_muc: tình huống thật tạo đúng mã
+BẮT ĐƯỢC | API-12 khong_model gắn nhầm mã khong_trong | 14 API-12 khong_model: tình huống thật tạo đúng mã
+BẮT ĐƯỢC | API-12 khong_trong gắn nhầm mã khong_doc | 14 API-12 khong_trong: tình huống thật tạo đúng mã
+BẮT ĐƯỢC | API-12 khong_doc gắn nhầm mã phien_ban | 14 API-12 khong_doc: tình huống thật tạo đúng mã
+BẮT ĐƯỢC | API-12 LoiSoHuu gắn nhầm mã | 14 API-12 da_doi: hộp thoại đúng nguyên câu của mã đó
+BẮT ĐƯỢC | API-12 Bỏ ánh xạ LoiSoHuu | 14 API-12 da_doi: hộp thoại đúng nguyên câu của mã đó
+BẮT ĐƯỢC | API-12 Hai câu trong bảng đổi chỗ cho nhau | 14 API-12 Bảng có đúng 12 mã, đúng từng câu đã quy định, và có tình huống thử cho từng mã
+BẮT ĐƯỢC | API-12 Sửa chữ một câu trong bảng | 14 API-12 Bảng có đúng 12 mã, đúng từng câu đã quy định, và có tình huống thử cho từng mã
+BẮT ĐƯỢC | API-12 Mã lạ dùng câu của mã khác | 14 API-12 mã không có trong bảng: đúng câu LY_DO_KHAC
 BẮT ĐƯỢC | Không kiểm quyền trước khi đóng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
 BẮT ĐƯỢC | Bỏ kiểm giá trị trả về của save | 3 save trả về false: dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | Ghi nội dung bản vẽ của người dùng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
@@ -76,9 +113,9 @@ BẮT ĐƯỢC | GSU Không kiểm kiểu của VersionKey | 3 GSU VersionKey l�
 BẮT ĐƯỢC | GSU Bỏ qua khóa thừa | 3 save sinh GSU_ContributorsInfo sai khuôn (thừa khóa): dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | GSU Bỏ qua khóa thiếu | 3 GSU thiếu LastModifiedByKey, ở save: dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | GSU Bỏ qua từ điển con | 3 GSU có từ điển con, ở save: dừng ở 01_save_model_trong, để nguyên model
-BẮT ĐƯỢC | GSU Lộ giá trị trong thông báo sai khuôn | 8 GSU LastModifiedByKey là số: thông báo và nhật ký không lộ giá trị
-BẮT ĐƯỢC | GSU Không che câu báo của BASE | 8 GSU LastModifiedByKey là số: thông báo và nhật ký không lộ giá trị
-BẮT ĐƯỢC | Che Quay lại biểu thức cắt chuỗi của bản 9b8e737 | 2 GSU sai kiểu lúc bắt đầu: hộp báo không lộ giá trị: không chạy, không tạo gì
+BẮT ĐƯỢC | GSU Lộ giá trị trong thông báo sai khuôn | 13 API-11 sai_gsu, chuỗi có dấu chấm phẩy ở VersionKey: chỉ nêu tên khóa chuẩn và kiểu, không nêu giá trị
+BẮT ĐƯỢC | GSU Không che câu báo của BASE | 3 GSU LastModifiedByKey là nil, ở save: dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | Che Quay lại biểu thức cắt chuỗi của bản 9b8e737 | 3 save sinh GSU_ContributorsInfo sai khuôn (thừa khóa): dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | Che Chỉ nhận ra tên từ điển, không nhận ra tên khóa | 9 chuỗi có dấu chấm phẩy, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng
 BẮT ĐƯỢC | Che Bỏ luôn dòng bị che, mất việc dừng | 3 GSU tên rỗng trong model mới sau close: khuôn model trống của BASE không nới: dừng ở 08_dong_khi_dang_sua, để nguyên model
 BẮT ĐƯỢC | Che Kèm giá trị vào phần kiểu | 8 GSU LastModifiedByKey là số: thông báo và nhật ký không lộ giá trị
