@@ -547,6 +547,7 @@ module LqdDoApi
 
     def moi_truong
       { 'sketchup' => Sketchup.version, 'ruby' => RUBY_VERSION, 'platform' => thu { Sketchup.platform.to_s }, 'sha_script' => Digest::SHA256.file(__FILE__).hexdigest,
+        'encoding_default_internal' => Encoding.default_internal&.name, 'encoding_default_external' => Encoding.default_external.name, # chỉ để chẩn đoán
         'sha_base' => SHA_BASE, 'template' => thu { File.basename(Sketchup.template.to_s) }, 'extension_khac_da_nap' => 0,
         'thu_muc' => @dir, 'ma_open_file_thanh_cong' => ma_thanh_cong, 'du_kien_tung_buoc' => DU_KIEN, 'gioi_han' => GIOI_HAN }
     end

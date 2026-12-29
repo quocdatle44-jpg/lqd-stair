@@ -44,7 +44,12 @@ BẮT ĐƯỢC | API-05 Bỏ câu giới hạn ở hộp cảnh báo | 3 API-05 
 BẮT ĐƯỢC | API-06 Lại cắt ở 200 khác biệt | 6 API-06 200 khác biệt rồi thêm một: trả về đủ 201, có mục cuối
 BẮT ĐƯỢC | API-07 Lại chỉ đòi một hằng số | 2 API-07 Thiếu hằng số MORE_RECENT: không chạy, không tạo gì
 BẮT ĐƯỢC | API-07 Chấp nhận hai mã trùng nhau | 2 API-07 Hai hằng số trùng giá trị: không chạy, không tạo gì
-BẮT ĐƯỢC | API-07 Không lọc kiểu số nguyên của hằng số | 2 API-07 MORE_RECENT là true, SUCCESS vẫn đúng: không chạy, không tạo gì
+BẮT ĐƯỢC | API-07 Không lọc kiểu số nguyên của hằng số | 2 API-07 LOAD_STATUS_SUCCESS là true, hằng số kia đúng: dừng ở bước điều kiện, trước mọi bước khác
+BẮT ĐƯỢC | API-07 Chỉ kiểm hằng số sau khi đã hỏi và tạo thư mục | 2 API-01 SketchUp không có hằng số nào: không chạy, không tạo gì
+BẮT ĐƯỢC | API-07 Chỉ lọc kiểu của MORE_RECENT | 2 API-07 LOAD_STATUS_SUCCESS là true, hằng số kia đúng: dừng ở bước điều kiện, trước mọi bước khác
+BẮT ĐƯỢC | Không ghi encoding_default_internal | 7 Encoding internal nil, external UTF-8: dòng moi_truong ghi đúng, không chặn chạy, không bị script đổi
+BẮT ĐƯỢC | Ghi sai encoding_default_external | 7 Encoding internal nil, external Windows-1258: dòng moi_truong ghi đúng, không chặn chạy, không bị script đổi
+BẮT ĐƯỢC | Script tự đổi encoding của Ruby | 7 Encoding internal "UTF-8", external UTF-8: dòng moi_truong ghi đúng, không chặn chạy, không bị script đổi
 BẮT ĐƯỢC | Ghi báo cáo phụ thuộc bảng mã mặc định | 7 Encoding.default_internal là #<Encoding:UTF-8>: báo cáo và SHA256SUMS được ghi đủ
 BẮT ĐƯỢC | Ghi đè báo cáo đã có | 7 Không ghi đè báo cáo đã có
 BẮT ĐƯỢC | Không kiểm quyền trước khi đóng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
@@ -56,4 +61,4 @@ BẮT ĐƯỢC | Lỗi vẫn làm bước sau | 3 save báo lỗi: dừng ở 01
 BẮT ĐƯỢC | Bỏ chặn timer gọi lại | 5 SketchUp gọi lại cùng một timer: bỏ qua
 BẮT ĐƯỢC | Không ghi trước khi làm | 1 Mỗi bước có dòng bat_dau ghi TRƯỚC khi làm
 BẮT ĐƯỢC | Không gỡ quan sát | 1 Chỉ đụng file trong thư mục riêng, gỡ quan sát, file có sẵn còn nguyên
-56 / 56
+61 / 61

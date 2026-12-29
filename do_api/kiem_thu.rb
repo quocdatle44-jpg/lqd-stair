@@ -155,8 +155,23 @@ dat.call([[hs[0][0], nil]]); khong.call('API-01 Hằng số không phải số n
 # API-07: phải đủ cả hai mã, là số nguyên, khác nhau
 dat.call([hs[0]]); khong.call('API-07 Thiếu hằng số MORE_RECENT', /đủ hai mã.*LOAD_STATUS_SUCCESS = 0, LOAD_STATUS_SUCCESS_MORE_RECENT = không có/) { |_| }
 dat.call([hs[1]]); khong.call('API-07 Thiếu hằng số SUCCESS', /đủ hai mã.*LOAD_STATUS_SUCCESS = không có, LOAD_STATUS_SUCCESS_MORE_RECENT = 1/) { |_| }
-[nil, true, '1', 1.0].each { |v| dat.call([hs[0], [hs[1][0], v]]); khong.call("API-07 MORE_RECENT là #{v.inspect}, SUCCESS vẫn đúng", /đủ hai mã/) { |_| } }
-dat.call([[hs[0][0], '0'], hs[1]]); khong.call('API-07 SUCCESS là chuỗi, MORE_RECENT vẫn đúng', /đủ hai mã/) { |_| }
+# Đối xứng cho cả hai hằng số. Từ chối ngay ở bước điều kiện: chỉ có đúng một hộp báo lý do, chưa hỏi gì, chưa tạo gì, chưa gọi API nào
+CHON_THU_MUC = D.method(:chon_thu_muc!).unbind
+dung_ngay = lambda do |t, chu|
+  m = don; truoc = Dir.children(D::NOI_GHI); so_buoc = 0
+  D.singleton_class.send(:define_method, :chon_thu_muc!) { so_buoc += 1; CHON_THU_MUC.bind(self).call } # đếm bước ngay sau dieu_kien!
+  D.chay; hen = UI::Q.size; chay_het
+  D.singleton_class.send(:define_method, :chon_thu_muc!, CHON_THU_MUC)
+  { 'dừng ở bước điều kiện, trước mọi bước khác' => so_buoc.zero? && $hop.size == 1 && $hop[0] =~ chu, 'không hiện hộp xác nhận hay ô gõ' => $hoi.empty? && $hop.none? { |h| h.include?('OK để sang bước gõ') },
+    'không tạo thư mục hay file nào' => tm.nil? && Dir.children(D::NOI_GHI) == truoc, 'không gọi API thử nghiệm nào, không hẹn timer' => $goi.empty? && hen.zero? && Sketchup.quan_sat.empty? && m.valid? && Sketchup.that.equal?(m) && !m.modified?
+  }.each { |y, d| ok "2 API-07 #{t}: #{y}", d, $hop.inspect[0, 300] }
+end
+hs.each_with_index do |(h, _), i|
+  [nil, true, '1', 1.0].each do |v|
+    dat.call(i.zero? ? [[h, v], hs[1]] : [hs[0], [h, v]])
+    dung_ngay.call("#{h} là #{v.inspect}, hằng số kia đúng", /đủ hai mã.*#{h} = #{Regexp.escape(v.is_a?(Float) ? '(Float)' : v.inspect)}/)
+  end
+end
 dat.call([hs[0], [hs[1][0], hs[0][1]]]); khong.call('API-07 Hai hằng số trùng giá trị', /đủ hai mã/) { |_| }
 dat.call(hs)
 
@@ -295,6 +310,15 @@ cu_ma = Encoding.default_internal; im = $VERBOSE; $VERBOSE = nil
   ok "7 Encoding.default_internal là #{e.inspect}: báo cáo và SHA256SUMS được ghi đủ", $hop.last.include?('17/17') && !$hop.last.include?('Không ghi được') && File.size?("#{tm}/bao_cao.json") && File.size?("#{tm}/SHA256SUMS.txt") && JSON.parse(File.binread("#{tm}/bao_cao.json").force_encoding('UTF-8'))['ket_qua'] == 'XONG', $hop.last
 end
 Encoding.default_internal = cu_ma; $VERBOSE = im
+# hai giá trị encoding: ghi đúng, chỉ để chẩn đoán, script không tự đổi
+cu_ngoai = Encoding.default_external; $VERBOSE = nil
+[[nil, 'UTF-8'], ['UTF-8', 'UTF-8'], [nil, 'Windows-1258'], ['UTF-8', 'Windows-1252']].each do |trong, ngoai|
+  Encoding.default_internal = trong; Encoding.default_external = ngoai; don; D.chay; chay_het
+  sau = [Encoding.default_internal&.name, Encoding.default_external.name]; Encoding.default_internal = cu_ma; Encoding.default_external = cu_ngoai
+  mt = nk.first; x = mt['du_lieu']
+  ok "7 Encoding internal #{trong.inspect}, external #{ngoai}: dòng moi_truong ghi đúng, không chặn chạy, không bị script đổi", mt['loai'] == 'moi_truong' && x.key?('encoding_default_internal') && x['encoding_default_internal'] == trong && x['encoding_default_external'] == ngoai && sau == [trong, ngoai] && $hop.last.include?('17/17'), "#{x['encoding_default_internal'].inspect} #{x['encoding_default_external'].inspect} #{$hop.last}"
+end
+$VERBOSE = im
 don; D.chay; chay_het; e = begin; D.moi("#{tm}/bao_cao.json", 'x'); nil; rescue Errno::EEXIST => x; x; end
 ok '7 Không ghi đè báo cáo đã có', e && File.size("#{tm}/bao_cao.json") > 1
 puts "TỔNG: #{TONG}"

@@ -72,7 +72,8 @@ Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_R
 
 ## Ghi lại những gì
 
-- `nhat_ky.jsonl`: mỗi dòng một sự việc, ghi xuống đĩa ngay. Dòng đầu có thư mục đích, SHA256 của script và 5 file BASE, phiên bản, mã `open_file` được nhận, bảng thay đổi dự kiến. Trước mỗi lệnh API có dòng `bat_dau`, để biết đang ở đâu nếu SketchUp treo.
+- `nhat_ky.jsonl`: mỗi dòng một sự việc, ghi xuống đĩa ngay. Dòng đầu có thư mục đích, SHA256 của script và 5 file BASE, phiên bản, `Encoding.default_internal` và `Encoding.default_external` của Ruby, mã `open_file` được nhận, bảng thay đổi dự kiến. Trước mỗi lệnh API có dòng `bat_dau`, để biết đang ở đâu nếu SketchUp treo.
+  Hai giá trị encoding chỉ để chẩn đoán: không chặn chạy, và script không tự đổi chúng.
 - `bao_cao.json`: kết quả, bước cuối, giai đoạn, lỗi, model đang mở, từng file đã tạo với cỡ, SHA256 lúc tạo và tình trạng hiện tại.
 - `SHA256SUMS.txt`.
 
@@ -96,7 +97,7 @@ Khi dừng, script không đóng model, không xóa file, không thử cách kh�
 
 ## Bài thử
 
-162 bài đạt ở mỗi cấu hình (model mới có và không có từ điển đặt sẵn). 56 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
+193 bài đạt ở mỗi cấu hình (model mới có và không có từ điển đặt sẵn). 61 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
 
 **Tất cả là giả lập.** Chúng chỉ cho biết script làm đúng trình tự và dừng đúng lúc, không cho biết SketchUp thật chạy thế nào. Hai mã 0 và 1 trong bài thử là giá trị tự đặt; tài liệu không cho biết số thật.
 

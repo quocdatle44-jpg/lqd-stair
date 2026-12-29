@@ -57,6 +57,11 @@ B=[
 ('API-07 Lại chỉ đòi một hằng số',"unless ma_thanh_cong.size == HANG_SO_MA.size","unless ma_thanh_cong.any?"),
 ('API-07 Chấp nhận hai mã trùng nhau',".grep(Integer).uniq",".grep(Integer)"),
 ('API-07 Không lọc kiểu số nguyên của hằng số',".grep(Integer).uniq",".compact.uniq"),
+('API-07 Chỉ kiểm hằng số sau khi đã hỏi và tạo thư mục',"unless ma_thanh_cong.size == HANG_SO_MA.size","if false","      mo_thu_muc\n      @dang_chay","      mo_thu_muc\n      raise Dung, 'Cần đủ hai mã' unless ma_thanh_cong.size == 2\n      @dang_chay"),
+('API-07 Chỉ lọc kiểu của MORE_RECENT',".grep(Integer).uniq",".each_with_index.select { |v, i| i.zero? ? !v.nil? : v.is_a?(Integer) }.map(&:first).uniq"),
+('Không ghi encoding_default_internal',"'encoding_default_internal' => Encoding.default_internal&.name, ",""),
+('Ghi sai encoding_default_external',"Encoding.default_external.name","Encoding::UTF_8.name"),
+('Script tự đổi encoding của Ruby',"      @buoc = 'bat_dau'\n","      @buoc = 'bat_dau'\n      Encoding.default_internal = nil\n"),
 ('Ghi báo cáo phụ thuộc bảng mã mặc định',"File.open(p, 'wbx')","File.open(p, File::WRONLY | File::CREAT | File::EXCL | File::BINARY)"),
 ('Ghi đè báo cáo đã có',"File.open(p, 'wbx')","File.open(p, 'wb')"),
 # Chung

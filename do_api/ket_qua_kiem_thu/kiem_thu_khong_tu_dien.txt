@@ -60,11 +60,38 @@ GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Model mới 
 ĐẠT  2 API-01 Hằng số không phải số nguyên: không chạy, không tạo gì
 ĐẠT  2 API-07 Thiếu hằng số MORE_RECENT: không chạy, không tạo gì
 ĐẠT  2 API-07 Thiếu hằng số SUCCESS: không chạy, không tạo gì
-ĐẠT  2 API-07 MORE_RECENT là nil, SUCCESS vẫn đúng: không chạy, không tạo gì
-ĐẠT  2 API-07 MORE_RECENT là true, SUCCESS vẫn đúng: không chạy, không tạo gì
-ĐẠT  2 API-07 MORE_RECENT là "1", SUCCESS vẫn đúng: không chạy, không tạo gì
-ĐẠT  2 API-07 MORE_RECENT là 1.0, SUCCESS vẫn đúng: không chạy, không tạo gì
-ĐẠT  2 API-07 SUCCESS là chuỗi, MORE_RECENT vẫn đúng: không chạy, không tạo gì
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là nil, hằng số kia đúng: dừng ở bước điều kiện, trước mọi bước khác
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là nil, hằng số kia đúng: không hiện hộp xác nhận hay ô gõ
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là nil, hằng số kia đúng: không tạo thư mục hay file nào
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là nil, hằng số kia đúng: không gọi API thử nghiệm nào, không hẹn timer
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là true, hằng số kia đúng: dừng ở bước điều kiện, trước mọi bước khác
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là true, hằng số kia đúng: không hiện hộp xác nhận hay ô gõ
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là true, hằng số kia đúng: không tạo thư mục hay file nào
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là true, hằng số kia đúng: không gọi API thử nghiệm nào, không hẹn timer
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là "1", hằng số kia đúng: dừng ở bước điều kiện, trước mọi bước khác
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là "1", hằng số kia đúng: không hiện hộp xác nhận hay ô gõ
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là "1", hằng số kia đúng: không tạo thư mục hay file nào
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là "1", hằng số kia đúng: không gọi API thử nghiệm nào, không hẹn timer
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là 1.0, hằng số kia đúng: dừng ở bước điều kiện, trước mọi bước khác
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là 1.0, hằng số kia đúng: không hiện hộp xác nhận hay ô gõ
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là 1.0, hằng số kia đúng: không tạo thư mục hay file nào
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS là 1.0, hằng số kia đúng: không gọi API thử nghiệm nào, không hẹn timer
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là nil, hằng số kia đúng: dừng ở bước điều kiện, trước mọi bước khác
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là nil, hằng số kia đúng: không hiện hộp xác nhận hay ô gõ
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là nil, hằng số kia đúng: không tạo thư mục hay file nào
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là nil, hằng số kia đúng: không gọi API thử nghiệm nào, không hẹn timer
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là true, hằng số kia đúng: dừng ở bước điều kiện, trước mọi bước khác
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là true, hằng số kia đúng: không hiện hộp xác nhận hay ô gõ
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là true, hằng số kia đúng: không tạo thư mục hay file nào
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là true, hằng số kia đúng: không gọi API thử nghiệm nào, không hẹn timer
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là "1", hằng số kia đúng: dừng ở bước điều kiện, trước mọi bước khác
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là "1", hằng số kia đúng: không hiện hộp xác nhận hay ô gõ
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là "1", hằng số kia đúng: không tạo thư mục hay file nào
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là "1", hằng số kia đúng: không gọi API thử nghiệm nào, không hẹn timer
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là 1.0, hằng số kia đúng: dừng ở bước điều kiện, trước mọi bước khác
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là 1.0, hằng số kia đúng: không hiện hộp xác nhận hay ô gõ
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là 1.0, hằng số kia đúng: không tạo thư mục hay file nào
+ĐẠT  2 API-07 LOAD_STATUS_SUCCESS_MORE_RECENT là 1.0, hằng số kia đúng: không gọi API thử nghiệm nào, không hẹn timer
 ĐẠT  2 API-07 Hai hằng số trùng giá trị: không chạy, không tạo gì
 ĐẠT  3 API-02 Không đọc được SHA256 của p1.skp khi vừa tạo: dừng ở 01_save_model_trong, để nguyên model
 ĐẠT  3 API-02 Không đọc được SHA256 của c0.skp khi vừa tạo: dừng ở 02_save_copy_ngay_sau_save, để nguyên model
@@ -161,5 +188,9 @@ GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Model mới 
 ĐẠT  6 API-06 Nhật ký thật sự ghi đủ 300 mục hiển thị và mục trục phía sau, chạy tới cùng
 ĐẠT  7 Encoding.default_internal là nil: báo cáo và SHA256SUMS được ghi đủ
 ĐẠT  7 Encoding.default_internal là #<Encoding:UTF-8>: báo cáo và SHA256SUMS được ghi đủ
+ĐẠT  7 Encoding internal nil, external UTF-8: dòng moi_truong ghi đúng, không chặn chạy, không bị script đổi
+ĐẠT  7 Encoding internal "UTF-8", external UTF-8: dòng moi_truong ghi đúng, không chặn chạy, không bị script đổi
+ĐẠT  7 Encoding internal nil, external Windows-1258: dòng moi_truong ghi đúng, không chặn chạy, không bị script đổi
+ĐẠT  7 Encoding internal "UTF-8", external Windows-1252: dòng moi_truong ghi đúng, không chặn chạy, không bị script đổi
 ĐẠT  7 Không ghi đè báo cáo đã có
-TỔNG: {"ĐẠT"=>162}
+TỔNG: {"ĐẠT"=>193}
