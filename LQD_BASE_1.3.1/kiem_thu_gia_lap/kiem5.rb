@@ -447,5 +447,15 @@ nhom('M10') do
   ma = Dir[File.join(CC, 'ma', '*.rb')].flat_map { |f| File.readlines(f, encoding: 'UTF-8').map { |x| x.sub(/(^|\s)#(?!\{).*/, '') } }.join
   ok 'M10 Mã không còn gọi clear!, purge_unused; chỉ một nơi lấy quyền trên model đang mở', ma !~ /entities\.clear!|purge_unused/ && ma.scan(/@cho_dung = (?!nil)/).size == 2
 end
+nhom('M11') do
+  canh = ['CÓ HAI LOẠI DỮ LIỆU CÔNG CỤ KHÔNG KIỂM TRA ĐƯỢC', 'Hệ phân loại (classification)', 'Hình watermark trong style', 'KHÔNG phát hiện ra', 'SẼ MẤT']
+  LOI_VAO.each do |loi, vao|
+    do_san; m_don; m = Sketchup.that; $go = :enter; t = anh(m); $sua.clear; luc = nil
+    $trong_hop = -> { luc = [$hoi.size, canh.all? { |c| $hoi[0].include?(c) }, con_nguyen?(m, t)] }; vao.call; UI.chay_het
+    ok "M11 Cảnh báo hệ phân loại và watermark, #{loi}: hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy", luc == [1, true, true] && $hoi.size == 2 && $hoi[1].include?('DONG') && con_nguyen?(m, t) && $hop.last.include?('Đã hủy'), [luc, $hoi].inspect[0, 500]
+  end
+  do_san; m_don; $ok_hop = 2; m = Sketchup.that; t = anh(m); $sua.clear; LOI_VAO.values[0].call
+  ok 'M11 Đọc cảnh báo rồi bấm Cancel: ô gõ DONG không hiện, model nguyên vẹn', $hoi.size == 1 && canh.all? { |c| $hoi[0].include?(c) } && con_nguyen?(m, t)
+end
 $hoi_that = false
 puts "TỔNG: #{$tong}"

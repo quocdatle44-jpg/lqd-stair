@@ -1,5 +1,5 @@
-GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã sửa sau rà soát commit a6f5afb.
-Bài mới về model đang mở: kiem5.rb, nhóm M: 92 đạt, 0 hỏng
+GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã bổ sung cảnh báo sau commit 3d9adde.
+Bài mới về model đang mở: kiem5.rb, nhóm M: 98 đạt, 0 hỏng
 
 ĐẠT  M1 Model trống, xác nhận, vào bằng Kiểm môi trường (lệnh 1): hỏi đúng một lần, trước lúc hỏi chưa đụng gì, sau đó mới dùng và đóng
 ĐẠT  M1 Model trống, xác nhận, vào bằng ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): hỏi đúng một lần, trước lúc hỏi chưa đụng gì, sau đó mới dùng và đóng
@@ -93,3 +93,9 @@ Bài mới về model đang mở: kiem5.rb, nhóm M: 92 đạt, 0 hỏng
 ĐẠT  M10 Model đang mở trống nhưng template mặc định có thuộc tính, Kiểm môi trường (lệnh 1): dừng ở model mới đầu tiên, không xóa dữ liệu của template
 ĐẠT  M10 Model đang mở trống nhưng template mặc định có thuộc tính, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): dừng ở model mới đầu tiên, không xóa dữ liệu của template
 ĐẠT  M10 Mã không còn gọi clear!, purge_unused; chỉ một nơi lấy quyền trên model đang mở
+ĐẠT  M11 Cảnh báo hệ phân loại và watermark, Kiểm môi trường (lệnh 1): hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy
+ĐẠT  M11 Cảnh báo hệ phân loại và watermark, ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy
+ĐẠT  M11 Cảnh báo hệ phân loại và watermark, chụp khi chưa kiểm môi trường (lệnh 2): hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy
+ĐẠT  M11 Cảnh báo hệ phân loại và watermark, chạy tiếp lượt cũ (lệnh 4): hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy
+ĐẠT  M11 Cảnh báo hệ phân loại và watermark, BAK-03 (lệnh 6): hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy
+ĐẠT  M11 Đọc cảnh báo rồi bấm Cancel: ô gõ DONG không hiện, model nguyên vẹn

@@ -1,0 +1,86 @@
+diff --git a/LQD_BASE_1.3.1/CHANGELOG.md b/LQD_BASE_1.3.1/CHANGELOG.md
+index 0104005..7ee7fa0 100644
+--- a/LQD_BASE_1.3.1/CHANGELOG.md
++++ b/LQD_BASE_1.3.1/CHANGELOG.md
+@@ -1,5 +1,9 @@
+ # Changelog bộ công cụ LQD BASE
+ 
++## 1.3.1, bổ sung cảnh báo sau commit 3d9adde, 29/12/2026
++- Hộp xác nhận model đang mở cảnh báo rõ hai loại dữ liệu công cụ không kiểm tra được và sẽ mất: hệ phân loại (classification) đã nạp, hình watermark trong style. Cảnh báo hiện trước ô gõ `DONG`.
++- Chỉ đổi lời thông báo. Không đổi logic.
++
+ ## 1.3.1, sửa sau rà soát commit a6f5afb, 29/12/2026
+ - Sửa lỗi có thể làm mất dữ liệu: công cụ từng coi model người dùng đang mở là của mình, xóa đối tượng, dọn definition, vật liệu, tag, rồi đóng không lưu, chỉ dựa vào đường dẫn rỗng và `modified? == false`.
+ - Model đang mở phải trống thật (12 mục) và người dùng phải gõ `DONG`. Áp dụng cho lệnh 1, 2, 3, 4, 6.
+diff --git a/LQD_BASE_1.3.1/README.md b/LQD_BASE_1.3.1/README.md
+index 74d3616..bfc3463 100644
+--- a/LQD_BASE_1.3.1/README.md
++++ b/LQD_BASE_1.3.1/README.md
+@@ -10,6 +10,7 @@ Công cụ chụp chuẩn BASE cho LQD_Stair 1.30.1 nguyên gốc. Độc lập,
+ | `HUONG_DAN.md` | Cách chạy trên SketchUp 2022, chỉ sau khi được cho phép |
+ | `GIOI_HAN.md` | Những điều phải chờ SketchUp thật |
+ | `API_DA_XAC_MINH.md` | Từng hàm SketchUp đang dùng và phiên bản đầu tiên có hàm |
++| `BAO_CAO_BO_SUNG_CANH_BAO.md` | Bổ sung cảnh báo hệ phân loại và watermark. Diff: `THAY_DOI_SO_VOI_3d9adde.diff` |
+ | `BAO_CAO_SUA_SAU_RA_SOAT.md` | Sửa quyền sở hữu model đang mở, và kết quả thử mới nhất |
+ | `THAY_DOI_SO_VOI_a6f5afb.diff` | Diff mã công cụ và bài thử so với commit đã rà soát |
+ | `CHANGELOG.md` | Thay đổi theo phiên bản |
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/README.md b/LQD_BASE_1.3.1/kiem_thu_gia_lap/README.md
+index 9a8d9e4..1a6de9b 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/README.md
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/README.md
+@@ -5,7 +5,7 @@ Không cần để chạy công cụ. Không thay cho SketchUp thật.
+ - `gia_lap.rb`: SketchUp giả lập. So với 1.3.0 có thêm camera, scene, style, hiển thị, bóng, trục, mặt cắt, đơn vị, chữ, kích thước, đường gióng; các chế độ dùng lại mốc và sự kiện đến trễ, thiếu, trùng.
+ - `kiem.rb`, `kiem3.rb`, `kiem4.rb`, `ghep.rb`: 155 bài cũ. Phần đã chỉnh nằm trong `THAY_DOI_SO_VOI_1.3.0.diff`.
+ - `kiem5.rb`: 262 bài mới của 1.3.1. Mã bài T, S theo thiết kế; D, E, F theo lệnh triển khai.
+-  Nhóm M: 92 bài về model đang mở của người dùng, thêm sau rà soát.
++  Nhóm M: 98 bài về model đang mở của người dùng, thêm sau rà soát.
+ - `kiem_nguoc.py`: gỡ từng lớp bảo vệ trong bản chép rồi chạy bài thử.
+ 
+ Chạy bằng Ruby 2.7.2:
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb
+index 91912d1..bd63430 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb
+@@ -447,5 +447,15 @@ nhom('M10') do
+   ma = Dir[File.join(CC, 'ma', '*.rb')].flat_map { |f| File.readlines(f, encoding: 'UTF-8').map { |x| x.sub(/(^|\s)#(?!\{).*/, '') } }.join
+   ok 'M10 Mã không còn gọi clear!, purge_unused; chỉ một nơi lấy quyền trên model đang mở', ma !~ /entities\.clear!|purge_unused/ && ma.scan(/@cho_dung = (?!nil)/).size == 2
+ end
++nhom('M11') do
++  canh = ['CÓ HAI LOẠI DỮ LIỆU CÔNG CỤ KHÔNG KIỂM TRA ĐƯỢC', 'Hệ phân loại (classification)', 'Hình watermark trong style', 'KHÔNG phát hiện ra', 'SẼ MẤT']
++  LOI_VAO.each do |loi, vao|
++    do_san; m_don; m = Sketchup.that; $go = :enter; t = anh(m); $sua.clear; luc = nil
++    $trong_hop = -> { luc = [$hoi.size, canh.all? { |c| $hoi[0].include?(c) }, con_nguyen?(m, t)] }; vao.call; UI.chay_het
++    ok "M11 Cảnh báo hệ phân loại và watermark, #{loi}: hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy", luc == [1, true, true] && $hoi.size == 2 && $hoi[1].include?('DONG') && con_nguyen?(m, t) && $hop.last.include?('Đã hủy'), [luc, $hoi].inspect[0, 500]
++  end
++  do_san; m_don; $ok_hop = 2; m = Sketchup.that; t = anh(m); $sua.clear; LOI_VAO.values[0].call
++  ok 'M11 Đọc cảnh báo rồi bấm Cancel: ô gõ DONG không hiện, model nguyên vẹn', $hoi.size == 1 && canh.all? { |c| $hoi[0].include?(c) } && con_nguyen?(m, t)
++end
+ $hoi_that = false
+ puts "TỔNG: #{$tong}"
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py
+index 27fb6d0..e81b185 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py
+@@ -46,6 +46,8 @@ B=[
+ ('Quyền dùng lại được nhiều lần',A,"      c = @cho_dung\n      @cho_dung = nil\n","      c = @cho_dung\n",'M9'),
+ ('Chuyển quyền mà không kiểm model nghỉ',A,"      kiem_nghi!\n      @cho_dung = ModelDau","      @cho_dung = ModelDau",'M9'),
+ ('Template có dữ liệu vẫn dùng',A,"      l = ModelDau.ly_do(Sketchup.active_model)\n","      l = []\n",'M10'),
++('Bỏ cảnh báo hệ phân loại',A,"- Hệ phân loại (classification) đã nạp vào model\\n","",'M11'),
++('Bỏ cảnh báo watermark',A,"- Hình watermark trong style\\n","",'M11'),
+ ('Quay lại cách dọn template của commit a6f5afb',S,"      kiem_so_huu!\n      kiem_that_trong!\n      Sketchup.active_model\n","      trong_luc_sua { Sketchup.active_model.tap { |m| m.entities.clear!; m.definitions.purge_unused; m.materials.purge_unused; m.layers.purge_unused } }\n",'M10'),
+ ]
+ src=open(f'{G}/ma/{S}',encoding='utf8').read()
+diff --git a/LQD_BASE_1.3.1/ma/model_dau.rb b/LQD_BASE_1.3.1/ma/model_dau.rb
+index efa90c8..2b83856 100644
+--- a/LQD_BASE_1.3.1/ma/model_dau.rb
++++ b/LQD_BASE_1.3.1/ma/model_dau.rb
+@@ -115,6 +115,9 @@ module LqdBase
+       noi = "CÔNG CỤ SẼ ĐÓNG MODEL ĐANG MỞ MÀ KHÔNG LƯU.\n\nModel này sẽ được dùng làm bản nháp: vẽ thử vào, rồi đóng và bỏ hết. " \
+             "Công cụ không tìm thấy hình vẽ, component, vật liệu, scene hay thuộc tính nào trong đó.\n\n" \
+             "Các mục sau công cụ không biết là của template hay do bạn đặt, và cũng sẽ mất:\n#{muc.map { |t| "- #{t}" }.join("\n")}\n- Camera, đơn vị, kiểu hiển thị, bóng đổ\n\n" \
++            "CẢNH BÁO: CÓ HAI LOẠI DỮ LIỆU CÔNG CỤ KHÔNG KIỂM TRA ĐƯỢC:\n- Hệ phân loại (classification) đã nạp vào model\n- Hình watermark trong style\n" \
++            "Nếu model này có, công cụ KHÔNG phát hiện ra và chúng SẼ MẤT, không lấy lại được từ model này. " \
++            "Không chắc thì bấm Cancel, tự kiểm tra hoặc lưu model trước.\n\n" \
+             "OK để sang bước gõ xác nhận. Cancel để giữ nguyên model."
+       return false unless UI.messagebox(noi, MB_OKCANCEL) == IDOK
+       r = UI.inputbox(["Gõ #{ModelDau::CHU} để cho phép đóng model này mà không lưu"], [''], 'LQD BASE: xác nhận')

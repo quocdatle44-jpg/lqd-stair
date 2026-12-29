@@ -42,3 +42,7 @@ BẮT ĐƯỢC | Quyền dùng lại được nhiều lần | model_dau.rb | nh�
 BẮT ĐƯỢC | Chuyển quyền mà không kiểm model nghỉ | model_dau.rb | nhóm M9 | 1 bài hỏng | ví dụ: M9 Model bị thay ngay giữa kiểm môi trường và ca BASE đầu tiên: không chụp, không đóng
 BẮT ĐƯỢC | Template có dữ liệu vẫn dùng | model_dau.rb | nhóm M10 | 8 bài hỏng | ví dụ: M10 Model đang mở trống nhưng template mặc định có group, Kiểm môi trường (lệnh 1): dừng ở model mới đầu tiên, không xóa dữ liệu của template
 BẮT ĐƯỢC | Quay lại cách dọn template của commit a6f5afb | so_huu.rb | nhóm M10 | 9 bài hỏng | ví dụ: M10 Model đang mở trống nhưng template mặc định có group, Kiểm môi trường (lệnh 1): dừng ở model mới đầu tiên, không xóa dữ liệu của template
+
+Bổ sung sau commit 3d9adde. 41 dòng trên được chạy ở commit 3d9adde, không chạy lại vì chỉ đổi lời thông báo:
+BẮT ĐƯỢC | Bỏ cảnh báo hệ phân loại | model_dau.rb | nhóm M11 | 6 bài hỏng | ví dụ: M11 Cảnh báo hệ phân loại và watermark, Kiểm môi trường (lệnh 1): hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy
+BẮT ĐƯỢC | Bỏ cảnh báo watermark | model_dau.rb | nhóm M11 | 6 bài hỏng | ví dụ: M11 Cảnh báo hệ phân loại và watermark, Kiểm môi trường (lệnh 1): hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy

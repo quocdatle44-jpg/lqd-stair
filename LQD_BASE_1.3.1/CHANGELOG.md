@@ -1,5 +1,9 @@
 # Changelog bộ công cụ LQD BASE
 
+## 1.3.1, bổ sung cảnh báo sau commit 3d9adde, 29/12/2026
+- Hộp xác nhận model đang mở cảnh báo rõ hai loại dữ liệu công cụ không kiểm tra được và sẽ mất: hệ phân loại (classification) đã nạp, hình watermark trong style. Cảnh báo hiện trước ô gõ `DONG`.
+- Chỉ đổi lời thông báo. Không đổi logic.
+
 ## 1.3.1, sửa sau rà soát commit a6f5afb, 29/12/2026
 - Sửa lỗi có thể làm mất dữ liệu: công cụ từng coi model người dùng đang mở là của mình, xóa đối tượng, dọn definition, vật liệu, tag, rồi đóng không lưu, chỉ dựa vào đường dẫn rỗng và `modified? == false`.
 - Model đang mở phải trống thật (12 mục) và người dùng phải gõ `DONG`. Áp dụng cho lệnh 1, 2, 3, 4, 6.

@@ -1,10 +1,10 @@
-RUBY THUẦN, NGOÀI SKETCHUP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã sửa sau rà soát commit a6f5afb.
+RUBY THUẦN, NGOÀI SKETCHUP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã bổ sung cảnh báo sau commit 3d9adde.
 155 bài hồi quy: ghep.rb: 7 đạt, 0 hỏng
 
 ĐẠT  Hai đỉnh cách nhau 0,009 mm, mọi thứ tự: ghép đủ
 ĐẠT  Cụm 4 đến 7 đỉnh trong 0,004 mm, đảo thứ tự 300 lần: không báo nhầm (sai 0)
 ĐẠT  Đổi nối cạnh trong cụm đỉnh sát nhau: luôn phát hiện (sót 0)
 ĐẠT  Dời một đỉnh 0,0101 mm: luôn phát hiện, ngưỡng 0,01 giữ nguyên (sót 0)
-ĐẠT  Cụm quá lớn: không báo khớp bừa (Chưa kết luận, 18.0 s)
+ĐẠT  Cụm quá lớn: không báo khớp bừa (Chưa kết luận, 15.9 s)
 ĐẠT  Hai group trùng tên, trùng hộp bao, đảo thứ tự: ghép đúng
 ĐẠT  Như trên nhưng một group bị thay: phát hiện

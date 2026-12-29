@@ -46,6 +46,8 @@ B=[
 ('Quyền dùng lại được nhiều lần',A,"      c = @cho_dung\n      @cho_dung = nil\n","      c = @cho_dung\n",'M9'),
 ('Chuyển quyền mà không kiểm model nghỉ',A,"      kiem_nghi!\n      @cho_dung = ModelDau","      @cho_dung = ModelDau",'M9'),
 ('Template có dữ liệu vẫn dùng',A,"      l = ModelDau.ly_do(Sketchup.active_model)\n","      l = []\n",'M10'),
+('Bỏ cảnh báo hệ phân loại',A,"- Hệ phân loại (classification) đã nạp vào model\\n","",'M11'),
+('Bỏ cảnh báo watermark',A,"- Hình watermark trong style\\n","",'M11'),
 ('Quay lại cách dọn template của commit a6f5afb',S,"      kiem_so_huu!\n      kiem_that_trong!\n      Sketchup.active_model\n","      trong_luc_sua { Sketchup.active_model.tap { |m| m.entities.clear!; m.definitions.purge_unused; m.materials.purge_unused; m.layers.purge_unused } }\n",'M10'),
 ]
 src=open(f'{G}/ma/{S}',encoding='utf8').read()

@@ -115,6 +115,9 @@ module LqdBase
       noi = "CÔNG CỤ SẼ ĐÓNG MODEL ĐANG MỞ MÀ KHÔNG LƯU.\n\nModel này sẽ được dùng làm bản nháp: vẽ thử vào, rồi đóng và bỏ hết. " \
             "Công cụ không tìm thấy hình vẽ, component, vật liệu, scene hay thuộc tính nào trong đó.\n\n" \
             "Các mục sau công cụ không biết là của template hay do bạn đặt, và cũng sẽ mất:\n#{muc.map { |t| "- #{t}" }.join("\n")}\n- Camera, đơn vị, kiểu hiển thị, bóng đổ\n\n" \
+            "CẢNH BÁO: CÓ HAI LOẠI DỮ LIỆU CÔNG CỤ KHÔNG KIỂM TRA ĐƯỢC:\n- Hệ phân loại (classification) đã nạp vào model\n- Hình watermark trong style\n" \
+            "Nếu model này có, công cụ KHÔNG phát hiện ra và chúng SẼ MẤT, không lấy lại được từ model này. " \
+            "Không chắc thì bấm Cancel, tự kiểm tra hoặc lưu model trước.\n\n" \
             "OK để sang bước gõ xác nhận. Cancel để giữ nguyên model."
       return false unless UI.messagebox(noi, MB_OKCANCEL) == IDOK
       r = UI.inputbox(["Gõ #{ModelDau::CHU} để cho phép đóng model này mà không lưu"], [''], 'LQD BASE: xác nhận')

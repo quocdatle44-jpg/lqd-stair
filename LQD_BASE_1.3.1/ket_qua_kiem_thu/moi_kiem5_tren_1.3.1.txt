@@ -1,4 +1,4 @@
-GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã sửa sau rà soát commit a6f5afb.
+GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã bổ sung cảnh báo sau commit 3d9adde.
 262 bài của 1.3.1: kiem5.rb, nhóm T, D, S, E: 262 đạt, 0 hỏng
 
 ĐẠT  T1 Model mới, layer cũ hết hiệu lực: cho phép
