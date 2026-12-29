@@ -58,7 +58,14 @@ GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. LQD_META=1: 
 ĐẠT  3 API-01 open_file trả về đúng mã thành công 1: chạy tiếp tới cùng
 ĐẠT  2 API-01 SketchUp không có hằng số nào: không chạy, không tạo gì
 ĐẠT  2 API-01 Hằng số không phải số nguyên: không chạy, không tạo gì
-ĐẠT  3 API-01 Thiếu hằng số MORE_RECENT mà API trả về 1: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  2 API-07 Thiếu hằng số MORE_RECENT: không chạy, không tạo gì
+ĐẠT  2 API-07 Thiếu hằng số SUCCESS: không chạy, không tạo gì
+ĐẠT  2 API-07 MORE_RECENT là nil, SUCCESS vẫn đúng: không chạy, không tạo gì
+ĐẠT  2 API-07 MORE_RECENT là true, SUCCESS vẫn đúng: không chạy, không tạo gì
+ĐẠT  2 API-07 MORE_RECENT là "1", SUCCESS vẫn đúng: không chạy, không tạo gì
+ĐẠT  2 API-07 MORE_RECENT là 1.0, SUCCESS vẫn đúng: không chạy, không tạo gì
+ĐẠT  2 API-07 SUCCESS là chuỗi, MORE_RECENT vẫn đúng: không chạy, không tạo gì
+ĐẠT  2 API-07 Hai hằng số trùng giá trị: không chạy, không tạo gì
 ĐẠT  3 API-02 Không đọc được SHA256 của p1.skp khi vừa tạo: dừng ở 01_save_model_trong, để nguyên model
 ĐẠT  3 API-02 Không đọc được SHA256 của c0.skp khi vừa tạo: dừng ở 02_save_copy_ngay_sau_save, để nguyên model
 ĐẠT  3 API-02 Không đọc được SHA256 của c1.skp khi vừa tạo: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
@@ -146,4 +153,13 @@ GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. LQD_META=1: 
 ĐẠT  5 Model mở lại khác lúc save_copy: ghi rõ khác ở đâu, chạy tới cùng
 ĐẠT  5 Mốc bị SketchUp dùng lại sau khi đóng: ghi đúng là vẫn khớp
 ĐẠT  5 SketchUp gọi lại cùng một timer: bỏ qua
-TỔNG: {"ĐẠT"=>146}
+ĐẠT  6 API-06 199 khác biệt rồi thêm một: trả về đủ 200, có mục cuối
+ĐẠT  6 API-06 200 khác biệt rồi thêm một: trả về đủ 201, có mục cuối
+ĐẠT  6 API-06 201 khác biệt rồi thêm một: trả về đủ 202, có mục cuối
+ĐẠT  6 API-06 5000 khác biệt rồi thêm một: trả về đủ 5001, có mục cuối
+ĐẠT  6 API-06 Mục cấm đứng sau 5000 khác biệt được phép: vẫn bị phát hiện
+ĐẠT  6 API-06 Nhật ký thật sự ghi đủ 300 mục hiển thị và mục trục phía sau, chạy tới cùng
+ĐẠT  7 Encoding.default_internal là nil: báo cáo và SHA256SUMS được ghi đủ
+ĐẠT  7 Encoding.default_internal là #<Encoding:UTF-8>: báo cáo và SHA256SUMS được ghi đủ
+ĐẠT  7 Không ghi đè báo cáo đã có
+TỔNG: {"ĐẠT"=>162}

@@ -1,4 +1,5 @@
 diff --git a/do_api/README.md b/do_api/README.md
+index 4028563..1e468eb 100644
 --- a/do_api/README.md
 +++ b/do_api/README.md
 @@ -1,6 +1,6 @@
@@ -9,7 +10,7 @@ diff --git a/do_api/README.md b/do_api/README.md
  
  **Đây là một lần đo có giới hạn:** mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. Chạy xong cũng không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1. Hộp cảnh báo, hộp kết thúc, nhật ký và báo cáo đều ghi câu này.
  
-@@ -50,6 +50,7 @@
+@@ -50,6 +50,7 @@ So từ ngay trước bước tới khi model yên. Thay đổi nào không có
  - **Đối tượng và mốc sau `save`** được phép đổi vì đó chính là điều cần đo. Lúc đó model vẫn được nhận ra bằng đường dẫn, hình và SHA256 của file.
  - **`modified?` sau `save_copy`**: tài liệu không nói có đổi không.
  - **`GSU_ContributorsInfo`** vẫn phải đúng khuôn của BASE.
@@ -17,7 +18,7 @@ diff --git a/do_api/README.md b/do_api/README.md
  - Model mở lại khác lúc `save_copy` thì **chỉ ghi, không dừng**: đó là kết quả cần đo, và file đã khớp SHA256 trước khi mở.
  
  ## `Model#close(true)` trên Windows
-@@ -61,7 +62,7 @@
+@@ -61,7 +62,7 @@ So từ ngay trước bước tới khi model yên. Thay đổi nào không có
  
  ## `Sketchup.open_file(..., with_status: true)`
  
@@ -26,7 +27,7 @@ diff --git a/do_api/README.md b/do_api/README.md
  
  ## File thử
  
-@@ -77,7 +78,7 @@
+@@ -77,7 +78,7 @@ Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_R
  
  ## Điều kiện để bắt đầu
  
@@ -35,7 +36,7 @@ diff --git a/do_api/README.md b/do_api/README.md
  2. `C:/Temp/LQD_KETQUA` tồn tại và ghi được. Thư mục chạy là thư mục mới, không trùng. Ghi dòng nhật ký đầu tiên thành công thì mới gọi API.
  3. Model trống theo đủ 12 mục của BASE.
  4. Người dùng xem hộp cảnh báo có đường dẫn đích và 7 giá trị GeoReference, bấm OK, rồi gõ `DONG`. Model được kiểm lại sau khi hỏi.
-@@ -95,7 +96,7 @@
+@@ -95,7 +96,7 @@ Khi dừng, script không đóng model, không xóa file, không thử cách kh
  
  ## Bài thử
  
@@ -45,9 +46,10 @@ diff --git a/do_api/README.md b/do_api/README.md
  **Tất cả là giả lập.** Chúng chỉ cho biết script làm đúng trình tự và dừng đúng lúc, không cho biết SketchUp thật chạy thế nào. Hai mã 0 và 1 trong bài thử là giá trị tự đặt; tài liệu không cho biết số thật.
  
 diff --git a/do_api/do_api.rb b/do_api/do_api.rb
+index b2f27d5..3d27dd2 100644
 --- a/do_api/do_api.rb
 +++ b/do_api/do_api.rb
-@@ -24,6 +24,7 @@
+@@ -24,6 +24,7 @@ module LqdDoApi
    CHO_TOI_DA = 10 # số nhịp chờ model mới sau close(true)
    GIOI_HAN = 'Một lần đo có giới hạn, mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. ' \
               'Không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1.'.freeze
@@ -55,7 +57,7 @@ diff --git a/do_api/do_api.rb b/do_api/do_api.rb
    CHU = 'DONG'.freeze
    NHAN = "Gõ #{CHU}: KHÔNG LƯU".freeze
    SHA_BASE = {
-@@ -91,7 +92,7 @@
+@@ -91,7 +92,7 @@ module LqdDoApi
  
      def dieu_kien!
        raise Dung, 'Chỉ chạy trên SketchUp 2022' unless Sketchup.version.to_i == 22
@@ -64,7 +66,7 @@ diff --git a/do_api/do_api.rb b/do_api/do_api.rb
        sai = SHA_BASE.reject { |f, s| File.file?("#{BASE}/ma/#{f}.rb") && Digest::SHA256.file("#{BASE}/ma/#{f}.rb").hexdigest == s }.keys
        raise Dung, "File BASE không đúng bản đã rà soát: #{sai.join(', ')}" unless sai.empty?
        la = Sketchup.extensions.select(&:loaded?).map { |x| x.name.to_s } - ['LQD_Stair']
-@@ -213,11 +214,17 @@
+@@ -213,9 +214,15 @@ module LqdDoApi
        raise Dung, "open_file trả về #{gon(@tra_ve)}, chỉ chấp nhận #{ma_thanh_cong.inspect}" unless @tra_ve.is_a?(Integer) && ma_thanh_cong.include?(@tra_ve)
      end
  
@@ -74,17 +76,15 @@ diff --git a/do_api/do_api.rb b/do_api/do_api.rb
      def ma_thanh_cong
 -      %i[LOAD_STATUS_SUCCESS LOAD_STATUS_SUCCESS_MORE_RECENT].map { |h| Sketchup::Model.const_defined?(h) ? Sketchup::Model.const_get(h) : nil }.grep(Integer).uniq
 +      HANG_SO_MA.map { |h| Sketchup::Model.const_defined?(h) ? Sketchup::Model.const_get(h) : nil }.grep(Integer).uniq
-     end
- 
++    end
++
 +    # Để báo lỗi cho rõ thiếu hằng số nào
 +    def doc_ma
 +      HANG_SO_MA.map { |h| [h, Sketchup::Model.const_defined?(h) ? gon(Sketchup::Model.const_get(h)) : 'không có'] }
-+    end
-+
+     end
+ 
      def chep(tu, den)
-       kiem_file!(tu)
-       p = file_moi(den)
-@@ -357,9 +364,10 @@
+@@ -357,9 +364,10 @@ module LqdDoApi
        tt.reject { |k, _| k == 'noi_dung' }
      end
  
@@ -97,7 +97,7 @@ diff --git a/do_api/do_api.rb b/do_api/do_api.rb
        if a.is_a?(Hash) && b.is_a?(Hash)
          (a.keys | b.keys).each { |k| so_sau(a.fetch(k, '(không có)'), b.fetch(k, '(không có)'), "#{cho}/#{k}", kq) }
        elsif a.is_a?(Array) && b.is_a?(Array) && a.size == b.size
-@@ -571,8 +579,10 @@
+@@ -571,8 +579,10 @@ module LqdDoApi
        @cuoi = @ngay = @luc_sao = nil
      end
  
@@ -110,9 +110,10 @@ diff --git a/do_api/do_api.rb b/do_api/do_api.rb
  
      # Dừng ở đâu, model nào đang mở, file nào đã tạo và còn khớp không
 diff --git a/do_api/kiem_nguoc.py b/do_api/kiem_nguoc.py
+index 3ef276e..bcfd853 100644
 --- a/do_api/kiem_nguoc.py
 +++ b/do_api/kiem_nguoc.py
-@@ -14,7 +14,7 @@
+@@ -14,7 +14,7 @@ B=[
  ('Bỏ kiểm lại sau khi hỏi',"      LqdBase::ModelDau.doi_khop!(dau, 'đã đổi trong lúc hỏi xác nhận')\n",""),
  # API-01
  ('API-01 Quay lại nhận mọi mã truthy',"unless @tra_ve.is_a?(Integer) && ma_thanh_cong.include?(@tra_ve)","unless @tra_ve"),
@@ -121,7 +122,7 @@ diff --git a/do_api/kiem_nguoc.py b/do_api/kiem_nguoc.py
  ('API-01 Không kiểm kiểu số nguyên của mã',"unless @tra_ve.is_a?(Integer) && ma","unless ma"),
  ('API-01 Không ghi mã gốc khi lỗi',"'tra_ve' => gon(@tra_ve), 'loi'","'tra_ve' => nil, 'loi'"),
  # API-02
-@@ -52,6 +52,13 @@
+@@ -52,6 +52,13 @@ B=[
  ('API-05 Dùng lại thư mục cũ',"      raise Dung, \"Đã có thư mục #{@dich}, không dùng lại\" if File.exist?(@dich)\n","","      Dir.mkdir(@dich)\n","      FileUtils.mkdir_p(@dich)\n"),
  ('API-05 Báo cáo thiếu tình trạng file',"'hien_tai' => thu { kiem_file!(t); 'khớp' }","'hien_tai' => 'khớp'"),
  ('API-05 Bỏ câu giới hạn ở hộp cảnh báo',"            \"#{GIOI_HAN}\\n\" \\\n",""),
@@ -136,9 +137,10 @@ diff --git a/do_api/kiem_nguoc.py b/do_api/kiem_nguoc.py
  ('Không kiểm quyền trước khi đóng',"      raise Dung, 'Model đang mở không phải file tạm của script, không đóng' unless cua_script?(m)\n","","      raise Dung, 'Đang mở một file không phải của script' if c[:ngoai]\n","      return if c[:ngoai]\n"),
  ('Bỏ kiểm giá trị trả về của save',"unless @tra_ve == true\n      nhan_file!(ten)\n    end\n\n    def sao","unless true\n      nhan_file!(ten)\n    end\n\n    def sao"),
 diff --git a/do_api/kiem_thu.rb b/do_api/kiem_thu.rb
+index a77c304..9fcad51 100644
 --- a/do_api/kiem_thu.rb
 +++ b/do_api/kiem_thu.rb
-@@ -152,7 +152,12 @@
+@@ -152,7 +152,12 @@ hs = %i[LOAD_STATUS_SUCCESS LOAD_STATUS_SUCCESS_MORE_RECENT].map { |h| [h, Sketc
  dat = ->(h) { hs.each { |k, _| Sketchup::Model.send(:remove_const, k) if Sketchup::Model.const_defined?(k) }; h.each { |k, v| Sketchup::Model.const_set(k, v) } }
  dat.call([]); khong.call('API-01 SketchUp không có hằng số nào', /LOAD_STATUS_SUCCESS/) { |_| }
  dat.call([[hs[0][0], nil]]); khong.call('API-01 Hằng số không phải số nguyên', /LOAD_STATUS_SUCCESS/) { |_| }
@@ -152,7 +154,7 @@ diff --git a/do_api/kiem_thu.rb b/do_api/kiem_thu.rb
  dat.call(hs)
  
  # API-02: cỡ và SHA256 là hàng rào
-@@ -270,4 +275,26 @@
+@@ -270,4 +275,26 @@ ok '5 Model mở lại khác lúc save_copy: ghi rõ khác ở đâu, chạy t
  don; $dung_lai_moc = %i[entities]; D.chay; chay_het
  ok '5 Mốc bị SketchUp dùng lại sau khi đóng: ghi đúng là vẫn khớp', nk.find { |x| x['buoc'] == buoc(8) && x['loai'] == 'da_yen' }['du_lieu']['so_voi_truoc_buoc']['moc_cu_van_khop']['entities'] == true, $hop.last
  don; D.chay; q = UI::Q.shift; q.call; n = $goi.size; q.call; ok '5 SketchUp gọi lại cùng một timer: bỏ qua', $goi.size == n && UI::Q.size == 1; chay_het

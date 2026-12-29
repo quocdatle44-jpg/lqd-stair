@@ -1,5 +1,4 @@
-GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy bài thử tới bài hỏng đầu tiên. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn. 50/50.
-Dòng "API-03 Bỏ kiểm từ điển lạ": lượt đầu KHÔNG BẮT, vì lớp so danh sách dự kiến vẫn chặn thay. Đã thêm một bài riêng rồi chạy lại dòng đó.
+GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy bài thử tới bài hỏng đầu tiên. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn.
 
 BẮT ĐƯỢC | Bỏ kiểm phiên bản | 2 SketchUp 2023: không chạy, không tạo gì
 BẮT ĐƯỢC | Bỏ kiểm SHA file BASE | 2 File BASE khác bản đã rà soát: không chạy, không tạo gì
@@ -42,6 +41,12 @@ BẮT ĐƯỢC | API-05 Không kiểm quyền ghi | 2 API-05 Thư mục kết qu
 BẮT ĐƯỢC | API-05 Dùng lại thư mục cũ | 3 API-05 Thư mục chạy đã có: không chạy, không dùng lại
 BẮT ĐƯỢC | API-05 Báo cáo thiếu tình trạng file | 3 API-02 p1.skp bị thêm byte sau 03_ve_group: dừng trước bước sau, không gọi API nào nữa
 BẮT ĐƯỢC | API-05 Bỏ câu giới hạn ở hộp cảnh báo | 3 API-05 Hộp cảnh báo và hộp kết thúc đều nói đây là một lần đo, không cấp quyền cho BASE
+BẮT ĐƯỢC | API-06 Lại cắt ở 200 khác biệt | 6 API-06 200 khác biệt rồi thêm một: trả về đủ 201, có mục cuối
+BẮT ĐƯỢC | API-07 Lại chỉ đòi một hằng số | 2 API-07 Thiếu hằng số MORE_RECENT: không chạy, không tạo gì
+BẮT ĐƯỢC | API-07 Chấp nhận hai mã trùng nhau | 2 API-07 Hai hằng số trùng giá trị: không chạy, không tạo gì
+BẮT ĐƯỢC | API-07 Không lọc kiểu số nguyên của hằng số | 2 API-07 MORE_RECENT là true, SUCCESS vẫn đúng: không chạy, không tạo gì
+BẮT ĐƯỢC | Ghi báo cáo phụ thuộc bảng mã mặc định | 7 Encoding.default_internal là #<Encoding:UTF-8>: báo cáo và SHA256SUMS được ghi đủ
+BẮT ĐƯỢC | Ghi đè báo cáo đã có | 7 Không ghi đè báo cáo đã có
 BẮT ĐƯỢC | Không kiểm quyền trước khi đóng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
 BẮT ĐƯỢC | Bỏ kiểm giá trị trả về của save | 3 save trả về false: dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | Ghi nội dung bản vẽ của người dùng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
@@ -51,3 +56,4 @@ BẮT ĐƯỢC | Lỗi vẫn làm bước sau | 3 save báo lỗi: dừng ở 01
 BẮT ĐƯỢC | Bỏ chặn timer gọi lại | 5 SketchUp gọi lại cùng một timer: bỏ qua
 BẮT ĐƯỢC | Không ghi trước khi làm | 1 Mỗi bước có dòng bat_dau ghi TRƯỚC khi làm
 BẮT ĐƯỢC | Không gỡ quan sát | 1 Chỉ đụng file trong thư mục riêng, gỡ quan sát, file có sẵn còn nguyên
+56 / 56
