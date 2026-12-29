@@ -1,4 +1,4 @@
-GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã bổ sung cảnh báo sau commit 3d9adde.
+GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã sửa tiêu chí model trống sau commit 55b8d24.
 155 bài hồi quy: kiem.rb: 42 đạt, 0 hỏng
 
 ĐẠT  Plugin bị sửa một file: từ chối, không tạo gì

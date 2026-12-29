@@ -1,0 +1,162 @@
+[
+  {
+    "luc": "ngay khi mo",
+    "file": "7_Temp03b - AEC.skp",
+    "modified": false,
+    "xet": {
+      "co": [
+        "model đã được lưu thành file",
+        "từ điển thuộc tính \"temp\" ở model",
+        "từ điển thuộc tính \"GeoReference\" ở model",
+        "từ điển thuộc tính \"GSU_ContributorsInfo\" ở model"
+      ],
+      "khong_doc": [
+
+      ]
+    },
+    "georeferenced": false,
+    "model": [
+      [
+        "temp",
+        [
+          [
+            "temp",
+            "0"
+          ]
+        ]
+      ],
+      [
+        "GeoReference",
+        [
+          [
+            "GeoReferenceNorthAngle",
+            "0.1557307335588798"
+          ],
+          [
+            "Latitude",
+            "40.018309"
+          ],
+          [
+            "LocationSource",
+            "Manual"
+          ],
+          [
+            "Longitude",
+            "-105.242139"
+          ],
+          [
+            "ModelTranslationX",
+            "-18871519.616960514"
+          ],
+          [
+            "ModelTranslationY",
+            "-174402260.58333763"
+          ],
+          [
+            "UsesGeoReferencing",
+            "false"
+          ]
+        ]
+      ],
+      [
+        "GSU_ContributorsInfo",
+        [
+          [
+            "LastModifiedByKey",
+            "95561946-a27c-4be6-8d08-2d6cbb36ab23"
+          ],
+          [
+            "VersionKey",
+            "1000"
+          ]
+        ]
+      ]
+    ],
+    "classifications": [
+
+    ],
+    "styles": [
+      "[Construction Documentation Style]"
+    ]
+  },
+  {
+    "luc": "sau 5 giay",
+    "file": "7_Temp03b - AEC.skp",
+    "modified": false,
+    "xet": {
+      "co": [
+        "model đã được lưu thành file",
+        "từ điển thuộc tính \"temp\" ở model",
+        "từ điển thuộc tính \"GeoReference\" ở model",
+        "từ điển thuộc tính \"GSU_ContributorsInfo\" ở model"
+      ],
+      "khong_doc": [
+
+      ]
+    },
+    "georeferenced": false,
+    "model": [
+      [
+        "temp",
+        [
+          [
+            "temp",
+            "0"
+          ]
+        ]
+      ],
+      [
+        "GeoReference",
+        [
+          [
+            "GeoReferenceNorthAngle",
+            "0.1557307335588798"
+          ],
+          [
+            "Latitude",
+            "40.018309"
+          ],
+          [
+            "LocationSource",
+            "Manual"
+          ],
+          [
+            "Longitude",
+            "-105.242139"
+          ],
+          [
+            "ModelTranslationX",
+            "-18871519.616960514"
+          ],
+          [
+            "ModelTranslationY",
+            "-174402260.58333763"
+          ],
+          [
+            "UsesGeoReferencing",
+            "false"
+          ]
+        ]
+      ],
+      [
+        "GSU_ContributorsInfo",
+        [
+          [
+            "LastModifiedByKey",
+            "95561946-a27c-4be6-8d08-2d6cbb36ab23"
+          ],
+          [
+            "VersionKey",
+            "1000"
+          ]
+        ]
+      ]
+    ],
+    "classifications": [
+
+    ],
+    "styles": [
+      "[Construction Documentation Style]"
+    ]
+  }
+]

@@ -1,5 +1,5 @@
-GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã bổ sung cảnh báo sau commit 3d9adde.
-Bài mới về model đang mở: kiem5.rb, nhóm M: 98 đạt, 0 hỏng
+GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã sửa tiêu chí model trống sau commit 55b8d24.
+98 bài về model đang mở: kiem5.rb, nhóm M1 đến M11: 98 đạt, 0 hỏng
 
 ĐẠT  M1 Model trống, xác nhận, vào bằng Kiểm môi trường (lệnh 1): hỏi đúng một lần, trước lúc hỏi chưa đụng gì, sau đó mới dùng và đóng
 ĐẠT  M1 Model trống, xác nhận, vào bằng ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): hỏi đúng một lần, trước lúc hỏi chưa đụng gì, sau đó mới dùng và đóng

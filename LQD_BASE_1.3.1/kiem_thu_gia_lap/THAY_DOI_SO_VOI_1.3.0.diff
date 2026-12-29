@@ -272,7 +272,16 @@
    class Color; attr_reader :red, :green, :blue; def initialize(r, g, b) @red, @green, @blue = r, g, b end; def to_a; [@red, @green, @blue, 255] end end
    class Dict
      include Enumerable
-@@ -204,6 +205,14 @@
+@@ -112,6 +113,8 @@
+     def initialize(n) @name = n; @h = {} end
+     def keys; @h.keys end
+     def [](k) @h[k] end
++    attr_accessor :con # từ điển con
++    def attribute_dictionaries; @con end
+   end
+   class Entity
+     attr_accessor :model
+@@ -204,6 +207,14 @@
        _ = out
        put(f); link(f, f.loops[0]); f
      end
@@ -287,7 +296,7 @@
      def add_group; d = Definition.new(@model, "Group##{@model.next}"); g = put(Group.new(d)); d.instances << g; g end
      def add_instance(d, t) i = put(ComponentInstance.new(d, t)); d.instances << i; i end
      def erase_entities(l)
-@@ -244,12 +253,13 @@
+@@ -244,12 +255,13 @@
      def transform_by_vectors(vs, ds) vs.each_with_index { |v, i| q = v.position.offset(ds[i]); next if $bo_qua_nho && v.position == q; v.position = q } end
    end
    class Definition < Entity
@@ -302,7 +311,7 @@
      def save_as(p) c = Marshal.load(Marshal.dump([self])); File.binwrite(p, Marshal.dump(c)); @path = p; true end
    end
    class Group < Drawing
-@@ -284,12 +294,23 @@
+@@ -284,12 +296,23 @@
      def alpha=(a) @alpha = a end
      def texture; nil end
    end
@@ -328,7 +337,7 @@
      def add(n) self[n] || (@l << @k.new(@m, n); @l.last) end
      def purge_unused; end
      def load(p)
-@@ -301,19 +322,94 @@
+@@ -301,19 +324,95 @@
      end
    end
    class Selection; include Enumerable; def initialize; @s = [] end; def each(&b) @s.each(&b) end; def add(*a) @s |= a.flatten end; def clear; @s = [] end end
@@ -423,11 +432,12 @@
 +      @rendering_options = Bang.new(self, 'ro', 'RenderMode' => 2, 'DisplayFog' => false, 'BackgroundColor' => Color.new(255, 255, 255), 'EdgeType' => 0)
 +      @shadow_info = Bang.new(self, 'si', 'DisplayShadows' => false, 'Latitude' => 10.8, 'ShadowTime' => Time.at(1_000_000))
 +      @options = [Bang.new(self, 'UnitsOptions', 'LengthUnit' => 2, 'LengthPrecision' => 1), Bang.new(self, 'PageOptions', 'ShowTransition' => true)]
++      Sketchup.dat_san(self) if ENV['LQD_META'] # chạy lại bài cũ với model giống template gốc hơn
 +      @mod = false
      end
      def next; @n += 1 end
      def touch; @mod = true end
-@@ -324,8 +420,8 @@
+@@ -324,8 +423,8 @@
      def valid?; !@x end
      def active_path; $dang_sua_group ? [1] : nil end
      # Model bị thay hoặc đóng: mọi tham chiếu cũ hết hiệu lực, file được nhả
@@ -438,11 +448,17 @@
      def save(*) raise 'Công cụ không được gọi Model#save' end
      def save_copy(p) return false if $save_copy_hong && $save_copy_hong.call(p); if $ghi_rac && $ghi_rac.call(p) then File.binwrite(p, 'rac' * 99); return true end; raise 'ghi de' if File.exist?(p) && !File.writable?(p); s = @snap; @snap = nil; File.binwrite(p, Marshal.dump(self)); @snap = s; true end
      def mo(p) @path = p; @mod = false; @selection = Selection.new end
-@@ -375,7 +471,28 @@
+@@ -375,7 +474,34 @@
      attr_accessor :status_text, :vcb_label, :vcb_value
      def that; @m ||= Model.new end # model thật, không qua lớp dùng chung
      def active_model; that; $dung_lai_doi_tuong ? (@uy ||= Uy.new(@m)).tap { |u| u.__setobj__(@m) } : @m end
 -    def dat(m, sk) (@mo = (@mo || []).select(&:valid?)) << m; @m = m; (@qs || []).each { |o| o.send(sk, active_model) }; active_model end
++    # Ba từ điển SketchUp đặt sẵn. Khóa và kiểu lấy từ template gốc của SketchUp 2022
++    def dat_san(m)
++      { 'temp' => { 'temp' => 0 }, 'GSU_ContributorsInfo' => { 'LastModifiedByKey' => '95561946-a27c-4be6-8d08-2d6cbb36ab23', 'VersionKey' => 1000 },
++        'GeoReference' => { 'GeoReferenceNorthAngle' => 0.1557307335588798, 'Latitude' => 40.018309, 'LocationSource' => 'Manual', 'Longitude' => -105.242139,
++                            'ModelTranslationX' => -18871519.616960514, 'ModelTranslationY' => -174402260.58333763, 'UsesGeoReferencing' => false } }.each { |t, h| (m.instance_variable_get(:@d) || m.instance_variable_set(:@d, {}))[t] = Dict.new(t).tap { |x| x.h.merge!(h) } }
++    end
 +    # $dung_lai_moc: các loại mốc mà SketchUp giả lập dùng lại cho mọi model, vẫn còn hiệu lực
 +    def moc_dung_lai(k, that)
 +      return that unless $dung_lai_moc && $dung_lai_moc.include?(k)

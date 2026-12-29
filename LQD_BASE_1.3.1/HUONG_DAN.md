@@ -17,16 +17,16 @@ Phiên bản công cụ: 1.3.1. Trạng thái: đã chạy thử ngoài SketchUp
 
 **Công cụ sẽ đóng model đang mở mà không lưu.** SketchUp trên Windows chỉ mở một model mỗi cửa sổ, nên không có cách chạy nào giữ được model đang mở. Vì vậy công cụ chỉ chạy khi model đó trống thật và bạn đã gõ xác nhận.
 
-Template có sẵn của SketchUp thường có hình người, nên hay bị từ chối. Tạo một template trống, làm một lần:
+Dùng thẳng một template gốc của SketchUp không có hình người, không cần tự tạo template:
 
-1. **Lưu bản vẽ đang làm và đóng lại.** Mở File > New.
-2. Chọn tất cả rồi xóa. Dùng Edit > Delete Guides để xóa đường gióng.
-3. Xóa mọi scene và mọi tag tự thêm, giữ tag mặc định.
-4. Window > Model Info > Statistics > Purge Unused.
-5. File > Save As Template, tích chọn làm template mặc định.
-6. Tắt SketchUp, mở lại, tạo model mới từ template đó. Không vẽ gì vào.
+1. Lưu và đóng mọi bản vẽ.
+2. Window > Preferences > Template. **Chụp màn hình** template đang chọn để sau này chọn lại.
+3. Chọn **Construction Documentation (Millimeters)**, bấm OK. Template này trong file gốc không có hình người, vật liệu hay hệ phân loại.
+4. Tắt SketchUp, mở lại, tạo model mới từ template đó. Không vẽ gì vào.
 
-Bước 5 đổi template mặc định của SketchUp. Chụp xong, vào Window > Preferences > Template để chọn lại template cũ.
+**Đừng dùng template tự lưu.** Template lưu lại khi V-Ray đang bật có thể mang theo dữ liệu V-Ray và sẽ bị từ chối. Đã gặp đúng trường hợp này trên máy thật ngày 29/12/2026.
+
+Chụp xong, vào lại Window > Preferences > Template để chọn template cũ.
 
 ## 2. Chạy
 
@@ -98,7 +98,9 @@ ID từ BASE-001 đến BASE-096 cố định giữa các lượt. ID nằm ở 
 - **Mọi SKP đã lưu đều được mở lại để kiểm**, kể cả `_truoc.skp`: mở được, đúng chữ ký, SHA256 không đổi. Không mở được thì ca đó là LỖI.
 - **Model nào bị đóng mà không lưu:** (1) model đang mở lúc bạn chạy lệnh, **là model của bạn**, chỉ khi nó trống thật và bạn đã gõ `DONG`; (2) model mới SketchUp tự tạo mỗi lần công cụ đóng một model; (3) bản sao SKP tạm do công cụ mở.
 - **Model nào được để nguyên:** model có dữ liệu, model đã lưu thành file, model đã sửa, model bạn chưa cho phép, và mọi model bạn mở hay sửa trong lúc công cụ chạy.
-- **Khi nào công cụ từ chối model đang mở:** có bất kỳ đối tượng nào (cạnh, mặt, group, component, đường gióng, chữ, kích thước, ảnh, mặt cắt); có component dù chưa đặt vào model; có vật liệu, scene, tag tự thêm; có từ hai style trở lên hoặc style sửa chưa cập nhật; có thuộc tính ghi vào model hay đối tượng; trục đã dời; có vị trí địa lý; đang mở group để sửa; hoặc có mục không đọc được. Thông báo nêu rõ mục nào.
+- **Khi nào công cụ từ chối model đang mở:** có bất kỳ đối tượng nào (cạnh, mặt, group, component, đường gióng, chữ, kích thước, ảnh, mặt cắt); có component dù chưa đặt vào model; có vật liệu, scene, tag tự thêm; có từ hai style trở lên hoặc style sửa chưa cập nhật; có thuộc tính ghi vào model hay đối tượng, trừ ba từ điển SketchUp đặt sẵn nêu ở dòng dưới; trục đã dời; có vị trí địa lý; đang mở group để sửa; hoặc có mục không đọc được. Thông báo nêu rõ mục nào.
+- **Ba từ điển SketchUp đặt sẵn ở cấp model được bỏ qua khi đúng khuôn từng khóa:** `temp`, `GeoReference`, `GSU_ContributorsInfo`. Sai khuôn, thừa thiếu khóa, hoặc nằm ở group, component, definition, tag thì vẫn từ chối. Dữ liệu V-Ray vẫn bị từ chối.
+- **Có `GeoReference` thì hộp xác nhận hiện tọa độ thật.** Công cụ không biết tọa độ do template hay do bạn đặt. Template gốc của SketchUp mang Latitude khoảng 40,0183 và Longitude khoảng -105,2421. Thấy số khác thì hãy kiểm tra trước khi gõ `DONG`.
 - **Công cụ không phân biệt được:** tên và mô tả model, style đang dùng, camera, đơn vị, kiểu hiển thị, bóng đổ. Model nào cũng có các mục này. Hộp xác nhận hiện tên, mô tả và style để bạn tự xem trước khi gõ `DONG`.
 - **Công cụ không xóa gì để làm trống model.** Model không trống là dừng.
 - **Trong lúc chạy,** mỗi trường hợp mở và đóng hết model của nó trong một nhịp. Giữa hai trường hợp chỉ có một model mới, trống. Model này bị đổi bất cứ thứ gì thì công cụ dừng và để nguyên, không khôi phục, không đóng.
@@ -119,7 +121,7 @@ ID từ BASE-001 đến BASE-096 cố định giữa các lượt. ID nằm ở 
 | `save_copy` không tạo được bản sao | Dừng, gửi mình nguyên văn thông báo. Không có cách lưu thay thế nào được dùng |
 | Sai phiên bản SketchUp hoặc Ruby | Dừng và báo lại phiên bản thật. Không chụp BASE bằng bản khác |
 | "Không chạy. Model đang mở có dữ liệu" | Model còn nguyên. Lưu nếu cần, rồi chuẩn bị model nháp theo mục 1 |
-| "Model mới không trống" | Template mặc định có sẵn dữ liệu. Làm lại template trống theo mục 1 |
+| "Model mới không trống" | Template mặc định có sẵn dữ liệu. Chọn lại template theo mục 1 |
 | "Không xác định được model đang mở có dữ liệu hay không" | Dừng, gửi mình nguyên văn. Model còn nguyên |
 | "Model đang mở đã đổi trong lúc hỏi xác nhận" | Chạy lại lệnh, không đụng vào model khi hộp thoại đang mở |
 | "Không chắc model đang mở là của công cụ" | Thông báo nêu rõ dấu hiệu nào lệch. Nếu bạn có mở hoặc vẽ trong lúc chạy: lưu việc của bạn, tạo model mới, dùng lệnh 4. Nếu bạn **không** đụng gì: gửi mình nguyên văn thông báo, vì đó là SketchUp thật xử lý khác dự kiến |

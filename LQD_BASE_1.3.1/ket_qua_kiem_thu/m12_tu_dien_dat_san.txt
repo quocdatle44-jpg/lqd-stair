@@ -1,0 +1,84 @@
+GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Mã đã sửa tiêu chí model trống sau commit 55b8d24.
+Nhóm M12: ba từ điển đặt sẵn và cảnh báo GeoReference: 81 đạt, 0 hỏng
+
+ĐẠT  M12.1 Model chỉ có temp = 0: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết
+ĐẠT  M12.2 Model chỉ có GeoReference đúng khuôn: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết
+ĐẠT  M12.3 Model chỉ có GSU_ContributorsInfo đúng khuôn: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết
+ĐẠT  M12.4 Model có cả ba từ điển, giá trị như template AEC thật: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết
+ĐẠT  M12.5 GeoReference có tọa độ khác giá trị mẫu (TP.HCM), một giá trị là số nguyên: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết
+ĐẠT  M12.6 temp có thêm khóa: từ chối, nêu lý do
+ĐẠT  M12.7 (1) temp = 1: từ chối, nêu lý do
+ĐẠT  M12.7 (-1) temp = -1: từ chối, nêu lý do
+ĐẠT  M12.8 (chuỗi "0") temp sai kiểu: chuỗi "0": từ chối, nêu lý do
+ĐẠT  M12.8 (nil) temp sai kiểu: nil: từ chối, nêu lý do
+ĐẠT  M12.8 (false) temp sai kiểu: false: từ chối, nêu lý do
+ĐẠT  M12.8 (số thực 0.0) temp sai kiểu: số thực 0.0: từ chối, nêu lý do
+ĐẠT  M12.8 (mảng) temp sai kiểu: mảng: từ chối, nêu lý do
+ĐẠT  M12.9 GeoReference có thêm khóa: từ chối, nêu lý do
+ĐẠT  M12.10 (GeoReferenceNorthAngle) GeoReference thiếu khóa GeoReferenceNorthAngle: từ chối, nêu lý do
+ĐẠT  M12.10 (Latitude) GeoReference thiếu khóa Latitude: từ chối, nêu lý do
+ĐẠT  M12.10 (LocationSource) GeoReference thiếu khóa LocationSource: từ chối, nêu lý do
+ĐẠT  M12.10 (Longitude) GeoReference thiếu khóa Longitude: từ chối, nêu lý do
+ĐẠT  M12.10 (ModelTranslationX) GeoReference thiếu khóa ModelTranslationX: từ chối, nêu lý do
+ĐẠT  M12.10 (ModelTranslationY) GeoReference thiếu khóa ModelTranslationY: từ chối, nêu lý do
+ĐẠT  M12.10 (UsesGeoReferencing) GeoReference thiếu khóa UsesGeoReferencing: từ chối, nêu lý do
+ĐẠT  M12.11 (true) UsesGeoReferencing = true: từ chối, nêu lý do
+ĐẠT  M12.11 ("false") UsesGeoReferencing = "false": từ chối, nêu lý do
+ĐẠT  M12.11 (nil) UsesGeoReferencing = nil: từ chối, nêu lý do
+ĐẠT  M12.11 (0) UsesGeoReferencing = 0: từ chối, nêu lý do
+ĐẠT  M12.12 georeferenced? = true, từ điển vẫn ghi false: từ chối, nêu lý do
+ĐẠT  M12.12 (nil) georeferenced? trả về nil: từ chối
+ĐẠT  M12.12 (lỗi) georeferenced? báo lỗi: từ chối
+ĐẠT  M12.13 Giá trị Latitude không đọc được: từ chối
+ĐẠT  M12.13 (ModelTranslationY) Giá trị ModelTranslationY không đọc được: từ chối
+ĐẠT  M12.13 (temp) Giá trị temp không đọc được: từ chối
+ĐẠT  M12.13 (VersionKey) Giá trị VersionKey không đọc được: từ chối
+ĐẠT  M12.14 (Latitude, NaN) Latitude = NaN: từ chối, nêu lý do
+ĐẠT  M12.14 (Latitude, Infinity) Latitude = Infinity: từ chối, nêu lý do
+ĐẠT  M12.14 (Latitude, -Infinity) Latitude = -Infinity: từ chối, nêu lý do
+ĐẠT  M12.14 (Longitude, NaN) Longitude = NaN: từ chối, nêu lý do
+ĐẠT  M12.14 (Longitude, Infinity) Longitude = Infinity: từ chối, nêu lý do
+ĐẠT  M12.14 (Longitude, -Infinity) Longitude = -Infinity: từ chối, nêu lý do
+ĐẠT  M12.14 (GeoReferenceNorthAngle, NaN) GeoReferenceNorthAngle = NaN: từ chối, nêu lý do
+ĐẠT  M12.14 (GeoReferenceNorthAngle, Infinity) GeoReferenceNorthAngle = Infinity: từ chối, nêu lý do
+ĐẠT  M12.14 (GeoReferenceNorthAngle, -Infinity) GeoReferenceNorthAngle = -Infinity: từ chối, nêu lý do
+ĐẠT  M12.14 (ModelTranslationX, NaN) ModelTranslationX = NaN: từ chối, nêu lý do
+ĐẠT  M12.14 (ModelTranslationX, Infinity) ModelTranslationX = Infinity: từ chối, nêu lý do
+ĐẠT  M12.14 (ModelTranslationX, -Infinity) ModelTranslationX = -Infinity: từ chối, nêu lý do
+ĐẠT  M12.14 (ModelTranslationY, NaN) ModelTranslationY = NaN: từ chối, nêu lý do
+ĐẠT  M12.14 (ModelTranslationY, Infinity) ModelTranslationY = Infinity: từ chối, nêu lý do
+ĐẠT  M12.14 (ModelTranslationY, -Infinity) ModelTranslationY = -Infinity: từ chối, nêu lý do
+ĐẠT  M12.14 (sai kiểu) Longitude là chuỗi: từ chối, nêu lý do
+ĐẠT  M12.14 (LocationSource) LocationSource là số: từ chối, nêu lý do
+ĐẠT  M12.15 GSU_ContributorsInfo có thêm khóa: từ chối, nêu lý do
+ĐẠT  M12.16 (LastModifiedByKey) GSU_ContributorsInfo thiếu khóa LastModifiedByKey: từ chối, nêu lý do
+ĐẠT  M12.16 (VersionKey) GSU_ContributorsInfo thiếu khóa VersionKey: từ chối, nêu lý do
+ĐẠT  M12.16 (kiểu) VersionKey là chuỗi: từ chối, nêu lý do
+ĐẠT  M12.17 GSU_ContributorsInfo đúng khuôn nhưng nằm ở definition: từ chối, nêu lý do
+ĐẠT  M12.18 (group) GSU_ContributorsInfo đúng khuôn nhưng nằm ở group: từ chối, nêu lý do
+ĐẠT  M12.18 (component) GSU_ContributorsInfo đúng khuôn nhưng nằm ở component: từ chối, nêu lý do
+ĐẠT  M12.18 (temp ở tag) temp đúng khuôn nhưng nằm ở tag mặc định: từ chối, nêu lý do
+ĐẠT  M12.18 (GeoReference ở tag) GeoReference đúng khuôn nhưng nằm ở tag mặc định: từ chối, nêu lý do
+ĐẠT  M12.19 VRayInfo, kèm ba từ điển hợp lệ: từ chối, nêu lý do
+ĐẠT  M12.20 VRayPlugins, kèm ba từ điển hợp lệ: từ chối, nêu lý do
+ĐẠT  M12.21 (DuAn) Từ điển lạ tên "DuAn": từ chối, nêu lý do
+ĐẠT  M12.21 (Temp) Từ điển lạ tên "Temp": từ chối, nêu lý do
+ĐẠT  M12.21 (temp ) Từ điển lạ tên "temp ": từ chối, nêu lý do
+ĐẠT  M12.21 (temp2) Từ điển lạ tên "temp2": từ chối, nêu lý do
+ĐẠT  M12.21 (georeference) Từ điển lạ tên "georeference": từ chối, nêu lý do
+ĐẠT  M12.21 (GeoReference2) Từ điển lạ tên "GeoReference2": từ chối, nêu lý do
+ĐẠT  M12.21 (My_GeoReference) Từ điển lạ tên "My_GeoReference": từ chối, nêu lý do
+ĐẠT  M12.21 (GSU_Contributors) Từ điển lạ tên "GSU_Contributors": từ chối, nêu lý do
+ĐẠT  M12.21 (TempShadowInfo) Từ điển lạ tên "TempShadowInfo": từ chối, nêu lý do
+ĐẠT  M12.21 (từ điển con) temp đúng khuôn nhưng chứa từ điển con: từ chối, nêu lý do
+ĐẠT  M12.22 Danh sách từ điển không đọc được: từ chối
+ĐẠT  M12.22 (khóa) Danh sách khóa không đọc được: từ chối
+ĐẠT  M12.23 Chạy phép kiểm 3 lần trên model có cả ba từ điển: không từ điển nào đổi
+ĐẠT  M12.24 Như bài 23: modified? không đổi
+ĐẠT  M12.25 Như bài 23: entities, definitions, materials, tags, scenes không đổi
+ĐẠT  M12.26 Model bị từ chối vì VRayInfo: giữ nguyên trạng thái, không cấp quyền
+ĐẠT  M12.27 Xem tọa độ rồi Cancel, hủy ô gõ, hoặc Enter hai lần: không cấp quyền
+ĐẠT  M12.28 (đổi Latitude) đổi Latitude trong lúc hỏi, và sau khi đã gõ DONG; modified? vẫn false: quyền không có giá trị
+ĐẠT  M12.28 (đổi mã người sửa cuối) đổi mã người sửa cuối trong lúc hỏi, và sau khi đã gõ DONG; modified? vẫn false: quyền không có giá trị
+ĐẠT  M12.28 (thêm từ điển lạ) thêm từ điển lạ trong lúc hỏi, và sau khi đã gõ DONG; modified? vẫn false: quyền không có giá trị
+ĐẠT  M12.28 (vẽ một cạnh) vẽ một cạnh trong lúc hỏi, và sau khi đã gõ DONG; modified? vẫn false: quyền không có giá trị

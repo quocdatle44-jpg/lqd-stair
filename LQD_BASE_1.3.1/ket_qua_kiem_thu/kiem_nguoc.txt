@@ -46,3 +46,22 @@ BẮT ĐƯỢC | Quay lại cách dọn template của commit a6f5afb | so_huu.r
 Bổ sung sau commit 3d9adde. 41 dòng trên được chạy ở commit 3d9adde, không chạy lại vì chỉ đổi lời thông báo:
 BẮT ĐƯỢC | Bỏ cảnh báo hệ phân loại | model_dau.rb | nhóm M11 | 6 bài hỏng | ví dụ: M11 Cảnh báo hệ phân loại và watermark, Kiểm môi trường (lệnh 1): hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy
 BẮT ĐƯỢC | Bỏ cảnh báo watermark | model_dau.rb | nhóm M11 | 6 bài hỏng | ví dụ: M11 Cảnh báo hệ phân loại và watermark, Kiểm môi trường (lệnh 1): hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy
+
+Bổ sung sau commit 55b8d24. 13 lớp mới về từ điển đặt sẵn và cảnh báo GeoReference, và chạy lại 4 lớp cũ có đụng tới bước hỏi và cảnh báo:
+BẮT ĐƯỢC | Không hỏi người dùng | model_dau.rb | nhóm M9 | 2 bài hỏng | ví dụ: M9 Model bị vẽ thêm trong lúc hộp hỏi đang mở, vẫn gõ DONG, Kiểm môi trường (lệnh 1): từ chối, nét vẽ còn
+BẮT ĐƯỢC | Không kiểm lại model sau khi hỏi | model_dau.rb | nhóm M9 | 4 bài hỏng | ví dụ: M9 Model bị vẽ thêm trong lúc hộp hỏi đang mở, vẫn gõ DONG, Kiểm môi trường (lệnh 1): từ chối, nét vẽ còn
+BẮT ĐƯỢC | Bỏ cảnh báo hệ phân loại | model_dau.rb | nhóm M11 | 6 bài hỏng | ví dụ: M11 Cảnh báo hệ phân loại và watermark, Kiểm môi trường (lệnh 1): hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy
+BẮT ĐƯỢC | Bỏ cảnh báo watermark | model_dau.rb | nhóm M11 | 6 bài hỏng | ví dụ: M11 Cảnh báo hệ phân loại và watermark, Kiểm môi trường (lệnh 1): hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy
+BẮT ĐƯỢC | Chấp nhận cả khi không nằm ở model | model_dau.rb | nhóm M12B | 5 bài hỏng | ví dụ: M12.17 GSU_ContributorsInfo đúng khuôn nhưng nằm ở definition: từ chối, nêu lý do
+BẮT ĐƯỢC | So tên gần đúng thay vì đúng hẳn | model_dau.rb | nhóm M12B | 4 bài hỏng | ví dụ: M12.21 (Temp) Từ điển lạ tên "Temp": từ chối, nêu lý do
+BẮT ĐƯỢC | Bỏ qua khóa thừa | model_dau.rb | nhóm M12B | 3 bài hỏng | ví dụ: M12.6 temp có thêm khóa: từ chối, nêu lý do
+BẮT ĐƯỢC | Bỏ qua khóa thiếu | model_dau.rb | nhóm M12B | 9 bài hỏng | ví dụ: M12.10 (GeoReferenceNorthAngle) GeoReference thiếu khóa GeoReferenceNorthAngle: từ chối, nêu lý do
+BẮT ĐƯỢC | Không kiểm georeferenced? | model_dau.rb | nhóm M12B | 2 bài hỏng | ví dụ: M12.12 georeferenced? = true, từ điển vẫn ghi false: từ chối, nêu lý do
+BẮT ĐƯỢC | Không kiểm UsesGeoReferencing | model_dau.rb | nhóm M12B | 4 bài hỏng | ví dụ: M12.11 (true) UsesGeoReferencing = true: từ chối, nêu lý do
+BẮT ĐƯỢC | Nhận NaN và Infinity | model_dau.rb | nhóm M12B | 15 bài hỏng | ví dụ: M12.14 (Latitude, NaN) Latitude = NaN: từ chối, nêu lý do
+BẮT ĐƯỢC | Nhận temp khác 0 | model_dau.rb | nhóm M12B | 2 bài hỏng | ví dụ: M12.7 (1) temp = 1: từ chối, nêu lý do
+BẮT ĐƯỢC | Bỏ qua từ điển con | model_dau.rb | nhóm M12B | 1 bài hỏng | ví dụ: M12.21 (từ điển con) temp đúng khuôn nhưng chứa từ điển con: từ chối, nêu lý do
+BẮT ĐƯỢC | Bỏ cảnh báo GeoReference | model_dau.rb | nhóm M12A | 3 bài hỏng | ví dụ: M12.2 Model chỉ có GeoReference đúng khuôn: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết
+BẮT ĐƯỢC | Hiện tọa độ mẫu thay vì tọa độ thật | model_dau.rb | nhóm M12A | 1 bài hỏng | ví dụ: M12.5 GeoReference có tọa độ khác giá trị mẫu (TP.HCM), một giá trị là số nguyên: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết
+BẮT ĐƯỢC | Đếm VRayInfo là từ điển đặt sẵn | model_dau.rb | nhóm M12B | 1 bài hỏng | ví dụ: M12.19 VRayInfo, kèm ba từ điển hợp lệ: từ chối, nêu lý do
+BẮT ĐƯỢC | Chấp nhận theo tên, không xem nội dung | model_dau.rb | nhóm M12B | 5 bài hỏng | ví dụ: M12.6 temp có thêm khóa: từ chối, nêu lý do

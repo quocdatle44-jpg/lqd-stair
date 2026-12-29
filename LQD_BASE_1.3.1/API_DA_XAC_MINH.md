@@ -33,7 +33,7 @@
 | `DimensionLinear` | `start` (2014), `end` (2014), `offset_vector` (2014), `text_position` (2014), `arrow_type` (2014), `text` (2014) |
 | `DimensionRadial` | `leader_break_point` (2014), `leader_points` (2014), `arrow_type` (2014), `text` (2014) |
 | `Image` | `path` (6.0), `transformation` (2014), `width` (6.0), `height` (6.0) |
-| `AttributeDictionary` | `name` (6.0) |
+| `AttributeDictionary` | `name` (6.0), `keys` (6.0), `[]` (6.0), `attribute_dictionaries` (6.0) |
 | `ComponentDefinition` | `name` (6.0), `description` (6.0), `entities` (6.0), `count_instances` (6.0) |
 | `Group` | `name` (6.0), `transformation` (6.0), `transform!` (6.0), `definition` (2015), `entities` (6.0) |
 | `Color` | `to_a` (6.0) |

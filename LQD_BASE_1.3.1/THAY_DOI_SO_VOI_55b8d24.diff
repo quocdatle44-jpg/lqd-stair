@@ -1,0 +1,775 @@
+diff --git a/LQD_BASE_1.3.1/API_DA_XAC_MINH.md b/LQD_BASE_1.3.1/API_DA_XAC_MINH.md
+index 75877f8..ef4cfc2 100644
+--- a/LQD_BASE_1.3.1/API_DA_XAC_MINH.md
++++ b/LQD_BASE_1.3.1/API_DA_XAC_MINH.md
+@@ -33,7 +33,7 @@
+ | `DimensionLinear` | `start` (2014), `end` (2014), `offset_vector` (2014), `text_position` (2014), `arrow_type` (2014), `text` (2014) |
+ | `DimensionRadial` | `leader_break_point` (2014), `leader_points` (2014), `arrow_type` (2014), `text` (2014) |
+ | `Image` | `path` (6.0), `transformation` (2014), `width` (6.0), `height` (6.0) |
+-| `AttributeDictionary` | `name` (6.0) |
++| `AttributeDictionary` | `name` (6.0), `keys` (6.0), `[]` (6.0), `attribute_dictionaries` (6.0) |
+ | `ComponentDefinition` | `name` (6.0), `description` (6.0), `entities` (6.0), `count_instances` (6.0) |
+ | `Group` | `name` (6.0), `transformation` (6.0), `transform!` (6.0), `definition` (2015), `entities` (6.0) |
+ | `Color` | `to_a` (6.0) |
+diff --git a/LQD_BASE_1.3.1/BAO_CAO_M12.md b/LQD_BASE_1.3.1/BAO_CAO_M12.md
+new file mode 100644
+index 0000000..aa11a41
+--- /dev/null
++++ b/LQD_BASE_1.3.1/BAO_CAO_M12.md
+@@ -0,0 +1,89 @@
++# Báo cáo nhóm M12
++
++**GIẢ LẬP, Ruby 2.7.2 ngoài SketchUp. KHÔNG PHẢI KIỂM THỬ SKETCHUP THẬT.** Mỗi bài ở A và B chạy qua hai lối vào: Kiểm môi trường và ca BASE đầu tiên.
++
++81/81 PASS
++
++| Bài | Input | Mong đợi | Thực tế | Kết quả | Bằng chứng |
++|---|---|---|---|---|---|
++| 1 | Model chỉ có temp = 0 | bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết | phép kiểm trống không báo gì, hỏi 1 lượt 2 hộp, chạy hết | PASS | Kiểm môi trường (lệnh 1): 101 lần đóng model sau khi gõ DONG, trước đó model nguyên từng byte; ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): 7 lần đóng model sau khi gõ DONG, trước đó model nguyên từng byte |
++| 2 | Model chỉ có GeoReference đúng khuôn | bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết | phép kiểm trống không báo gì, hỏi 1 lượt 2 hộp, chạy hết | PASS | Kiểm môi trường (lệnh 1): 101 lần đóng model sau khi gõ DONG, trước đó model nguyên từng byte; ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): 7 lần đóng model sau khi gõ DONG, trước đó model nguyên từng byte |
++| 3 | Model chỉ có GSU_ContributorsInfo đúng khuôn | bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết | phép kiểm trống không báo gì, hỏi 1 lượt 2 hộp, chạy hết | PASS | Kiểm môi trường (lệnh 1): 101 lần đóng model sau khi gõ DONG, trước đó model nguyên từng byte; ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): 7 lần đóng model sau khi gõ DONG, trước đó model nguyên từng byte |
++| 4 | Model có cả ba từ điển, giá trị như template AEC thật | bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết | phép kiểm trống không báo gì, hỏi 1 lượt 2 hộp, chạy hết | PASS | Kiểm môi trường (lệnh 1): 101 lần đóng model sau khi gõ DONG, trước đó model nguyên từng byte; ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): 213 lần đóng model sau khi gõ DONG, trước đó model nguyên từng byte |
++| 5 | GeoReference có tọa độ khác giá trị mẫu (TP.HCM), một giá trị là số nguyên | bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết | phép kiểm trống không báo gì, hỏi 1 lượt 2 hộp, chạy hết | PASS | Kiểm môi trường (lệnh 1): 101 lần đóng model sau khi gõ DONG, trước đó model nguyên từng byte; ca BASE đầu tiên, đã kiểm môi trường (lệnh 3): 7 lần đóng model sau khi gõ DONG, trước đó model nguyên từng byte |
++| 6 | temp có thêm khóa | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "temp" ở model, khác khuôn đặt sẵn (thừa khóa x); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 7 (1) | temp = 1 | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "temp" ở model, khác khuôn đặt sẵn (temp = 1); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 7 (-1) | temp = -1 | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "temp" ở model, khác khuôn đặt sẵn (temp = -1); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 8 (chuỗi "0") | temp sai kiểu: chuỗi "0" | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "temp" ở model, khác khuôn đặt sẵn (temp = "0"); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 8 (nil) | temp sai kiểu: nil | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "temp" ở model, khác khuôn đặt sẵn (temp = nil); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 8 (false) | temp sai kiểu: false | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "temp" ở model, khác khuôn đặt sẵn (temp = false); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 8 (số thực 0.0) | temp sai kiểu: số thực 0.0 | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "temp" ở model, khác khuôn đặt sẵn (temp = 0.0); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 8 (mảng) | temp sai kiểu: mảng | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "temp" ở model, khác khuôn đặt sẵn (temp = [0]); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 9 | GeoReference có thêm khóa | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (thừa khóa DiaChi); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 10 (GeoReferenceNorthAngle) | GeoReference thiếu khóa GeoReferenceNorthAngle | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (thiếu khóa GeoReferenceNorthAngle); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 10 (Latitude) | GeoReference thiếu khóa Latitude | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (thiếu khóa Latitude); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 10 (LocationSource) | GeoReference thiếu khóa LocationSource | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (thiếu khóa LocationSource); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 10 (Longitude) | GeoReference thiếu khóa Longitude | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (thiếu khóa Longitude); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 10 (ModelTranslationX) | GeoReference thiếu khóa ModelTranslationX | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (thiếu khóa ModelTranslationX); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 10 (ModelTranslationY) | GeoReference thiếu khóa ModelTranslationY | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (thiếu khóa ModelTranslationY); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 10 (UsesGeoReferencing) | GeoReference thiếu khóa UsesGeoReferencing | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (thiếu khóa UsesGeoReferencing); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 11 (true) | UsesGeoReferencing = true | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (UsesGeoReferencing = true); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 11 ("false") | UsesGeoReferencing = "false" | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (UsesGeoReferencing = "false"); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 11 (nil) | UsesGeoReferencing = nil | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (UsesGeoReferencing = nil); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 11 (0) | UsesGeoReferencing = 0 | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (UsesGeoReferencing = 0); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 12 | georeferenced? = true, từ điển vẫn ghi false | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (georeferenced? không phải false); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 12 (nil) | georeferenced? trả về nil | từ chối | từ chối | PASS | thông báo: - từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (georeferenced? không phải false); model nguyên từng byte, không hỏi DONG |
++| 12 (lỗi) | georeferenced? báo lỗi | từ chối | từ chối | PASS | thông báo: hông xác định được model đang mở có dữ liệu hay không, nên không dùng: thuộc tính (RuntimeError: hỏng); vị trí địa lý (RuntimeError: hỏng). Model được để nguyên; model nguyên từng byte, không hỏi DONG |
++| 13 | Giá trị Latitude không đọc được | từ chối | từ chối | PASS | thông báo: Lỗi: Không xác định được model đang mở có dữ liệu hay không, nên không dùng: thuộc tính (RuntimeError: hỏng). Model được để nguyên; model nguyên từng byte, không hỏi DONG |
++| 13 (ModelTranslationY) | Giá trị ModelTranslationY không đọc được | từ chối | từ chối | PASS | thông báo: Lỗi: Không xác định được model đang mở có dữ liệu hay không, nên không dùng: thuộc tính (RuntimeError: hỏng). Model được để nguyên; model nguyên từng byte, không hỏi DONG |
++| 13 (temp) | Giá trị temp không đọc được | từ chối | từ chối | PASS | thông báo: Lỗi: Không xác định được model đang mở có dữ liệu hay không, nên không dùng: thuộc tính (RuntimeError: hỏng). Model được để nguyên; model nguyên từng byte, không hỏi DONG |
++| 13 (VersionKey) | Giá trị VersionKey không đọc được | từ chối | từ chối | PASS | thông báo: Lỗi: Không xác định được model đang mở có dữ liệu hay không, nên không dùng: thuộc tính (RuntimeError: hỏng). Model được để nguyên; model nguyên từng byte, không hỏi DONG |
++| 14 (Latitude, NaN) | Latitude = NaN | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (Latitude = NaN); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (Latitude, Infinity) | Latitude = Infinity | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (Latitude = Infinity); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (Latitude, -Infinity) | Latitude = -Infinity | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (Latitude = -Infinity); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (Longitude, NaN) | Longitude = NaN | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (Longitude = NaN); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (Longitude, Infinity) | Longitude = Infinity | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (Longitude = Infinity); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (Longitude, -Infinity) | Longitude = -Infinity | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (Longitude = -Infinity); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (GeoReferenceNorthAngle, NaN) | GeoReferenceNorthAngle = NaN | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (GeoReferenceNorthAngle = NaN); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (GeoReferenceNorthAngle, Infinity) | GeoReferenceNorthAngle = Infinity | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (GeoReferenceNorthAngle = Infinity); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (GeoReferenceNorthAngle, -Infinity) | GeoReferenceNorthAngle = -Infinity | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (GeoReferenceNorthAngle = -Infinity); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (ModelTranslationX, NaN) | ModelTranslationX = NaN | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (ModelTranslationX = NaN); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (ModelTranslationX, Infinity) | ModelTranslationX = Infinity | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (ModelTranslationX = Infinity); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (ModelTranslationX, -Infinity) | ModelTranslationX = -Infinity | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (ModelTranslationX = -Infinity); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (ModelTranslationY, NaN) | ModelTranslationY = NaN | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (ModelTranslationY = NaN); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (ModelTranslationY, Infinity) | ModelTranslationY = Infinity | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (ModelTranslationY = Infinity); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (ModelTranslationY, -Infinity) | ModelTranslationY = -Infinity | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (ModelTranslationY = -Infinity); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (sai kiểu) | Longitude là chuỗi | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (Longitude = "105"); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 14 (LocationSource) | LocationSource là số | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở model, khác khuôn đặt sẵn (LocationSource = 1); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 15 | GSU_ContributorsInfo có thêm khóa | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GSU_ContributorsInfo" ở model, khác khuôn đặt sẵn (thừa khóa NicknamesKey); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 16 (LastModifiedByKey) | GSU_ContributorsInfo thiếu khóa LastModifiedByKey | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GSU_ContributorsInfo" ở model, khác khuôn đặt sẵn (thiếu khóa LastModifiedByKey); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 16 (VersionKey) | GSU_ContributorsInfo thiếu khóa VersionKey | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GSU_ContributorsInfo" ở model, khác khuôn đặt sẵn (thiếu khóa VersionKey); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 16 (kiểu) | VersionKey là chuỗi | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GSU_ContributorsInfo" ở model, khác khuôn đặt sẵn (VersionKey = "1000"); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 17 | GSU_ContributorsInfo đúng khuôn nhưng nằm ở definition | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GSU_ContributorsInfo" ở definition; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 18 (group) | GSU_ContributorsInfo đúng khuôn nhưng nằm ở group | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GSU_ContributorsInfo" ở đối tượng; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 18 (component) | GSU_ContributorsInfo đúng khuôn nhưng nằm ở component | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GSU_ContributorsInfo" ở đối tượng; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 18 (temp ở tag) | temp đúng khuôn nhưng nằm ở tag mặc định | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "temp" ở tag; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 18 (GeoReference ở tag) | GeoReference đúng khuôn nhưng nằm ở tag mặc định | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference" ở tag; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 19 | VRayInfo, kèm ba từ điển hợp lệ | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "VRayInfo" ở model; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 20 | VRayPlugins, kèm ba từ điển hợp lệ | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "VRayPlugins" ở model; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 21 (DuAn) | Từ điển lạ tên "DuAn" | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "DuAn" ở model; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 21 (Temp) | Từ điển lạ tên "Temp" | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "Temp" ở model; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 21 (temp ) | Từ điển lạ tên "temp " | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "temp " ở model; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 21 (temp2) | Từ điển lạ tên "temp2" | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "temp2" ở model; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 21 (georeference) | Từ điển lạ tên "georeference" | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "georeference" ở model; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 21 (GeoReference2) | Từ điển lạ tên "GeoReference2" | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GeoReference2" ở model; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 21 (My_GeoReference) | Từ điển lạ tên "My_GeoReference" | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "My_GeoReference" ở model; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 21 (GSU_Contributors) | Từ điển lạ tên "GSU_Contributors" | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "GSU_Contributors" ở model; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 21 (TempShadowInfo) | Từ điển lạ tên "TempShadowInfo" | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "TempShadowInfo" ở model; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 21 (từ điển con) | temp đúng khuôn nhưng chứa từ điển con | từ chối, nêu lý do | từ chối | PASS | thông báo: từ điển thuộc tính "temp" ở model, khác khuôn đặt sẵn (có từ điển con); model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG |
++| 22 | Danh sách từ điển không đọc được | từ chối | từ chối | PASS | thông báo: Lỗi: Không xác định được model đang mở có dữ liệu hay không, nên không dùng: thuộc tính (RuntimeError: hỏng). Model được để nguyên; model nguyên từng byte, không hỏi DONG |
++| 22 (khóa) | Danh sách khóa không đọc được | từ chối | từ chối | PASS | thông báo: Lỗi: Không xác định được model đang mở có dữ liệu hay không, nên không dùng: thuộc tính (RuntimeError: hỏng). Model được để nguyên; model nguyên từng byte, không hỏi DONG |
++| 23 | Chạy phép kiểm 3 lần trên model có cả ba từ điển | không từ điển nào đổi | 3 từ điển, 10 khóa, trùng trước và sau | PASS | so từng khóa và giá trị; bộ đếm set_attribute = 0 |
++| 24 | Như bài 23 | modified? không đổi | modified? trước false, sau false | PASS | đọc trực tiếp |
++| 25 | Như bài 23 | entities, definitions, materials, tags, scenes không đổi | entities 0, definitions 0, materials 0, tags 1, scenes 0 | PASS | so từng đối tượng, và toàn bộ model trùng từng byte |
++| 26 | Model bị từ chối vì VRayInfo | giữ nguyên trạng thái, không cấp quyền | giữ nguyên, không có quyền | PASS | từ điển và toàn bộ model trùng trước và sau, ở cả hai lối vào |
++| 27 | Xem tọa độ rồi Cancel, hủy ô gõ, hoặc Enter hai lần | không cấp quyền | không có quyền; bắt đầu phiên bị chặn | PASS | thử gọi bat_dau_phien! ngay sau khi hủy, bị LoiSoHuu; model nguyên từng byte |
++| 28 (đổi Latitude) | đổi Latitude trong lúc hỏi, và sau khi đã gõ DONG; modified? vẫn false | quyền không có giá trị | cả hai thời điểm đều bị chặn | PASS | lỗi: Model đang mở đã đổi trong lúc hỏi xác nhận. Công cụ đã dừng; Model đang mở chưa được bạn cho phép dùng làm bản nháp, hoặc |
++| 28 (đổi mã người sửa cuối) | đổi mã người sửa cuối trong lúc hỏi, và sau khi đã gõ DONG; modified? vẫn false | quyền không có giá trị | cả hai thời điểm đều bị chặn | PASS | lỗi: Model đang mở đã đổi trong lúc hỏi xác nhận. Công cụ đã dừng; Model đang mở chưa được bạn cho phép dùng làm bản nháp, hoặc |
++| 28 (thêm từ điển lạ) | thêm từ điển lạ trong lúc hỏi, và sau khi đã gõ DONG; modified? vẫn false | quyền không có giá trị | cả hai thời điểm đều bị chặn | PASS | lỗi: Model đang mở đã đổi trong lúc hỏi xác nhận. Công cụ đã dừng; Model đang mở chưa được bạn cho phép dùng làm bản nháp, hoặc |
++| 28 (vẽ một cạnh) | vẽ một cạnh trong lúc hỏi, và sau khi đã gõ DONG; modified? vẫn false | quyền không có giá trị | cả hai thời điểm đều bị chặn | PASS | lỗi: Model đang mở đã đổi trong lúc hỏi xác nhận. Công cụ đã dừng; Model đang mở chưa được bạn cho phép dùng làm bản nháp, hoặc |
+diff --git a/LQD_BASE_1.3.1/BAO_CAO_SUA_MODEL_TRONG.md b/LQD_BASE_1.3.1/BAO_CAO_SUA_MODEL_TRONG.md
+new file mode 100644
+index 0000000..8589ec3
+--- /dev/null
++++ b/LQD_BASE_1.3.1/BAO_CAO_SUA_MODEL_TRONG.md
+@@ -0,0 +1,126 @@
++# Báo cáo sửa tiêu chí nhận diện model trống
++
++LQD BASE 1.3.1. Ngày 29/12/2026. So với commit `55b8d246d2c6762ca64ecab0456bdb461b457dfa`.
++
++## 1. Kết luận
++
++- Đã sửa trong đúng một file mã: `ma/model_dau.rb`.
++- 155 + 262 + 98 bài cũ và 81 bài M12 đều đạt. 13 lần gỡ lớp bảo vệ mới đều có bài báo hỏng.
++- **Tất cả là giả lập, trừ 7 bài `ghep.rb` là Ruby thuần. Bản sửa này chưa chạy trên SketchUp thật.** Bước 1 trên máy thật vẫn đang ở trạng thái KHÔNG ĐẠT cho tới khi được phép chạy lại.
++
++## 2. Căn cứ từ SketchUp thật
++
++Kiểu dữ liệu không đoán. Mình đọc trực tiếp nội dung 19 template gốc chép từ thư mục cài SketchUp 2022 trên máy người dùng. Việc này chỉ đọc file, không chạy SketchUp. 17 file đầu đọc được trọn vẹn, 2 file "3D Printing" chưa đọc được vì phần đọc file tạm của mình không hiểu hết cấu trúc.
++
++| Từ điển ở cấp model | Kết quả trong 17 template |
++|---|---|
++| `GeoReference` | Có ở cả 17. Đúng 7 khóa. Năm số là số thực, `LocationSource` là chuỗi, `UsesGeoReferencing` là boolean false |
++| `GSU_ContributorsInfo` | Có ở cả 17. Đúng 2 khóa. `LastModifiedByKey` là chuỗi, `VersionKey` là số nguyên |
++| `temp` | Có ở 13. Một khóa, số nguyên 0. Hai template Urban và hai template Woodworking không có |
++
++- 7 template không có hình người: ba Construction Documentation, hai Urban, hai Woodworking. Từ điển ở cấp model của cả 7 đều khớp khuôn.
++- 10 template còn lại có hình người Niraj. `GSU_ContributorsInfo` nằm trong definition đó có 4 khóa, khác bản ở cấp model, và vẫn bị từ chối.
++
++Dữ liệu mở thật trên SketchUp: `ket_qua_kiem_thu/SKETCHUP_THAT_template_AEC.json`.
++
++## 3. Đã sửa gì
++
++| Hàm trong `ma/model_dau.rb` | Thay đổi |
++|---|---|
++| `KHUON` (mới) | Khuôn của ba từ điển: từng khóa và điều kiện của từng giá trị |
++| `xet_tu_dien`, `sai_khuon`, `doc_tu_dien` (mới) | So tên đúng từng chữ, chỉ ở cấp model, đúng tập khóa, đúng kiểu, không có từ điển con. `GeoReference` còn cần `georeferenced? == false` |
++| Mục `'thuộc tính'` trong `MUC` | Gọi `xet_tu_dien` thay vì từ chối mọi từ điển. Vẫn xét model, tag, style, vật liệu, scene, definition, đối tượng |
++| `thuoc_tinh_model`, `canh_bao_geo` (mới) | Đọc giá trị thật để hiện trong hộp xác nhận. Thiếu một giá trị thì báo lỗi, tức là từ chối |
++| `LqdBase.hoi_xac_nhan` | Nhận thêm danh sách từ điển. Hiện bảy giá trị GeoReference, cảnh báo, và tên các từ điển đặt sẵn khác. Hàm này thuộc `LqdBase`, không thuộc `ModelDau` |
++| `dau`, `khop?` | So thêm từ điển ở cấp model, cần cho bài 28. Không đổi cách nhận dạng model hay quyền một lần |
++
++Cảnh báo trong hộp xác nhận, ví dụ với template gốc:
++
++> CẢNH BÁO: MODEL CÓ DỮ LIỆU GeoReference:
++> - Latitude: 40.018309
++> - Longitude: -105.242139
++> - LocationSource: Manual
++> - GeoReferenceNorthAngle: 0.1557307335588798
++> - ModelTranslationX: -18871519.616960514
++> - ModelTranslationY: -174402260.58333763
++> - UsesGeoReferencing: false
++>
++> SketchUp báo model chưa bật georeferencing. Công cụ KHÔNG xác định được tọa độ này do template tạo ra hay do bạn thiết lập. Dữ liệu này SẼ MẤT. Hãy tự kiểm tra trước khi đồng ý đóng model không lưu. Không chắc chắn thì bấm Cancel.
++
++Các số này lấy từ model, không viết sẵn trong mã.
++
++**`temp` chỉ nhận số nguyên 0.** Số thực 0.0 và chuỗi "0" bị từ chối, vì template gốc lưu số nguyên.
++
++## 4. Kết quả thử
++
++| Bộ | Loại | Đạt | Hỏng |
++|---|---|---|---|
++| 155 bài hồi quy | 148 giả lập, 7 Ruby thuần | 155 | 0 |
++| 262 bài của 1.3.1 | Giả lập | 262 | 0 |
++| M1 đến M11 | Giả lập | 98 | 0 |
++| M12: ngoại lệ hợp lệ (bài 1 đến 5) | Giả lập | 5 | 0 |
++| M12: sai khuôn phải từ chối (bài 6 đến 22) | Giả lập | 67 | 0 |
++| M12: không làm đổi model (bài 23 đến 28) | Giả lập | 9 | 0 |
++| SketchUp 2022 với bản sửa này | Kiểm thử SketchUp thật | **CHƯA CHẠY** | |
++
++- Bảng đủ input, mong đợi, thực tế, PASS/FAIL và bằng chứng của từng bài: `BAO_CAO_M12.md`.
++- Bài 1 đến 27 giữ đúng số trong yêu cầu; một số tách thành nhiều bài con, ví dụ thiếu từng khóa một.
++- Không bài cũ nào bị xóa, sửa điều kiện đạt hay hạ tiêu chuẩn.
++- **Chạy thêm ngoài yêu cầu:** các bài cũ (trừ `ghep.rb`) chạy lại lần nữa với mọi model giả lập mới mang sẵn ba từ điển như template thật. 508 bài đều đạt. Lần chạy đầu, `kiem3.rb` dừng giữa chừng và `kiem4.rb` hỏng 1 bài, do phần giả lập ghi từ điển bằng đúng hàm mà các bài đó cố ý làm hỏng. Đã sửa phần giả lập, không sửa bài. Kết quả: `ket_qua_kiem_thu/chay_lai_voi_model_giong_template_that.txt`.
++- Một số bài chạy đủ 96 trường hợp trong giả lập. Đó là bài thử của mã, không phải chụp BASE.
++
++## 5. Kiểm ngược
++
++| Gỡ lớp bảo vệ | Số bài hỏng |
++|---|---|
++| Chấp nhận cả khi không nằm ở model | 5 |
++| So tên gần đúng thay vì đúng hẳn | 4 |
++| Bỏ qua khóa thừa | 3 |
++| Bỏ qua khóa thiếu | 9 |
++| Không kiểm georeferenced? | 2 |
++| Không kiểm UsesGeoReferencing | 4 |
++| Nhận NaN và Infinity | 15 |
++| Nhận temp khác 0 | 2 |
++| Bỏ qua từ điển con | 1 |
++| Bỏ cảnh báo GeoReference | 3 |
++| Hiện tọa độ mẫu thay vì tọa độ thật | 1 |
++| Đếm VRayInfo là từ điển đặt sẵn | 1 |
++| Chấp nhận theo tên, không xem nội dung | 5 |
++
++- Chạy lại thêm 4 lớp cũ có liên quan (bước hỏi, kiểm lại sau khi hỏi, hai dòng cảnh báo cũ): cả 4 đều có bài báo hỏng. 37 lớp cũ còn lại không chạy lại, vì mã của chúng không đổi.
++- Dòng đầu bảng chỉ tính các bài đã có kết quả khi hết 400 giây, nên số thật có thể lớn hơn. `kiem_nguoc.py` được sửa để giữ lại kết quả đã có thay vì bỏ hết khi quá giờ.
++
++## 6. Từng file thay đổi
++
++| File | Thay đổi |
++|---|---|
++| `ma/model_dau.rb` | Như mục 3 |
++| `kiem_thu_gia_lap/kiem5.rb` | Thêm nhóm M12. Hàm chụp trạng thái model của khung thử chấp nhận giá trị NaN |
++| `kiem_thu_gia_lap/gia_lap.rb` | Từ điển con; chế độ `LQD_META=1` |
++| `kiem_thu_gia_lap/kiem_nguoc.py` | Thêm 13 lớp, sửa một mẫu tìm theo mã mới, giữ kết quả khi quá giờ |
++| `HUONG_DAN.md` | Cách chuẩn bị model nháp mới; ba từ điển; tọa độ |
++| `GIOI_HAN.md`, `API_DA_XAC_MINH.md`, `CHANGELOG.md`, `README.md`, `kiem_thu_gia_lap/README.md` | Cập nhật |
++| `ket_qua_kiem_thu/`, `BAO_CAO_M12.md`, `THAY_DOI_SO_VOI_55b8d24.diff`, `SHA256SUMS.txt` | Kết quả và diff |
++
++Không đổi: mọi file khác trong `ma/`, `chay.rb`, `goc/`, chữ ký BASE, 0,01 mm, 96 ID, plugin, RBZ, `LQD_BASE_1.2.0/`, `LQD_BASE_1.3.0/`. Cú pháp mọi file trong `ma/` đã kiểm bằng đúng Ruby 2.7.2. Mọi hàm SketchUp đang dùng đều có trong tài liệu của bản 2022 trở về trước.
++
++## 7. Chưa kiểm chứng trên SketchUp thật
++
++1. Toàn bộ bản sửa này.
++2. Model **mới tạo** từ template Construction Documentation, khi V-Ray và khoảng 60 plugin khác đang bật. Mới thử mở một bản chép.
++3. 80 lần đo dấu hiệu nhận biết model, vì lần chạy trước dừng trước khi đo.
++4. **Rủi ro cho bước 2:** chữ ký BASE có đọc từ điển ở cấp model. Nếu `save_copy` đổi `GSU_ContributorsInfo` (người sửa cuối), SIG-01 sẽ không đạt. Chữ ký không thuộc phạm vi lần này nên mình không sửa, chỉ báo trước.
++
++Danh sách đầy đủ: `GIOI_HAN.md`.
++
++## 8. Chạy lại riêng bước 1, chỉ sau khi được cho phép
++
++1. Lưu và đóng mọi bản vẽ. Chép bộ công cụ mới đè lên bản cũ trên máy.
++2. Window > Preferences > Template: chụp màn hình template đang chọn, rồi chọn Construction Documentation (Millimeters).
++3. Tắt SketchUp, mở lại, tạo model mới từ template đó. Không vẽ gì.
++4. Mở Ruby Console, chạy `load '<thư mục công cụ>/chay.rb'`, chọn lệnh 1. Không chọn lệnh khác.
++5. Chụp màn hình hộp cảnh báo. So tọa độ với giá trị của template gốc. Đúng thì bấm OK và gõ `DONG`; khác thì bấm Cancel và dừng.
++6. Không đụng vào SketchUp cho tới khi có hộp kết quả. Chụp màn hình, lưu nội dung Ruby Console.
++7. Chọn lại template cũ.
++
++Dừng ngay nếu có dòng KHÔNG ĐẠT, lỗi, hoặc hộp thoại lạ.
+diff --git a/LQD_BASE_1.3.1/CHANGELOG.md b/LQD_BASE_1.3.1/CHANGELOG.md
+index 7ee7fa0..f254328 100644
+--- a/LQD_BASE_1.3.1/CHANGELOG.md
++++ b/LQD_BASE_1.3.1/CHANGELOG.md
+@@ -1,5 +1,12 @@
+ # Changelog bộ công cụ LQD BASE
+ 
++## 1.3.1, sửa tiêu chí model trống sau commit 55b8d24, 29/12/2026
++- Bước 1 trên SketchUp 2022 thật không đạt: template gốc của SketchUp có sẵn từ điển thuộc tính, nên model trống nào cũng bị từ chối.
++- Bỏ qua đúng ba từ điển ở cấp model khi khớp từng khóa và kiểu: `temp`, `GeoReference`, `GSU_ContributorsInfo`. Mọi từ điển khác, kể cả V-Ray, vẫn bị từ chối.
++- Hộp xác nhận hiện đủ bảy giá trị GeoReference thật kèm cảnh báo.
++- Quyền dùng model mất hiệu lực nếu từ điển ở cấp model đổi sau khi hỏi.
++- Hướng dẫn dùng template gốc không có hình người, không tự tạo template.
++
+ ## 1.3.1, bổ sung cảnh báo sau commit 3d9adde, 29/12/2026
+ - Hộp xác nhận model đang mở cảnh báo rõ hai loại dữ liệu công cụ không kiểm tra được và sẽ mất: hệ phân loại (classification) đã nạp, hình watermark trong style. Cảnh báo hiện trước ô gõ `DONG`.
+ - Chỉ đổi lời thông báo. Không đổi logic.
+diff --git a/LQD_BASE_1.3.1/GIOI_HAN.md b/LQD_BASE_1.3.1/GIOI_HAN.md
+index fc5e281..127736c 100644
+--- a/LQD_BASE_1.3.1/GIOI_HAN.md
++++ b/LQD_BASE_1.3.1/GIOI_HAN.md
+@@ -17,9 +17,12 @@ Mọi mục dưới đây: **CHỜ SKETCHUP 2022 THẬT**. Bài thử giả lậ
+ | 11 | Tình huống "mở lại đúng file cũ" được đo theo cách đóng rồi mở lại. Mở lại file **đang mở** không được đo, vì SketchUp có thể hiện hộp thoại | Trong lúc chụp, công cụ không bao giờ mở file đang mở |
+ | 12 | SketchUp có giữ phép dời 0,02 mm sau khi lưu và mở lại không | Không giữ thì SIG-02 ghi CHƯA ĐỦ BẰNG CHỨNG. Ngưỡng 0,01 mm giữ nguyên |
+ | 13 | Thời gian chạy thật. Kiểm môi trường mở file thử 140 lần | Chưa có số đo. Xem thời gian ở bước 1 và 2 trước khi chạy đủ 96 |
+-| 14 | Model tạo từ template trống trên máy thật có mang sẵn thuộc tính, nhiều style hoặc vị trí địa lý không, kể cả do plugin khác tự ghi vào | Công cụ từ chối và nêu tên mục đó. Không mất gì, nhưng chưa chụp được |
++| 14 | Model **mới tạo** từ template gốc, khi V-Ray và plugin khác đang bật, có bị ghi thêm thuộc tính không. Mới thử mở một bản chép template gốc: 5 giây sau chưa bị ghi gì | Công cụ từ chối hoặc dừng, và nêu tên từ điển. Không mất gì |
+ | 15 | Đọc trạng thái có tự sửa model đang mở không | Được so lại sau khi hỏi xác nhận; khác là dừng trước khi can thiệp |
+-| 16 | Các bước tạo template trống trong `HUONG_DAN.md` có cho ra model đạt đủ 12 mục không | Chưa làm thử trên máy thật |
++| 16 | Model mới từ template "Construction Documentation" có đạt đủ 12 mục không | Mới biết qua nội dung file template và một bản chép mở trên máy thật; chưa thử với model mới |
++| 17 | `AttributeDictionary#attribute_dictionaries` có chạy như tài liệu trên SketchUp 2022 không. Dùng để tìm từ điển con | Báo lỗi thì tính là không đọc được, công cụ từ chối |
++| 18 | `save_copy` có đổi `GSU_ContributorsInfo` (người sửa cuối) hay `GeoReference` không. Chữ ký BASE có đọc từ điển ở cấp model | Đổi thì SIG-01 không đạt ở bước 2. Chữ ký BASE không được sửa trong lần này |
++| 19 | Bản SketchUp 2022 khác, hoặc template tiếng khác, có đặt sẵn khóa khác không | Công cụ từ chối và nêu khóa thừa hoặc thiếu |
+ 
+ **Không kiểm được khi xét model trống:** hệ phân loại (classification) đã nạp, hình watermark trong style. Camera, đơn vị, kiểu hiển thị, bóng đổ, tên, mô tả luôn có giá trị nên không biết ai đặt; hộp xác nhận nói rõ là sẽ mất.
+ 
+diff --git a/LQD_BASE_1.3.1/HUONG_DAN.md b/LQD_BASE_1.3.1/HUONG_DAN.md
+index 6af2198..1879dda 100644
+--- a/LQD_BASE_1.3.1/HUONG_DAN.md
++++ b/LQD_BASE_1.3.1/HUONG_DAN.md
+@@ -17,16 +17,16 @@ Phiên bản công cụ: 1.3.1. Trạng thái: đã chạy thử ngoài SketchUp
+ 
+ **Công cụ sẽ đóng model đang mở mà không lưu.** SketchUp trên Windows chỉ mở một model mỗi cửa sổ, nên không có cách chạy nào giữ được model đang mở. Vì vậy công cụ chỉ chạy khi model đó trống thật và bạn đã gõ xác nhận.
+ 
+-Template có sẵn của SketchUp thường có hình người, nên hay bị từ chối. Tạo một template trống, làm một lần:
++Dùng thẳng một template gốc của SketchUp không có hình người, không cần tự tạo template:
+ 
+-1. **Lưu bản vẽ đang làm và đóng lại.** Mở File > New.
+-2. Chọn tất cả rồi xóa. Dùng Edit > Delete Guides để xóa đường gióng.
+-3. Xóa mọi scene và mọi tag tự thêm, giữ tag mặc định.
+-4. Window > Model Info > Statistics > Purge Unused.
+-5. File > Save As Template, tích chọn làm template mặc định.
+-6. Tắt SketchUp, mở lại, tạo model mới từ template đó. Không vẽ gì vào.
++1. Lưu và đóng mọi bản vẽ.
++2. Window > Preferences > Template. **Chụp màn hình** template đang chọn để sau này chọn lại.
++3. Chọn **Construction Documentation (Millimeters)**, bấm OK. Template này trong file gốc không có hình người, vật liệu hay hệ phân loại.
++4. Tắt SketchUp, mở lại, tạo model mới từ template đó. Không vẽ gì vào.
+ 
+-Bước 5 đổi template mặc định của SketchUp. Chụp xong, vào Window > Preferences > Template để chọn lại template cũ.
++**Đừng dùng template tự lưu.** Template lưu lại khi V-Ray đang bật có thể mang theo dữ liệu V-Ray và sẽ bị từ chối. Đã gặp đúng trường hợp này trên máy thật ngày 29/12/2026.
++
++Chụp xong, vào lại Window > Preferences > Template để chọn template cũ.
+ 
+ ## 2. Chạy
+ 
+@@ -98,7 +98,9 @@ ID từ BASE-001 đến BASE-096 cố định giữa các lượt. ID nằm ở
+ - **Mọi SKP đã lưu đều được mở lại để kiểm**, kể cả `_truoc.skp`: mở được, đúng chữ ký, SHA256 không đổi. Không mở được thì ca đó là LỖI.
+ - **Model nào bị đóng mà không lưu:** (1) model đang mở lúc bạn chạy lệnh, **là model của bạn**, chỉ khi nó trống thật và bạn đã gõ `DONG`; (2) model mới SketchUp tự tạo mỗi lần công cụ đóng một model; (3) bản sao SKP tạm do công cụ mở.
+ - **Model nào được để nguyên:** model có dữ liệu, model đã lưu thành file, model đã sửa, model bạn chưa cho phép, và mọi model bạn mở hay sửa trong lúc công cụ chạy.
+-- **Khi nào công cụ từ chối model đang mở:** có bất kỳ đối tượng nào (cạnh, mặt, group, component, đường gióng, chữ, kích thước, ảnh, mặt cắt); có component dù chưa đặt vào model; có vật liệu, scene, tag tự thêm; có từ hai style trở lên hoặc style sửa chưa cập nhật; có thuộc tính ghi vào model hay đối tượng; trục đã dời; có vị trí địa lý; đang mở group để sửa; hoặc có mục không đọc được. Thông báo nêu rõ mục nào.
++- **Khi nào công cụ từ chối model đang mở:** có bất kỳ đối tượng nào (cạnh, mặt, group, component, đường gióng, chữ, kích thước, ảnh, mặt cắt); có component dù chưa đặt vào model; có vật liệu, scene, tag tự thêm; có từ hai style trở lên hoặc style sửa chưa cập nhật; có thuộc tính ghi vào model hay đối tượng, trừ ba từ điển SketchUp đặt sẵn nêu ở dòng dưới; trục đã dời; có vị trí địa lý; đang mở group để sửa; hoặc có mục không đọc được. Thông báo nêu rõ mục nào.
++- **Ba từ điển SketchUp đặt sẵn ở cấp model được bỏ qua khi đúng khuôn từng khóa:** `temp`, `GeoReference`, `GSU_ContributorsInfo`. Sai khuôn, thừa thiếu khóa, hoặc nằm ở group, component, definition, tag thì vẫn từ chối. Dữ liệu V-Ray vẫn bị từ chối.
++- **Có `GeoReference` thì hộp xác nhận hiện tọa độ thật.** Công cụ không biết tọa độ do template hay do bạn đặt. Template gốc của SketchUp mang Latitude khoảng 40,0183 và Longitude khoảng -105,2421. Thấy số khác thì hãy kiểm tra trước khi gõ `DONG`.
+ - **Công cụ không phân biệt được:** tên và mô tả model, style đang dùng, camera, đơn vị, kiểu hiển thị, bóng đổ. Model nào cũng có các mục này. Hộp xác nhận hiện tên, mô tả và style để bạn tự xem trước khi gõ `DONG`.
+ - **Công cụ không xóa gì để làm trống model.** Model không trống là dừng.
+ - **Trong lúc chạy,** mỗi trường hợp mở và đóng hết model của nó trong một nhịp. Giữa hai trường hợp chỉ có một model mới, trống. Model này bị đổi bất cứ thứ gì thì công cụ dừng và để nguyên, không khôi phục, không đóng.
+@@ -119,7 +121,7 @@ ID từ BASE-001 đến BASE-096 cố định giữa các lượt. ID nằm ở
+ | `save_copy` không tạo được bản sao | Dừng, gửi mình nguyên văn thông báo. Không có cách lưu thay thế nào được dùng |
+ | Sai phiên bản SketchUp hoặc Ruby | Dừng và báo lại phiên bản thật. Không chụp BASE bằng bản khác |
+ | "Không chạy. Model đang mở có dữ liệu" | Model còn nguyên. Lưu nếu cần, rồi chuẩn bị model nháp theo mục 1 |
+-| "Model mới không trống" | Template mặc định có sẵn dữ liệu. Làm lại template trống theo mục 1 |
++| "Model mới không trống" | Template mặc định có sẵn dữ liệu. Chọn lại template theo mục 1 |
+ | "Không xác định được model đang mở có dữ liệu hay không" | Dừng, gửi mình nguyên văn. Model còn nguyên |
+ | "Model đang mở đã đổi trong lúc hỏi xác nhận" | Chạy lại lệnh, không đụng vào model khi hộp thoại đang mở |
+ | "Không chắc model đang mở là của công cụ" | Thông báo nêu rõ dấu hiệu nào lệch. Nếu bạn có mở hoặc vẽ trong lúc chạy: lưu việc của bạn, tạo model mới, dùng lệnh 4. Nếu bạn **không** đụng gì: gửi mình nguyên văn thông báo, vì đó là SketchUp thật xử lý khác dự kiến |
+diff --git a/LQD_BASE_1.3.1/README.md b/LQD_BASE_1.3.1/README.md
+index bfc3463..b9edc66 100644
+--- a/LQD_BASE_1.3.1/README.md
++++ b/LQD_BASE_1.3.1/README.md
+@@ -10,6 +10,7 @@ Công cụ chụp chuẩn BASE cho LQD_Stair 1.30.1 nguyên gốc. Độc lập,
+ | `HUONG_DAN.md` | Cách chạy trên SketchUp 2022, chỉ sau khi được cho phép |
+ | `GIOI_HAN.md` | Những điều phải chờ SketchUp thật |
+ | `API_DA_XAC_MINH.md` | Từng hàm SketchUp đang dùng và phiên bản đầu tiên có hàm |
++| `BAO_CAO_SUA_MODEL_TRONG.md`, `BAO_CAO_M12.md` | **Mới nhất:** sửa tiêu chí model trống sau khi bước 1 không đạt trên SketchUp thật. Diff: `THAY_DOI_SO_VOI_55b8d24.diff` |
+ | `BAO_CAO_BO_SUNG_CANH_BAO.md` | Bổ sung cảnh báo hệ phân loại và watermark. Diff: `THAY_DOI_SO_VOI_3d9adde.diff` |
+ | `BAO_CAO_SUA_SAU_RA_SOAT.md` | Sửa quyền sở hữu model đang mở, và kết quả thử mới nhất |
+ | `THAY_DOI_SO_VOI_a6f5afb.diff` | Diff mã công cụ và bài thử so với commit đã rà soát |
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/README.md b/LQD_BASE_1.3.1/kiem_thu_gia_lap/README.md
+index 1a6de9b..951923e 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/README.md
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/README.md
+@@ -5,7 +5,9 @@ Không cần để chạy công cụ. Không thay cho SketchUp thật.
+ - `gia_lap.rb`: SketchUp giả lập. So với 1.3.0 có thêm camera, scene, style, hiển thị, bóng, trục, mặt cắt, đơn vị, chữ, kích thước, đường gióng; các chế độ dùng lại mốc và sự kiện đến trễ, thiếu, trùng.
+ - `kiem.rb`, `kiem3.rb`, `kiem4.rb`, `ghep.rb`: 155 bài cũ. Phần đã chỉnh nằm trong `THAY_DOI_SO_VOI_1.3.0.diff`.
+ - `kiem5.rb`: 262 bài mới của 1.3.1. Mã bài T, S theo thiết kế; D, E, F theo lệnh triển khai.
+-  Nhóm M: 98 bài về model đang mở của người dùng, thêm sau rà soát.
++  Nhóm M1 đến M11: 98 bài về model đang mở của người dùng, thêm sau rà soát.
++  Nhóm M12: 81 bài về ba từ điển đặt sẵn. Phải gọi riêng bằng `M12`, và nó ghi thêm bảng `M12.md` vào thư mục tạm.
++- Đặt biến môi trường `LQD_META=1` để mọi model giả lập mới mang sẵn ba từ điển như template thật.
+ - `kiem_nguoc.py`: gỡ từng lớp bảo vệ trong bản chép rồi chạy bài thử.
+ 
+ Chạy bằng Ruby 2.7.2:
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/THAY_DOI_SO_VOI_1.3.0.diff b/LQD_BASE_1.3.1/kiem_thu_gia_lap/THAY_DOI_SO_VOI_1.3.0.diff
+index 9a74f15..8ce3ebf 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/THAY_DOI_SO_VOI_1.3.0.diff
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/THAY_DOI_SO_VOI_1.3.0.diff
+@@ -272,7 +272,16 @@
+    class Color; attr_reader :red, :green, :blue; def initialize(r, g, b) @red, @green, @blue = r, g, b end; def to_a; [@red, @green, @blue, 255] end end
+    class Dict
+      include Enumerable
+-@@ -204,6 +205,14 @@
++@@ -112,6 +113,8 @@
++     def initialize(n) @name = n; @h = {} end
++     def keys; @h.keys end
++     def [](k) @h[k] end
+++    attr_accessor :con # từ điển con
+++    def attribute_dictionaries; @con end
++   end
++   class Entity
++     attr_accessor :model
++@@ -204,6 +207,14 @@
+        _ = out
+        put(f); link(f, f.loops[0]); f
+      end
+@@ -287,7 +296,7 @@
+      def add_group; d = Definition.new(@model, "Group##{@model.next}"); g = put(Group.new(d)); d.instances << g; g end
+      def add_instance(d, t) i = put(ComponentInstance.new(d, t)); d.instances << i; i end
+      def erase_entities(l)
+-@@ -244,12 +253,13 @@
++@@ -244,12 +255,13 @@
+      def transform_by_vectors(vs, ds) vs.each_with_index { |v, i| q = v.position.offset(ds[i]); next if $bo_qua_nho && v.position == q; v.position = q } end
+    end
+    class Definition < Entity
+@@ -302,7 +311,7 @@
+      def save_as(p) c = Marshal.load(Marshal.dump([self])); File.binwrite(p, Marshal.dump(c)); @path = p; true end
+    end
+    class Group < Drawing
+-@@ -284,12 +294,23 @@
++@@ -284,12 +296,23 @@
+      def alpha=(a) @alpha = a end
+      def texture; nil end
+    end
+@@ -328,7 +337,7 @@
+      def add(n) self[n] || (@l << @k.new(@m, n); @l.last) end
+      def purge_unused; end
+      def load(p)
+-@@ -301,19 +322,94 @@
++@@ -301,19 +324,95 @@
+      end
+    end
+    class Selection; include Enumerable; def initialize; @s = [] end; def each(&b) @s.each(&b) end; def add(*a) @s |= a.flatten end; def clear; @s = [] end end
+@@ -423,11 +432,12 @@
+ +      @rendering_options = Bang.new(self, 'ro', 'RenderMode' => 2, 'DisplayFog' => false, 'BackgroundColor' => Color.new(255, 255, 255), 'EdgeType' => 0)
+ +      @shadow_info = Bang.new(self, 'si', 'DisplayShadows' => false, 'Latitude' => 10.8, 'ShadowTime' => Time.at(1_000_000))
+ +      @options = [Bang.new(self, 'UnitsOptions', 'LengthUnit' => 2, 'LengthPrecision' => 1), Bang.new(self, 'PageOptions', 'ShowTransition' => true)]
+++      Sketchup.dat_san(self) if ENV['LQD_META'] # chạy lại bài cũ với model giống template gốc hơn
+ +      @mod = false
+      end
+      def next; @n += 1 end
+      def touch; @mod = true end
+-@@ -324,8 +420,8 @@
++@@ -324,8 +423,8 @@
+      def valid?; !@x end
+      def active_path; $dang_sua_group ? [1] : nil end
+      # Model bị thay hoặc đóng: mọi tham chiếu cũ hết hiệu lực, file được nhả
+@@ -438,11 +448,17 @@
+      def save(*) raise 'Công cụ không được gọi Model#save' end
+      def save_copy(p) return false if $save_copy_hong && $save_copy_hong.call(p); if $ghi_rac && $ghi_rac.call(p) then File.binwrite(p, 'rac' * 99); return true end; raise 'ghi de' if File.exist?(p) && !File.writable?(p); s = @snap; @snap = nil; File.binwrite(p, Marshal.dump(self)); @snap = s; true end
+      def mo(p) @path = p; @mod = false; @selection = Selection.new end
+-@@ -375,7 +471,28 @@
++@@ -375,7 +474,34 @@
+      attr_accessor :status_text, :vcb_label, :vcb_value
+      def that; @m ||= Model.new end # model thật, không qua lớp dùng chung
+      def active_model; that; $dung_lai_doi_tuong ? (@uy ||= Uy.new(@m)).tap { |u| u.__setobj__(@m) } : @m end
+ -    def dat(m, sk) (@mo = (@mo || []).select(&:valid?)) << m; @m = m; (@qs || []).each { |o| o.send(sk, active_model) }; active_model end
+++    # Ba từ điển SketchUp đặt sẵn. Khóa và kiểu lấy từ template gốc của SketchUp 2022
+++    def dat_san(m)
+++      { 'temp' => { 'temp' => 0 }, 'GSU_ContributorsInfo' => { 'LastModifiedByKey' => '95561946-a27c-4be6-8d08-2d6cbb36ab23', 'VersionKey' => 1000 },
+++        'GeoReference' => { 'GeoReferenceNorthAngle' => 0.1557307335588798, 'Latitude' => 40.018309, 'LocationSource' => 'Manual', 'Longitude' => -105.242139,
+++                            'ModelTranslationX' => -18871519.616960514, 'ModelTranslationY' => -174402260.58333763, 'UsesGeoReferencing' => false } }.each { |t, h| (m.instance_variable_get(:@d) || m.instance_variable_set(:@d, {}))[t] = Dict.new(t).tap { |x| x.h.merge!(h) } }
+++    end
+ +    # $dung_lai_moc: các loại mốc mà SketchUp giả lập dùng lại cho mọi model, vẫn còn hiệu lực
+ +    def moc_dung_lai(k, that)
+ +      return that unless $dung_lai_moc && $dung_lai_moc.include?(k)
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/gia_lap.rb b/LQD_BASE_1.3.1/kiem_thu_gia_lap/gia_lap.rb
+index c28d8f3..96cd513 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/gia_lap.rb
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/gia_lap.rb
+@@ -113,6 +113,8 @@ module Sketchup
+     def initialize(n) @name = n; @h = {} end
+     def keys; @h.keys end
+     def [](k) @h[k] end
++    attr_accessor :con # từ điển con
++    def attribute_dictionaries; @con end
+   end
+   class Entity
+     attr_accessor :model
+@@ -409,6 +411,7 @@ module Sketchup
+       @rendering_options = Bang.new(self, 'ro', 'RenderMode' => 2, 'DisplayFog' => false, 'BackgroundColor' => Color.new(255, 255, 255), 'EdgeType' => 0)
+       @shadow_info = Bang.new(self, 'si', 'DisplayShadows' => false, 'Latitude' => 10.8, 'ShadowTime' => Time.at(1_000_000))
+       @options = [Bang.new(self, 'UnitsOptions', 'LengthUnit' => 2, 'LengthPrecision' => 1), Bang.new(self, 'PageOptions', 'ShowTransition' => true)]
++      Sketchup.dat_san(self) if ENV['LQD_META'] # chạy lại bài cũ với model giống template gốc hơn
+       @mod = false
+     end
+     def next; @n += 1 end
+@@ -471,6 +474,12 @@ module Sketchup
+     attr_accessor :status_text, :vcb_label, :vcb_value
+     def that; @m ||= Model.new end # model thật, không qua lớp dùng chung
+     def active_model; that; $dung_lai_doi_tuong ? (@uy ||= Uy.new(@m)).tap { |u| u.__setobj__(@m) } : @m end
++    # Ba từ điển SketchUp đặt sẵn. Khóa và kiểu lấy từ template gốc của SketchUp 2022
++    def dat_san(m)
++      { 'temp' => { 'temp' => 0 }, 'GSU_ContributorsInfo' => { 'LastModifiedByKey' => '95561946-a27c-4be6-8d08-2d6cbb36ab23', 'VersionKey' => 1000 },
++        'GeoReference' => { 'GeoReferenceNorthAngle' => 0.1557307335588798, 'Latitude' => 40.018309, 'LocationSource' => 'Manual', 'Longitude' => -105.242139,
++                            'ModelTranslationX' => -18871519.616960514, 'ModelTranslationY' => -174402260.58333763, 'UsesGeoReferencing' => false } }.each { |t, h| (m.instance_variable_get(:@d) || m.instance_variable_set(:@d, {}))[t] = Dict.new(t).tap { |x| x.h.merge!(h) } }
++    end
+     # $dung_lai_moc: các loại mốc mà SketchUp giả lập dùng lại cho mọi model, vẫn còn hiệu lực
+     def moc_dung_lai(k, that)
+       return that unless $dung_lai_moc && $dung_lai_moc.include?(k)
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb
+index bd63430..0e9f592 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem5.rb
+@@ -341,7 +341,7 @@ end
+ L_LENH = SC::LENH
+ # Ảnh chụp toàn bộ model: byte của cả đồ thị đối tượng, chữ ký BASE, trạng thái, thuộc tính.
+ # Đọc trạng thái trước, vì phần giả lập chỉ cấp persistent_id khi được đọc lần đầu
+-def anh(m) TT.doc(m, true); [Marshal.dump(m), L::ChuKy.van_tay(m), JSON.generate(TT.doc(m, true)), m.modified?] end
++def anh(m) TT.doc(m, true); [Marshal.dump(m), (begin; L::ChuKy.van_tay(m); rescue JSON::GeneratorError; 'có NaN hoặc Infinity'; end), JSON.generate(TT.doc(m, true)), m.modified?] end
+ def m_don; don; $hoi_that = true; $trong_hop = $template = nil; $ok_hop = 1; $go = ['DONG']; $hoi = []; $hop.clear; $da_dong = [] end
+ def con_nguyen?(m, truoc) m.valid? && Sketchup.that.equal?(m) && $da_dong.empty? && $sua.empty? && anh(m) == truoc end
+ # Các lối vào. Kiểm môi trường và ca BASE đầu tiên được thử riêng
+@@ -457,5 +457,119 @@ nhom('M11') do
+   do_san; m_don; $ok_hop = 2; m = Sketchup.that; t = anh(m); $sua.clear; LOI_VAO.values[0].call
+   ok 'M11 Đọc cảnh báo rồi bấm Cancel: ô gõ DONG không hiện, model nguyên vẹn', $hoi.size == 1 && canh.all? { |c| $hoi[0].include?(c) } && con_nguyen?(m, t)
+ end
++# ================= M12: ba từ điển SketchUp đặt sẵn, và cảnh báo GeoReference =================
++if co_nhom?('M12')
++  $m12 = []
++  # Mỗi bài ghi đủ: input, mong đợi, thực tế, bằng chứng
++  def m12(so, input, mong, dat, thuc, chung)
++    $m12 << [so, input, mong, thuc, dat ? 'PASS' : 'FAIL', chung]
++    ok "M12.#{so} #{input}: #{mong}", dat, "#{thuc} | #{chung}"
++  end
++  GEO0 = { 'GeoReferenceNorthAngle' => 0.1557307335588798, 'Latitude' => 40.018309, 'LocationSource' => 'Manual', 'Longitude' => -105.242139, 'ModelTranslationX' => -18871519.616960514, 'ModelTranslationY' => -174402260.58333763, 'UsesGeoReferencing' => false }.freeze
++  GSU0 = { 'LastModifiedByKey' => '95561946-a27c-4be6-8d08-2d6cbb36ab23', 'VersionKey' => 1000 }.freeze
++  T0 = { 'temp' => 0 }.freeze
++  def gan(o, ten, h) h.each { |k, v| o.set_attribute(ten, k, v) }; o end
++  def td(o) (o.attribute_dictionaries || []).map { |t| [t.name, t.h.dup, (t.con || []).size] } end
++  def nd(m) { 'entities' => m.entities.to_a, 'definitions' => m.definitions.to_a, 'materials' => m.materials.to_a, 'tags' => m.layers.to_a, 'scenes' => m.pages.to_a } end
++  HAI = LOI_VAO.first(2) # Kiểm môi trường và ca BASE đầu tiên
++
++  # Được bỏ qua: chạy thật tới cùng, mọi model mới sau đó cũng mang các từ điển này
++  nhan = lambda do |so, input, hs, them = nil|
++    tao = ->(m) { hs.each { |ten, h| gan(m, ten, h) } }
++    # bài 4 chụp đủ 96 trong giả lập, các bài khác chụp 3 trường hợp cho nhanh
++    kq = HAI.map(&:first).zip([HAI[0][1], so == '4' ? HAI[1][1] : -> { $lenh = '2'; $chon_thu_muc = [A]; L.bang_lenh }]).map do |loi, vao|
++      do_san; m_don; m = Sketchup.that; tao.call(m); m.instance_variable_set(:@mod, false); $template = tao; ly = L::ModelDau.ly_do(m); t = anh(m); $sua.clear; truoc = nil
++      $trong_hop = -> { truoc = con_nguyen?(m, t) }; vao.call; hoi = $hoi.dup; UI.chay_het
++      [loi, ly, truoc, hoi.size, $da_dong.size, !m.valid?, $hop.last.to_s !~ /KHÔNG ĐẠT  |KHÔNG ĐẠT,|lỗi|không trống/, nha_het?, them ? them.call(hoi[0].to_s) : true]
++    end
++    dat = kq.all? { |_, ly, tr, h, dg, bo, xong, nha, th| ly == [] && tr && h == 2 && dg > 0 && bo && xong && nha && th }
++    m12(so, input, 'bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết', dat, dat ? 'phép kiểm trống không báo gì, hỏi 1 lượt 2 hộp, chạy hết' : kq.inspect[0, 400], kq.map { |k| "#{k[0]}: #{k[4]} lần đóng model sau khi gõ DONG, trước đó model nguyên từng byte" }.join('; '))
++  end
++  # Bị từ chối: qua cả hai lối vào, model nguyên từng byte, không hỏi, không lệnh sửa nào
++  chan = lambda do |so, input, tim, tao, mong = 'từ chối, nêu lý do'|
++    kq = HAI.map do |loi, vao|
++      do_san; m_don; m = Sketchup.that; tao.call(m); m.instance_variable_set(:@mod, false); t = anh(m); n = nd(m); tdt = td(m); sl = Dir.children(A).size; $sua.clear
++      vao.call; UI.chay_het
++      [loi, con_nguyen?(m, t), nd(m) == n, td(m).to_s == tdt.to_s, $hoi.empty?, $hop.last.to_s =~ tim ? true : false, Dir.children(A).size == sl, nha_het?, $hop.last.to_s[/từ điển thuộc tính[^;\n]*|[^\n]*(?:không đọc được|Không xác định)[^\n]*/]]
++    end
++    dat = kq.all? { |x| x[1..7].all? }
++    m12(so, input, mong, dat, dat ? 'từ chối' : kq.inspect[0, 500], "thông báo: #{kq.map(&:last).uniq.join(' / ').to_s[0, 200]}; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG")
++  end
++  md = ->(ten, h) { ->(m) { gan(m, ten, h) } }
++  bo = ->(h, *k) { h.reject { |a, _| k.include?(a) } }
++
++  nhom('M12A') do
++    hien = ->(h) { ->(hop) { h.all? { |k, v| hop.include?("- #{k}: #{v}\n") } && ['MODEL CÓ DỮ LIỆU GeoReference', 'chưa bật georeferencing', 'KHÔNG xác định được tọa độ này do template tạo ra hay do bạn thiết lập', 'SẼ MẤT', 'tự kiểm tra trước khi đồng ý đóng model không lưu', 'Không chắc chắn thì bấm Cancel'].all? { |c| hop.include?(c) } } }
++    nhan.call('1', 'Model chỉ có temp = 0', { 'temp' => T0 }, ->(h) { !h.include?('GeoReference:') && h.include?('đặt sẵn: temp') })
++    nhan.call('2', 'Model chỉ có GeoReference đúng khuôn', { 'GeoReference' => GEO0 }, hien.call(GEO0))
++    nhan.call('3', 'Model chỉ có GSU_ContributorsInfo đúng khuôn', { 'GSU_ContributorsInfo' => GSU0 }, ->(h) { h.include?('đặt sẵn: GSU_ContributorsInfo') })
++    nhan.call('4', 'Model có cả ba từ điển, giá trị như template AEC thật', { 'temp' => T0, 'GeoReference' => GEO0, 'GSU_ContributorsInfo' => GSU0 }, hien.call(GEO0))
++    g2 = { 'GeoReferenceNorthAngle' => -1.25, 'Latitude' => 10.7769, 'LocationSource' => 'Google', 'Longitude' => 106.7009, 'ModelTranslationX' => 0, 'ModelTranslationY' => 12345.678901, 'UsesGeoReferencing' => false }
++    nhan.call('5', 'GeoReference có tọa độ khác giá trị mẫu (TP.HCM), một giá trị là số nguyên', { 'GeoReference' => g2 }, ->(h) { hien.call(g2).call(h) && !h.include?('40.018309') })
++  end
++  nhom('M12B') do
++    chan.call('6', 'temp có thêm khóa', /"temp" ở model, khác khuôn.*thừa khóa x/, md['temp', T0.merge('x' => 1)])
++    [1, -1].each { |v| chan.call("7 (#{v})", "temp = #{v}", /"temp" ở model, khác khuôn.*temp = #{v}/, md['temp', { 'temp' => v }]) }
++    { 'chuỗi "0"' => '0', 'nil' => nil, 'false' => false, 'số thực 0.0' => 0.0, 'mảng' => [0] }.each { |t, v| chan.call("8 (#{t})", "temp sai kiểu: #{t}", /"temp" ở model, khác khuôn/, md['temp', { 'temp' => v }]) }
++    chan.call('9', 'GeoReference có thêm khóa', /thừa khóa DiaChi/, md['GeoReference', GEO0.merge('DiaChi' => 'x')])
++    GEO0.each_key { |k| chan.call("10 (#{k})", "GeoReference thiếu khóa #{k}", /thiếu khóa #{k}/, md['GeoReference', bo[GEO0, k]]) }
++    [true, 'false', nil, 0].each { |v| chan.call("11 (#{v.inspect})", "UsesGeoReferencing = #{v.inspect}", /UsesGeoReferencing = /, md['GeoReference', GEO0.merge('UsesGeoReferencing' => v)]) }
++    chan.call('12', 'georeferenced? = true, từ điển vẫn ghi false', /georeferenced\? không phải false/, ->(m) { gan(m, 'GeoReference', GEO0); m.geo = true })
++    HONG = lambda do |so, input, lop, ham, khoi, hs|
++      kq = HAI.map do |loi, vao|
++        do_san; m_don; m = Sketchup.that; hs.each { |a, h| gan(m, a, h) }; m.instance_variable_set(:@mod, false); t = anh(m); $sua.clear
++        thay(lop, ham, khoi) { vao.call }; $khoa_hong = nil
++        [loi, con_nguyen?(m, t), $hoi.empty?, $hop.last.to_s =~ /không đọc được|Không xác định được|không phải false/ ? true : false, nha_het?, $hop.last.to_s[/[^\n]*(?:không đọc được|Không xác định được|không phải false)[^\n]*/]]
++      end
++      dat = kq.all? { |x| x[1..4].all? }
++      m12(so, input, 'từ chối', dat, dat ? 'từ chối' : kq.inspect[0, 500], "thông báo: #{kq[1].last.to_s[-160..-1] || kq[1].last}; model nguyên từng byte, không hỏi DONG")
++    end
++    HONG.call('12 (nil)', 'georeferenced? trả về nil', Sketchup::Model, :georeferenced?, ->(*) { nil }, { 'GeoReference' => GEO0 })
++    HONG.call('12 (lỗi)', 'georeferenced? báo lỗi', Sketchup::Model, :georeferenced?, ->(*) { raise 'hỏng' }, { 'GeoReference' => GEO0 })
++    Sketchup::Dict.class_eval { alias_method :doc_that, :[]; define_method(:[]) { |k| raise 'hỏng' if $khoa_hong == k; doc_that(k) } }
++    { '13' => ['Latitude', { 'GeoReference' => GEO0 }], '13 (ModelTranslationY)' => ['ModelTranslationY', { 'GeoReference' => GEO0 }], '13 (temp)' => ['temp', { 'temp' => T0 }], '13 (VersionKey)' => ['VersionKey', { 'GSU_ContributorsInfo' => GSU0 }] }.each do |so, (k, hs)|
++      HONG.call(so, "Giá trị #{k} không đọc được", Sketchup::Dict, :keys, -> { $khoa_hong = k; g5_keys }, hs); $khoa_hong = nil
++    end
++    %w[Latitude Longitude GeoReferenceNorthAngle ModelTranslationX ModelTranslationY].product([Float::NAN, Float::INFINITY, -Float::INFINITY]).each { |k, v| chan.call("14 (#{k}, #{v})", "#{k} = #{v}", /#{k} = -?(NaN|Infinity)/, md['GeoReference', GEO0.merge(k => v)]) }
++    chan.call('14 (sai kiểu)', 'Longitude là chuỗi', /Longitude = "105"/, md['GeoReference', GEO0.merge('Longitude' => '105')])
++    chan.call('14 (LocationSource)', 'LocationSource là số', /LocationSource = 1/, md['GeoReference', GEO0.merge('LocationSource' => 1)])
++    chan.call('15', 'GSU_ContributorsInfo có thêm khóa', /thừa khóa NicknamesKey/, md['GSU_ContributorsInfo', GSU0.merge('NicknamesKey' => ['a'])])
++    GSU0.each_key { |k| chan.call("16 (#{k})", "GSU_ContributorsInfo thiếu khóa #{k}", /thiếu khóa #{k}/, md['GSU_ContributorsInfo', bo[GSU0, k]]) }
++    chan.call('16 (kiểu)', 'VersionKey là chuỗi', /VersionKey = "1000"/, md['GSU_ContributorsInfo', GSU0.merge('VersionKey' => '1000')])
++    chan.call('17', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở definition', /"GSU_ContributorsInfo" ở definition/, ->(m) { gan(m.definitions.add('Niraj'), 'GSU_ContributorsInfo', GSU0) })
++    chan.call('18 (group)', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở group', /"GSU_ContributorsInfo" ở đối tượng/, ->(m) { gan(m.entities.add_group, 'GSU_ContributorsInfo', GSU0) })
++    chan.call('18 (component)', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở component', /"GSU_ContributorsInfo" ở đối tượng/, ->(m) { gan(m.entities.add_instance(m.definitions.add('C'), Geom::Transformation.new), 'GSU_ContributorsInfo', GSU0) })
++    { 'temp' => T0, 'GeoReference' => GEO0 }.each { |ten, h| chan.call("18 (#{ten} ở tag)", "#{ten} đúng khuôn nhưng nằm ở tag mặc định", /"#{ten}" ở tag/, ->(m) { gan(m.layers[0], ten, h) }) }
++    ba = ->(m) { gan(m, 'temp', T0); gan(m, 'GeoReference', GEO0); gan(m, 'GSU_ContributorsInfo', GSU0) }
++    chan.call('19', 'VRayInfo, kèm ba từ điển hợp lệ', /"VRayInfo" ở model/, ->(m) { ba[m]; gan(m, 'VRayInfo', 'version' => 1) })
++    chan.call('20', 'VRayPlugins, kèm ba từ điển hợp lệ', /"VRayPlugins" ở model/, ->(m) { ba[m]; gan(m, 'VRayPlugins', '/RenderView' => 'x') })
++    ['DuAn', 'Temp', 'temp ', 'temp2', 'georeference', 'GeoReference2', 'My_GeoReference', 'GSU_Contributors', 'TempShadowInfo'].each { |ten| chan.call("21 (#{ten})", "Từ điển lạ tên \"#{ten}\"", /"#{ten}" ở model/, md[ten, T0]) }
++    chan.call('21 (từ điển con)', 'temp đúng khuôn nhưng chứa từ điển con', /có từ điển con/, ->(m) { gan(m, 'temp', T0); m.attribute_dictionaries[0].con = [Sketchup::Dict.new('an')] })
++    HONG.call('22', 'Danh sách từ điển không đọc được', Sketchup::Model, :attribute_dictionaries, ->(*) { raise 'hỏng' }, { 'temp' => T0 })
++    HONG.call('22 (khóa)', 'Danh sách khóa không đọc được', Sketchup::Dict, :keys, ->(*) { raise 'hỏng' }, { 'temp' => T0 })
++  end
++  nhom('M12C') do
++    ba = ->(m) { gan(m, 'temp', T0); gan(m, 'GeoReference', GEO0); gan(m, 'GSU_ContributorsInfo', GSU0); m.instance_variable_set(:@mod, false) }
++    do_san; m_don; m = Sketchup.that; ba[m]; t = anh(m); a = td(m); n = nd(m); mo = m.modified?; $sua.clear
++    3.times { L::ModelDau.xet(m); L::ModelDau.dau(m); L::ModelDau.canh_bao_geo(L::ModelDau.thuoc_tinh_model(m)) }
++    m12('23', 'Chạy phép kiểm 3 lần trên model có cả ba từ điển', 'không từ điển nào đổi', td(m) == a && $sua.empty?, "#{td(m).size} từ điển, #{td(m).sum { |x| x[1].size }} khóa, trùng trước và sau", 'so từng khóa và giá trị; bộ đếm set_attribute = 0')
++    m12('24', 'Như bài 23', 'modified? không đổi', mo == false && m.modified? == false, "modified? trước #{mo}, sau #{m.modified?}", 'đọc trực tiếp')
++    m12('25', 'Như bài 23', 'entities, definitions, materials, tags, scenes không đổi', nd(m) == n && anh(m) == t, nd(m).map { |k, v| "#{k} #{v.size}" }.join(', '), 'so từng đối tượng, và toàn bộ model trùng từng byte')
++    kq = HAI.map { |_, vao| do_san; m_don; m = Sketchup.that; ba[m]; gan(m, 'VRayInfo', 'version' => 1); m.instance_variable_set(:@mod, false); t = anh(m); a = td(m); $sua.clear; vao.call; UI.chay_het; con_nguyen?(m, t) && td(m) == a && $hoi.empty? && L.instance_variable_get(:@cho_dung).nil? }
++    m12('26', 'Model bị từ chối vì VRayInfo', 'giữ nguyên trạng thái, không cấp quyền', kq.all?, kq.all? ? 'giữ nguyên, không có quyền' : kq.inspect, 'từ điển và toàn bộ model trùng trước và sau, ở cả hai lối vào')
++    kq = [[2, ['DONG']], [1, false], [1, :enter]].map do |o, g|
++      do_san; m_don; m = Sketchup.that; ba[m]; t = anh(m); $ok_hop = o; $go = g; $sua.clear; r = L.xin_model_dau!; e = begin; L.bat_dau_phien!; nil; rescue L::LoiSoHuu => x; x; end
++      r == false && L.instance_variable_get(:@cho_dung).nil? && e && con_nguyen?(m, t) && $hoi[0].include?('- Latitude: 40.018309')
++    end
++    m12('27', 'Xem tọa độ rồi Cancel, hủy ô gõ, hoặc Enter hai lần', 'không cấp quyền', kq.all?, kq.all? ? 'không có quyền; bắt đầu phiên bị chặn' : kq.inspect, 'thử gọi bat_dau_phien! ngay sau khi hủy, bị LoiSoHuu; model nguyên từng byte')
++    doi = { 'đổi Latitude' => ->(m) { m.attribute_dictionaries.find { |x| x.name == 'GeoReference' }.h['Latitude'] = 1.5 }, 'đổi mã người sửa cuối' => ->(m) { m.attribute_dictionaries.find { |x| x.name == 'GSU_ContributorsInfo' }.h['LastModifiedByKey'] = 'khac' }, 'thêm từ điển lạ' => ->(m) { gan(m, 'DuAn', 'a' => 1) }, 'vẽ một cạnh' => ->(m) { m.entities.add_line([0, 0, 0], [1, 0, 0]) } }
++    doi.each do |ten, f|
++      do_san; m_don; m = Sketchup.that; ba[m]; t = nil; $trong_hop = -> { f.call(m); m.instance_variable_set(:@mod, false); t = anh(m); $sua.clear }; e1 = begin; L.xin_model_dau!; nil; rescue L::LoiSoHuu => x; x; end; a = e1 && con_nguyen?(m, t)
++      do_san; m_don; m = Sketchup.that; ba[m]; r = L.xin_model_dau!; f.call(m); m.instance_variable_set(:@mod, false); t = anh(m); $sua.clear; e2 = begin; L.bat_dau_phien!; nil; rescue L::LoiSoHuu => x; x; end; b = r && e2 && con_nguyen?(m, t)
++      m12("28 (#{ten})", "#{ten} trong lúc hỏi, và sau khi đã gõ DONG; modified? vẫn false", 'quyền không có giá trị', a && b, a && b ? 'cả hai thời điểm đều bị chặn' : [e1, e2].inspect, "lỗi: #{e1 && e1.message.to_s[0, 60]}; #{e2 && e2.message.to_s[0, 60]}")
++    end
++  end
++  File.write(File.join(RA, 'M12.md'), "# Báo cáo nhóm M12\n\n**GIẢ LẬP, Ruby #{RUBY_VERSION} ngoài SketchUp. KHÔNG PHẢI KIỂM THỬ SKETCHUP THẬT.** Mỗi bài ở A và B chạy qua hai lối vào: Kiểm môi trường và ca BASE đầu tiên.\n\n#{$m12.count { |x| x[4] == 'PASS' }}/#{$m12.size} PASS\n\n| Bài | Input | Mong đợi | Thực tế | Kết quả | Bằng chứng |\n|---|---|---|---|---|---|\n" + $m12.map { |x| "| #{x.map { |c| c.to_s.gsub('|', '/').tr("\n", ' ') }.join(' | ')} |\n" }.join)
++end
+ $hoi_that = false
+ puts "TỔNG: #{$tong}"
+diff --git a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py
+index e81b185..57b5030 100644
+--- a/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py
++++ b/LQD_BASE_1.3.1/kiem_thu_gia_lap/kiem_nguoc.py
+@@ -39,7 +39,7 @@ B=[
+ ('Không xét scene',A,"      'scene' => ->(d, m) { ten(d, 'scene', d.g(m, :pages).to_a) },\n","",'M7'),
+ ('Không xét thuộc tính',A,"'thuộc tính' => lambda do |d, m|\n","'thuộc tính' => lambda do |d, m|\n        next []\n",'M6'),
+ ('Mục không đọc được coi như trống',A,"          kq[:khong_doc] << ","          nil && kq[:khong_doc] << ",'M7k'),
+-('Không hỏi người dùng',A,"      unless hoi_xac_nhan(ModelDau.khong_phan_biet(m)) == true\n","      if false\n",'M9'),
++('Không hỏi người dùng',A,"      unless hoi_xac_nhan(ModelDau.khong_phan_biet(m), dau[:thuoc_tinh]) == true\n","      if false\n",'M9'),
+ ('Bỏ bước gõ chữ, chỉ còn nút OK',A,"      r.is_a?(Array) && r[0].to_s.strip.upcase == ModelDau::CHU\n","      true\n",'M8'),
+ ('Không kiểm lại model sau khi hỏi',A,"unless ModelDau.khop?(dau)\n","if false\n",'M9'),
+ ('Phiên bắt đầu không cần quyền',S,"      dung_quyen_model_dau! # người dùng phải đã cho phép dùng đúng model này\n","",'M9'),
+@@ -49,6 +49,20 @@ B=[
+ ('Bỏ cảnh báo hệ phân loại',A,"- Hệ phân loại (classification) đã nạp vào model\\n","",'M11'),
+ ('Bỏ cảnh báo watermark',A,"- Hình watermark trong style\\n","",'M11'),
+ ('Quay lại cách dọn template của commit a6f5afb',S,"      kiem_so_huu!\n      kiem_that_trong!\n      Sketchup.active_model\n","      trong_luc_sua { Sketchup.active_model.tap { |m| m.entities.clear!; m.definitions.purge_unused; m.materials.purge_unused; m.layers.purge_unused } }\n",'M10'),
++# Ba từ điển đặt sẵn và cảnh báo GeoReference
++('Chấp nhận theo tên, không xem nội dung',A,"      sai = sai_khuon(d, t, khuon)\n","      sai = []\n",'M12B'),
++('Chấp nhận cả khi không nằm ở model',A,"unless khuon && noi == 'model'\n","unless khuon\n",'M12B'),
++('So tên gần đúng thay vì đúng hẳn',A,"      khuon = KHUON[ten]\n","      khuon = KHUON.find { |k, _| ten.strip.downcase.include?(k.downcase) }&.last\n",'M12B'),
++('Bỏ qua khóa thừa',A,"      sai << \"thừa khóa #{(nd.keys - khuon.keys).join(', ')}\" unless (nd.keys - khuon.keys).empty?\n","",'M12B'),
++('Bỏ qua khóa thiếu',A,"      sai << \"thiếu khóa #{(khuon.keys - nd.keys).join(', ')}\" unless (khuon.keys - nd.keys).empty?\n","",'M12B'),
++('Không kiểm georeferenced?',A,"      sai << 'georeferenced? không phải false' if ten == GEO && d.g(m, :georeferenced?) != false\n","",'M12B'),
++('Không kiểm UsesGeoReferencing',A,"->(v) { v == false }","->(_) { true }",'M12B'),
++('Nhận NaN và Infinity',A,"(v.is_a?(Float) && v.finite?)","v.is_a?(Float)",'M12B'),
++('Nhận temp khác 0',A,"v.is_a?(Integer) && v.zero?","v.is_a?(Integer)",'M12B'),
++('Bỏ qua từ điển con',A,"      sai << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?\n","",'M12B'),
++('Bỏ cảnh báo GeoReference',A,"            \"#{ModelDau.canh_bao_geo(thuoc_tinh)}\" \\\n","",'M12A'),
++('Hiện tọa độ mẫu thay vì tọa độ thật',A,"\"- #{k}: #{nd[k]}\"","\"- #{k}: #{k == 'Latitude' ? 40.018309 : nd[k]}\"",'M12A'),
++('Đếm VRayInfo là từ điển đặt sẵn',A,"      'temp' => { 'temp' => ->(v)","      'VRayInfo' => { 'version' => ->(_) { true } },\n      'temp' => { 'temp' => ->(v)",'M12B'),
+ ]
+ src=open(f'{G}/ma/{S}',encoding='utf8').read()
+ line="      raise LoiSoHuu, \"Đã gọi đóng nhưng"
+@@ -61,7 +75,7 @@ def chay(x):
+     p=f'{d}/ma/{f}'; s=open(p,encoding='utf8').read(); assert s.count(a)==1,(t,s.count(a)); open(p,'w',encoding='utf8').write(s.replace(a,b))
+     if n is None: n='T10,S10'
+     try: r=subprocess.run([RB,f'{O}/kiem5.rb',PG,f'{TMP}/chay{k}',d,n],capture_output=True,text=True,timeout=400).stdout
+-    except subprocess.TimeoutExpired: r=''
++    except subprocess.TimeoutExpired as e: r=(e.stdout or b'').decode('utf8','replace') # chỉ tính các bài đã có kết quả
+     h=[l for l in r.split('\n') if l.startswith('HỎNG')]; ok=sum(l.startswith('ĐẠT') for l in r.split('\n'))
+     shutil.rmtree(d); shutil.rmtree(f'{TMP}/chay{k}',ignore_errors=True)
+     return t,f,n,ok,h
+diff --git a/LQD_BASE_1.3.1/ma/model_dau.rb b/LQD_BASE_1.3.1/ma/model_dau.rb
+index 2b83856..0191984 100644
+--- a/LQD_BASE_1.3.1/ma/model_dau.rb
++++ b/LQD_BASE_1.3.1/ma/model_dau.rb
+@@ -10,6 +10,22 @@ module LqdBase
+     CHU = 'DONG'.freeze
+     TRUC = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]].freeze
+ 
++    # Ba từ điển SketchUp đặt sẵn ở cấp model, thấy trong template gốc của SketchUp 2022.
++    # Chỉ được bỏ qua khi đúng TỪNG khóa và kiểu dưới đây, và nằm trực tiếp ở model.
++    # Tọa độ của GeoReference không so với giá trị mẫu nào; người dùng phải tự xem trong hộp xác nhận.
++    GEO = 'GeoReference'.freeze
++    KHUON = {
++      'temp' => { 'temp' => ->(v) { v.is_a?(Integer) && v.zero? } },
++      GEO => { 'Latitude' => ->(v) { so_that?(v) }, 'Longitude' => ->(v) { so_that?(v) }, 'LocationSource' => ->(v) { v.is_a?(String) },
++               'GeoReferenceNorthAngle' => ->(v) { so_that?(v) }, 'ModelTranslationX' => ->(v) { so_that?(v) },
++               'ModelTranslationY' => ->(v) { so_that?(v) }, 'UsesGeoReferencing' => ->(v) { v == false } },
++      'GSU_ContributorsInfo' => { 'LastModifiedByKey' => ->(v) { v.is_a?(String) && !v.empty? }, 'VersionKey' => ->(v) { v.is_a?(Integer) } }
++    }.freeze
++
++    def self.so_that?(v)
++      v.is_a?(Integer) || (v.is_a?(Float) && v.finite?)
++    end
++
+     MUC = {
+       'file' => ->(d, m) { d.can(m, :path).empty? ? [] : ['model đã được lưu thành file'] },
+       'cờ sửa' => ->(d, _) { d.modified ? ['model đã bị sửa mà chưa lưu'] : [] },
+@@ -33,13 +49,56 @@ module LqdBase
+         ds += d.g(m, :layers).map { |x| ['tag', x] } + d.g(m, :styles).map { |x| ['style', x] }
+         ds += d.g(m, :materials).map { |x| ['vật liệu', x] } + d.g(m, :pages).map { |x| ['scene', x] }
+         ds += d.g(m, :definitions).map { |x| ['definition', x] } + d.cac_bo.flat_map { |_, es| es.map { |x| ['đối tượng', x] } }
+-        ds.flat_map { |noi, o| (d.g(o, :attribute_dictionaries) || []).map { |t| "từ điển thuộc tính \"#{d.can(t, :name)}\" ở #{noi}" } }.uniq
++        ds.flat_map { |noi, o| (d.g(o, :attribute_dictionaries) || []).map { |t| xet_tu_dien(d, m, t, noi) } }.compact.uniq
+       end,
+       'trục' => ->(d, _) { d.truc.flatten.zip(TRUC.flatten).all? { |a, b| (a.to_f - b).abs < 1e-6 } ? [] : ['trục tọa độ đã bị dời'] },
+       'vị trí địa lý' => ->(d, m) { d.g(m, :georeferenced?) ? ['model có gắn vị trí địa lý'] : [] },
+       'group đang mở' => ->(d, _) { d.dang_sua.zero? ? [] : ['đang mở một group để sửa'] }
+     }.freeze
+ 
++    # nil: đúng là từ điển đặt sẵn, được bỏ qua. Chuỗi: lý do từ chối. Không đọc được thì báo lỗi, tức là từ chối
++    def self.xet_tu_dien(d, m, t, noi)
++      ten = d.can(t, :name)
++      nhan = "từ điển thuộc tính \"#{ten}\" ở #{noi}"
++      khuon = KHUON[ten]
++      return nhan unless khuon && noi == 'model'
++      sai = sai_khuon(d, t, khuon)
++      sai << 'georeferenced? không phải false' if ten == GEO && d.g(m, :georeferenced?) != false
++      sai.empty? ? nil : "#{nhan}, khác khuôn đặt sẵn (#{sai.join('; ')})"
++    end
++
++    def self.sai_khuon(d, t, khuon)
++      nd = doc_tu_dien(d, t)
++      sai = []
++      sai << "thừa khóa #{(nd.keys - khuon.keys).join(', ')}" unless (nd.keys - khuon.keys).empty?
++      sai << "thiếu khóa #{(khuon.keys - nd.keys).join(', ')}" unless (khuon.keys - nd.keys).empty?
++      khuon.each { |k, dung| sai << "#{k} = #{nd[k].inspect}" if nd.key?(k) && !dung.call(nd[k]) }
++      sai << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?
++      sai
++    end
++
++    def self.doc_tu_dien(d, t)
++      ks = d.g(t, :keys)
++      raise TrangThai::LoiDoc, 'khóa thuộc tính không hợp lệ' unless ks.is_a?(Array) && ks.all? { |k| k.is_a?(String) } && ks.uniq.size == ks.size
++      ks.map { |k| [k, d.g(t, :[], k)] }.to_h
++    end
++
++    # Mọi từ điển ở cấp model kèm giá trị: để hiện cho người dùng, và để biết có ai đổi sau khi hỏi
++    def self.thuoc_tinh_model(m)
++      d = TrangThai::Doc.new(m)
++      (d.g(m, :attribute_dictionaries) || []).map { |t| [d.can(t, :name), doc_tu_dien(d, t)] }
++    end
++
++    # Phần cảnh báo về GeoReference, với giá trị thật đang có. Rỗng nếu model không có từ điển này
++    def self.canh_bao_geo(thuoc_tinh)
++      _, nd = thuoc_tinh.find { |ten, _| ten == GEO }
++      return '' unless nd
++      raise TrangThai::LoiDoc, 'GeoReference không đủ giá trị để hiển thị' unless KHUON[GEO].keys.all? { |k| nd.key?(k) && !nd[k].nil? }
++      "CẢNH BÁO: MODEL CÓ DỮ LIỆU GeoReference:\n#{KHUON[GEO].keys.map { |k| "- #{k}: #{nd[k]}" }.join("\n")}\n" \
++        'SketchUp báo model chưa bật georeferencing. Công cụ KHÔNG xác định được tọa độ này do template tạo ra hay do bạn thiết lập. ' \
++        "Dữ liệu này SẼ MẤT. Hãy tự kiểm tra trước khi đồng ý đóng model không lưu. Không chắc chắn thì bấm Cancel.\n\n"
++    end
++
+     def self.dem(es)
+       es.group_by { |e| e.class.name.split('::').last }.map { |k, v| "#{v.size} #{k}" }
+     end
+@@ -76,7 +135,7 @@ module LqdBase
+     end
+ 
+     def self.dau(m)
+-      { doi_tuong: m, moc: Moc.new(m), loai: Moc.on_dinh(m), tt: TrangThai.doc(m, true) }
++      { doi_tuong: m, moc: Moc.new(m), loai: Moc.on_dinh(m), tt: TrangThai.doc(m, true), thuoc_tinh: thuoc_tinh_model(m) }
+     end
+ 
+     # Model đang mở vẫn y nguyên là model đã được xác nhận
+@@ -84,7 +143,9 @@ module LqdBase
+       m = Sketchup.active_model
+       return false unless c && m && m.equal?(c[:doi_tuong]) && !c[:loai].empty? && c[:loai].all? { |k| c[:moc].cung?(k, m) }
+       so = TrangThai.so(c[:tt], TrangThai.doc(m, true))
+-      so[:doi].empty? && so[:khong_doc].empty?
++      so[:doi].empty? && so[:khong_doc].empty? && c[:thuoc_tinh] == thuoc_tinh_model(m)
++    rescue StandardError, NotImplementedError
++      false # không đọc được thì không coi là còn y nguyên
+     end
+   end
+ 
+@@ -101,7 +162,7 @@ module LqdBase
+         return false
+       end
+       dau = ModelDau.dau(m)
+-      unless hoi_xac_nhan(ModelDau.khong_phan_biet(m)) == true
++      unless hoi_xac_nhan(ModelDau.khong_phan_biet(m), dau[:thuoc_tinh]) == true
+         bao('Đã hủy. Model đang mở được để nguyên.')
+         return false
+       end
+@@ -111,10 +172,14 @@ module LqdBase
+     end
+ 
+     # Hai bước: đọc cảnh báo, rồi tự gõ chữ. Nhấn Enter hai lần không thành xác nhận
+-    def hoi_xac_nhan(muc)
++    # thuoc_tinh: các từ điển ở cấp model, đã qua phép kiểm khuôn
++    def hoi_xac_nhan(muc, thuoc_tinh)
++      bo_qua = thuoc_tinh.map(&:first) - [ModelDau::GEO]
++      muc += ["Thuộc tính SketchUp đặt sẵn: #{bo_qua.join(', ')}"] unless bo_qua.empty?
+       noi = "CÔNG CỤ SẼ ĐÓNG MODEL ĐANG MỞ MÀ KHÔNG LƯU.\n\nModel này sẽ được dùng làm bản nháp: vẽ thử vào, rồi đóng và bỏ hết. " \
+-            "Công cụ không tìm thấy hình vẽ, component, vật liệu, scene hay thuộc tính nào trong đó.\n\n" \
++            "Công cụ không tìm thấy hình vẽ, component, vật liệu, scene hay thuộc tính lạ nào trong đó.\n\n" \
+             "Các mục sau công cụ không biết là của template hay do bạn đặt, và cũng sẽ mất:\n#{muc.map { |t| "- #{t}" }.join("\n")}\n- Camera, đơn vị, kiểu hiển thị, bóng đổ\n\n" \
++            "#{ModelDau.canh_bao_geo(thuoc_tinh)}" \
+             "CẢNH BÁO: CÓ HAI LOẠI DỮ LIỆU CÔNG CỤ KHÔNG KIỂM TRA ĐƯỢC:\n- Hệ phân loại (classification) đã nạp vào model\n- Hình watermark trong style\n" \
+             "Nếu model này có, công cụ KHÔNG phát hiện ra và chúng SẼ MẤT, không lấy lại được từ model này. " \
+             "Không chắc thì bấm Cancel, tự kiểm tra hoặc lưu model trước.\n\n" \

@@ -10,6 +10,22 @@ module LqdBase
     CHU = 'DONG'.freeze
     TRUC = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]].freeze
 
+    # Ba từ điển SketchUp đặt sẵn ở cấp model, thấy trong template gốc của SketchUp 2022.
+    # Chỉ được bỏ qua khi đúng TỪNG khóa và kiểu dưới đây, và nằm trực tiếp ở model.
+    # Tọa độ của GeoReference không so với giá trị mẫu nào; người dùng phải tự xem trong hộp xác nhận.
+    GEO = 'GeoReference'.freeze
+    KHUON = {
+      'temp' => { 'temp' => ->(v) { v.is_a?(Integer) && v.zero? } },
+      GEO => { 'Latitude' => ->(v) { so_that?(v) }, 'Longitude' => ->(v) { so_that?(v) }, 'LocationSource' => ->(v) { v.is_a?(String) },
+               'GeoReferenceNorthAngle' => ->(v) { so_that?(v) }, 'ModelTranslationX' => ->(v) { so_that?(v) },
+               'ModelTranslationY' => ->(v) { so_that?(v) }, 'UsesGeoReferencing' => ->(v) { v == false } },
+      'GSU_ContributorsInfo' => { 'LastModifiedByKey' => ->(v) { v.is_a?(String) && !v.empty? }, 'VersionKey' => ->(v) { v.is_a?(Integer) } }
+    }.freeze
+
+    def self.so_that?(v)
+      v.is_a?(Integer) || (v.is_a?(Float) && v.finite?)
+    end
+
     MUC = {
       'file' => ->(d, m) { d.can(m, :path).empty? ? [] : ['model đã được lưu thành file'] },
       'cờ sửa' => ->(d, _) { d.modified ? ['model đã bị sửa mà chưa lưu'] : [] },
@@ -33,12 +49,55 @@ module LqdBase
         ds += d.g(m, :layers).map { |x| ['tag', x] } + d.g(m, :styles).map { |x| ['style', x] }
         ds += d.g(m, :materials).map { |x| ['vật liệu', x] } + d.g(m, :pages).map { |x| ['scene', x] }
         ds += d.g(m, :definitions).map { |x| ['definition', x] } + d.cac_bo.flat_map { |_, es| es.map { |x| ['đối tượng', x] } }
-        ds.flat_map { |noi, o| (d.g(o, :attribute_dictionaries) || []).map { |t| "từ điển thuộc tính \"#{d.can(t, :name)}\" ở #{noi}" } }.uniq
+        ds.flat_map { |noi, o| (d.g(o, :attribute_dictionaries) || []).map { |t| xet_tu_dien(d, m, t, noi) } }.compact.uniq
       end,
       'trục' => ->(d, _) { d.truc.flatten.zip(TRUC.flatten).all? { |a, b| (a.to_f - b).abs < 1e-6 } ? [] : ['trục tọa độ đã bị dời'] },
       'vị trí địa lý' => ->(d, m) { d.g(m, :georeferenced?) ? ['model có gắn vị trí địa lý'] : [] },
       'group đang mở' => ->(d, _) { d.dang_sua.zero? ? [] : ['đang mở một group để sửa'] }
     }.freeze
+
+    # nil: đúng là từ điển đặt sẵn, được bỏ qua. Chuỗi: lý do từ chối. Không đọc được thì báo lỗi, tức là từ chối
+    def self.xet_tu_dien(d, m, t, noi)
+      ten = d.can(t, :name)
+      nhan = "từ điển thuộc tính \"#{ten}\" ở #{noi}"
+      khuon = KHUON[ten]
+      return nhan unless khuon && noi == 'model'
+      sai = sai_khuon(d, t, khuon)
+      sai << 'georeferenced? không phải false' if ten == GEO && d.g(m, :georeferenced?) != false
+      sai.empty? ? nil : "#{nhan}, khác khuôn đặt sẵn (#{sai.join('; ')})"
+    end
+
+    def self.sai_khuon(d, t, khuon)
+      nd = doc_tu_dien(d, t)
+      sai = []
+      sai << "thừa khóa #{(nd.keys - khuon.keys).join(', ')}" unless (nd.keys - khuon.keys).empty?
+      sai << "thiếu khóa #{(khuon.keys - nd.keys).join(', ')}" unless (khuon.keys - nd.keys).empty?
+      khuon.each { |k, dung| sai << "#{k} = #{nd[k].inspect}" if nd.key?(k) && !dung.call(nd[k]) }
+      sai << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?
+      sai
+    end
+
+    def self.doc_tu_dien(d, t)
+      ks = d.g(t, :keys)
+      raise TrangThai::LoiDoc, 'khóa thuộc tính không hợp lệ' unless ks.is_a?(Array) && ks.all? { |k| k.is_a?(String) } && ks.uniq.size == ks.size
+      ks.map { |k| [k, d.g(t, :[], k)] }.to_h
+    end
+
+    # Mọi từ điển ở cấp model kèm giá trị: để hiện cho người dùng, và để biết có ai đổi sau khi hỏi
+    def self.thuoc_tinh_model(m)
+      d = TrangThai::Doc.new(m)
+      (d.g(m, :attribute_dictionaries) || []).map { |t| [d.can(t, :name), doc_tu_dien(d, t)] }
+    end
+
+    # Phần cảnh báo về GeoReference, với giá trị thật đang có. Rỗng nếu model không có từ điển này
+    def self.canh_bao_geo(thuoc_tinh)
+      _, nd = thuoc_tinh.find { |ten, _| ten == GEO }
+      return '' unless nd
+      raise TrangThai::LoiDoc, 'GeoReference không đủ giá trị để hiển thị' unless KHUON[GEO].keys.all? { |k| nd.key?(k) && !nd[k].nil? }
+      "CẢNH BÁO: MODEL CÓ DỮ LIỆU GeoReference:\n#{KHUON[GEO].keys.map { |k| "- #{k}: #{nd[k]}" }.join("\n")}\n" \
+        'SketchUp báo model chưa bật georeferencing. Công cụ KHÔNG xác định được tọa độ này do template tạo ra hay do bạn thiết lập. ' \
+        "Dữ liệu này SẼ MẤT. Hãy tự kiểm tra trước khi đồng ý đóng model không lưu. Không chắc chắn thì bấm Cancel.\n\n"
+    end
 
     def self.dem(es)
       es.group_by { |e| e.class.name.split('::').last }.map { |k, v| "#{v.size} #{k}" }
@@ -76,7 +135,7 @@ module LqdBase
     end
 
     def self.dau(m)
-      { doi_tuong: m, moc: Moc.new(m), loai: Moc.on_dinh(m), tt: TrangThai.doc(m, true) }
+      { doi_tuong: m, moc: Moc.new(m), loai: Moc.on_dinh(m), tt: TrangThai.doc(m, true), thuoc_tinh: thuoc_tinh_model(m) }
     end
 
     # Model đang mở vẫn y nguyên là model đã được xác nhận
@@ -84,7 +143,9 @@ module LqdBase
       m = Sketchup.active_model
       return false unless c && m && m.equal?(c[:doi_tuong]) && !c[:loai].empty? && c[:loai].all? { |k| c[:moc].cung?(k, m) }
       so = TrangThai.so(c[:tt], TrangThai.doc(m, true))
-      so[:doi].empty? && so[:khong_doc].empty?
+      so[:doi].empty? && so[:khong_doc].empty? && c[:thuoc_tinh] == thuoc_tinh_model(m)
+    rescue StandardError, NotImplementedError
+      false # không đọc được thì không coi là còn y nguyên
     end
   end
 
@@ -101,7 +162,7 @@ module LqdBase
         return false
       end
       dau = ModelDau.dau(m)
-      unless hoi_xac_nhan(ModelDau.khong_phan_biet(m)) == true
+      unless hoi_xac_nhan(ModelDau.khong_phan_biet(m), dau[:thuoc_tinh]) == true
         bao('Đã hủy. Model đang mở được để nguyên.')
         return false
       end
@@ -111,10 +172,14 @@ module LqdBase
     end
 
     # Hai bước: đọc cảnh báo, rồi tự gõ chữ. Nhấn Enter hai lần không thành xác nhận
-    def hoi_xac_nhan(muc)
+    # thuoc_tinh: các từ điển ở cấp model, đã qua phép kiểm khuôn
+    def hoi_xac_nhan(muc, thuoc_tinh)
+      bo_qua = thuoc_tinh.map(&:first) - [ModelDau::GEO]
+      muc += ["Thuộc tính SketchUp đặt sẵn: #{bo_qua.join(', ')}"] unless bo_qua.empty?
       noi = "CÔNG CỤ SẼ ĐÓNG MODEL ĐANG MỞ MÀ KHÔNG LƯU.\n\nModel này sẽ được dùng làm bản nháp: vẽ thử vào, rồi đóng và bỏ hết. " \
-            "Công cụ không tìm thấy hình vẽ, component, vật liệu, scene hay thuộc tính nào trong đó.\n\n" \
+            "Công cụ không tìm thấy hình vẽ, component, vật liệu, scene hay thuộc tính lạ nào trong đó.\n\n" \
             "Các mục sau công cụ không biết là của template hay do bạn đặt, và cũng sẽ mất:\n#{muc.map { |t| "- #{t}" }.join("\n")}\n- Camera, đơn vị, kiểu hiển thị, bóng đổ\n\n" \
+            "#{ModelDau.canh_bao_geo(thuoc_tinh)}" \
             "CẢNH BÁO: CÓ HAI LOẠI DỮ LIỆU CÔNG CỤ KHÔNG KIỂM TRA ĐƯỢC:\n- Hệ phân loại (classification) đã nạp vào model\n- Hình watermark trong style\n" \
             "Nếu model này có, công cụ KHÔNG phát hiện ra và chúng SẼ MẤT, không lấy lại được từ model này. " \
             "Không chắc thì bấm Cancel, tự kiểm tra hoặc lưu model trước.\n\n" \

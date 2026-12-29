@@ -10,6 +10,7 @@ Công cụ chụp chuẩn BASE cho LQD_Stair 1.30.1 nguyên gốc. Độc lập,
 | `HUONG_DAN.md` | Cách chạy trên SketchUp 2022, chỉ sau khi được cho phép |
 | `GIOI_HAN.md` | Những điều phải chờ SketchUp thật |
 | `API_DA_XAC_MINH.md` | Từng hàm SketchUp đang dùng và phiên bản đầu tiên có hàm |
+| `BAO_CAO_SUA_MODEL_TRONG.md`, `BAO_CAO_M12.md` | **Mới nhất:** sửa tiêu chí model trống sau khi bước 1 không đạt trên SketchUp thật. Diff: `THAY_DOI_SO_VOI_55b8d24.diff` |
 | `BAO_CAO_BO_SUNG_CANH_BAO.md` | Bổ sung cảnh báo hệ phân loại và watermark. Diff: `THAY_DOI_SO_VOI_3d9adde.diff` |
 | `BAO_CAO_SUA_SAU_RA_SOAT.md` | Sửa quyền sở hữu model đang mở, và kết quả thử mới nhất |
 | `THAY_DOI_SO_VOI_a6f5afb.diff` | Diff mã công cụ và bài thử so với commit đã rà soát |

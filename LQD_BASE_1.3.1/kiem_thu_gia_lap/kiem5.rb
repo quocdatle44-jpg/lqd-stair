@@ -341,7 +341,7 @@ end
 L_LENH = SC::LENH
 # Ảnh chụp toàn bộ model: byte của cả đồ thị đối tượng, chữ ký BASE, trạng thái, thuộc tính.
 # Đọc trạng thái trước, vì phần giả lập chỉ cấp persistent_id khi được đọc lần đầu
-def anh(m) TT.doc(m, true); [Marshal.dump(m), L::ChuKy.van_tay(m), JSON.generate(TT.doc(m, true)), m.modified?] end
+def anh(m) TT.doc(m, true); [Marshal.dump(m), (begin; L::ChuKy.van_tay(m); rescue JSON::GeneratorError; 'có NaN hoặc Infinity'; end), JSON.generate(TT.doc(m, true)), m.modified?] end
 def m_don; don; $hoi_that = true; $trong_hop = $template = nil; $ok_hop = 1; $go = ['DONG']; $hoi = []; $hop.clear; $da_dong = [] end
 def con_nguyen?(m, truoc) m.valid? && Sketchup.that.equal?(m) && $da_dong.empty? && $sua.empty? && anh(m) == truoc end
 # Các lối vào. Kiểm môi trường và ca BASE đầu tiên được thử riêng
@@ -456,6 +456,120 @@ nhom('M11') do
   end
   do_san; m_don; $ok_hop = 2; m = Sketchup.that; t = anh(m); $sua.clear; LOI_VAO.values[0].call
   ok 'M11 Đọc cảnh báo rồi bấm Cancel: ô gõ DONG không hiện, model nguyên vẹn', $hoi.size == 1 && canh.all? { |c| $hoi[0].include?(c) } && con_nguyen?(m, t)
+end
+# ================= M12: ba từ điển SketchUp đặt sẵn, và cảnh báo GeoReference =================
+if co_nhom?('M12')
+  $m12 = []
+  # Mỗi bài ghi đủ: input, mong đợi, thực tế, bằng chứng
+  def m12(so, input, mong, dat, thuc, chung)
+    $m12 << [so, input, mong, thuc, dat ? 'PASS' : 'FAIL', chung]
+    ok "M12.#{so} #{input}: #{mong}", dat, "#{thuc} | #{chung}"
+  end
+  GEO0 = { 'GeoReferenceNorthAngle' => 0.1557307335588798, 'Latitude' => 40.018309, 'LocationSource' => 'Manual', 'Longitude' => -105.242139, 'ModelTranslationX' => -18871519.616960514, 'ModelTranslationY' => -174402260.58333763, 'UsesGeoReferencing' => false }.freeze
+  GSU0 = { 'LastModifiedByKey' => '95561946-a27c-4be6-8d08-2d6cbb36ab23', 'VersionKey' => 1000 }.freeze
+  T0 = { 'temp' => 0 }.freeze
+  def gan(o, ten, h) h.each { |k, v| o.set_attribute(ten, k, v) }; o end
+  def td(o) (o.attribute_dictionaries || []).map { |t| [t.name, t.h.dup, (t.con || []).size] } end
+  def nd(m) { 'entities' => m.entities.to_a, 'definitions' => m.definitions.to_a, 'materials' => m.materials.to_a, 'tags' => m.layers.to_a, 'scenes' => m.pages.to_a } end
+  HAI = LOI_VAO.first(2) # Kiểm môi trường và ca BASE đầu tiên
+
+  # Được bỏ qua: chạy thật tới cùng, mọi model mới sau đó cũng mang các từ điển này
+  nhan = lambda do |so, input, hs, them = nil|
+    tao = ->(m) { hs.each { |ten, h| gan(m, ten, h) } }
+    # bài 4 chụp đủ 96 trong giả lập, các bài khác chụp 3 trường hợp cho nhanh
+    kq = HAI.map(&:first).zip([HAI[0][1], so == '4' ? HAI[1][1] : -> { $lenh = '2'; $chon_thu_muc = [A]; L.bang_lenh }]).map do |loi, vao|
+      do_san; m_don; m = Sketchup.that; tao.call(m); m.instance_variable_set(:@mod, false); $template = tao; ly = L::ModelDau.ly_do(m); t = anh(m); $sua.clear; truoc = nil
+      $trong_hop = -> { truoc = con_nguyen?(m, t) }; vao.call; hoi = $hoi.dup; UI.chay_het
+      [loi, ly, truoc, hoi.size, $da_dong.size, !m.valid?, $hop.last.to_s !~ /KHÔNG ĐẠT  |KHÔNG ĐẠT,|lỗi|không trống/, nha_het?, them ? them.call(hoi[0].to_s) : true]
+    end
+    dat = kq.all? { |_, ly, tr, h, dg, bo, xong, nha, th| ly == [] && tr && h == 2 && dg > 0 && bo && xong && nha && th }
+    m12(so, input, 'bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết', dat, dat ? 'phép kiểm trống không báo gì, hỏi 1 lượt 2 hộp, chạy hết' : kq.inspect[0, 400], kq.map { |k| "#{k[0]}: #{k[4]} lần đóng model sau khi gõ DONG, trước đó model nguyên từng byte" }.join('; '))
+  end
+  # Bị từ chối: qua cả hai lối vào, model nguyên từng byte, không hỏi, không lệnh sửa nào
+  chan = lambda do |so, input, tim, tao, mong = 'từ chối, nêu lý do'|
+    kq = HAI.map do |loi, vao|
+      do_san; m_don; m = Sketchup.that; tao.call(m); m.instance_variable_set(:@mod, false); t = anh(m); n = nd(m); tdt = td(m); sl = Dir.children(A).size; $sua.clear
+      vao.call; UI.chay_het
+      [loi, con_nguyen?(m, t), nd(m) == n, td(m).to_s == tdt.to_s, $hoi.empty?, $hop.last.to_s =~ tim ? true : false, Dir.children(A).size == sl, nha_het?, $hop.last.to_s[/từ điển thuộc tính[^;\n]*|[^\n]*(?:không đọc được|Không xác định)[^\n]*/]]
+    end
+    dat = kq.all? { |x| x[1..7].all? }
+    m12(so, input, mong, dat, dat ? 'từ chối' : kq.inspect[0, 500], "thông báo: #{kq.map(&:last).uniq.join(' / ').to_s[0, 200]}; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG")
+  end
+  md = ->(ten, h) { ->(m) { gan(m, ten, h) } }
+  bo = ->(h, *k) { h.reject { |a, _| k.include?(a) } }
+
+  nhom('M12A') do
+    hien = ->(h) { ->(hop) { h.all? { |k, v| hop.include?("- #{k}: #{v}\n") } && ['MODEL CÓ DỮ LIỆU GeoReference', 'chưa bật georeferencing', 'KHÔNG xác định được tọa độ này do template tạo ra hay do bạn thiết lập', 'SẼ MẤT', 'tự kiểm tra trước khi đồng ý đóng model không lưu', 'Không chắc chắn thì bấm Cancel'].all? { |c| hop.include?(c) } } }
+    nhan.call('1', 'Model chỉ có temp = 0', { 'temp' => T0 }, ->(h) { !h.include?('GeoReference:') && h.include?('đặt sẵn: temp') })
+    nhan.call('2', 'Model chỉ có GeoReference đúng khuôn', { 'GeoReference' => GEO0 }, hien.call(GEO0))
+    nhan.call('3', 'Model chỉ có GSU_ContributorsInfo đúng khuôn', { 'GSU_ContributorsInfo' => GSU0 }, ->(h) { h.include?('đặt sẵn: GSU_ContributorsInfo') })
+    nhan.call('4', 'Model có cả ba từ điển, giá trị như template AEC thật', { 'temp' => T0, 'GeoReference' => GEO0, 'GSU_ContributorsInfo' => GSU0 }, hien.call(GEO0))
+    g2 = { 'GeoReferenceNorthAngle' => -1.25, 'Latitude' => 10.7769, 'LocationSource' => 'Google', 'Longitude' => 106.7009, 'ModelTranslationX' => 0, 'ModelTranslationY' => 12345.678901, 'UsesGeoReferencing' => false }
+    nhan.call('5', 'GeoReference có tọa độ khác giá trị mẫu (TP.HCM), một giá trị là số nguyên', { 'GeoReference' => g2 }, ->(h) { hien.call(g2).call(h) && !h.include?('40.018309') })
+  end
+  nhom('M12B') do
+    chan.call('6', 'temp có thêm khóa', /"temp" ở model, khác khuôn.*thừa khóa x/, md['temp', T0.merge('x' => 1)])
+    [1, -1].each { |v| chan.call("7 (#{v})", "temp = #{v}", /"temp" ở model, khác khuôn.*temp = #{v}/, md['temp', { 'temp' => v }]) }
+    { 'chuỗi "0"' => '0', 'nil' => nil, 'false' => false, 'số thực 0.0' => 0.0, 'mảng' => [0] }.each { |t, v| chan.call("8 (#{t})", "temp sai kiểu: #{t}", /"temp" ở model, khác khuôn/, md['temp', { 'temp' => v }]) }
+    chan.call('9', 'GeoReference có thêm khóa', /thừa khóa DiaChi/, md['GeoReference', GEO0.merge('DiaChi' => 'x')])
+    GEO0.each_key { |k| chan.call("10 (#{k})", "GeoReference thiếu khóa #{k}", /thiếu khóa #{k}/, md['GeoReference', bo[GEO0, k]]) }
+    [true, 'false', nil, 0].each { |v| chan.call("11 (#{v.inspect})", "UsesGeoReferencing = #{v.inspect}", /UsesGeoReferencing = /, md['GeoReference', GEO0.merge('UsesGeoReferencing' => v)]) }
+    chan.call('12', 'georeferenced? = true, từ điển vẫn ghi false', /georeferenced\? không phải false/, ->(m) { gan(m, 'GeoReference', GEO0); m.geo = true })
+    HONG = lambda do |so, input, lop, ham, khoi, hs|
+      kq = HAI.map do |loi, vao|
+        do_san; m_don; m = Sketchup.that; hs.each { |a, h| gan(m, a, h) }; m.instance_variable_set(:@mod, false); t = anh(m); $sua.clear
+        thay(lop, ham, khoi) { vao.call }; $khoa_hong = nil
+        [loi, con_nguyen?(m, t), $hoi.empty?, $hop.last.to_s =~ /không đọc được|Không xác định được|không phải false/ ? true : false, nha_het?, $hop.last.to_s[/[^\n]*(?:không đọc được|Không xác định được|không phải false)[^\n]*/]]
+      end
+      dat = kq.all? { |x| x[1..4].all? }
+      m12(so, input, 'từ chối', dat, dat ? 'từ chối' : kq.inspect[0, 500], "thông báo: #{kq[1].last.to_s[-160..-1] || kq[1].last}; model nguyên từng byte, không hỏi DONG")
+    end
+    HONG.call('12 (nil)', 'georeferenced? trả về nil', Sketchup::Model, :georeferenced?, ->(*) { nil }, { 'GeoReference' => GEO0 })
+    HONG.call('12 (lỗi)', 'georeferenced? báo lỗi', Sketchup::Model, :georeferenced?, ->(*) { raise 'hỏng' }, { 'GeoReference' => GEO0 })
+    Sketchup::Dict.class_eval { alias_method :doc_that, :[]; define_method(:[]) { |k| raise 'hỏng' if $khoa_hong == k; doc_that(k) } }
+    { '13' => ['Latitude', { 'GeoReference' => GEO0 }], '13 (ModelTranslationY)' => ['ModelTranslationY', { 'GeoReference' => GEO0 }], '13 (temp)' => ['temp', { 'temp' => T0 }], '13 (VersionKey)' => ['VersionKey', { 'GSU_ContributorsInfo' => GSU0 }] }.each do |so, (k, hs)|
+      HONG.call(so, "Giá trị #{k} không đọc được", Sketchup::Dict, :keys, -> { $khoa_hong = k; g5_keys }, hs); $khoa_hong = nil
+    end
+    %w[Latitude Longitude GeoReferenceNorthAngle ModelTranslationX ModelTranslationY].product([Float::NAN, Float::INFINITY, -Float::INFINITY]).each { |k, v| chan.call("14 (#{k}, #{v})", "#{k} = #{v}", /#{k} = -?(NaN|Infinity)/, md['GeoReference', GEO0.merge(k => v)]) }
+    chan.call('14 (sai kiểu)', 'Longitude là chuỗi', /Longitude = "105"/, md['GeoReference', GEO0.merge('Longitude' => '105')])
+    chan.call('14 (LocationSource)', 'LocationSource là số', /LocationSource = 1/, md['GeoReference', GEO0.merge('LocationSource' => 1)])
+    chan.call('15', 'GSU_ContributorsInfo có thêm khóa', /thừa khóa NicknamesKey/, md['GSU_ContributorsInfo', GSU0.merge('NicknamesKey' => ['a'])])
+    GSU0.each_key { |k| chan.call("16 (#{k})", "GSU_ContributorsInfo thiếu khóa #{k}", /thiếu khóa #{k}/, md['GSU_ContributorsInfo', bo[GSU0, k]]) }
+    chan.call('16 (kiểu)', 'VersionKey là chuỗi', /VersionKey = "1000"/, md['GSU_ContributorsInfo', GSU0.merge('VersionKey' => '1000')])
+    chan.call('17', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở definition', /"GSU_ContributorsInfo" ở definition/, ->(m) { gan(m.definitions.add('Niraj'), 'GSU_ContributorsInfo', GSU0) })
+    chan.call('18 (group)', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở group', /"GSU_ContributorsInfo" ở đối tượng/, ->(m) { gan(m.entities.add_group, 'GSU_ContributorsInfo', GSU0) })
+    chan.call('18 (component)', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở component', /"GSU_ContributorsInfo" ở đối tượng/, ->(m) { gan(m.entities.add_instance(m.definitions.add('C'), Geom::Transformation.new), 'GSU_ContributorsInfo', GSU0) })
+    { 'temp' => T0, 'GeoReference' => GEO0 }.each { |ten, h| chan.call("18 (#{ten} ở tag)", "#{ten} đúng khuôn nhưng nằm ở tag mặc định", /"#{ten}" ở tag/, ->(m) { gan(m.layers[0], ten, h) }) }
+    ba = ->(m) { gan(m, 'temp', T0); gan(m, 'GeoReference', GEO0); gan(m, 'GSU_ContributorsInfo', GSU0) }
+    chan.call('19', 'VRayInfo, kèm ba từ điển hợp lệ', /"VRayInfo" ở model/, ->(m) { ba[m]; gan(m, 'VRayInfo', 'version' => 1) })
+    chan.call('20', 'VRayPlugins, kèm ba từ điển hợp lệ', /"VRayPlugins" ở model/, ->(m) { ba[m]; gan(m, 'VRayPlugins', '/RenderView' => 'x') })
+    ['DuAn', 'Temp', 'temp ', 'temp2', 'georeference', 'GeoReference2', 'My_GeoReference', 'GSU_Contributors', 'TempShadowInfo'].each { |ten| chan.call("21 (#{ten})", "Từ điển lạ tên \"#{ten}\"", /"#{ten}" ở model/, md[ten, T0]) }
+    chan.call('21 (từ điển con)', 'temp đúng khuôn nhưng chứa từ điển con', /có từ điển con/, ->(m) { gan(m, 'temp', T0); m.attribute_dictionaries[0].con = [Sketchup::Dict.new('an')] })
+    HONG.call('22', 'Danh sách từ điển không đọc được', Sketchup::Model, :attribute_dictionaries, ->(*) { raise 'hỏng' }, { 'temp' => T0 })
+    HONG.call('22 (khóa)', 'Danh sách khóa không đọc được', Sketchup::Dict, :keys, ->(*) { raise 'hỏng' }, { 'temp' => T0 })
+  end
+  nhom('M12C') do
+    ba = ->(m) { gan(m, 'temp', T0); gan(m, 'GeoReference', GEO0); gan(m, 'GSU_ContributorsInfo', GSU0); m.instance_variable_set(:@mod, false) }
+    do_san; m_don; m = Sketchup.that; ba[m]; t = anh(m); a = td(m); n = nd(m); mo = m.modified?; $sua.clear
+    3.times { L::ModelDau.xet(m); L::ModelDau.dau(m); L::ModelDau.canh_bao_geo(L::ModelDau.thuoc_tinh_model(m)) }
+    m12('23', 'Chạy phép kiểm 3 lần trên model có cả ba từ điển', 'không từ điển nào đổi', td(m) == a && $sua.empty?, "#{td(m).size} từ điển, #{td(m).sum { |x| x[1].size }} khóa, trùng trước và sau", 'so từng khóa và giá trị; bộ đếm set_attribute = 0')
+    m12('24', 'Như bài 23', 'modified? không đổi', mo == false && m.modified? == false, "modified? trước #{mo}, sau #{m.modified?}", 'đọc trực tiếp')
+    m12('25', 'Như bài 23', 'entities, definitions, materials, tags, scenes không đổi', nd(m) == n && anh(m) == t, nd(m).map { |k, v| "#{k} #{v.size}" }.join(', '), 'so từng đối tượng, và toàn bộ model trùng từng byte')
+    kq = HAI.map { |_, vao| do_san; m_don; m = Sketchup.that; ba[m]; gan(m, 'VRayInfo', 'version' => 1); m.instance_variable_set(:@mod, false); t = anh(m); a = td(m); $sua.clear; vao.call; UI.chay_het; con_nguyen?(m, t) && td(m) == a && $hoi.empty? && L.instance_variable_get(:@cho_dung).nil? }
+    m12('26', 'Model bị từ chối vì VRayInfo', 'giữ nguyên trạng thái, không cấp quyền', kq.all?, kq.all? ? 'giữ nguyên, không có quyền' : kq.inspect, 'từ điển và toàn bộ model trùng trước và sau, ở cả hai lối vào')
+    kq = [[2, ['DONG']], [1, false], [1, :enter]].map do |o, g|
+      do_san; m_don; m = Sketchup.that; ba[m]; t = anh(m); $ok_hop = o; $go = g; $sua.clear; r = L.xin_model_dau!; e = begin; L.bat_dau_phien!; nil; rescue L::LoiSoHuu => x; x; end
+      r == false && L.instance_variable_get(:@cho_dung).nil? && e && con_nguyen?(m, t) && $hoi[0].include?('- Latitude: 40.018309')
+    end
+    m12('27', 'Xem tọa độ rồi Cancel, hủy ô gõ, hoặc Enter hai lần', 'không cấp quyền', kq.all?, kq.all? ? 'không có quyền; bắt đầu phiên bị chặn' : kq.inspect, 'thử gọi bat_dau_phien! ngay sau khi hủy, bị LoiSoHuu; model nguyên từng byte')
+    doi = { 'đổi Latitude' => ->(m) { m.attribute_dictionaries.find { |x| x.name == 'GeoReference' }.h['Latitude'] = 1.5 }, 'đổi mã người sửa cuối' => ->(m) { m.attribute_dictionaries.find { |x| x.name == 'GSU_ContributorsInfo' }.h['LastModifiedByKey'] = 'khac' }, 'thêm từ điển lạ' => ->(m) { gan(m, 'DuAn', 'a' => 1) }, 'vẽ một cạnh' => ->(m) { m.entities.add_line([0, 0, 0], [1, 0, 0]) } }
+    doi.each do |ten, f|
+      do_san; m_don; m = Sketchup.that; ba[m]; t = nil; $trong_hop = -> { f.call(m); m.instance_variable_set(:@mod, false); t = anh(m); $sua.clear }; e1 = begin; L.xin_model_dau!; nil; rescue L::LoiSoHuu => x; x; end; a = e1 && con_nguyen?(m, t)
+      do_san; m_don; m = Sketchup.that; ba[m]; r = L.xin_model_dau!; f.call(m); m.instance_variable_set(:@mod, false); t = anh(m); $sua.clear; e2 = begin; L.bat_dau_phien!; nil; rescue L::LoiSoHuu => x; x; end; b = r && e2 && con_nguyen?(m, t)
+      m12("28 (#{ten})", "#{ten} trong lúc hỏi, và sau khi đã gõ DONG; modified? vẫn false", 'quyền không có giá trị', a && b, a && b ? 'cả hai thời điểm đều bị chặn' : [e1, e2].inspect, "lỗi: #{e1 && e1.message.to_s[0, 60]}; #{e2 && e2.message.to_s[0, 60]}")
+    end
+  end
+  File.write(File.join(RA, 'M12.md'), "# Báo cáo nhóm M12\n\n**GIẢ LẬP, Ruby #{RUBY_VERSION} ngoài SketchUp. KHÔNG PHẢI KIỂM THỬ SKETCHUP THẬT.** Mỗi bài ở A và B chạy qua hai lối vào: Kiểm môi trường và ca BASE đầu tiên.\n\n#{$m12.count { |x| x[4] == 'PASS' }}/#{$m12.size} PASS\n\n| Bài | Input | Mong đợi | Thực tế | Kết quả | Bằng chứng |\n|---|---|---|---|---|---|\n" + $m12.map { |x| "| #{x.map { |c| c.to_s.gsub('|', '/').tr("\n", ' ') }.join(' | ')} |\n" }.join)
 end
 $hoi_that = false
 puts "TỔNG: #{$tong}"

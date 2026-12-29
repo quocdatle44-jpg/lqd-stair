@@ -113,6 +113,8 @@ module Sketchup
     def initialize(n) @name = n; @h = {} end
     def keys; @h.keys end
     def [](k) @h[k] end
+    attr_accessor :con # từ điển con
+    def attribute_dictionaries; @con end
   end
   class Entity
     attr_accessor :model
@@ -409,6 +411,7 @@ module Sketchup
       @rendering_options = Bang.new(self, 'ro', 'RenderMode' => 2, 'DisplayFog' => false, 'BackgroundColor' => Color.new(255, 255, 255), 'EdgeType' => 0)
       @shadow_info = Bang.new(self, 'si', 'DisplayShadows' => false, 'Latitude' => 10.8, 'ShadowTime' => Time.at(1_000_000))
       @options = [Bang.new(self, 'UnitsOptions', 'LengthUnit' => 2, 'LengthPrecision' => 1), Bang.new(self, 'PageOptions', 'ShowTransition' => true)]
+      Sketchup.dat_san(self) if ENV['LQD_META'] # chạy lại bài cũ với model giống template gốc hơn
       @mod = false
     end
     def next; @n += 1 end
@@ -471,6 +474,12 @@ module Sketchup
     attr_accessor :status_text, :vcb_label, :vcb_value
     def that; @m ||= Model.new end # model thật, không qua lớp dùng chung
     def active_model; that; $dung_lai_doi_tuong ? (@uy ||= Uy.new(@m)).tap { |u| u.__setobj__(@m) } : @m end
+    # Ba từ điển SketchUp đặt sẵn. Khóa và kiểu lấy từ template gốc của SketchUp 2022
+    def dat_san(m)
+      { 'temp' => { 'temp' => 0 }, 'GSU_ContributorsInfo' => { 'LastModifiedByKey' => '95561946-a27c-4be6-8d08-2d6cbb36ab23', 'VersionKey' => 1000 },
+        'GeoReference' => { 'GeoReferenceNorthAngle' => 0.1557307335588798, 'Latitude' => 40.018309, 'LocationSource' => 'Manual', 'Longitude' => -105.242139,
+                            'ModelTranslationX' => -18871519.616960514, 'ModelTranslationY' => -174402260.58333763, 'UsesGeoReferencing' => false } }.each { |t, h| (m.instance_variable_get(:@d) || m.instance_variable_set(:@d, {}))[t] = Dict.new(t).tap { |x| x.h.merge!(h) } }
+    end
     # $dung_lai_moc: các loại mốc mà SketchUp giả lập dùng lại cho mọi model, vẫn còn hiệu lực
     def moc_dung_lai(k, that)
       return that unless $dung_lai_moc && $dung_lai_moc.include?(k)

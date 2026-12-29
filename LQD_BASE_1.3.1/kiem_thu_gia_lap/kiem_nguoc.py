@@ -39,7 +39,7 @@ B=[
 ('Không xét scene',A,"      'scene' => ->(d, m) { ten(d, 'scene', d.g(m, :pages).to_a) },\n","",'M7'),
 ('Không xét thuộc tính',A,"'thuộc tính' => lambda do |d, m|\n","'thuộc tính' => lambda do |d, m|\n        next []\n",'M6'),
 ('Mục không đọc được coi như trống',A,"          kq[:khong_doc] << ","          nil && kq[:khong_doc] << ",'M7k'),
-('Không hỏi người dùng',A,"      unless hoi_xac_nhan(ModelDau.khong_phan_biet(m)) == true\n","      if false\n",'M9'),
+('Không hỏi người dùng',A,"      unless hoi_xac_nhan(ModelDau.khong_phan_biet(m), dau[:thuoc_tinh]) == true\n","      if false\n",'M9'),
 ('Bỏ bước gõ chữ, chỉ còn nút OK',A,"      r.is_a?(Array) && r[0].to_s.strip.upcase == ModelDau::CHU\n","      true\n",'M8'),
 ('Không kiểm lại model sau khi hỏi',A,"unless ModelDau.khop?(dau)\n","if false\n",'M9'),
 ('Phiên bắt đầu không cần quyền',S,"      dung_quyen_model_dau! # người dùng phải đã cho phép dùng đúng model này\n","",'M9'),
@@ -49,6 +49,20 @@ B=[
 ('Bỏ cảnh báo hệ phân loại',A,"- Hệ phân loại (classification) đã nạp vào model\\n","",'M11'),
 ('Bỏ cảnh báo watermark',A,"- Hình watermark trong style\\n","",'M11'),
 ('Quay lại cách dọn template của commit a6f5afb',S,"      kiem_so_huu!\n      kiem_that_trong!\n      Sketchup.active_model\n","      trong_luc_sua { Sketchup.active_model.tap { |m| m.entities.clear!; m.definitions.purge_unused; m.materials.purge_unused; m.layers.purge_unused } }\n",'M10'),
+# Ba từ điển đặt sẵn và cảnh báo GeoReference
+('Chấp nhận theo tên, không xem nội dung',A,"      sai = sai_khuon(d, t, khuon)\n","      sai = []\n",'M12B'),
+('Chấp nhận cả khi không nằm ở model',A,"unless khuon && noi == 'model'\n","unless khuon\n",'M12B'),
+('So tên gần đúng thay vì đúng hẳn',A,"      khuon = KHUON[ten]\n","      khuon = KHUON.find { |k, _| ten.strip.downcase.include?(k.downcase) }&.last\n",'M12B'),
+('Bỏ qua khóa thừa',A,"      sai << \"thừa khóa #{(nd.keys - khuon.keys).join(', ')}\" unless (nd.keys - khuon.keys).empty?\n","",'M12B'),
+('Bỏ qua khóa thiếu',A,"      sai << \"thiếu khóa #{(khuon.keys - nd.keys).join(', ')}\" unless (khuon.keys - nd.keys).empty?\n","",'M12B'),
+('Không kiểm georeferenced?',A,"      sai << 'georeferenced? không phải false' if ten == GEO && d.g(m, :georeferenced?) != false\n","",'M12B'),
+('Không kiểm UsesGeoReferencing',A,"->(v) { v == false }","->(_) { true }",'M12B'),
+('Nhận NaN và Infinity',A,"(v.is_a?(Float) && v.finite?)","v.is_a?(Float)",'M12B'),
+('Nhận temp khác 0',A,"v.is_a?(Integer) && v.zero?","v.is_a?(Integer)",'M12B'),
+('Bỏ qua từ điển con',A,"      sai << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?\n","",'M12B'),
+('Bỏ cảnh báo GeoReference',A,"            \"#{ModelDau.canh_bao_geo(thuoc_tinh)}\" \\\n","",'M12A'),
+('Hiện tọa độ mẫu thay vì tọa độ thật',A,"\"- #{k}: #{nd[k]}\"","\"- #{k}: #{k == 'Latitude' ? 40.018309 : nd[k]}\"",'M12A'),
+('Đếm VRayInfo là từ điển đặt sẵn',A,"      'temp' => { 'temp' => ->(v)","      'VRayInfo' => { 'version' => ->(_) { true } },\n      'temp' => { 'temp' => ->(v)",'M12B'),
 ]
 src=open(f'{G}/ma/{S}',encoding='utf8').read()
 line="      raise LoiSoHuu, \"Đã gọi đóng nhưng"
@@ -61,7 +75,7 @@ def chay(x):
     p=f'{d}/ma/{f}'; s=open(p,encoding='utf8').read(); assert s.count(a)==1,(t,s.count(a)); open(p,'w',encoding='utf8').write(s.replace(a,b))
     if n is None: n='T10,S10'
     try: r=subprocess.run([RB,f'{O}/kiem5.rb',PG,f'{TMP}/chay{k}',d,n],capture_output=True,text=True,timeout=400).stdout
-    except subprocess.TimeoutExpired: r=''
+    except subprocess.TimeoutExpired as e: r=(e.stdout or b'').decode('utf8','replace') # chỉ tính các bài đã có kết quả
     h=[l for l in r.split('\n') if l.startswith('HỎNG')]; ok=sum(l.startswith('ĐẠT') for l in r.split('\n'))
     shutil.rmtree(d); shutil.rmtree(f'{TMP}/chay{k}',ignore_errors=True)
     return t,f,n,ok,h

@@ -1,10 +1,11 @@
 # LQD Stair: bộ công cụ BASE 1.3.1 và tài liệu 2.5
 
-Trạng thái: **bản 1.3.1 chờ rà soát độc lập, chưa chạy trong SketchUp thật, chưa nghiệm thu, chưa có kết quả BASE thật, chưa được phép sửa mã plugin.**
+Trạng thái: **bản 1.3.1 chờ rà soát độc lập, bước 1 trên SketchUp thật chưa đạt, chưa nghiệm thu, chưa có kết quả BASE thật, chưa được phép sửa mã plugin.**
 
 | Đọc | Ở đâu |
 |---|---|
-| **Báo cáo mới nhất: sửa quyền sở hữu model đang mở** | `LQD_BASE_1.3.1/BAO_CAO_SUA_SAU_RA_SOAT.md` |
+| **Mới nhất: sửa tiêu chí model trống sau khi bước 1 không đạt trên SketchUp thật** | `LQD_BASE_1.3.1/BAO_CAO_SUA_MODEL_TRONG.md`, `LQD_BASE_1.3.1/BAO_CAO_M12.md` |
+| Sửa quyền sở hữu model đang mở | `LQD_BASE_1.3.1/BAO_CAO_SUA_SAU_RA_SOAT.md` |
 | Báo cáo của commit `a6f5afb` | `LQD_BASE_1.3.1/BAO_CAO_KIEM_THU_1.3.1.md` |
 | Điều phải chờ SketchUp 2022 thật | `LQD_BASE_1.3.1/GIOI_HAN.md` |
 | API đang dùng | `LQD_BASE_1.3.1/API_DA_XAC_MINH.md` |

@@ -1,5 +1,12 @@
 # Changelog bộ công cụ LQD BASE
 
+## 1.3.1, sửa tiêu chí model trống sau commit 55b8d24, 29/12/2026
+- Bước 1 trên SketchUp 2022 thật không đạt: template gốc của SketchUp có sẵn từ điển thuộc tính, nên model trống nào cũng bị từ chối.
+- Bỏ qua đúng ba từ điển ở cấp model khi khớp từng khóa và kiểu: `temp`, `GeoReference`, `GSU_ContributorsInfo`. Mọi từ điển khác, kể cả V-Ray, vẫn bị từ chối.
+- Hộp xác nhận hiện đủ bảy giá trị GeoReference thật kèm cảnh báo.
+- Quyền dùng model mất hiệu lực nếu từ điển ở cấp model đổi sau khi hỏi.
+- Hướng dẫn dùng template gốc không có hình người, không tự tạo template.
+
 ## 1.3.1, bổ sung cảnh báo sau commit 3d9adde, 29/12/2026
 - Hộp xác nhận model đang mở cảnh báo rõ hai loại dữ liệu công cụ không kiểm tra được và sẽ mất: hệ phân loại (classification) đã nạp, hình watermark trong style. Cảnh báo hiện trước ô gõ `DONG`.
 - Chỉ đổi lời thông báo. Không đổi logic.
