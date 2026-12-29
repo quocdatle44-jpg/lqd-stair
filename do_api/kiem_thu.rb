@@ -18,12 +18,23 @@ module Sketchup
     def add_group; nhom_cu.tap { |g| @model.definitions.instance_variable_get(:@l) << g.definition } end
   end
   class Model
-    LOAD_STATUS_SUCCESS = 0; LOAD_STATUS_SUCCESS_MORE_RECENT = 1 # giá trị tự đặt: tài liệu không cho biết số thật
+    LOAD_STATUS_SUCCESS = 0; LOAD_STATUS_SUCCESS_MORE_RECENT = 1 # khớp số đọc được trên SketchUp 22.0.316
+    # Theo lần chạy thật 29/12/2026: model mới từ Plan View có temp và GeoReference, không có GSU_ContributorsInfo.
+    # LQD_META=1 giả một template khác, mang sẵn cả ba từ điển
+    alias khoi_tao initialize
+    def initialize
+      khoi_tao
+      return if ENV['LQD_META']
+      Sketchup.dat_san(self); @d.delete('GSU_ContributorsInfo'); @mod = false
+    end
+
+    def gsu(h, con = nil) (@d ||= {})['GSU_ContributorsInfo'] = Sketchup::Dict.new('GSU_ContributorsInfo').tap { |x| x.h.merge!(h); x.con = con } end
     alias sao_cu save_copy
     def save_copy(p)
       ($goi ||= []) << [:save_copy, p]
       raise ArgumentError, 'Model must be saved before copying.' if @path.empty?
       return $save_copy_tra unless $save_copy_tra.nil?
+      gsu('LastModifiedByKey' => '', 'VersionKey' => 1000) if @mod # đã đo: chỉ khi model đang sửa, vào cả model lẫn file, cờ modified? giữ nguyên
       sao_cu(p).tap { $sau_sao&.call(self, p) }
     end
 
@@ -34,6 +45,7 @@ module Sketchup
       raise 'giả lập: đã có file' if File.exist?(p)
       @path = p; @mod = false
       $sau_save&.call(self)
+      File.binwrite(p.sub(/skp\z/, 'skb'), '') # đã đo: save tạo thêm file .skb 0 byte
       File.binwrite(p, Marshal.dump(self)); true
     end
     alias dong_cu close
@@ -71,7 +83,7 @@ def don
   FileUtils.rm_rf(D::NOI_GHI); Dir.mkdir(D::NOI_GHI); File.write("#{D::NOI_GHI}/cua_nguoi_dung.txt", 'x')
   Sketchup.instance_variable_set(:@x, [Ext.new('LQD_Stair')]); Sketchup.instance_variable_set(:@qs, [])
   D.instance_variable_set(:@dang_chay, false); D.instance_variable_set(:@ds_su_kien, nil)
-  Sketchup.moi; Sketchup.dat_san(Sketchup.that); Sketchup.that.instance_variable_set(:@mod, false); Sketchup.that
+  Sketchup.moi; Sketchup.that
 end
 # Mỗi nhịp trôi qua, model mới tới gần hơn một nhịp
 def troi
@@ -239,6 +251,7 @@ DOI = {
   'Đổi style' => [/style/, giu_co.(->(m) { m.styles.selected_style.name = 'khac' })],
   'Lật cờ modified?' => [/modified/, -> { m = Sketchup.that; m.instance_variable_set(:@mod, !m.modified?) }],
   'Từ điển đặt sẵn đổi giá trị hoặc xuất hiện' => [/từ điển GeoReference/, giu_co.(->(m) { Sketchup.dat_san(m); m.instance_variable_get(:@d)['GeoReference'].h['Latitude'] = 1.5 })],
+  'GSU_ContributorsInfo đúng khuôn xuất hiện hoặc đổi' => [/từ điển GSU_ContributorsInfo/, giu_co.(->(m) { m.gsu('LastModifiedByKey' => "n#{rand(9**9)}", 'VersionKey' => 1000) })],
   'Từ điển lạ' => [/VRayInfo/, giu_co.(->(m) { m.set_attribute('VRayInfo', 'v', 1) })],
   'Thêm vật liệu' => [/vật liệu/, giu_co.(->(m) { m.materials.add('Gỗ') })],
   'Mục không đọc được' => [/không đọc được/, -> { Sketchup.that.rendering_options.instance_variable_set(:@loi_duyet, RuntimeError) }],
@@ -262,6 +275,8 @@ DOI.each do |t, (chu, pha)|
     phep = D::DU_KIEN[D.viec[k - 1][1]]
     # lật modified? sau save_copy là thay đổi đã khai trong danh sách của bước đó; bước kế tiếp vẫn chạy
     next true if t == 'Lật cờ modified?' && phep[:tt].include?('modified') && D.viec[k - 1][1] == 'save_copy' && nk.any? { |y| y['loai'] == 'da_yen' && y['du_lieu']['so_voi_ngay_sau_khi_goi']['trang_thai_doi'].any? { |z| z[0] == '/modified' } }
+    # tương tự, GSU_ContributorsInfo được phép đổi ở đúng bước save và save_copy, không ở bước nào khác
+    next true if t.start_with?('GSU') && %w[save save_copy].include?(D.viec[k - 1][1]) && nk.any? { |y| y['loai'] == 'xong' && y['buoc'] == buoc(k) }
     x = nk.last['du_lieu']
     x['loi'] && x['buoc_da_xong'].size == k - 1 && m.valid? && Sketchup.that.equal?(m)
   end
@@ -280,8 +295,8 @@ end
 end
 
 # ---- 5. Điều cần đo thì được ghi lại, không làm dừng ----
-gsu = ->(m) { (m.instance_variable_get(:@d) || m.instance_variable_set(:@d, {}))['GSU_ContributorsInfo'] = Sketchup::Dict.new('GSU_ContributorsInfo').tap { |x| x.h.merge!('LastModifiedByKey' => "tk-#{rand(9**9)}", 'VersionKey' => 1) } }
-don; $sau_save = gsu; $sau_sao = ->(m, _) { gsu.call(m) }; Sketchup.that.instance_variable_get(:@d).delete('GSU_ContributorsInfo'); D.chay; chay_het
+gsu = ->(m) { (m.instance_variable_get(:@d) || m.instance_variable_set(:@d, {}))['GSU_ContributorsInfo'] = Sketchup::Dict.new('GSU_ContributorsInfo').tap { |x| x.h.merge!('LastModifiedByKey' => "tk-#{rand(9**9)}", 'VersionKey' => 1000) } }
+don; $sau_save = gsu; $sau_sao = ->(m, _) { gsu.call(m) }; D.chay; chay_het
 b1 = nk.find { |x| x['buoc'] == buoc(1) && x['loai'] == 'da_yen' }
 ok '5 save và save_copy làm GSU_ContributorsInfo xuất hiện hoặc đổi: ghi rõ, che giá trị, chạy tới cùng', b1['du_lieu']['so_voi_truoc_buoc']['tu_dien_doi'].any? { |x| x[0].include?('GSU_ContributorsInfo') } && $hop.last.include?('17/17') && !File.read("#{tm}/nhat_ky.jsonl", encoding: 'UTF-8').include?('tk-'), $hop.last
 don; $sau_mo = ->(m) { m.instance_variable_get(:@entities).list.first&.instance_variable_set(:@name, 'khac'); m.active_view.camera = Sketchup::Camera.new(Geom::Point3d.new(7, 7, 7), Geom::Point3d.new(0, 0, 0), Geom::Vector3d.new(0, 0, 1), true) }; D.chay; chay_het
@@ -321,4 +336,46 @@ end
 $VERBOSE = im
 don; D.chay; chay_het; e = begin; D.moi("#{tm}/bao_cao.json", 'x'); nil; rescue Errno::EEXIST => x; x; end
 ok '7 Không ghi đè báo cáo đã có', e && File.size("#{tm}/bao_cao.json") > 1
+
+# ---- 8. GSU_ContributorsInfo: khuôn riêng, đúng bước, che giá trị (015, mục 2) ----
+GSU = 'GSU_ContributorsInfo'
+doc_file = ->(f) { Marshal.load(File.binread("#{tm}/#{f}")).instance_variable_get(:@d) || {} }
+log = -> { File.read("#{tm}/nhat_ky.jsonl", encoding: 'UTF-8') + File.read("#{tm}/bao_cao.json", encoding: 'UTF-8') + $hop.join }
+yen = ->(k) { nk.find { |x| x['buoc'] == buoc(k) && x['loai'] == 'da_yen' }&.fetch('du_lieu') }
+don; D.chay; chay_het; b4 = yen.(4)
+ok '8 Giống lần chạy thật: bước 4 chỉ có GSU_ContributorsInfo đổi, LastModifiedByKey rỗng, VersionKey 1000, modified? vẫn true, chạy tiếp tới cùng', b4 && b4['so_voi_truoc_buoc'].values_at('trang_thai_doi', 'vat_lieu_doi', 'chu_ky_doi') == [[], [], []] && b4['so_voi_truoc_buoc']['tu_dien_doi'].all? { |x| x[0].start_with?("/#{GSU}") } && b4['model']['modified'] == true && b4['model']['tu_dien'][GSU] == { 'LastModifiedByKey' => ['String', '(đã che, rỗng)'], 'VersionKey' => ['Integer', 1000] } && $hop.last.include?('17/17'), $hop.last
+ok '8 Từ điển rỗng tên nằm trong file bản sao lúc đang sửa, không có trong file save và bản sao lúc chưa sửa', doc_file.('c1.skp')[GSU]&.h == { 'LastModifiedByKey' => '', 'VersionKey' => 1000 } && (ENV['LQD_META'] || (!doc_file.('p1.skp').key?(GSU) && !doc_file.('c0.skp').key?(GSU)))
+ok '8 save tạo p1.skb 0 byte: script không xóa, không coi là file của mình, vẫn ghi vào nhật ký', File.size("#{tm}/p1.skb").zero? && nk.any? { |x| ((x['du_lieu'] || {})['file'] || {})['p1.skb']&.fetch('co') == 0 rescue false } && JSON.parse(File.read("#{tm}/bao_cao.json", encoding: 'UTF-8'))['file_khac_trong_thu_muc'].include?('p1.skb')
+ok '8 Bước mở file ghi riêng: từ điển lúc save_copy, sau khi mở, giống nhau hay không', [9, 10, 12, 13].all? { |k| g = yen.(k)&.fetch('gsu_khi_mo'); g.is_a?(Hash) && g['giong_nhau'] == true && g['sau_khi_mo'] } && yen.(8)['gsu_khi_mo'].nil?
+don; $sau_sao = ->(m, _) { m.gsu('LastModifiedByKey' => 'tai-khoan-bi-mat', 'VersionKey' => 1000) }; D.chay; chay_het
+ok '8 LastModifiedByKey không rỗng: chấp nhận, không lộ giá trị, độ dài hay SHA256', $hop.last.include?('17/17') && !log.call.include?('tai-khoan') && !log.call.include?(Digest::SHA256.hexdigest('tai-khoan-bi-mat')[0, 8]) && log.call.include?('đã che, giá trị thứ'), $hop.last
+
+sai = { 'LastModifiedByKey là nil' => [{ 'LastModifiedByKey' => nil, 'VersionKey' => 1000 }, /LastModifiedByKey có kiểu NilClass/], 'LastModifiedByKey là số' => [{ 'LastModifiedByKey' => 98_765_432, 'VersionKey' => 1000 }, /LastModifiedByKey có kiểu Integer/],
+        'LastModifiedByKey là mảng' => [{ 'LastModifiedByKey' => ['98765432'], 'VersionKey' => 1000 }, /LastModifiedByKey có kiểu Array/], 'thiếu LastModifiedByKey' => [{ 'VersionKey' => 1000 }, /thiếu khóa LastModifiedByKey/],
+        'thiếu VersionKey' => [{ 'LastModifiedByKey' => '' }, /thiếu khóa VersionKey/], 'VersionKey là chuỗi' => [{ 'LastModifiedByKey' => '', 'VersionKey' => '1000' }, /VersionKey = "1000"/],
+        'VersionKey là số thực' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1000.0 }, /VersionKey = 1000\.0/], 'VersionKey là nil' => [{ 'LastModifiedByKey' => '', 'VersionKey' => nil }, /VersionKey = nil/],
+        'VersionKey là 999' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 999 }, /VersionKey = 999/], 'VersionKey là 1001' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1001 }, /VersionKey = 1001/],
+        'thừa khóa' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1000, 'La' => 1 }, /thừa khóa La/], 'có từ điển con' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1000 }, /có từ điển con/, [Sketchup::Dict.new('con')]] }
+sai.each do |t, (h, chu, con)|
+  loi.call("GSU #{t}, ở save", 1, chu) { $sau_save = ->(m) { m.gsu(h, con) } }
+  loi.call("GSU #{t}, ở save_copy khi đang sửa", 4, chu) { $sau_sao = ->(m, _) { m.gsu(h, con) if m.modified? } }
+  ok "8 GSU #{t}: thông báo và nhật ký không lộ giá trị", !log.call.include?('98765432')
+  loi.call("GSU #{t}, trong file mở lại", 9, chu, 1) { $sau_mo = ->(m) { m.gsu(h, con) } }
+end
+loi.call('GSU đúng khuôn nhưng kèm từ điển V-Ray: ngoại lệ không che từ điển khác', 4, /VRayInfo/) { $sau_sao = ->(m, _) { (m.set_attribute('VRayInfo', 'v', 1); m.touch) if m.modified? } }
+loi.call('Từ điển V-Ray có sẵn trong file vừa mở', 9, /VRayInfo/, 1) { $sau_mo = ->(m) { m.set_attribute('VRayInfo', 'v', 1); m.instance_variable_set(:@mod, false) } }
+loi.call('GeoReference sai khuôn trong file vừa mở', 9, /GeoReference/, 1) { $sau_mo = ->(m) { m.instance_variable_get(:@d)['GeoReference'].h['La'] = 1 } }
+loi.call('GeoReference đổi trong save_copy: ngoại lệ không che từ điển khác', 4, /từ điển GeoReference/) { $sau_sao = ->(m, _) { m.instance_variable_get(:@d)['GeoReference'].h['Latitude'] = 1.5 if m.modified? } }
+loi.call('GSU tên rỗng trong model mới sau close: khuôn model trống của BASE không nới', 8, /chờ 10 nhịp.*GSU_ContributorsInfo/m, 1) { $template = ->(m) { m.gsu('LastModifiedByKey' => '', 'VersionKey' => 1000) } }
+loi.call('GSU có tên trong model mới sau close, BASE nhận nhưng khác model trống lúc đầu', 8, /khác model trống lúc đầu: GSU_ContributorsInfo/, 1) { $template = ->(m) { m.gsu('LastModifiedByKey' => 'nguoi-khac', 'VersionKey' => 1000) } }
+khong.call('GSU tên rỗng trong model lúc bắt đầu: khuôn model trống của BASE không nới', /không phải model trống/) { |m| m.gsu('LastModifiedByKey' => '', 'VersionKey' => 1000) }
+khong.call('GSU sai kiểu lúc bắt đầu: hộp báo không lộ giá trị', /LastModifiedByKey = \(đã che\)/) { |m| m.gsu('LastModifiedByKey' => 98_765_432, 'VersionKey' => 1000) }
+ok '8 Hộp báo từ chối ở trên không chứa giá trị', !$hop.join.include?('98765432')
+don; $sau_mo = ->(m) { m.gsu('LastModifiedByKey' => 'sau-khi-mo', 'VersionKey' => 1000) }; D.chay; chay_het
+ok '8 Từ điển khác đi khi mở file, vẫn đúng khuôn: ghi là khác, không lộ giá trị, chạy tiếp', yen.(9) && yen.(9)['gsu_khi_mo']['giong_nhau'] == false && $hop.last.include?('17/17') && !log.call.include?('sau-khi-mo'), $hop.last
+[9, 10].each do |k|
+  don; D.chay; da = false
+  chay_het { (Sketchup.that.gsu('LastModifiedByKey' => 'tre', 'VersionKey' => 1000); da = true) if !da && D.instance_variable_get(:@pha) == :cho && D.instance_variable_get(:@xong).size == k - 1 }
+  ok "8 Từ điển đổi sau khi open_file đã trả về, #{buoc(k)}: dừng, không coi là ngoại lệ của save", da && dung?(buoc(k), /Bước mo làm đổi thứ không dự kiến: từ điển GSU_ContributorsInfo/), $hop.last
+end
 puts "TỔNG: #{TONG}"

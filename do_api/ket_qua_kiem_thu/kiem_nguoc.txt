@@ -1,4 +1,5 @@
-GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy bài thử tới bài hỏng đầu tiên. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn.
+GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy bài thử tới bài hỏng đầu tiên. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn. 82/82.
+Dòng "GSU Khuôn riêng áp dụng cho mọi từ điển": lượt đầu KHÔNG BẮT (81/82). Đã thêm hai bài rồi chạy lại dòng đó. do_api.rb không đổi giữa hai lượt.
 
 BẮT ĐƯỢC | Bỏ kiểm phiên bản | 2 SketchUp 2023: không chạy, không tạo gì
 BẮT ĐƯỢC | Bỏ kiểm SHA file BASE | 2 File BASE khác bản đã rà soát: không chạy, không tạo gì
@@ -55,10 +56,30 @@ BẮT ĐƯỢC | Ghi đè báo cáo đã có | 7 Không ghi đè báo cáo đã 
 BẮT ĐƯỢC | Không kiểm quyền trước khi đóng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
 BẮT ĐƯỢC | Bỏ kiểm giá trị trả về của save | 3 save trả về false: dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | Ghi nội dung bản vẽ của người dùng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
-BẮT ĐƯỢC | Bỏ che LastModifiedByKey | 1 LastModifiedByKey được che trong nhật ký, vẫn thấy có mặt
+BẮT ĐƯỢC | Bỏ che LastModifiedByKey | 5 save và save_copy làm GSU_ContributorsInfo xuất hiện hoặc đổi: ghi rõ, che giá trị, chạy tới cùng
+BẮT ĐƯỢC | GSU Quay lại khuôn của BASE, tên rỗng bị từ chối | 1 Chạy trọn 17 bước, đúng thứ tự
+BẮT ĐƯỢC | GSU Không kiểm khuôn gì cả | 3 save sinh GSU_ContributorsInfo sai khuôn (thừa khóa): dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | GSU Khuôn riêng áp dụng cho mọi từ điển | 3 Từ điển V-Ray có sẵn trong file vừa mở: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+BẮT ĐƯỢC | GSU Không kiểm kiểu của LastModifiedByKey | 3 GSU LastModifiedByKey là nil, ở save: dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | GSU Lại đòi LastModifiedByKey không rỗng | 1 Chạy trọn 17 bước, đúng thứ tự
+BẮT ĐƯỢC | GSU Nhận mọi VersionKey số nguyên | 3 GSU VersionKey là 999, ở save: dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | GSU Không kiểm kiểu của VersionKey | 3 GSU VersionKey là số thực, ở save: dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | GSU Bỏ qua khóa thừa | 3 save sinh GSU_ContributorsInfo sai khuôn (thừa khóa): dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | GSU Bỏ qua khóa thiếu | 3 GSU thiếu LastModifiedByKey, ở save: dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | GSU Bỏ qua từ điển con | 3 GSU có từ điển con, ở save: dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | GSU Lộ giá trị trong thông báo sai khuôn | 8 GSU LastModifiedByKey là số: thông báo và nhật ký không lộ giá trị
+BẮT ĐƯỢC | GSU Không che câu báo của BASE | 8 GSU LastModifiedByKey là số: thông báo và nhật ký không lộ giá trị
+BẮT ĐƯỢC | GSU Ghi SHA256 của giá trị | 8 LastModifiedByKey không rỗng: chấp nhận, không lộ giá trị, độ dài hay SHA256
+BẮT ĐƯỢC | GSU Được đổi giữa hai bước | 4 GSU_ContributorsInfo đúng khuôn xuất hiện hoặc đổi, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+BẮT ĐƯỢC | GSU Được đổi ở bước vẽ | 4 GSU_ContributorsInfo đúng khuôn xuất hiện hoặc đổi, chen ngay sau khi gọi API: bước đó không được tính là xong
+BẮT ĐƯỢC | GSU Được đổi ở bước chép | 4 GSU_ContributorsInfo đúng khuôn xuất hiện hoặc đổi, chen ngay sau khi gọi API: bước đó không được tính là xong
+BẮT ĐƯỢC | GSU Được đổi sau khi open_file trả về | 8 Từ điển đổi sau khi open_file đã trả về, 09_mo_c1_tu_model_trong: dừng, không coi là ngoại lệ của save
+BẮT ĐƯỢC | GSU Không được đổi ở save_copy | 1 Chạy trọn 17 bước, đúng thứ tự
+BẮT ĐƯỢC | GSU Không được đổi ở save | 5 save và save_copy làm GSU_ContributorsInfo xuất hiện hoặc đổi: ghi rõ, che giá trị, chạy tới cùng
+BẮT ĐƯỢC | GSU Bỏ so từ điển của model mới với lúc đầu | 3 GSU có tên trong model mới sau close, BASE nhận nhưng khác model trống lúc đầu: dừng ở 08_dong_khi_dang_sua, để nguyên model
+BẮT ĐƯỢC | GSU Bước mở file luôn báo giống nhau | 8 Từ điển khác đi khi mở file, vẫn đúng khuôn: ghi là khác, không lộ giá trị, chạy tiếp
 BẮT ĐƯỢC | Lỗi không phải UTF-8 làm hỏng nhật ký | 3 Thông báo lỗi không phải UTF-8: dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | Lỗi vẫn làm bước sau | 3 save báo lỗi: dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | Bỏ chặn timer gọi lại | 5 SketchUp gọi lại cùng một timer: bỏ qua
 BẮT ĐƯỢC | Không ghi trước khi làm | 1 Mỗi bước có dòng bat_dau ghi TRƯỚC khi làm
 BẮT ĐƯỢC | Không gỡ quan sát | 1 Chỉ đụng file trong thư mục riêng, gỡ quan sát, file có sẵn còn nguyên
-61 / 61

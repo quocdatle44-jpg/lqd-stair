@@ -1,5 +1,5 @@
 # encoding: UTF-8
-# DÒ API SketchUp 2022: save, save_copy, close, open_file. CHƯA ĐƯỢC PHÉP CHẠY cho tới khi có phê duyệt riêng.
+# DÒ API SketchUp 2022: save, save_copy, close, open_file. Mỗi lần chạy cần phê duyệt riêng của chủ dự án; xem README.md.
 # Không thuộc bộ BASE, không chụp BASE, không sửa file nào của LQD BASE hay LQD_Stair.
 # Đọc 5 file trong LQD_BASE_1.3.1/ma để dùng đúng phép kiểm model trống và phép đọc trạng thái của BASE.
 #
@@ -39,6 +39,10 @@ module LqdDoApi
   #   tt: mục trạng thái. td: từ điển cấp model. danh_tinh: đối tượng Ruby và ba mốc được phép thành cái khác.
   # Giữa hai bước thì KHÔNG mục nào được đổi. dong và mo thay hẳn model nên không so với model cũ, mà kiểm hậu điều kiện.
   GSU = 'GSU_ContributorsInfo'.freeze
+  NGUOI_SUA = 'LastModifiedByKey'.freeze
+  # Khuôn riêng của script cho từ điển này, vì save_copy trên máy thật tạo nó với LastModifiedByKey rỗng, VersionKey 1000.
+  # VersionKey khác số đã đo thì dừng để xem xét. Khuôn của BASE không đổi, và vẫn được dùng để kiểm model trống
+  KHUON_GSU = { NGUOI_SUA => ->(v) { v.is_a?(String) }, 'VersionKey' => ->(v) { v.is_a?(Integer) && v == 1000 } }.freeze
   DU_KIEN = {
     'save' => { tt: %w[duong_dan modified], td: [GSU], danh_tinh: true }, # danh tính sau save là điều cần đo
     'save_copy' => { tt: %w[modified], td: [GSU], danh_tinh: false },     # tài liệu không nói cờ modified? có đổi không
@@ -77,12 +81,14 @@ module LqdDoApi
       @luc_sao = {}
       @pha = :truoc
       @cho_path = nil
+      @ma_che = {}
       @quan_sat = QuanSat.new
       Sketchup.add_observer(@quan_sat)
       @cuoi = chup
       ghi('moi_truong', moi_truong) # cũng là phép thử ghi được vào thư mục, trước mọi lệnh API
       doc_duoc!(@cuoi)
       ghi('model_dau', mo_ta(@cuoi))
+      @td_dau = @cuoi[:td]
       @viec = viec
       hen
       nil
@@ -104,7 +110,7 @@ module LqdDoApi
     def kiem_trong!(m)
       raise Dung, 'Không có model đang mở' unless m
       l = LqdBase::ModelDau.ly_do(m)
-      raise Dung, "Model đang mở không phải model trống:\n#{l.join("\n")}" unless l.empty?
+      raise Dung, "Model đang mở không phải model trống:\n#{l.map { |x| che_chu(x) }.join("\n")}" unless l.empty?
     end
 
     def xac_nhan(m, dau)
@@ -312,10 +318,26 @@ module LqdDoApi
       !p.empty? && !(@dir && chuan(p).start_with?("#{chuan(@dir)}/"))
     end
 
-    # Từ điển ngoài ba khuôn SketchUp đặt sẵn, hoặc sai khuôn. Dùng đúng phép kiểm của BASE
+    # Từ điển lạ hoặc sai khuôn. Riêng GSU_ContributorsInfo theo khuôn của script, mọi từ điển khác theo phép kiểm của BASE
     def tu_dien_la(m)
       d = LqdBase::TrangThai::Doc.new(m)
-      (d.g(m, :attribute_dictionaries) || []).map { |t| LqdBase::ModelDau.xet_tu_dien(d, m, t, 'model') }.compact
+      (d.g(m, :attribute_dictionaries) || []).map { |t| d.can(t, :name) == GSU ? sai_gsu(d, t) : che_chu(LqdBase::ModelDau.xet_tu_dien(d, m, t, 'model')) }.compact
+    end
+
+    # nil là đúng khuôn. Không bao giờ nêu giá trị của LastModifiedByKey
+    def sai_gsu(d, t)
+      nd = LqdBase::ModelDau.doc_tu_dien(d, t)
+      sai = []
+      sai << "thừa khóa #{(nd.keys - KHUON_GSU.keys).join(', ')}" unless (nd.keys - KHUON_GSU.keys).empty?
+      sai << "thiếu khóa #{(KHUON_GSU.keys - nd.keys).join(', ')}" unless (KHUON_GSU.keys - nd.keys).empty?
+      KHUON_GSU.each { |k, dung| sai << (k == NGUOI_SUA ? "#{k} có kiểu #{nd[k].class}" : "#{k} = #{nd[k].inspect}") if nd.key?(k) && !dung.call(nd[k]) }
+      sai << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?
+      sai.empty? ? nil : "từ điển #{GSU} khác khuôn (#{sai.join('; ')})"
+    end
+
+    # Câu báo của BASE có thể nêu nguyên giá trị khóa này khi sai khuôn
+    def che_chu(s)
+      s && s.gsub(/#{NGUOI_SUA} = .*?(?=; |\)\z|\n|\z)/m, "#{NGUOI_SUA} = (đã che)")
     end
 
     # Không đọc được mục nào, hoặc có từ điển lạ, thì không dùng lần chụp này để làm gì tiếp
@@ -327,10 +349,11 @@ module LqdDoApi
       raise Dung, "Có dữ liệu lạ trong model: #{c[:la].join('; ')}" unless c[:la].empty?
     end
 
-    # Khóa này có thể nhận ra tài khoản. Chỉ ghi độ dài và một phần SHA256, vẫn so được bằng nhau hay không
+    # Khóa này có thể nhận ra tài khoản. Chỉ ghi rỗng hay không và số thứ tự trong lần chạy: đủ để biết có đổi không,
+    # không suy ngược được giá trị
     def che(k, v)
-      return v.is_a?(Float) && !v.finite? ? v.to_s : v unless k == 'LastModifiedByKey'
-      "(đã che, dài #{v.to_s.size}, sha #{Digest::SHA256.hexdigest(v.to_s)[0, 12]})"
+      return v.is_a?(Float) && !v.finite? ? v.to_s : v unless k == NGUOI_SUA
+      v == '' ? '(đã che, rỗng)' : "(đã che, giá trị thứ #{@ma_che[v] ||= @ma_che.size + 1})"
     end
 
     def mo_ta(c)
@@ -339,7 +362,7 @@ module LqdDoApi
       return 'một file không phải của script, không đọc nội dung' if c[:ngoai]
       { 'object_id' => m.object_id, 'path' => m.path.to_s, 'modified' => thu { m.modified? }, 'so_doi_tuong' => thu { m.entities.size },
         'nhom_tuy_chon' => thu { m.options.map { |p| [p.name, p.size] } }, 'tu_dien' => c[:td], 'khong_doc' => LqdBase::TrangThai.khong_doc_duoc(c[:tt]),
-        'xet_model_trong' => LqdBase::ModelDau.ly_do(m) }
+        'xet_model_trong' => LqdBase::ModelDau.ly_do(m).map { |x| che_chu(x) } }
     end
 
     # Chỉ ghi nguyên văn giá trị đơn giản. inspect của đối tượng lớn có thể lộ dữ liệu trong model
@@ -414,7 +437,7 @@ module LqdDoApi
       p = c[:model].path.to_s
       raise Dung, 'Sau khi đóng lại hiện ra một file khác, không phải model mới' if c[:ngoai] || !(p.empty? || chuan(p) == chuan(@cuoi[:model_path]))
       return ['model cũ vẫn đang mở'] unless p.empty?
-      LqdBase::ModelDau.ly_do(c[:model])
+      LqdBase::ModelDau.ly_do(c[:model]).map { |x| che_chu(x) }
     end
 
     # Khi model đã yên: chỉ những thay đổi dự kiến của đúng loại bước này, và đúng giá trị dự kiến
@@ -423,7 +446,7 @@ module LqdDoApi
       path = sau[:tt]['duong_dan']
       dung = @cho_path.to_s.empty? ? path.empty? : chuan(path) == chuan(@cho_path)
       raise Dung, "Sau bước này model đang mở là #{path.inspect}, không như dự kiến" unless dung
-      return kiem_trong!(sau[:model]) if loai == 'dong'
+      return kiem_model_moi!(sau) if loai == 'dong'
       doc_duoc!(@ngay)
       sua = sau[:tt]['modified']
       raise Dung, "modified? là #{sua} sau bước #{loai}, không như dự kiến" if %w[save mo].include?(loai) && sua != false || loai == 've' && sua != true
@@ -432,6 +455,22 @@ module LqdDoApi
       l = ngoai_du_kien(d, DU_KIEN.fetch(loai))
       l << 'hình' unless loai == 've' ? them_dung_mot_group?(@cuoi, sau) : d['chu_ky_doi'].empty?
       raise Dung, "Bước #{loai} làm đổi thứ không dự kiến: #{l.join(', ')}" unless l.empty?
+    end
+
+    # Model mới sau close(true): trống theo khuôn của BASE, và mang đúng các từ điển như model trống lúc đầu
+    # (cùng một template). Ngoại lệ của save và save_copy không áp dụng ở đây
+    def kiem_model_moi!(sau)
+      kiem_trong!(sau[:model])
+      l = so_sau(@td_dau, sau[:td]).map { |x| x[0].split('/')[1] }.uniq
+      raise Dung, "Bước dong: model mới có từ điển khác model trống lúc đầu: #{l.join(', ')}" unless l.empty?
+    end
+
+    # Quy tắc riêng của bước mở file: chỉ đo và ghi, không coi là ngoại lệ của save. Khuôn vẫn được kiểm ở doc_duoc!,
+    # và từ lúc open_file trả về tới khi model yên thì không từ điển nào được đổi
+    def do_gsu(c)
+      g = @luc_sao[File.basename(@cho_path)]
+      return 'không có lần chụp nguồn' unless g && c[:td].is_a?(Hash)
+      { 'luc_save_copy' => g[:td][GSU], 'sau_khi_mo' => c[:td][GSU], 'giong_nhau' => g[:td][GSU] == c[:td][GSU] }
     end
 
     # Mọi thứ cũ còn nguyên, và thêm đúng một group, một definition
@@ -494,7 +533,8 @@ module LqdDoApi
         end
       end
       ghi('da_yen', 'loai' => loai, 'so_nhip_cho' => @lan_cho, 'su_kien' => lay_su_kien, 'model' => mo_ta(sau), 'so_voi_truoc_buoc' => so(@cuoi, sau),
-                    'so_voi_ngay_sau_khi_goi' => so(@ngay, sau), 'so_voi_luc_save_copy' => (so_luc_sao(sau) if loai == 'mo'), 'file' => cac_file)
+                    'so_voi_ngay_sau_khi_goi' => so(@ngay, sau), 'so_voi_luc_save_copy' => (so_luc_sao(sau) if loai == 'mo'),
+                    'gsu_khi_mo' => (do_gsu(sau) if loai == 'mo'), 'file' => cac_file)
       hau_kiem!(loai, sau)
       @cuoi = sau
       @xong << ten
@@ -577,7 +617,7 @@ module LqdDoApi
       bao("#{loi ? "DÒ API DỪNG ở bước #{@buoc}, xong #{@xong.size}/#{viec.size}.\n#{loi}\n\nModel đang mở được để nguyên." : "DÒ API xong #{@xong.size}/#{viec.size} bước."}\n" \
           "Kết quả: #{@dir}\n\n#{GIOI_HAN}")
     ensure
-      @cuoi = @ngay = @luc_sao = nil
+      @cuoi = @ngay = @luc_sao = @ma_che = @td_dau = nil
     end
 
     # 'wbx' chứ không phải File::BINARY: cờ số không đổi bảng mã, nên nếu Encoding.default_internal là UTF-8 thì ghi chữ

@@ -1,4 +1,4 @@
-GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Model mới sau khi đóng không có từ điển nào.
+GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Model mới có temp và GeoReference, như template Plan View đã đo trên máy thật.
 
 ĐẠT  1 Chạy trọn 17 bước, đúng thứ tự
 ĐẠT  1 Chỉ đụng file trong thư mục riêng, gỡ quan sát, file có sẵn còn nguyên
@@ -151,6 +151,7 @@ GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Model mới 
 ĐẠT  4 Đổi style, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
 ĐẠT  4 Lật cờ modified?, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
 ĐẠT  4 Từ điển đặt sẵn đổi giá trị hoặc xuất hiện, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
+ĐẠT  4 GSU_ContributorsInfo đúng khuôn xuất hiện hoặc đổi, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
 ĐẠT  4 Từ điển lạ, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
 ĐẠT  4 Thêm vật liệu, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
 ĐẠT  4 Mục không đọc được, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
@@ -166,6 +167,7 @@ GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Model mới 
 ĐẠT  4 Đổi style, chen ngay sau khi gọi API: bước đó không được tính là xong
 ĐẠT  4 Lật cờ modified?, chen ngay sau khi gọi API: bước đó không được tính là xong
 ĐẠT  4 Từ điển đặt sẵn đổi giá trị hoặc xuất hiện, chen ngay sau khi gọi API: bước đó không được tính là xong
+ĐẠT  4 GSU_ContributorsInfo đúng khuôn xuất hiện hoặc đổi, chen ngay sau khi gọi API: bước đó không được tính là xong
 ĐẠT  4 Từ điển lạ, chen ngay sau khi gọi API: bước đó không được tính là xong
 ĐẠT  4 Thêm vật liệu, chen ngay sau khi gọi API: bước đó không được tính là xong
 ĐẠT  4 Mục không đọc được, chen ngay sau khi gọi API: bước đó không được tính là xong
@@ -193,4 +195,69 @@ GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Model mới 
 ĐẠT  7 Encoding internal nil, external Windows-1258: dòng moi_truong ghi đúng, không chặn chạy, không bị script đổi
 ĐẠT  7 Encoding internal "UTF-8", external Windows-1252: dòng moi_truong ghi đúng, không chặn chạy, không bị script đổi
 ĐẠT  7 Không ghi đè báo cáo đã có
-TỔNG: {"ĐẠT"=>193}
+ĐẠT  8 Giống lần chạy thật: bước 4 chỉ có GSU_ContributorsInfo đổi, LastModifiedByKey rỗng, VersionKey 1000, modified? vẫn true, chạy tiếp tới cùng
+ĐẠT  8 Từ điển rỗng tên nằm trong file bản sao lúc đang sửa, không có trong file save và bản sao lúc chưa sửa
+ĐẠT  8 save tạo p1.skb 0 byte: script không xóa, không coi là file của mình, vẫn ghi vào nhật ký
+ĐẠT  8 Bước mở file ghi riêng: từ điển lúc save_copy, sau khi mở, giống nhau hay không
+ĐẠT  8 LastModifiedByKey không rỗng: chấp nhận, không lộ giá trị, độ dài hay SHA256
+ĐẠT  3 GSU LastModifiedByKey là nil, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 GSU LastModifiedByKey là nil, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  8 GSU LastModifiedByKey là nil: thông báo và nhật ký không lộ giá trị
+ĐẠT  3 GSU LastModifiedByKey là nil, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 GSU LastModifiedByKey là số, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 GSU LastModifiedByKey là số, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  8 GSU LastModifiedByKey là số: thông báo và nhật ký không lộ giá trị
+ĐẠT  3 GSU LastModifiedByKey là số, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 GSU LastModifiedByKey là mảng, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 GSU LastModifiedByKey là mảng, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  8 GSU LastModifiedByKey là mảng: thông báo và nhật ký không lộ giá trị
+ĐẠT  3 GSU LastModifiedByKey là mảng, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 GSU thiếu LastModifiedByKey, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 GSU thiếu LastModifiedByKey, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  8 GSU thiếu LastModifiedByKey: thông báo và nhật ký không lộ giá trị
+ĐẠT  3 GSU thiếu LastModifiedByKey, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 GSU thiếu VersionKey, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 GSU thiếu VersionKey, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  8 GSU thiếu VersionKey: thông báo và nhật ký không lộ giá trị
+ĐẠT  3 GSU thiếu VersionKey, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 GSU VersionKey là chuỗi, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 GSU VersionKey là chuỗi, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  8 GSU VersionKey là chuỗi: thông báo và nhật ký không lộ giá trị
+ĐẠT  3 GSU VersionKey là chuỗi, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 GSU VersionKey là số thực, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 GSU VersionKey là số thực, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  8 GSU VersionKey là số thực: thông báo và nhật ký không lộ giá trị
+ĐẠT  3 GSU VersionKey là số thực, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 GSU VersionKey là nil, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 GSU VersionKey là nil, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  8 GSU VersionKey là nil: thông báo và nhật ký không lộ giá trị
+ĐẠT  3 GSU VersionKey là nil, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 GSU VersionKey là 999, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 GSU VersionKey là 999, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  8 GSU VersionKey là 999: thông báo và nhật ký không lộ giá trị
+ĐẠT  3 GSU VersionKey là 999, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 GSU VersionKey là 1001, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 GSU VersionKey là 1001, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  8 GSU VersionKey là 1001: thông báo và nhật ký không lộ giá trị
+ĐẠT  3 GSU VersionKey là 1001, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 GSU thừa khóa, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 GSU thừa khóa, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  8 GSU thừa khóa: thông báo và nhật ký không lộ giá trị
+ĐẠT  3 GSU thừa khóa, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 GSU có từ điển con, ở save: dừng ở 01_save_model_trong, để nguyên model
+ĐẠT  3 GSU có từ điển con, ở save_copy khi đang sửa: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  8 GSU có từ điển con: thông báo và nhật ký không lộ giá trị
+ĐẠT  3 GSU có từ điển con, trong file mở lại: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 GSU đúng khuôn nhưng kèm từ điển V-Ray: ngoại lệ không che từ điển khác: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  3 Từ điển V-Ray có sẵn trong file vừa mở: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 GeoReference sai khuôn trong file vừa mở: dừng ở 09_mo_c1_tu_model_trong, để nguyên model
+ĐẠT  3 GeoReference đổi trong save_copy: ngoại lệ không che từ điển khác: dừng ở 04_save_copy_khi_dang_sua, để nguyên model
+ĐẠT  3 GSU tên rỗng trong model mới sau close: khuôn model trống của BASE không nới: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  3 GSU có tên trong model mới sau close, BASE nhận nhưng khác model trống lúc đầu: dừng ở 08_dong_khi_dang_sua, để nguyên model
+ĐẠT  2 GSU tên rỗng trong model lúc bắt đầu: khuôn model trống của BASE không nới: không chạy, không tạo gì
+ĐẠT  2 GSU sai kiểu lúc bắt đầu: hộp báo không lộ giá trị: không chạy, không tạo gì
+ĐẠT  8 Hộp báo từ chối ở trên không chứa giá trị
+ĐẠT  8 Từ điển khác đi khi mở file, vẫn đúng khuôn: ghi là khác, không lộ giá trị, chạy tiếp
+ĐẠT  8 Từ điển đổi sau khi open_file đã trả về, 09_mo_c1_tu_model_trong: dừng, không coi là ngoại lệ của save
+ĐẠT  8 Từ điển đổi sau khi open_file đã trả về, 10_mo_c2_khi_c1_dang_mo: dừng, không coi là ngoại lệ của save
+TỔNG: {"ĐẠT"=>260}

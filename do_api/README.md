@@ -1,6 +1,10 @@
 # Dò API SketchUp 2022: save, save_copy, close, open_file
 
-**Trạng thái: bản sửa theo API-01 đến API-07, chờ rà soát. CHƯA ĐƯỢC PHÉP CHẠY trên SketchUp thật.** Chưa có số liệu nào từ máy thật.
+**Trạng thái: CHƯA ĐƯỢC PHÉP CHẠY LẠI.**
+
+- Đã chạy **một lần** được phê duyệt trên SketchUp 2022 thật, ngày 29/12/2026, bằng bản ở commit `91a92cf`. Script dừng ở bước 4 trên 17, xong 3 bước. Lần phê duyệt đó đã dùng hết. Kết quả: `ket_qua_sketchup_that/do_api_lan_1/BAO_CAO.md`.
+- Bản hiện tại đã sửa theo lượt trao đổi 015, chờ rà soát độc lập. Muốn chạy phải có phê duyệt trực tiếp mới của chủ dự án.
+- Chưa có số liệu thật cho bước 5 đến 17: vẽ thêm rồi `save_copy` lần hai, `close(true)`, `open_file`.
 
 **Đây là một lần đo có giới hạn:** mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. Chạy xong cũng không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1. Hộp cảnh báo, hộp kết thúc, nhật ký và báo cáo đều ghi câu này.
 
@@ -49,9 +53,31 @@ So từ ngay trước bước tới khi model yên. Thay đổi nào không có 
 
 - **Đối tượng và mốc sau `save`** được phép đổi vì đó chính là điều cần đo. Lúc đó model vẫn được nhận ra bằng đường dẫn, hình và SHA256 của file.
 - **`modified?` sau `save_copy`**: tài liệu không nói có đổi không.
-- **`GSU_ContributorsInfo`** vẫn phải đúng khuôn của BASE.
 - **So sánh luôn đủ, không giới hạn số khác biệt** (API-06). Nhật ký ghi mọi chỗ khác nhau, và quyết định dừng dựa trên toàn bộ danh sách đó.
 - Model mở lại khác lúc `save_copy` thì **chỉ ghi, không dừng**: đó là kết quả cần đo, và file đã khớp SHA256 trước khi mở.
+
+## `GSU_ContributorsInfo`
+
+Trên máy thật, `save_copy` khi model đang sửa thêm từ điển này vào cả model đang mở lẫn file bản sao, với `LastModifiedByKey` rỗng và `VersionKey` 1000. Khi model chưa sửa thì không thêm.
+
+**Khuôn riêng của script**, không dùng khuôn BASE:
+
+- Đúng hai khóa `LastModifiedByKey` và `VersionKey`, không thừa, không thiếu, không có từ điển con.
+- `LastModifiedByKey` là String, kể cả rỗng. `VersionKey` là Integer và **đúng 1000**; số khác thì dừng để xem xét.
+- Mọi từ điển khác vẫn theo phép kiểm của BASE.
+
+**Được đổi ở đâu:**
+
+| Lúc | Xử lý |
+|---|---|
+| Bước `save`, `save_copy` | Được xuất hiện hoặc đổi, nếu đúng khuôn |
+| Giữa hai bước, bước vẽ, chép, xem | Không được đổi, đổi là dừng |
+| Bước `close(true)` | Không được đổi. Model mới phải trống theo khuôn BASE **và** có các từ điển giống hệt model trống lúc đầu |
+| Bước `open_file` | Quy tắc riêng: ghi mục `gsu_khi_mo` gồm từ điển lúc `save_copy`, sau khi mở, giống nhau hay không. Khác mà đúng khuôn thì ghi rồi chạy tiếp, vì đó là điều cần đo. Từ lúc API trả về tới lúc model yên thì không được đổi |
+
+**Khuôn model trống của BASE giữ nguyên**, dùng trước khi bắt đầu và sau `close(true)`. Từ điển có tên rỗng trong model trống vẫn bị từ chối.
+
+**Che giá trị:** nhật ký, báo cáo và hộp thông báo chỉ cho biết `LastModifiedByKey` rỗng hay không, kiểu dữ liệu, và số thứ tự trong lần chạy để thấy có đổi không. Không ghi giá trị, độ dài hay SHA256 của nó.
 
 ## `Model#close(true)` trên Windows
 
@@ -69,6 +95,7 @@ Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_R
 - File vừa tạo phải đọc được cỡ và SHA256 thì mới được nhận. File bị khóa thì thử 5 lần trong nửa giây, vẫn không được thì dừng.
 - Mọi file được kiểm lại cỡ và SHA256 giữa hai bước, và ngay trước khi chép hoặc mở. Khác, mất hoặc không đọc được thì dừng.
 - Bản chép phải khớp file nguồn.
+- `save` tạo thêm file `.skb` 0 byte, đã thấy trên máy thật (`p1.skb`). Script ghi nó vào nhật ký, không coi là file của mình và **không xóa**. Không tự ý xóa file này trong quá trình dò.
 
 ## Ghi lại những gì
 
@@ -91,15 +118,15 @@ Khi dừng, script không đóng model, không xóa file, không thử cách kh�
 - **Script có thể dừng sớm.** Quy tắc "giữa hai bước không gì được đổi" có thể gặp một thay đổi vô hại mà SketchUp tự làm, ví dụ dựng xong khung nhìn hơi trễ. Khi đó lần chạy kết thúc với một phần số liệu, và phần đó vẫn dùng được.
 - Danh sách Recent files có thể có thêm vài file của script và đẩy bớt file cũ ra khỏi danh sách.
 - Cần tắt extension, đổi template và khôi phục như lần 3 của lệnh 1.
-- **File SKP không đưa lên repo công khai**, vì có thể mang mã tài khoản. Chúng nằm lại trên máy chủ dự án. Nhật ký đã che giá trị này, chỉ ghi độ dài và 12 ký tự SHA256.
+- **File SKP không đưa lên repo công khai**, vì có thể mang mã tài khoản. Chúng nằm lại trên máy chủ dự án. Nhật ký đã che giá trị này.
 - Nếu người dùng mở bản vẽ của họ giữa chừng, script dừng và không ghi tên hay nội dung bản vẽ đó.
 - Chỗ script không phân biệt được: người dùng tự tạo một model trống khác đúng trong lúc script đang chờ model mới sau `close(true)`. Model đó trống nên không mất gì.
 
 ## Bài thử
 
-193 bài đạt ở mỗi cấu hình (model mới có và không có từ điển đặt sẵn). 61 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
+260 bài đạt ở mỗi cấu hình (model mới giống template Plan View đã đo; và template khác mang sẵn cả ba từ điển). 82 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
 
-**Tất cả là giả lập.** Chúng chỉ cho biết script làm đúng trình tự và dừng đúng lúc, không cho biết SketchUp thật chạy thế nào. Hai mã 0 và 1 trong bài thử là giá trị tự đặt; tài liệu không cho biết số thật.
+**Tất cả là giả lập.** Chúng chỉ cho biết script làm đúng trình tự và dừng đúng lúc, không cho biết SketchUp thật chạy thế nào. Hai mã 0 và 1 của `open_file` khớp số đọc được trên máy thật. Giả lập mô phỏng đúng bốn bước đã đo; từ bước 5 trở đi là giả định.
 
 ```
 ruby kiem_thu.rb ../LQD_BASE_1.3.1 <thư mục tạm, SẼ BỊ XÓA>

@@ -1,0 +1,401 @@
+diff --git a/do_api/README.md b/do_api/README.md
+index 26cb680..7f9131a 100644
+--- a/do_api/README.md
++++ b/do_api/README.md
+@@ -1,6 +1,10 @@
+ # Dò API SketchUp 2022: save, save_copy, close, open_file
+ 
+-**Trạng thái: bản sửa theo API-01 đến API-07, chờ rà soát. CHƯA ĐƯỢC PHÉP CHẠY trên SketchUp thật.** Chưa có số liệu nào từ máy thật.
++**Trạng thái: CHƯA ĐƯỢC PHÉP CHẠY LẠI.**
++
++- Đã chạy **một lần** được phê duyệt trên SketchUp 2022 thật, ngày 29/12/2026, bằng bản ở commit `91a92cf`. Script dừng ở bước 4 trên 17, xong 3 bước. Lần phê duyệt đó đã dùng hết. Kết quả: `ket_qua_sketchup_that/do_api_lan_1/BAO_CAO.md`.
++- Bản hiện tại đã sửa theo lượt trao đổi 015, chờ rà soát độc lập. Muốn chạy phải có phê duyệt trực tiếp mới của chủ dự án.
++- Chưa có số liệu thật cho bước 5 đến 17: vẽ thêm rồi `save_copy` lần hai, `close(true)`, `open_file`.
+ 
+ **Đây là một lần đo có giới hạn:** mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. Chạy xong cũng không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1. Hộp cảnh báo, hộp kết thúc, nhật ký và báo cáo đều ghi câu này.
+ 
+@@ -49,10 +53,32 @@ So từ ngay trước bước tới khi model yên. Thay đổi nào không có
+ 
+ - **Đối tượng và mốc sau `save`** được phép đổi vì đó chính là điều cần đo. Lúc đó model vẫn được nhận ra bằng đường dẫn, hình và SHA256 của file.
+ - **`modified?` sau `save_copy`**: tài liệu không nói có đổi không.
+-- **`GSU_ContributorsInfo`** vẫn phải đúng khuôn của BASE.
+ - **So sánh luôn đủ, không giới hạn số khác biệt** (API-06). Nhật ký ghi mọi chỗ khác nhau, và quyết định dừng dựa trên toàn bộ danh sách đó.
+ - Model mở lại khác lúc `save_copy` thì **chỉ ghi, không dừng**: đó là kết quả cần đo, và file đã khớp SHA256 trước khi mở.
+ 
++## `GSU_ContributorsInfo`
++
++Trên máy thật, `save_copy` khi model đang sửa thêm từ điển này vào cả model đang mở lẫn file bản sao, với `LastModifiedByKey` rỗng và `VersionKey` 1000. Khi model chưa sửa thì không thêm.
++
++**Khuôn riêng của script**, không dùng khuôn BASE:
++
++- Đúng hai khóa `LastModifiedByKey` và `VersionKey`, không thừa, không thiếu, không có từ điển con.
++- `LastModifiedByKey` là String, kể cả rỗng. `VersionKey` là Integer và **đúng 1000**; số khác thì dừng để xem xét.
++- Mọi từ điển khác vẫn theo phép kiểm của BASE.
++
++**Được đổi ở đâu:**
++
++| Lúc | Xử lý |
++|---|---|
++| Bước `save`, `save_copy` | Được xuất hiện hoặc đổi, nếu đúng khuôn |
++| Giữa hai bước, bước vẽ, chép, xem | Không được đổi, đổi là dừng |
++| Bước `close(true)` | Không được đổi. Model mới phải trống theo khuôn BASE **và** có các từ điển giống hệt model trống lúc đầu |
++| Bước `open_file` | Quy tắc riêng: ghi mục `gsu_khi_mo` gồm từ điển lúc `save_copy`, sau khi mở, giống nhau hay không. Khác mà đúng khuôn thì ghi rồi chạy tiếp, vì đó là điều cần đo. Từ lúc API trả về tới lúc model yên thì không được đổi |
++
++**Khuôn model trống của BASE giữ nguyên**, dùng trước khi bắt đầu và sau `close(true)`. Từ điển có tên rỗng trong model trống vẫn bị từ chối.
++
++**Che giá trị:** nhật ký, báo cáo và hộp thông báo chỉ cho biết `LastModifiedByKey` rỗng hay không, kiểu dữ liệu, và số thứ tự trong lần chạy để thấy có đổi không. Không ghi giá trị, độ dài hay SHA256 của nó.
++
+ ## `Model#close(true)` trên Windows
+ 
+ - Theo tài liệu, `close` trên Windows làm việc của File > New và **luôn trả về `nil`**. Script không coi `nil` là lỗi.
+@@ -69,6 +95,7 @@ Chỉ nhận đúng mã `LOAD_STATUS_SUCCESS` hoặc `LOAD_STATUS_SUCCESS_MORE_R
+ - File vừa tạo phải đọc được cỡ và SHA256 thì mới được nhận. File bị khóa thì thử 5 lần trong nửa giây, vẫn không được thì dừng.
+ - Mọi file được kiểm lại cỡ và SHA256 giữa hai bước, và ngay trước khi chép hoặc mở. Khác, mất hoặc không đọc được thì dừng.
+ - Bản chép phải khớp file nguồn.
++- `save` tạo thêm file `.skb` 0 byte, đã thấy trên máy thật (`p1.skb`). Script ghi nó vào nhật ký, không coi là file của mình và **không xóa**. Không tự ý xóa file này trong quá trình dò.
+ 
+ ## Ghi lại những gì
+ 
+@@ -91,15 +118,15 @@ Khi dừng, script không đóng model, không xóa file, không thử cách kh
+ - **Script có thể dừng sớm.** Quy tắc "giữa hai bước không gì được đổi" có thể gặp một thay đổi vô hại mà SketchUp tự làm, ví dụ dựng xong khung nhìn hơi trễ. Khi đó lần chạy kết thúc với một phần số liệu, và phần đó vẫn dùng được.
+ - Danh sách Recent files có thể có thêm vài file của script và đẩy bớt file cũ ra khỏi danh sách.
+ - Cần tắt extension, đổi template và khôi phục như lần 3 của lệnh 1.
+-- **File SKP không đưa lên repo công khai**, vì có thể mang mã tài khoản. Chúng nằm lại trên máy chủ dự án. Nhật ký đã che giá trị này, chỉ ghi độ dài và 12 ký tự SHA256.
++- **File SKP không đưa lên repo công khai**, vì có thể mang mã tài khoản. Chúng nằm lại trên máy chủ dự án. Nhật ký đã che giá trị này.
+ - Nếu người dùng mở bản vẽ của họ giữa chừng, script dừng và không ghi tên hay nội dung bản vẽ đó.
+ - Chỗ script không phân biệt được: người dùng tự tạo một model trống khác đúng trong lúc script đang chờ model mới sau `close(true)`. Model đó trống nên không mất gì.
+ 
+ ## Bài thử
+ 
+-193 bài đạt ở mỗi cấu hình (model mới có và không có từ điển đặt sẵn). 61 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
++260 bài đạt ở mỗi cấu hình (model mới giống template Plan View đã đo; và template khác mang sẵn cả ba từ điển). 82 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
+ 
+-**Tất cả là giả lập.** Chúng chỉ cho biết script làm đúng trình tự và dừng đúng lúc, không cho biết SketchUp thật chạy thế nào. Hai mã 0 và 1 trong bài thử là giá trị tự đặt; tài liệu không cho biết số thật.
++**Tất cả là giả lập.** Chúng chỉ cho biết script làm đúng trình tự và dừng đúng lúc, không cho biết SketchUp thật chạy thế nào. Hai mã 0 và 1 của `open_file` khớp số đọc được trên máy thật. Giả lập mô phỏng đúng bốn bước đã đo; từ bước 5 trở đi là giả định.
+ 
+ ```
+ ruby kiem_thu.rb ../LQD_BASE_1.3.1 <thư mục tạm, SẼ BỊ XÓA>
+diff --git a/do_api/do_api.rb b/do_api/do_api.rb
+index 2adcf17..7fb6f53 100644
+--- a/do_api/do_api.rb
++++ b/do_api/do_api.rb
+@@ -1,5 +1,5 @@
+ # encoding: UTF-8
+-# DÒ API SketchUp 2022: save, save_copy, close, open_file. CHƯA ĐƯỢC PHÉP CHẠY cho tới khi có phê duyệt riêng.
++# DÒ API SketchUp 2022: save, save_copy, close, open_file. Mỗi lần chạy cần phê duyệt riêng của chủ dự án; xem README.md.
+ # Không thuộc bộ BASE, không chụp BASE, không sửa file nào của LQD BASE hay LQD_Stair.
+ # Đọc 5 file trong LQD_BASE_1.3.1/ma để dùng đúng phép kiểm model trống và phép đọc trạng thái của BASE.
+ #
+@@ -39,6 +39,10 @@ module LqdDoApi
+   #   tt: mục trạng thái. td: từ điển cấp model. danh_tinh: đối tượng Ruby và ba mốc được phép thành cái khác.
+   # Giữa hai bước thì KHÔNG mục nào được đổi. dong và mo thay hẳn model nên không so với model cũ, mà kiểm hậu điều kiện.
+   GSU = 'GSU_ContributorsInfo'.freeze
++  NGUOI_SUA = 'LastModifiedByKey'.freeze
++  # Khuôn riêng của script cho từ điển này, vì save_copy trên máy thật tạo nó với LastModifiedByKey rỗng, VersionKey 1000.
++  # VersionKey khác số đã đo thì dừng để xem xét. Khuôn của BASE không đổi, và vẫn được dùng để kiểm model trống
++  KHUON_GSU = { NGUOI_SUA => ->(v) { v.is_a?(String) }, 'VersionKey' => ->(v) { v.is_a?(Integer) && v == 1000 } }.freeze
+   DU_KIEN = {
+     'save' => { tt: %w[duong_dan modified], td: [GSU], danh_tinh: true }, # danh tính sau save là điều cần đo
+     'save_copy' => { tt: %w[modified], td: [GSU], danh_tinh: false },     # tài liệu không nói cờ modified? có đổi không
+@@ -77,12 +81,14 @@ module LqdDoApi
+       @luc_sao = {}
+       @pha = :truoc
+       @cho_path = nil
++      @ma_che = {}
+       @quan_sat = QuanSat.new
+       Sketchup.add_observer(@quan_sat)
+       @cuoi = chup
+       ghi('moi_truong', moi_truong) # cũng là phép thử ghi được vào thư mục, trước mọi lệnh API
+       doc_duoc!(@cuoi)
+       ghi('model_dau', mo_ta(@cuoi))
++      @td_dau = @cuoi[:td]
+       @viec = viec
+       hen
+       nil
+@@ -104,7 +110,7 @@ module LqdDoApi
+     def kiem_trong!(m)
+       raise Dung, 'Không có model đang mở' unless m
+       l = LqdBase::ModelDau.ly_do(m)
+-      raise Dung, "Model đang mở không phải model trống:\n#{l.join("\n")}" unless l.empty?
++      raise Dung, "Model đang mở không phải model trống:\n#{l.map { |x| che_chu(x) }.join("\n")}" unless l.empty?
+     end
+ 
+     def xac_nhan(m, dau)
+@@ -312,10 +318,26 @@ module LqdDoApi
+       !p.empty? && !(@dir && chuan(p).start_with?("#{chuan(@dir)}/"))
+     end
+ 
+-    # Từ điển ngoài ba khuôn SketchUp đặt sẵn, hoặc sai khuôn. Dùng đúng phép kiểm của BASE
++    # Từ điển lạ hoặc sai khuôn. Riêng GSU_ContributorsInfo theo khuôn của script, mọi từ điển khác theo phép kiểm của BASE
+     def tu_dien_la(m)
+       d = LqdBase::TrangThai::Doc.new(m)
+-      (d.g(m, :attribute_dictionaries) || []).map { |t| LqdBase::ModelDau.xet_tu_dien(d, m, t, 'model') }.compact
++      (d.g(m, :attribute_dictionaries) || []).map { |t| d.can(t, :name) == GSU ? sai_gsu(d, t) : che_chu(LqdBase::ModelDau.xet_tu_dien(d, m, t, 'model')) }.compact
++    end
++
++    # nil là đúng khuôn. Không bao giờ nêu giá trị của LastModifiedByKey
++    def sai_gsu(d, t)
++      nd = LqdBase::ModelDau.doc_tu_dien(d, t)
++      sai = []
++      sai << "thừa khóa #{(nd.keys - KHUON_GSU.keys).join(', ')}" unless (nd.keys - KHUON_GSU.keys).empty?
++      sai << "thiếu khóa #{(KHUON_GSU.keys - nd.keys).join(', ')}" unless (KHUON_GSU.keys - nd.keys).empty?
++      KHUON_GSU.each { |k, dung| sai << (k == NGUOI_SUA ? "#{k} có kiểu #{nd[k].class}" : "#{k} = #{nd[k].inspect}") if nd.key?(k) && !dung.call(nd[k]) }
++      sai << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?
++      sai.empty? ? nil : "từ điển #{GSU} khác khuôn (#{sai.join('; ')})"
++    end
++
++    # Câu báo của BASE có thể nêu nguyên giá trị khóa này khi sai khuôn
++    def che_chu(s)
++      s && s.gsub(/#{NGUOI_SUA} = .*?(?=; |\)\z|\n|\z)/m, "#{NGUOI_SUA} = (đã che)")
+     end
+ 
+     # Không đọc được mục nào, hoặc có từ điển lạ, thì không dùng lần chụp này để làm gì tiếp
+@@ -327,10 +349,11 @@ module LqdDoApi
+       raise Dung, "Có dữ liệu lạ trong model: #{c[:la].join('; ')}" unless c[:la].empty?
+     end
+ 
+-    # Khóa này có thể nhận ra tài khoản. Chỉ ghi độ dài và một phần SHA256, vẫn so được bằng nhau hay không
++    # Khóa này có thể nhận ra tài khoản. Chỉ ghi rỗng hay không và số thứ tự trong lần chạy: đủ để biết có đổi không,
++    # không suy ngược được giá trị
+     def che(k, v)
+-      return v.is_a?(Float) && !v.finite? ? v.to_s : v unless k == 'LastModifiedByKey'
+-      "(đã che, dài #{v.to_s.size}, sha #{Digest::SHA256.hexdigest(v.to_s)[0, 12]})"
++      return v.is_a?(Float) && !v.finite? ? v.to_s : v unless k == NGUOI_SUA
++      v == '' ? '(đã che, rỗng)' : "(đã che, giá trị thứ #{@ma_che[v] ||= @ma_che.size + 1})"
+     end
+ 
+     def mo_ta(c)
+@@ -339,7 +362,7 @@ module LqdDoApi
+       return 'một file không phải của script, không đọc nội dung' if c[:ngoai]
+       { 'object_id' => m.object_id, 'path' => m.path.to_s, 'modified' => thu { m.modified? }, 'so_doi_tuong' => thu { m.entities.size },
+         'nhom_tuy_chon' => thu { m.options.map { |p| [p.name, p.size] } }, 'tu_dien' => c[:td], 'khong_doc' => LqdBase::TrangThai.khong_doc_duoc(c[:tt]),
+-        'xet_model_trong' => LqdBase::ModelDau.ly_do(m) }
++        'xet_model_trong' => LqdBase::ModelDau.ly_do(m).map { |x| che_chu(x) } }
+     end
+ 
+     # Chỉ ghi nguyên văn giá trị đơn giản. inspect của đối tượng lớn có thể lộ dữ liệu trong model
+@@ -414,7 +437,7 @@ module LqdDoApi
+       p = c[:model].path.to_s
+       raise Dung, 'Sau khi đóng lại hiện ra một file khác, không phải model mới' if c[:ngoai] || !(p.empty? || chuan(p) == chuan(@cuoi[:model_path]))
+       return ['model cũ vẫn đang mở'] unless p.empty?
+-      LqdBase::ModelDau.ly_do(c[:model])
++      LqdBase::ModelDau.ly_do(c[:model]).map { |x| che_chu(x) }
+     end
+ 
+     # Khi model đã yên: chỉ những thay đổi dự kiến của đúng loại bước này, và đúng giá trị dự kiến
+@@ -423,7 +446,7 @@ module LqdDoApi
+       path = sau[:tt]['duong_dan']
+       dung = @cho_path.to_s.empty? ? path.empty? : chuan(path) == chuan(@cho_path)
+       raise Dung, "Sau bước này model đang mở là #{path.inspect}, không như dự kiến" unless dung
+-      return kiem_trong!(sau[:model]) if loai == 'dong'
++      return kiem_model_moi!(sau) if loai == 'dong'
+       doc_duoc!(@ngay)
+       sua = sau[:tt]['modified']
+       raise Dung, "modified? là #{sua} sau bước #{loai}, không như dự kiến" if %w[save mo].include?(loai) && sua != false || loai == 've' && sua != true
+@@ -434,6 +457,22 @@ module LqdDoApi
+       raise Dung, "Bước #{loai} làm đổi thứ không dự kiến: #{l.join(', ')}" unless l.empty?
+     end
+ 
++    # Model mới sau close(true): trống theo khuôn của BASE, và mang đúng các từ điển như model trống lúc đầu
++    # (cùng một template). Ngoại lệ của save và save_copy không áp dụng ở đây
++    def kiem_model_moi!(sau)
++      kiem_trong!(sau[:model])
++      l = so_sau(@td_dau, sau[:td]).map { |x| x[0].split('/')[1] }.uniq
++      raise Dung, "Bước dong: model mới có từ điển khác model trống lúc đầu: #{l.join(', ')}" unless l.empty?
++    end
++
++    # Quy tắc riêng của bước mở file: chỉ đo và ghi, không coi là ngoại lệ của save. Khuôn vẫn được kiểm ở doc_duoc!,
++    # và từ lúc open_file trả về tới khi model yên thì không từ điển nào được đổi
++    def do_gsu(c)
++      g = @luc_sao[File.basename(@cho_path)]
++      return 'không có lần chụp nguồn' unless g && c[:td].is_a?(Hash)
++      { 'luc_save_copy' => g[:td][GSU], 'sau_khi_mo' => c[:td][GSU], 'giong_nhau' => g[:td][GSU] == c[:td][GSU] }
++    end
++
+     # Mọi thứ cũ còn nguyên, và thêm đúng một group, một definition
+     def them_dung_mot_group?(cu, moi)
+       a = cu[:ck]
+@@ -494,7 +533,8 @@ module LqdDoApi
+         end
+       end
+       ghi('da_yen', 'loai' => loai, 'so_nhip_cho' => @lan_cho, 'su_kien' => lay_su_kien, 'model' => mo_ta(sau), 'so_voi_truoc_buoc' => so(@cuoi, sau),
+-                    'so_voi_ngay_sau_khi_goi' => so(@ngay, sau), 'so_voi_luc_save_copy' => (so_luc_sao(sau) if loai == 'mo'), 'file' => cac_file)
++                    'so_voi_ngay_sau_khi_goi' => so(@ngay, sau), 'so_voi_luc_save_copy' => (so_luc_sao(sau) if loai == 'mo'),
++                    'gsu_khi_mo' => (do_gsu(sau) if loai == 'mo'), 'file' => cac_file)
+       hau_kiem!(loai, sau)
+       @cuoi = sau
+       @xong << ten
+@@ -577,7 +617,7 @@ module LqdDoApi
+       bao("#{loi ? "DÒ API DỪNG ở bước #{@buoc}, xong #{@xong.size}/#{viec.size}.\n#{loi}\n\nModel đang mở được để nguyên." : "DÒ API xong #{@xong.size}/#{viec.size} bước."}\n" \
+           "Kết quả: #{@dir}\n\n#{GIOI_HAN}")
+     ensure
+-      @cuoi = @ngay = @luc_sao = nil
++      @cuoi = @ngay = @luc_sao = @ma_che = @td_dau = nil
+     end
+ 
+     # 'wbx' chứ không phải File::BINARY: cờ số không đổi bảng mã, nên nếu Encoding.default_internal là UTF-8 thì ghi chữ
+diff --git a/do_api/kiem_nguoc.py b/do_api/kiem_nguoc.py
+index f20fcd4..10a1df0 100644
+--- a/do_api/kiem_nguoc.py
++++ b/do_api/kiem_nguoc.py
+@@ -45,7 +45,7 @@ B=[
+ # API-04
+ ('API-04 Không chờ model mới',"        unless cho.empty?\n","        if false\n"),
+ ('API-04 Chờ mãi không dừng',"if @lan_cho >= CHO_TOI_DA","if @lan_cho >= 300"),
+-('API-04 Bỏ kiểm model mới trống khi chờ và khi yên',"      LqdBase::ModelDau.ly_do(c[:model])\n    end\n\n    # Khi","      []\n    end\n\n    # Khi","      return kiem_trong!(sau[:model]) if loai == 'dong'\n","      return if loai == 'dong'\n","      if tu_trong\n        kiem_trong!(m)\n","      if tu_trong\n"),
++('API-04 Bỏ kiểm model mới trống khi chờ và khi yên',"      LqdBase::ModelDau.ly_do(c[:model]).map { |x| che_chu(x) }\n    end\n\n    # Khi","      []\n    end\n\n    # Khi","      return kiem_model_moi!(sau) if loai == 'dong'\n","      return if loai == 'dong'\n","      if tu_trong\n        kiem_trong!(m)\n","      if tu_trong\n"),
+ ('API-04 Coi nil của close là lỗi',"      @tra_ve = m.close(true)\n","      @tra_ve = m.close(true)\n      raise Dung, 'close trả về nil' if @tra_ve.nil?\n"),
+ # API-05
+ ('API-05 Không kiểm quyền ghi',"unless File.writable?(NOI_GHI)","if false"),
+@@ -68,7 +68,29 @@ B=[
+ ('Không kiểm quyền trước khi đóng',"      raise Dung, 'Model đang mở không phải file tạm của script, không đóng' unless cua_script?(m)\n","","      raise Dung, 'Đang mở một file không phải của script' if c[:ngoai]\n","      return if c[:ngoai]\n"),
+ ('Bỏ kiểm giá trị trả về của save',"unless @tra_ve == true\n      nhan_file!(ten)\n    end\n\n    def sao","unless true\n      nhan_file!(ten)\n    end\n\n    def sao"),
+ ('Ghi nội dung bản vẽ của người dùng',"      return { model: m, ngoai: true } if file_ngoai?(m.path.to_s)\n","","      raise Dung, 'Đang mở một file không phải của script' if c[:ngoai]\n",""),
+-('Bỏ che LastModifiedByKey',"unless k == 'LastModifiedByKey'","if true"),
++('Bỏ che LastModifiedByKey',"unless k == NGUOI_SUA\n","if true\n"),
++# GSU_ContributorsInfo (015, mục 2)
++('GSU Quay lại khuôn của BASE, tên rỗng bị từ chối',"d.can(t, :name) == GSU ? sai_gsu(d, t) : che_chu","false ? nil : che_chu"),
++('GSU Không kiểm khuôn gì cả',"d.can(t, :name) == GSU ? sai_gsu(d, t) : che_chu","d.can(t, :name) == GSU ? nil : che_chu"),
++('GSU Khuôn riêng áp dụng cho mọi từ điển',"d.can(t, :name) == GSU ? sai_gsu(d, t) : che_chu","d.can(t, :name) != 'temp' && d.can(t, :name) != 'GeoReference' && d.can(t, :name) != GSU ? nil : d.can(t, :name) == GSU ? sai_gsu(d, t) : che_chu"),
++('GSU Không kiểm kiểu của LastModifiedByKey',"NGUOI_SUA => ->(v) { v.is_a?(String) }","NGUOI_SUA => ->(_) { true }"),
++('GSU Lại đòi LastModifiedByKey không rỗng',"NGUOI_SUA => ->(v) { v.is_a?(String) }","NGUOI_SUA => ->(v) { v.is_a?(String) && !v.empty? }"),
++('GSU Nhận mọi VersionKey số nguyên',"v.is_a?(Integer) && v == 1000","v.is_a?(Integer)"),
++('GSU Không kiểm kiểu của VersionKey',"v.is_a?(Integer) && v == 1000","v == 1000"),
++('GSU Bỏ qua khóa thừa',"unless (nd.keys - KHUON_GSU.keys).empty?","if false"),
++('GSU Bỏ qua khóa thiếu',"unless (KHUON_GSU.keys - nd.keys).empty?","if false"),
++('GSU Bỏ qua từ điển con',"      sai << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?\n",""),
++('GSU Lộ giá trị trong thông báo sai khuôn',"\"#{k} có kiểu #{nd[k].class}\"","\"#{k} có kiểu #{nd[k].class} #{nd[k].inspect}\""),
++('GSU Không che câu báo của BASE',"\"#{NGUOI_SUA} = (đã che)\")","'\\\\0')"),
++('GSU Ghi SHA256 của giá trị',"giá trị thứ #{@ma_che[v] ||= @ma_che.size + 1})","giá trị thứ #{Digest::SHA256.hexdigest(v.to_s)[0, 12]})"),
++('GSU Được đổi giữa hai bước',"'xem' => { tt: [], td: [],","'xem' => { tt: [], td: [GSU],"),
++('GSU Được đổi ở bước vẽ',"tt: %w[modified definition], td: []","tt: %w[modified definition], td: [GSU]"),
++('GSU Được đổi ở bước chép',"'chep' => { tt: [], td: []","'chep' => { tt: [], td: [GSU]"),
++('GSU Được đổi sau khi open_file trả về',"'mo' => { tt: %w[camera], td: []","'mo' => { tt: %w[camera], td: [GSU]"),
++('GSU Không được đổi ở save_copy',"'save_copy' => { tt: %w[modified], td: [GSU]","'save_copy' => { tt: %w[modified], td: []"),
++('GSU Không được đổi ở save',"td: [GSU], danh_tinh: true","td: [], danh_tinh: true"),
++('GSU Bỏ so từ điển của model mới với lúc đầu',"      raise Dung, \"Bước dong: model mới có từ điển khác","      _ = \"Bước dong: model mới có từ điển khác"),
++('GSU Bước mở file luôn báo giống nhau',"'giong_nhau' => g[:td][GSU] == c[:td][GSU]","'giong_nhau' => true"),
+ ('Lỗi không phải UTF-8 làm hỏng nhật ký',".dup.force_encoding('UTF-8').scrub('?')",""),
+ ('Lỗi vẫn làm bước sau',"      raise loi if loi\n",""),
+ ('Bỏ chặn timer gọi lại',"next if da || !@dang_chay","next if !@dang_chay"),
+diff --git a/do_api/kiem_thu.rb b/do_api/kiem_thu.rb
+index 5805f0f..321579a 100644
+--- a/do_api/kiem_thu.rb
++++ b/do_api/kiem_thu.rb
+@@ -18,12 +18,23 @@ module Sketchup
+     def add_group; nhom_cu.tap { |g| @model.definitions.instance_variable_get(:@l) << g.definition } end
+   end
+   class Model
+-    LOAD_STATUS_SUCCESS = 0; LOAD_STATUS_SUCCESS_MORE_RECENT = 1 # giá trị tự đặt: tài liệu không cho biết số thật
++    LOAD_STATUS_SUCCESS = 0; LOAD_STATUS_SUCCESS_MORE_RECENT = 1 # khớp số đọc được trên SketchUp 22.0.316
++    # Theo lần chạy thật 29/12/2026: model mới từ Plan View có temp và GeoReference, không có GSU_ContributorsInfo.
++    # LQD_META=1 giả một template khác, mang sẵn cả ba từ điển
++    alias khoi_tao initialize
++    def initialize
++      khoi_tao
++      return if ENV['LQD_META']
++      Sketchup.dat_san(self); @d.delete('GSU_ContributorsInfo'); @mod = false
++    end
++
++    def gsu(h, con = nil) (@d ||= {})['GSU_ContributorsInfo'] = Sketchup::Dict.new('GSU_ContributorsInfo').tap { |x| x.h.merge!(h); x.con = con } end
+     alias sao_cu save_copy
+     def save_copy(p)
+       ($goi ||= []) << [:save_copy, p]
+       raise ArgumentError, 'Model must be saved before copying.' if @path.empty?
+       return $save_copy_tra unless $save_copy_tra.nil?
++      gsu('LastModifiedByKey' => '', 'VersionKey' => 1000) if @mod # đã đo: chỉ khi model đang sửa, vào cả model lẫn file, cờ modified? giữ nguyên
+       sao_cu(p).tap { $sau_sao&.call(self, p) }
+     end
+ 
+@@ -34,6 +45,7 @@ module Sketchup
+       raise 'giả lập: đã có file' if File.exist?(p)
+       @path = p; @mod = false
+       $sau_save&.call(self)
++      File.binwrite(p.sub(/skp\z/, 'skb'), '') # đã đo: save tạo thêm file .skb 0 byte
+       File.binwrite(p, Marshal.dump(self)); true
+     end
+     alias dong_cu close
+@@ -71,7 +83,7 @@ def don
+   FileUtils.rm_rf(D::NOI_GHI); Dir.mkdir(D::NOI_GHI); File.write("#{D::NOI_GHI}/cua_nguoi_dung.txt", 'x')
+   Sketchup.instance_variable_set(:@x, [Ext.new('LQD_Stair')]); Sketchup.instance_variable_set(:@qs, [])
+   D.instance_variable_set(:@dang_chay, false); D.instance_variable_set(:@ds_su_kien, nil)
+-  Sketchup.moi; Sketchup.dat_san(Sketchup.that); Sketchup.that.instance_variable_set(:@mod, false); Sketchup.that
++  Sketchup.moi; Sketchup.that
+ end
+ # Mỗi nhịp trôi qua, model mới tới gần hơn một nhịp
+ def troi
+@@ -239,6 +251,7 @@ DOI = {
+   'Đổi style' => [/style/, giu_co.(->(m) { m.styles.selected_style.name = 'khac' })],
+   'Lật cờ modified?' => [/modified/, -> { m = Sketchup.that; m.instance_variable_set(:@mod, !m.modified?) }],
+   'Từ điển đặt sẵn đổi giá trị hoặc xuất hiện' => [/từ điển GeoReference/, giu_co.(->(m) { Sketchup.dat_san(m); m.instance_variable_get(:@d)['GeoReference'].h['Latitude'] = 1.5 })],
++  'GSU_ContributorsInfo đúng khuôn xuất hiện hoặc đổi' => [/từ điển GSU_ContributorsInfo/, giu_co.(->(m) { m.gsu('LastModifiedByKey' => "n#{rand(9**9)}", 'VersionKey' => 1000) })],
+   'Từ điển lạ' => [/VRayInfo/, giu_co.(->(m) { m.set_attribute('VRayInfo', 'v', 1) })],
+   'Thêm vật liệu' => [/vật liệu/, giu_co.(->(m) { m.materials.add('Gỗ') })],
+   'Mục không đọc được' => [/không đọc được/, -> { Sketchup.that.rendering_options.instance_variable_set(:@loi_duyet, RuntimeError) }],
+@@ -262,6 +275,8 @@ DOI.each do |t, (chu, pha)|
+     phep = D::DU_KIEN[D.viec[k - 1][1]]
+     # lật modified? sau save_copy là thay đổi đã khai trong danh sách của bước đó; bước kế tiếp vẫn chạy
+     next true if t == 'Lật cờ modified?' && phep[:tt].include?('modified') && D.viec[k - 1][1] == 'save_copy' && nk.any? { |y| y['loai'] == 'da_yen' && y['du_lieu']['so_voi_ngay_sau_khi_goi']['trang_thai_doi'].any? { |z| z[0] == '/modified' } }
++    # tương tự, GSU_ContributorsInfo được phép đổi ở đúng bước save và save_copy, không ở bước nào khác
++    next true if t.start_with?('GSU') && %w[save save_copy].include?(D.viec[k - 1][1]) && nk.any? { |y| y['loai'] == 'xong' && y['buoc'] == buoc(k) }
+     x = nk.last['du_lieu']
+     x['loi'] && x['buoc_da_xong'].size == k - 1 && m.valid? && Sketchup.that.equal?(m)
+   end
+@@ -280,8 +295,8 @@ end
+ end
+ 
+ # ---- 5. Điều cần đo thì được ghi lại, không làm dừng ----
+-gsu = ->(m) { (m.instance_variable_get(:@d) || m.instance_variable_set(:@d, {}))['GSU_ContributorsInfo'] = Sketchup::Dict.new('GSU_ContributorsInfo').tap { |x| x.h.merge!('LastModifiedByKey' => "tk-#{rand(9**9)}", 'VersionKey' => 1) } }
+-don; $sau_save = gsu; $sau_sao = ->(m, _) { gsu.call(m) }; Sketchup.that.instance_variable_get(:@d).delete('GSU_ContributorsInfo'); D.chay; chay_het
++gsu = ->(m) { (m.instance_variable_get(:@d) || m.instance_variable_set(:@d, {}))['GSU_ContributorsInfo'] = Sketchup::Dict.new('GSU_ContributorsInfo').tap { |x| x.h.merge!('LastModifiedByKey' => "tk-#{rand(9**9)}", 'VersionKey' => 1000) } }
++don; $sau_save = gsu; $sau_sao = ->(m, _) { gsu.call(m) }; D.chay; chay_het
+ b1 = nk.find { |x| x['buoc'] == buoc(1) && x['loai'] == 'da_yen' }
+ ok '5 save và save_copy làm GSU_ContributorsInfo xuất hiện hoặc đổi: ghi rõ, che giá trị, chạy tới cùng', b1['du_lieu']['so_voi_truoc_buoc']['tu_dien_doi'].any? { |x| x[0].include?('GSU_ContributorsInfo') } && $hop.last.include?('17/17') && !File.read("#{tm}/nhat_ky.jsonl", encoding: 'UTF-8').include?('tk-'), $hop.last
+ don; $sau_mo = ->(m) { m.instance_variable_get(:@entities).list.first&.instance_variable_set(:@name, 'khac'); m.active_view.camera = Sketchup::Camera.new(Geom::Point3d.new(7, 7, 7), Geom::Point3d.new(0, 0, 0), Geom::Vector3d.new(0, 0, 1), true) }; D.chay; chay_het
+@@ -321,4 +336,46 @@ end
+ $VERBOSE = im
+ don; D.chay; chay_het; e = begin; D.moi("#{tm}/bao_cao.json", 'x'); nil; rescue Errno::EEXIST => x; x; end
+ ok '7 Không ghi đè báo cáo đã có', e && File.size("#{tm}/bao_cao.json") > 1
++
++# ---- 8. GSU_ContributorsInfo: khuôn riêng, đúng bước, che giá trị (015, mục 2) ----
++GSU = 'GSU_ContributorsInfo'
++doc_file = ->(f) { Marshal.load(File.binread("#{tm}/#{f}")).instance_variable_get(:@d) || {} }
++log = -> { File.read("#{tm}/nhat_ky.jsonl", encoding: 'UTF-8') + File.read("#{tm}/bao_cao.json", encoding: 'UTF-8') + $hop.join }
++yen = ->(k) { nk.find { |x| x['buoc'] == buoc(k) && x['loai'] == 'da_yen' }&.fetch('du_lieu') }
++don; D.chay; chay_het; b4 = yen.(4)
++ok '8 Giống lần chạy thật: bước 4 chỉ có GSU_ContributorsInfo đổi, LastModifiedByKey rỗng, VersionKey 1000, modified? vẫn true, chạy tiếp tới cùng', b4 && b4['so_voi_truoc_buoc'].values_at('trang_thai_doi', 'vat_lieu_doi', 'chu_ky_doi') == [[], [], []] && b4['so_voi_truoc_buoc']['tu_dien_doi'].all? { |x| x[0].start_with?("/#{GSU}") } && b4['model']['modified'] == true && b4['model']['tu_dien'][GSU] == { 'LastModifiedByKey' => ['String', '(đã che, rỗng)'], 'VersionKey' => ['Integer', 1000] } && $hop.last.include?('17/17'), $hop.last
++ok '8 Từ điển rỗng tên nằm trong file bản sao lúc đang sửa, không có trong file save và bản sao lúc chưa sửa', doc_file.('c1.skp')[GSU]&.h == { 'LastModifiedByKey' => '', 'VersionKey' => 1000 } && (ENV['LQD_META'] || (!doc_file.('p1.skp').key?(GSU) && !doc_file.('c0.skp').key?(GSU)))
++ok '8 save tạo p1.skb 0 byte: script không xóa, không coi là file của mình, vẫn ghi vào nhật ký', File.size("#{tm}/p1.skb").zero? && nk.any? { |x| ((x['du_lieu'] || {})['file'] || {})['p1.skb']&.fetch('co') == 0 rescue false } && JSON.parse(File.read("#{tm}/bao_cao.json", encoding: 'UTF-8'))['file_khac_trong_thu_muc'].include?('p1.skb')
++ok '8 Bước mở file ghi riêng: từ điển lúc save_copy, sau khi mở, giống nhau hay không', [9, 10, 12, 13].all? { |k| g = yen.(k)&.fetch('gsu_khi_mo'); g.is_a?(Hash) && g['giong_nhau'] == true && g['sau_khi_mo'] } && yen.(8)['gsu_khi_mo'].nil?
++don; $sau_sao = ->(m, _) { m.gsu('LastModifiedByKey' => 'tai-khoan-bi-mat', 'VersionKey' => 1000) }; D.chay; chay_het
++ok '8 LastModifiedByKey không rỗng: chấp nhận, không lộ giá trị, độ dài hay SHA256', $hop.last.include?('17/17') && !log.call.include?('tai-khoan') && !log.call.include?(Digest::SHA256.hexdigest('tai-khoan-bi-mat')[0, 8]) && log.call.include?('đã che, giá trị thứ'), $hop.last
++
++sai = { 'LastModifiedByKey là nil' => [{ 'LastModifiedByKey' => nil, 'VersionKey' => 1000 }, /LastModifiedByKey có kiểu NilClass/], 'LastModifiedByKey là số' => [{ 'LastModifiedByKey' => 98_765_432, 'VersionKey' => 1000 }, /LastModifiedByKey có kiểu Integer/],
++        'LastModifiedByKey là mảng' => [{ 'LastModifiedByKey' => ['98765432'], 'VersionKey' => 1000 }, /LastModifiedByKey có kiểu Array/], 'thiếu LastModifiedByKey' => [{ 'VersionKey' => 1000 }, /thiếu khóa LastModifiedByKey/],
++        'thiếu VersionKey' => [{ 'LastModifiedByKey' => '' }, /thiếu khóa VersionKey/], 'VersionKey là chuỗi' => [{ 'LastModifiedByKey' => '', 'VersionKey' => '1000' }, /VersionKey = "1000"/],
++        'VersionKey là số thực' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1000.0 }, /VersionKey = 1000\.0/], 'VersionKey là nil' => [{ 'LastModifiedByKey' => '', 'VersionKey' => nil }, /VersionKey = nil/],
++        'VersionKey là 999' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 999 }, /VersionKey = 999/], 'VersionKey là 1001' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1001 }, /VersionKey = 1001/],
++        'thừa khóa' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1000, 'La' => 1 }, /thừa khóa La/], 'có từ điển con' => [{ 'LastModifiedByKey' => '', 'VersionKey' => 1000 }, /có từ điển con/, [Sketchup::Dict.new('con')]] }
++sai.each do |t, (h, chu, con)|
++  loi.call("GSU #{t}, ở save", 1, chu) { $sau_save = ->(m) { m.gsu(h, con) } }
++  loi.call("GSU #{t}, ở save_copy khi đang sửa", 4, chu) { $sau_sao = ->(m, _) { m.gsu(h, con) if m.modified? } }
++  ok "8 GSU #{t}: thông báo và nhật ký không lộ giá trị", !log.call.include?('98765432')
++  loi.call("GSU #{t}, trong file mở lại", 9, chu, 1) { $sau_mo = ->(m) { m.gsu(h, con) } }
++end
++loi.call('GSU đúng khuôn nhưng kèm từ điển V-Ray: ngoại lệ không che từ điển khác', 4, /VRayInfo/) { $sau_sao = ->(m, _) { (m.set_attribute('VRayInfo', 'v', 1); m.touch) if m.modified? } }
++loi.call('Từ điển V-Ray có sẵn trong file vừa mở', 9, /VRayInfo/, 1) { $sau_mo = ->(m) { m.set_attribute('VRayInfo', 'v', 1); m.instance_variable_set(:@mod, false) } }
++loi.call('GeoReference sai khuôn trong file vừa mở', 9, /GeoReference/, 1) { $sau_mo = ->(m) { m.instance_variable_get(:@d)['GeoReference'].h['La'] = 1 } }
++loi.call('GeoReference đổi trong save_copy: ngoại lệ không che từ điển khác', 4, /từ điển GeoReference/) { $sau_sao = ->(m, _) { m.instance_variable_get(:@d)['GeoReference'].h['Latitude'] = 1.5 if m.modified? } }
++loi.call('GSU tên rỗng trong model mới sau close: khuôn model trống của BASE không nới', 8, /chờ 10 nhịp.*GSU_ContributorsInfo/m, 1) { $template = ->(m) { m.gsu('LastModifiedByKey' => '', 'VersionKey' => 1000) } }
++loi.call('GSU có tên trong model mới sau close, BASE nhận nhưng khác model trống lúc đầu', 8, /khác model trống lúc đầu: GSU_ContributorsInfo/, 1) { $template = ->(m) { m.gsu('LastModifiedByKey' => 'nguoi-khac', 'VersionKey' => 1000) } }
++khong.call('GSU tên rỗng trong model lúc bắt đầu: khuôn model trống của BASE không nới', /không phải model trống/) { |m| m.gsu('LastModifiedByKey' => '', 'VersionKey' => 1000) }
++khong.call('GSU sai kiểu lúc bắt đầu: hộp báo không lộ giá trị', /LastModifiedByKey = \(đã che\)/) { |m| m.gsu('LastModifiedByKey' => 98_765_432, 'VersionKey' => 1000) }
++ok '8 Hộp báo từ chối ở trên không chứa giá trị', !$hop.join.include?('98765432')
++don; $sau_mo = ->(m) { m.gsu('LastModifiedByKey' => 'sau-khi-mo', 'VersionKey' => 1000) }; D.chay; chay_het
++ok '8 Từ điển khác đi khi mở file, vẫn đúng khuôn: ghi là khác, không lộ giá trị, chạy tiếp', yen.(9) && yen.(9)['gsu_khi_mo']['giong_nhau'] == false && $hop.last.include?('17/17') && !log.call.include?('sau-khi-mo'), $hop.last
++[9, 10].each do |k|
++  don; D.chay; da = false
++  chay_het { (Sketchup.that.gsu('LastModifiedByKey' => 'tre', 'VersionKey' => 1000); da = true) if !da && D.instance_variable_get(:@pha) == :cho && D.instance_variable_get(:@xong).size == k - 1 }
++  ok "8 Từ điển đổi sau khi open_file đã trả về, #{buoc(k)}: dừng, không coi là ngoại lệ của save", da && dung?(buoc(k), /Bước mo làm đổi thứ không dự kiến: từ điển GSU_ContributorsInfo/), $hop.last
++end
+ puts "TỔNG: #{TONG}"
