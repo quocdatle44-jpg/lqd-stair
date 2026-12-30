@@ -74,7 +74,7 @@ Tổng: 59 yêu cầu, yêu cầu nào cũng có mục tương ứng. Một ch�
 
 | FIX | Yêu cầu | Trạng thái | Sửa ở |
 |---|---|---|---|
-| 01 | GSU chỉ ở cấp model, đúng khuôn; ở nơi khác là không đạt, kể cả có sẵn trong A | Đã sửa. Có hệ quả cần quyết định, mục 14.2 | 5.3, 5.4, 5.6, 6.5, 11 (C-4, C-7), 12.2, ma trận 96 ca |
+| 01 | GSU chỉ ở cấp model, đúng khuôn; ở nơi khác là không đạt, kể cả có sẵn trong A | Đã sửa. Hệ quả đã chốt ở 034: lệnh 2 thêm BASE-087, mục 14.2 | 5.3, 5.4, 5.6, 6.5, 11 (C-4, C-7), 12.2, ma trận 96 ca |
 | 02 | Chuyển DA_LUU về NHAP khi có `_truoc` | Đã sửa | 3.1, 3.2, 3.2.1, 4.2 |
 | 03 | Trạng thái không ổn định: dừng, không lặp, không đóng | Đã sửa | 3.1, 3.3, 6.2 |
 | 04 | Đủ điều kiện mới được qua ca sau L1 | Đã sửa, chín điều | 6.2, 6.2.1 |

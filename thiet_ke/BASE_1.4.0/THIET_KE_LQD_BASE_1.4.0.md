@@ -4,7 +4,7 @@
 |---|---|
 | Ngày | 30/12/2026 |
 | Bản | Sửa lần 1, theo FIX-01 đến FIX-09 ở `trao_doi/032_tu_chatgpt.md` |
-| Trạng thái | **ĐỀ XUẤT THIẾT KẾ, CHỜ RÀ SOÁT LẠI.** Chưa viết mã, chưa chạy SketchUp, chưa phải nghiệm thu GĐ1 |
+| Trạng thái | **ĐẠT, cổng G1 (`trao_doi/034_tu_chatgpt.md`).** Mã ở `LQD_BASE_1.4.0/`, chờ rà soát cổng G2. Chưa chạy SketchUp, chưa phải nghiệm thu GĐ1 |
 | Căn cứ giao việc | `trao_doi/030_tu_chatgpt.md`, `trao_doi/032_tu_chatgpt.md` |
 | Thay cho | `thiet_ke/THIET_KE_LQD_BASE_1.3.1.md` ở phần vòng đời model, SIG-01 và bằng chứng. Phần còn lại của 1.3.1 vẫn dùng |
 | Đi kèm | `MA_TRAN_96_CA.md`, `BANG_80_LAN_LENH_1.md`, `DOI_CHIEU_YEU_CAU.md` |
@@ -18,13 +18,13 @@
 3. **Nhận dạng model** bằng ba mốc cùng lúc, đường dẫn, nội dung và sự kiện. Không dùng đối tượng `Model`.
 4. **Giữ nguyên:** 96 ID, danh sách ca, cách thực hiện ca, chuẩn chữ ký, ngưỡng 0,01 mm, khuôn model trống, plugin và RBZ.
 5. **Rà 1.3.1 tìm thấy 12 chỗ phải sửa** (mục 2). Nặng nhất: 1.3.1 không thể chạy vì gọi `save_copy` trên model chưa lưu; và nó cắt bớt danh sách khác biệt khi ghi báo cáo.
-6. Bốn câu hỏi của bản trước đã được chốt ở 032. Còn **một điểm mới** cần quyết định, phát sinh từ FIX-01 (mục 14).
+6. Bốn câu hỏi của bản trước đã được chốt ở 032. Điểm phát sinh từ FIX-01 đã được chốt ở 034: lệnh 2 chụp bốn ca (mục 14).
 
 ## 1. Căn cứ
 
 ### 1.1 Tài liệu đã đối chiếu
 
-`REGRESSION_TEST_PLAN.md`, `DEVELOPMENT_ROADMAP.md`, `DECISIONS_QD_DK.md`, `BUG_REPORT.md` bản 2.5; thiết kế, mã nguồn, `HUONG_DAN.md` và `GIOI_HAN.md` của BASE 1.3.1; mã plugin 1.30.1; kết quả hai lần dò API; `trao_doi/001` đến `032`.
+`REGRESSION_TEST_PLAN.md`, `DEVELOPMENT_ROADMAP.md`, `DECISIONS_QD_DK.md`, `BUG_REPORT.md` bản 2.5; thiết kế, mã nguồn, `HUONG_DAN.md` và `GIOI_HAN.md` của BASE 1.3.1; mã plugin 1.30.1; kết quả hai lần dò API; `trao_doi/001` đến `034`.
 
 ### 1.2 Số đo dùng làm căn cứ
 
@@ -631,7 +631,7 @@ Nhóm bài mới tối thiểu:
 
 | Yêu cầu | Thiết kế đáp ứng ở | Giả lập | SketchUp thật |
 |---|---|---|---|
-| BASE 96 ca | `MA_TRAN_96_CA.md`, mục 4, 3.2.1 | N1, N7, N9 | Lệnh 2 (3 ca), lệnh 3 (96 ca) |
+| BASE 96 ca | `MA_TRAN_96_CA.md`, mục 4, 3.2.1 | N1, N7, N9 | Lệnh 2 (4 ca), lệnh 3 (96 ca) |
 | SIG-01 | 5.2, 5.3, 5.4 | N3, N4, N6 | Lệnh 2, 3 |
 | SIG-02 | 5.5 | N3, N8, và chín bài | Cuối lệnh 2, 3 |
 | BAK-01 | 6.4, 7.1 | N8 | Lệnh 5 |
@@ -655,7 +655,7 @@ Nhóm bài mới tối thiểu:
 | G1 | Chốt thiết kế | FIX-01 đến FIX-09 đã sửa | ChatGPT kết luận ĐẠT | ChatGPT |
 | G2 | Viết mã, giả lập, kiểm ngược, trong `LQD_BASE_1.4.0/` | G1 | Bài cũ và N1 đến N14 đạt; mọi lớp bảo vệ khi gỡ đều bị bắt; file khóa không đổi | ChatGPT rà soát mã |
 | G3 | Lệnh 1 trên SketchUp thật, một lần | G2 | Mục 9.3 | ChatGPT, và **chủ dự án duyệt trực tiếp** |
-| G4 | Lệnh 2, ba ca BASE-001, BASE-064, BASE-085 | G3 đạt trong cùng lần mở SketchUp | SIG-01 cả ba ca, SIG-02 | Như trên |
+| G4 | Lệnh 2, bốn ca BASE-001, BASE-064, BASE-085, BASE-087 | G3 đạt trong cùng lần mở SketchUp | SIG-01 cả bốn ca, SIG-02 | Như trên |
 | G5 | Lệnh 3, đủ 96 ca | G4 | 96/96, SIG-01, SIG-02, plugin còn nguyên | Như trên |
 | G6 | Lệnh 5 và 6 | G5 | BAK-01, BAK-02, BAK-03 | Như trên |
 | G7 | Xét cho sửa mã plugin | G3 đến G6, không còn sai lệch chưa giải thích | | **Chỉ chủ dự án** |
@@ -730,9 +730,10 @@ Không sửa plugin, RBZ, `do_api.rb`, ngưỡng, ID, danh sách ca, tài liệu
 | 3 | Được công khai một mã SHA256 của `SHA256SUMS`, kèm giới hạn | 7.4 |
 | 4 | L2 dừng cả lượt | 6.2.2 |
 
-### 14.2 Cần quyết định: FIX-01 có thể chặn ca BASE-087 và BASE-093
+### 14.2 Đã chốt ở 034: lệnh 2 chụp bốn ca
 
-- **Vấn đề:** hai ca này lưu một khối thành file mẫu bằng `Definition#save_as` rồi nạp lại bằng `definitions.load`. Nếu SketchUp ghi `GSU_ContributorsInfo` vào file mẫu và đưa nó thành từ điển của definition khi nạp, thì theo FIX-01 ca đó không đạt và **cả lượt dừng ở BASE-087**. Khi đó không thể có đủ 96/96.
-- **Chưa biết có xảy ra không** (C-7). Chưa có số đo nào về hai lệnh này.
-- **Thiết kế giữ đúng FIX-01, không tự nới.**
-- **Đề xuất:** cho lệnh 2 chụp thử **bốn** ca, thêm BASE-087, để biết sớm trước khi chạy đủ 96. Danh sách 96 ca, ID và cách thực hiện ca không đổi; chỉ đổi số ca chụp thử. Nếu không đồng ý, lệnh 2 vẫn là ba ca và rủi ro này được giữ tới lệnh 3.
+BASE-001, BASE-064, BASE-085, **BASE-087**. BASE-087 đi qua `Definition#save_as` và `definitions.load`, nên thử sớm giả định C-7: SketchUp có đưa GSU vào definition không.
+
+- Không đổi ID, cách thực hiện ca, danh sách 96 ca. Không nới FIX-01.
+- BASE-087 có GSU sai cấp: không đạt, dừng lượt.
+- BASE-087 đạt chỉ kết luận cho ca này. BASE-093 vẫn phải kiểm đủ ở lệnh 3.

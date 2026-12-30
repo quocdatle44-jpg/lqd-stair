@@ -1,0 +1,59 @@
+# Đối chiếu yêu cầu thiết kế với module và bài thử
+
+Cột "Thiết kế" là mục trong `../thiet_ke/BASE_1.4.0/THIET_KE_LQD_BASE_1.4.0.md`. Bài T, S, D, E, F, M ở `kiem5.rb`; A, B, C ở `kiem3.rb`, `kiem4.rb`; N ở `kiem6.rb`.
+
+| Thiết kế | Yêu cầu | Module, hàm | Bài thử |
+|---|---|---|---|
+| 2, P-1 | Lưu nháp trước khi `save_copy` | `vong_doi.rb` `nhan_tu_trong!` | N1-SAVE, N11-K1 |
+| 2, P-2 | Chữ ký đọc sau `save_copy` | `dieu_phoi.rb` `luu_ban_sao` | N1-VE-13, N3 |
+| 2, P-3; 3.4 | Không nhận dạng bằng `equal?`, `object_id`, `valid?` của model | `vong_doi.rb` `nhan_dang` | N2-9, N2-10 |
+| 2, P-4 | Bắt buộc cả ba mốc | `vong_doi.rb` `loai_moc`, `chup_nghi!` | T5, T7, T8, N2-5 |
+| 2, P-5 | Chỉ nhận hai mã thành công | `api_model.rb` `ma_mo`; `vong_doi.rb` `mo_tho` | N1-OPEN-1 đến 6, N1-VD-2 |
+| 2, P-6; 7.2 | Không cắt khác biệt | `chup_trang_thai.rb`, `dieu_phoi.rb`, `sig02.rb` | N8 |
+| 2, P-7, P-8; 5.6 | Che trước khi ghi, mã hình tính trên nội dung đã che | `cua_ra.rb` | N5, N6 |
+| 2, P-9 | Ghi file nhị phân, không ghi đè | `cua_ra.rb` `file_moi` | kiem.rb "Ghi đè bị chặn" |
+| 2, P-10; 4.4 | Xóa cả cặp `.skp`, `.skb`, chỉ sau khi đóng, chỉ trong sổ | `tep_tam.rb` | S9, N7-6, N9-1, N9-2, "CUỐI" |
+| 2, P-11; 9.1 | Chỉ LQD_Stair được nạp | `moi_truong.rb` `extension_la`; `dieu_phoi.rb` `kiem_truoc_ca!` | N9-10, N14-EX |
+| 2, P-12; 4.5 | Biến plugin | `bien_plugin.rb` | N12, N9-5 đến 7 |
+| 3.1, 3.2 | Vòng đời, điều kiện từng lệnh | `vong_doi.rb`, `api_model.rb` | N1 |
+| 3.2.1 | DA_LUU về NHAP | `dieu_phoi.rb` `ve_nhap!`, `kiem_sau_sua!` | N1-VE |
+| 3.3 | Hai lần đọc, khác là dừng | `chup_trang_thai.rb` `on_dinh!`; `vong_doi.rb` `kiem_hai_lan!`; `dieu_phoi.rb` `kiem_mo_lai` | N1-DOC, N7-11 |
+| 3.5 | Đúng một sự kiện | `vong_doi.rb` `loi_su_kien` | N1-CLOSE-4, 5; N1-OPEN-8, 9; T6 |
+| 4.1, 4.2 | Trình tự ca | `dieu_phoi.rb` `viec_ca`, `dung_ca` | S8, S89, N11-K1, N1-VE-13 |
+| 4.3 | Cô lập giữa hai ca | `dieu_phoi.rb` `kiem_sau_ca` | N9 |
+| 4.6 | Mở bản chép, SHA256 | `vong_doi.rb` `mo_ban_sao` | N13-7, N13-8 |
+| 5.1 | Ba bộ dữ liệu | `chup_trang_thai.rb` `chup`; `dieu_phoi.rb` `bo_sung` | N3, N1-OPEN-15, 16 |
+| 5.2 | S1 đến S8 | `dieu_phoi.rb` `loi_delta`, `loi_doc_lai` | N1-OPEN-14 đến 16, N4-V, kiem4 nhóm A |
+| 5.3, 5.4 | GSU | `gsu.rb` | N3-D, N4 |
+| 5.5 | SIG-02 chín bài, lưu qua chuỗi A, B | `sig02.rb` | kiem.rb, kiem3 và kiem4 nhóm B |
+| 6.1 | Quyền sở hữu | `vong_doi.rb` | S10, T10, C, M |
+| 6.2 | L1 đến L5, L2 dừng lượt | `cua_ra.rb` `loai_loi`; `dieu_phoi.rb` `ket_l2`, `ghi_dut`, `giai_phong` | N7-12 đến 15, N3, S11 |
+| 6.2.1 | Chín điều kiện | `dieu_phoi.rb` `dieu_kien_l1`; điều 9 ở `chup_nghi!` | N7-1 đến N7-11 |
+| 6.4 | BAK-01 tính lại từ số liệu | `dieu_phoi.rb` `thieu_sig01`, `tinh_lai_delta` | N13-19 đến 22 |
+| 6.5 | BAK-03 16 bước | `dieu_phoi.rb` `thieu_bak03`, `bak03_mot_cap` | N13-1 đến 18 |
+| 7.3, 7.4 | Bản công khai, một mã cam kết | `cong_khai.rb` | N5-CK |
+| 7.5 | Nhật ký trước, sau API | `api_model.rb` `NhatKyApi` | N11 |
+| 8 | Ba file giữ nguyên từng byte | | `sha256sum`, báo cáo mục 6 |
+| 9 | Bảng 80 lần, 36 lần để yên, chu trình đầy đủ, 252 lệnh | `thu_moi_truong.rb` | D, N14 |
+| 14.2 | Lệnh 2 bốn ca | `dieu_phoi.rb` `CHUP_THU` | N14-L2, N4-C7a, C7b |
+
+Yêu cầu riêng ở `trao_doi/034`, mục 3.2:
+
+| Yêu cầu | Bài |
+|---|---|
+| Đối tượng Model không đổi khi thay model | N2-10; mặc định của mọi bài trong `kiem5.rb`, `kiem6.rb` |
+| `save_copy` đòi model đã lưu | N1-SC-7, mọi ca |
+| `save_copy` khi đang sửa có thể thêm GSU | N1-VE-13, N3-D2 |
+| `save` tạo `.skb` | S9, kiem4 "Người dùng ... giữ nguyên phần đã sửa" |
+| File đang mở bị khóa ghi | Giả lập từ chối mở để ghi và từ chối xóa; "CUỐI" |
+| Mở đè MK, BS | N14-MK, N14-BS, T8 |
+| Hai lần đọc không ổn định phải dừng | N1-DOC-1 đến 6 |
+| GSU sai vị trí | N4-A, N4-B, N4-R |
+| Không lộ dữ liệu | N5 |
+| Lỗi ghi nhật ký trước, sau | N11-T, N11-S |
+| Biến plugin và entity cũ | N12-4 đến 7, N12-11 |
+| BAK-03 không mở thêm file sau lỗi | N13-5 đến 16 |
+| Không cắt danh sách | N8 |
+| Gỡ từng lớp bảo vệ | `ket_qua_kiem_thu/kiem_nguoc.txt` |
+
+**Chỗ khác câu chữ của thiết kế:** bằng chứng lệnh 1 nằm ở `KIEM_MOI_TRUONG_<thời gian>/<ID>.json` thay cho `kiem_moi_truong/<ID>.json`, vì lệnh 1 chạy trước khi có thư mục lượt.
