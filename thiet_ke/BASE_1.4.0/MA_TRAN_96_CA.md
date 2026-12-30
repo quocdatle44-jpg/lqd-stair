@@ -25,8 +25,8 @@ BASE **ghi lại** hành vi của bản 1.30.1 gốc, không phán xét đúng s
 
 | Mã | Nội dung |
 |---|---|
-| TĐ | Lệnh 1 đã đạt trong phiên này. Plugin 1.30.1 đúng SHA256 cả 23 file, không có mã lạ. Model nghỉ trống đủ 12 mục, ba mốc khớp, không sự kiện lạ. Mục 4.3 của thiết kế đạt sau ca trước. Thư mục ca chưa tồn tại |
-| TV | Thư viện mẫu riêng của lượt chưa có mẫu của ca này |
+| TĐ | Lệnh 1 đã đạt trong lần mở SketchUp này. LQD_Stair là extension duy nhất được nạp. Plugin 1.30.1 đúng SHA256 cả 23 file, không có mã lạ. Model nghỉ trống đủ 12 mục, ba mốc khớp, không sự kiện lạ. Mục 4.3 và 4.5 của thiết kế đạt sau ca trước; ca trước gặp L1 thì đủ chín điều của mục 6.2.1. Thư mục ca chưa tồn tại |
+| TV | Thư mục mẫu riêng của ca, theo ID, đang trống |
 
 **Dữ liệu chụp**
 
@@ -42,8 +42,8 @@ BASE **ghi lại** hành vi của bản 1.30.1 gốc, không phán xét đúng s
 | Mã | Đạt khi | Không đạt khi |
 |---|---|---|
 | Đ1 | Plugin dựng xong, không ngoại lệ, mọi ô cần nhập đều được hỏi | Có ngoại lệ, thiếu ô, không ra group |
-| Đ2 | SIG-01 đủ S1 đến S8 cho file cuối; đủ file ở BC, đúng SHA256 | Sai bất kỳ bước nào |
-| ĐT | Như Đ2 cho `_truoc.skp`; GSU không đổi giữa hai lần `save_copy` | Như trên |
+| Đ2 | SIG-01 đủ S1 đến S8 cho file cuối; đủ file ở BC, đúng SHA256 | Sai bất kỳ bước nào: L2, dừng cả lượt |
+| ĐT | Như Đ2 cho `_truoc.skp`; đủ 7 bước của mục 3.2.1, gồm GSU không đổi giữa hai lần `save_copy` | Như trên |
 | ĐB | Có kết luận tái hiện hay không, kèm số liệu. "Không tái hiện" vẫn là chụp xong, nhưng phải được giải thích | Không ra kết luận |
 
 **Bằng chứng**
@@ -52,6 +52,11 @@ BASE **ghi lại** hành vi của bản 1.30.1 gốc, không phán xét đúng s
 |---|---|
 | BC | `.skp`, `_iso.png`, `_tren.png`, `_thong_so.json`, `_du_lieu.json`, `_chu_ky.json`, `_delta.json`, `_mo_lai.json`, `_su_kien.jsonl`, `_log.txt`, `_ho_so.json` |
 | BCT | `_truoc.skp`, `_truoc_chu_ky.json`; phần của bản `_truoc` trong `_delta.json` và `_mo_lai.json` |
+
+**Áp dụng cho mọi ca:**
+
+- `GSU_ContributorsInfo` chỉ được ở cấp model, đúng khuôn. Có ở definition, component, group hay nơi khác, kể cả đã có trong A, thì Đ2 không đạt. BASE-087 và BASE-093 có rủi ro này: thiết kế mục 14.2.
+- `_su_kien.jsonl` phải đủ cặp dòng trước, sau cho mọi lệnh API. Thiếu một dòng thì Đ2 không đạt.
 
 ## Bảng ca
 
