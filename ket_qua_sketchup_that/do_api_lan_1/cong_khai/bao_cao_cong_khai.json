@@ -1,0 +1,44 @@
+{
+  "gioi_han": "Một lần đo có giới hạn, mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. Không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1.",
+  "ket_qua": "DUNG",
+  "loi": "LqdDoApi::Dung: Có dữ liệu lạ trong model: từ điển thuộc tính \"GSU_ContributorsInfo\" ở model, khác khuôn đặt sẵn (LastModifiedByKey = \"\")",
+  "noi_loi": [
+    "do_api.rb:327:in `doc_duoc!'",
+    "do_api.rb:422:in `hau_kiem!'",
+    "do_api.rb:498:in `cho_yen'",
+    "do_api.rb:452:in `block in hen'"
+  ],
+  "buoc_cuoi": "04_save_copy_khi_dang_sua",
+  "giai_doan": "cho",
+  "buoc_da_xong": [
+    "01_save_model_trong",
+    "02_save_copy_ngay_sau_save",
+    "03_ve_group"
+  ],
+  "so_buoc": 17,
+  "thu_muc": "<thư mục chạy>",
+  "model_dang_mo": {
+    "path": "<thư mục chạy>\\p1.skp",
+    "la_file_cua_script": true,
+    "modified": true,
+    "so_doi_tuong": 1
+  },
+  "file_da_tao": {
+    "p1.skp": {
+      "luc_tao": {},
+      "hien_tai": "khớp"
+    },
+    "c0.skp": {
+      "luc_tao": {},
+      "hien_tai": "khớp"
+    },
+    "c1.skp": {
+      "luc_tao": {},
+      "hien_tai": "khớp"
+    }
+  },
+  "file_khac_trong_thu_muc": [
+    "nhat_ky.jsonl",
+    "p1.skb"
+  ]
+}
