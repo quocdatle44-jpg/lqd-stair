@@ -1,0 +1,45 @@
+--- LQD_BASE_1.4.0/ma/cua_ra.rb	2026-12-30 18:52:29.553887236 +0700
++++ LQD_BASE_1.4.0 (đề xuất)/ma/cua_ra.rb	2026-12-30 18:52:58.438297873 +0700
+@@ -214,7 +214,7 @@
+       end
+ 
+       def console(*ds)
+-        ds.flatten.each { |x| $stdout.puts(chu(x)) }
++        ds.flatten.each { |x| $stdout.write("#{chu(x)}\n") }
+       end
+ 
+       def hop(text, *kieu)
+--- LQD_BASE_1.4.0/ma/tep_tam.rb	2026-12-30 18:52:29.553875268 +0700
++++ LQD_BASE_1.4.0 (đề xuất)/ma/tep_tam.rb	2026-12-30 18:52:58.438248388 +0700
+@@ -30,6 +30,11 @@
+       path
+     end
+ 
++    # So theo đường dẫn đã chuẩn hóa: SketchUp trên Windows trả model.path bằng dấu \
++    def giu_tep?(f)
++      (@giu_tep || []).any? { |x| chuan_path(x) == chuan_path(f) }
++    end
++
+     def skb(path)
+       path.sub(/\.skp\z/i, '.skb')
+     end
+@@ -47,7 +52,7 @@
+       mo += dang
+       so = so_tep.map { |f| chuan_path(f) }
+       giu, con = files.compact.uniq.select { |f| File.exist?(f) }
+-                      .partition { |f| !trong_tam?(f) || !so.include?(chuan_path(f)) || mo.include?(chuan_path(f)) || (@giu_tep || []).include?(f) }
++                      .partition { |f| !trong_tam?(f) || !so.include?(chuan_path(f)) || mo.include?(chuan_path(f)) || giu_tep?(f) }
+       5.times do |i|
+         break if con.empty?
+         sleep(0.1 * i) if i > 0
+--- LQD_BASE_1.4.0/ma/vong_doi.rb	2026-12-30 18:52:29.553923049 +0700
++++ LQD_BASE_1.4.0 (đề xuất)/ma/vong_doi.rb	2026-12-30 18:52:58.438150919 +0700
+@@ -434,7 +434,7 @@
+       kiem_that_trong!
+       raise LoiSoHuu, 'Model mới có từ điển thuộc tính khác model trống đầu phiên' unless @tu_dien_dau.nil? || ChupTrangThai.tu_dien(m) == @tu_dien_dau
+       sang(:trong)
+-      xoa_tam([duong, skb(duong)] - (@giu_tep || [])) if trong_tam?(duong)
++      xoa_tam([duong, skb(duong)].reject { |f| giu_tep?(f) }) if trong_tam?(duong)
+       m
+     end
+ 

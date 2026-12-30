@@ -1,0 +1,35 @@
+{
+ "id": "MT-TM-01",
+ "nguon": "SketchUp thật",
+ "luc": "2026-12-30 18:47:45 +0700",
+ "cach": "Tạo model mới",
+ "dat": false,
+ "object_id_doi": false,
+ "moc_doi": {
+  "layer": true,
+  "style": true,
+  "entities": true
+ },
+ "path_dung": true,
+ "sau_cung_trong": true,
+ "loi": "LqdBase::LoiBangChung: thu_p.skp mất hoặc đổi SHA256",
+ "tra_ve": null,
+ "lenh_do": "close",
+ "moc_cu_con_khop": {
+  "layer": false,
+  "style": false,
+  "entities": false
+ },
+ "su_kien": [
+  {
+   "loai": "tạo mới",
+   "path": ""
+  }
+ ],
+ "su_kien_dung": true,
+ "giay": 0.0649,
+ "so_nhat_ky": [
+  5,
+  6
+ ]
+}

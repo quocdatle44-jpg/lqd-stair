@@ -1,0 +1,52 @@
+{
+ "id": "MT-CB",
+ "nguon": "SketchUp thật",
+ "luc": "2026-12-30 18:47:44 +0700",
+ "dat": true,
+ "delta": {
+  "CB-2": {
+   "dat": true,
+   "dong": 1,
+   "ly_do": [],
+   "khac_biet": [],
+   "ngoai_du_kien": 0
+  },
+  "CB-4": {
+   "dat": true,
+   "dong": 2,
+   "ly_do": [],
+   "khac_biet": [
+    {
+     "cho": "chu_ky / thuoc_tinh_model / GSU_ContributorsInfo",
+     "khoa": "GSU_ContributorsInfo.LastModifiedByKey",
+     "a": "(không có)",
+     "b": "(đã che, String)",
+     "ket_luan": "khác nhau"
+    },
+    {
+     "cho": "chu_ky / thuoc_tinh_model / GSU_ContributorsInfo",
+     "khoa": "GSU_ContributorsInfo.VersionKey",
+     "a": "(không có)",
+     "b": 1000,
+     "ket_luan": "khác nhau"
+    },
+    {
+     "cho": "tu_dien / model 1 / GSU_ContributorsInfo",
+     "khoa": "GSU_ContributorsInfo.LastModifiedByKey",
+     "a": "(không có)",
+     "b": "(đã che, String)",
+     "ket_luan": "khác nhau"
+    },
+    {
+     "cho": "tu_dien / model 1 / GSU_ContributorsInfo",
+     "khoa": "GSU_ContributorsInfo.VersionKey",
+     "a": "(không có)",
+     "b": 1000,
+     "ket_luan": "khác nhau"
+    }
+   ],
+   "ngoai_du_kien": 0
+  }
+ },
+ "q_trung_p": true
+}

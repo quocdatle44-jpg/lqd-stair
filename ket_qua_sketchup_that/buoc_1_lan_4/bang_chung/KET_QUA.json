@@ -1,0 +1,106 @@
+{
+ "dat": false,
+ "ly_do": [
+  "Bị đứt: thu_p.skp mất hoặc đổi SHA256",
+  "Thay model đạt 0/80",
+  "Để yên đạt 20/36",
+  "Chu trình đầy đủ chưa đạt"
+ ],
+ "loai_loi": "L2",
+ "nguon": "SketchUp thật",
+ "luc": "2026-12-30 18:47:45 +0700",
+ "luu_y": "Chỉ phản ánh các lần vừa đo, không chứng minh API luôn đúng. Chỉ có giá trị trong lần mở SketchUp này, với LQD_Stair là extension duy nhất",
+ "thu_muc": "KIEM_MOI_TRUONG_20261230_184744_bb471d",
+ "so_lenh_api": 6,
+ "doi_chung_am": {
+  "so_lan_kiem": 20,
+  "bao_sai": 0
+ },
+ "doi_chung_duong": {
+  "tao_moi": {
+   "ten": "Tạo model mới",
+   "so_lan": 1,
+   "dat": 0,
+   "su_kien_dung": 1,
+   "moc_doi_dung": {
+    "layer": 1,
+    "style": 1,
+    "entities": 1
+   },
+   "object_id_doi": 0
+  },
+  "mo_khac": {
+   "ten": "Mở file khác",
+   "so_lan": 0,
+   "dat": 0,
+   "su_kien_dung": 0,
+   "moc_doi_dung": {
+    "layer": 0,
+    "style": 0,
+    "entities": 0
+   },
+   "object_id_doi": 0
+  },
+  "mo_lai": {
+   "ten": "Mở lại đúng file cũ",
+   "so_lan": 0,
+   "dat": 0,
+   "su_kien_dung": 0,
+   "moc_doi_dung": {
+    "layer": 0,
+    "style": 0,
+    "entities": 0
+   },
+   "object_id_doi": 0
+  },
+  "mo_ban_sao": {
+   "ten": "Mở bản sao cùng nội dung",
+   "so_lan": 0,
+   "dat": 0,
+   "su_kien_dung": 0,
+   "moc_doi_dung": {
+    "layer": 0,
+    "style": 0,
+    "entities": 0
+   },
+   "object_id_doi": 0
+  }
+ },
+ "chu_trinh_day_du": null,
+ "chi_tiet": [
+  {
+   "cach": "Tạo model mới",
+   "dat": false,
+   "id": "MT-TM-01",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "loi": "LqdBase::LoiBangChung: thu_p.skp mất hoặc đổi SHA256",
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0649,
+   "so_nhat_ky": [
+    5,
+    6
+   ]
+  }
+ ],
+ "tom_tat": "0/80 lần thay model, 20/36 lần để yên, chu trình đầy đủ KHÔNG ĐẠT, 6 lệnh API"
+}
