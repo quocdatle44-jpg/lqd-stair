@@ -1,0 +1,662 @@
+diff --git a/LQD_BASE_1.4.0/BAO_CAO_KIEM_THU_1.4.0_LAN_2.md b/LQD_BASE_1.4.0/BAO_CAO_KIEM_THU_1.4.0_LAN_2.md
+new file mode 100644
+index 0000000..09559cd
+--- /dev/null
++++ b/LQD_BASE_1.4.0/BAO_CAO_KIEM_THU_1.4.0_LAN_2.md
+@@ -0,0 +1,96 @@
++# Báo cáo kiểm thử giả lập LQD BASE 1.4.0, lần 2
++
++Căn cứ: `trao_doi/036_tu_chatgpt.md`. So với commit `97828dbb0dc8067126a07fa9475fe0240e85e426`. **Mọi kết quả ở đây là GIẢ LẬP.** Chưa chạy SketchUp thật, chưa chạy lệnh BASE nào trên máy của chủ dự án. Báo cáo lần 1 giữ nguyên.
++
++## 1. Kết quả
++
++| Bộ bài | Thường | META |
++|---|---:|---:|
++| `ghep` | 7/7 | không dùng model, chạy một lần |
++| `kiem` | 42/42 | 42/42 |
++| `kiem3` | 27/27 | 27/27 |
++| `kiem4` | 79/79 | 79/79 |
++| `kiem5`, 502 bài cũ | 502/502 | **502/502** (lần 1: 491) |
++| `kiem5`, bài mới M12F | 18/18 | 18/18 |
++| `kiem6`, N1 đến N14 | 381/381 | 374/374 |
++| Kiểm ngược, 166 phép cũ | 166/166 | |
++| Kiểm ngược, 8 phép mới cho lệnh 2 | 8/8 | |
++| Kiểm ngược 14 phép của M12 | có trong 166 phép trên | 14/14 |
++| Kiểm ngược 12 phép của N4 (GSU) | có trong 166 phép trên | 12/12 |
++
++- Không còn bài HỎNG nào. Không đánh dấu N/A cho bài cũ nào.
++- `kiem6`: chín bài N3 chỉ chạy ở Thường, hai bài về tọa độ chỉ chạy ở META, như lần 1. Bảng kết quả ghi "-", không tính là đạt.
++- Từng bài: `ket_qua_kiem_thu/KET_QUA_TUNG_BAI.md`. Nguyên văn hai cấu hình: `ket_qua_kiem_thu/nguyen_van/`. Kiểm ngược: `ket_qua_kiem_thu/kiem_nguoc.txt`.
++
++## 2. FIX-01: 11 bài META
++
++036 liệt kê chín ID. Bảng lần 1 có 11 bài hỏng; hai bài còn lại là K5-411 và K5-412 (GSU thiếu khóa), cùng nguyên nhân. Đã sửa cả 11.
++
++**Nguyên nhân:** cách dựng cũ chỉ ghi thêm khóa vào model. Ở META từ điển đã có sẵn và đủ khóa, nên bài "thiếu khóa" không còn thiếu, và bài "chỉ có temp" vẫn còn hai từ điển khác.
++
++| Bài | Cách dựng mới |
++|---|---|
++| K5-361, K5-363 (và M12.2, 4, 5) | Model giả lập riêng của bài có đúng tập từ điển bài cần; từ điển khác bị bỏ trên chính model đó |
++| K5-375 đến K5-381 | Sửa ngay trên từ điển `GeoReference` đang có. Không tạo từ điển trùng tên |
++| K5-411, K5-412 | Như trên, với `GSU_ContributorsInfo` |
++
++**Kiểm fixture trước khi chạy.** Mọi bài M12A, M12B khai trạng thái ban đầu nó cần. Trước khi gọi công cụ, bài so: tên, khóa, kiểu và giá trị của mọi từ điển ở model; không trùng tên; không có từ điển con; model trống, chưa lưu, chưa bị sửa. Lệch hoặc quên khai là bài không đạt, ghi "LỖI FIXTURE". M12C kiểm ngay trong hàm dựng, sai là dừng nhóm.
++
++**Kỳ vọng không bị làm yếu:**
++
++1. Số bài, mô tả, biểu thức thông báo mong đợi và điều kiện đạt trong mã M12 giống hệt 97828db (so tự động, 35 mục). ID và tên của 502 bài không đổi.
++2. M12F.2: cùng một cách dựng, đủ khóa thì được nhận; bỏ riêng một khóa thì bị từ chối với đúng một lý do nêu tên khóa đó. Thử với cả chín khóa.
++3. M12F.4 đến M12F.8: cách dựng cũ, thừa từ điển, trùng tên, sai kiểu dữ liệu, fixture sai hoặc chưa khai đều bị bắt.
++4. M12F.9: đưa từ điển đủ khóa vào bài mong bị từ chối thì bài hỏng, không tự đạt.
++5. Gỡ từng lớp bảo vệ liên quan M12 rồi chạy ở META: 14/14 bị bắt. Trong đó có phép "Bỏ qua khóa thiếu".
++
++Diff fixture: `kiem_thu_gia_lap/THAY_DOI_FIXTURE_M12_SO_VOI_97828db.diff`.
++
++### Lỗ hổng cùng loại ở N4, tự tìm ra
++
++Khi chạy kiểm ngược ở META, hai phép "Bỏ qua khóa thừa của GSU" và "Bỏ qua khóa thiếu của GSU" (KN-107, KN-108) **không bị bắt** lần đầu, dù ở Thường vẫn bị bắt. Mã công cụ không sai. Ở META, GSU đã có trước khi lưu, nên bài N4-K gài GSU sai khuôn sau `save_copy` bị phép so A với B chặn trước; bài đạt mà không chứng minh được phép kiểm khuôn.
++
++Đã thêm chín bài N4-S1 đến S9: GSU sai khuôn có sẵn trong A và giữ nguyên ở B, nên chỉ phép kiểm khuôn bắt được. Mỗi bài đòi đúng dòng 6 của bảng delta và đúng lý do. Sau đó chạy lại toàn bộ `kiem6` ở hai cấu hình và 12 phép N4 ở cả hai: đều bị bắt. Các phép kiểm ngược khác của `kiem6` chỉ chạy ở Thường, như lần 1.
++
++## 3. FIX-02: BASE-082 vào lệnh 2
++
++Lệnh 2 nay chụp BASE-001, BASE-064, BASE-085, BASE-087, BASE-082, đúng thứ tự này, rồi chạy SIG-02 trên SKP của BASE-082 vừa chụp.
++
++036 đòi lệnh 2 báo không đạt khi SIG-02 thiếu hoặc lỗi. Mã lần 1 không có kết luận riêng cho lệnh 2 và chỉ ghi "CHƯA CHẠY" vào nhật ký. Vì vậy phải sửa thêm ba chỗ ngoài danh sách ca, đều trong `ma/dieu_phoi.rb`:
++
++| Thay đổi | Lý do |
++|---|---|
++| `xet_chup_thu`: kết luận LỆNH 2 ĐẠT hoặc KHÔNG ĐẠT, tính lại từ file đã ghi, lưu ở `kiem_cong_cu/CHUP_THU_*.json`, hiện ở hộp thoại và báo cáo | Thiếu ca, SIG-02 không đủ chín bài a đến i, bị dừng, bị đứt, plugin đổi: đều KHÔNG ĐẠT |
++| `chay_sig02` ở lệnh 2: không có model BASE-082 đạt thì ghi SIG-02 KHÔNG ĐẠT | Trước đây bị bỏ qua |
++| Lệnh 2 chạy theo đúng thứ tự danh sách | Trước đây theo thứ tự 96 ca, BASE-082 sẽ đứng trước BASE-085 |
++
++Lệnh 3 giữ nguyên hành vi, thứ tự và 96 ID.
++
++**Kết quả của luồng lệnh 2 giả lập** (đi từ bảng lệnh, chọn "2. Chụp thử 5 trường hợp"; `ket_qua_kiem_thu/nguyen_van/lenh_2_gia_lap.json`):
++
++| Bài | Kiểm gì | Kết quả, hai cấu hình |
++|---|---|---|
++| N14-L2 | Đúng năm ID, đúng thứ tự, không trùng, đều thuộc 96 ca | ĐẠT |
++| N14-L2a | Năm ca được chạy thật trong luồng; SIG-02 gọi đúng một lần, sau BASE-082 | ĐẠT |
++| N14-L2b | Chín bài a đến i được ghi, đều đạt, trên SKP BASE-082 của lượt đó (khớp SHA256) | ĐẠT |
++| N14-L2c | "LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài"; không có "CHƯA CHẠY" | ĐẠT |
++| N14-L2d đến L2l | BASE-082 lỗi, thiếu trong danh sách, mất SKP; một bài SIG-02 lỗi, chỉ có tám bài, SIG-02 sập, SIG-02 không được gọi; lượt đứt; người dùng dừng: lệnh 2 đều KHÔNG ĐẠT | ĐẠT |
++
++Phân biệt ba loại kết quả SIG-02:
++
++1. Chín bài SIG-02 chạy trong bộ giả lập `kiem`, `kiem3`, `kiem4`: đạt. Không dùng thay cho mục 2.
++2. SIG-02 do luồng lệnh 2 giả lập gọi trên BASE-082: 9/9 (N14-L2b).
++3. SIG-02 trên SketchUp thật: **chưa có kết quả nào**.
++
++## 4. Điều cần biết khi rà soát
++
++- Lượt chạy toàn bộ đầu tiên có một bài hỏng ở mỗi cấu hình của `kiem`: "Bộ công cụ và RBZ gốc không đổi". Do tôi sửa README và HUONG_DAN đúng lúc bài này so thư mục trước và sau. Đã chạy lại nguyên bộ `kiem` khi thư mục không bị đụng: 42/42 ở cả hai. Nguyên văn nộp là của lần chạy lại.
++- Nếu lệnh 2 KHÔNG ĐẠT rồi có người dùng lệnh 4 để chạy tiếp lượt đó, kết luận KHÔNG ĐẠT của lệnh 2 vẫn nằm trong báo cáo. Muốn có kết luận mới phải chạy lệnh 2 lượt mới.
++- Các giới hạn khác ở báo cáo lần 1, mục 7 (điểm 2 đến 5) vẫn còn nguyên.
++
++## 5. Phạm vi thay đổi
++
++- **Mã:** `ma/dieu_phoi.rb`, và một dòng ở `ma/bao_cao.rb`. Không file nào khác trong `ma/` đổi.
++- **Bài thử:** `kiem5.rb` (chỉ nhóm M12, thêm M12F), `kiem6.rb` (N14-L2, thêm N4-S1 đến S9), `kiem_nguoc.py` (thêm 8 phép). `gia_lap.rb` không đổi.
++- **Giữ nguyên từng byte:** `danh_sach.rb`, `mat_bang.rb`, `thuc_hien.rb`, `chu_ky.rb`, `sig02.rb`, `goc/`; plugin 1.30.1, RBZ, `do_api.rb`, `LQD_BASE_1.3.1/`, tài liệu 2.5.
++- Không đổi 96 ID, ngưỡng 0,01 mm, chuẩn chữ ký, điều kiện sở hữu model, GSU, nhật ký API, BAK.
+diff --git a/LQD_BASE_1.4.0/DOI_CHIEU_MODULE.md b/LQD_BASE_1.4.0/DOI_CHIEU_MODULE.md
+index 285c514..8907baa 100644
+--- a/LQD_BASE_1.4.0/DOI_CHIEU_MODULE.md
++++ b/LQD_BASE_1.4.0/DOI_CHIEU_MODULE.md
+@@ -35,7 +35,8 @@ Cột "Thiết kế" là mục trong `../thiet_ke/BASE_1.4.0/THIET_KE_LQD_BASE_1
+ | 7.5 | Nhật ký trước, sau API | `api_model.rb` `NhatKyApi` | N11 |
+ | 8 | Ba file giữ nguyên từng byte | | `sha256sum`, báo cáo mục 6 |
+ | 9 | Bảng 80 lần, 36 lần để yên, chu trình đầy đủ, 252 lệnh | `thu_moi_truong.rb` | D, N14 |
+-| 14.2 | Lệnh 2 bốn ca | `dieu_phoi.rb` `CHUP_THU` | N14-L2, N4-C7a, C7b |
++| 14.2 | Lệnh 2 năm ca, BASE-082 cuối, rồi SIG-02 | `dieu_phoi.rb` `CHUP_THU`, `chay_tiep`, `chay_sig02` | N14-L2, L2a, L2b; N4-C7a, C7b |
++| 14.2 | Kết luận riêng của lệnh 2: thiếu ca hoặc SIG-02 không đủ chín bài thì KHÔNG ĐẠT | `dieu_phoi.rb` `xet_chup_thu`; `bao_cao.rb` | N14-L2c đến L2l; KN-167 đến KN-174 |
+ 
+ Yêu cầu riêng ở `trao_doi/034`, mục 3.2:
+ 
+diff --git a/LQD_BASE_1.4.0/HUONG_DAN.md b/LQD_BASE_1.4.0/HUONG_DAN.md
+index ef05ba8..6f53c24 100644
+--- a/LQD_BASE_1.4.0/HUONG_DAN.md
++++ b/LQD_BASE_1.4.0/HUONG_DAN.md
+@@ -42,7 +42,7 @@ Bảng lệnh hiện ra. Chạy theo thứ tự, mỗi lần gõ lại dòng tr
+ | Bước | Lệnh | Kết quả cần thấy |
+ |---|---|---|
+ | 1 | Kiểm môi trường | Chọn nơi lưu bằng chứng. Công cụ gọi 252 lệnh, thay model 80 lần, rồi báo kết quả. KHÔNG ĐẠT thì dừng, xem mục 5 |
+-| 2 | Chụp thử 4 trường hợp (BASE-001, 064, 085, 087) | Báo 4/96. Mở `BAO_CAO_01.html`, xem ảnh có đúng thang không. Đây cũng là cách ước thời gian cho cả 96 |
++| 2 | Chụp thử 5 trường hợp (BASE-001, 064, 085, 087, 082), rồi SIG-02 trên BASE-082 | Báo 5/96 và "LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài". Báo KHÔNG ĐẠT thì dừng, gửi kết quả. Mở `BAO_CAO_01.html`, xem ảnh có đúng thang không. Đây cũng là cách ước thời gian cho cả 96 |
+ | 3 | Chụp đủ 96 trường hợp | Báo 96/96. SIG-01, SIG-02 (9 bài) và kiểm lại plugin chạy luôn trong bước này |
+ | 5 | Sao lưu, BAK-01 và BAK-02 | Chọn thư mục `BASE_...` vừa chụp, rồi chọn nơi thứ hai |
+ | 6 | BAK-03 | Chọn thư mục gốc, rồi thư mục cùng tên ở nơi sao lưu |
+@@ -69,7 +69,7 @@ BASE_20261229_090000_a1b2c3/     một lượt chụp
+   DANH_SACH_01.csv               bảng ID, model, ảnh, log, SHA256
+   SHA256SUMS_01.txt              SHA256 của mọi file, trừ nhat_ky.log vì file này còn ghi tiếp
+   goc/                           RBZ gốc và manifest
+-  kiem_cong_cu/                  SIG-02, BAK-01, BAK-02, BAK-03; DUT nếu lượt bị đứt
++  kiem_cong_cu/                  SIG-02, BAK-01, BAK-02, BAK-03; CHUP_THU (kết luận lệnh 2); DUT nếu lượt bị đứt
+   truong_hop/BASE-082/
+     BASE-082.skp                 model sau cùng, chỉ đọc
+     BASE-082_truoc.skp           model trước thao tác sửa (16 ca có sửa)
+diff --git a/LQD_BASE_1.4.0/README.md b/LQD_BASE_1.4.0/README.md
+index 02504af..4c43c09 100644
+--- a/LQD_BASE_1.4.0/README.md
++++ b/LQD_BASE_1.4.0/README.md
+@@ -6,7 +6,8 @@ Công cụ chụp chuẩn BASE cho LQD_Stair 1.30.1 nguyên gốc. Độc lập,
+ 
+ | File | Nội dung |
+ |---|---|
+-| `BAO_CAO_KIEM_THU_1.4.0.md` | Kết quả, lỗi tìm thấy, chỗ bài cũ đổi kỳ vọng, điều chưa chắc |
++| **`BAO_CAO_KIEM_THU_1.4.0_LAN_2.md`** | Mới nhất: sửa theo 036, kết quả chạy lại toàn bộ |
++| `BAO_CAO_KIEM_THU_1.4.0.md` | Lần 1, giữ nguyên. Kết quả, lỗi tìm thấy, chỗ bài cũ đổi kỳ vọng, điều chưa chắc |
+ | `DOI_CHIEU_MODULE.md` | Từng yêu cầu thiết kế ứng với module và bài thử nào |
+ | `HUONG_DAN.md` | Cách chạy trên SketchUp 2022, chỉ sau khi được cho phép |
+ | `GIOI_HAN.md` | Điều chưa kiểm được |
+diff --git a/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem5.rb b/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem5.rb
+index edfecda..32b04c3 100644
+--- a/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem5.rb
++++ b/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem5.rb
+@@ -473,6 +473,7 @@ if co_nhom?('M12')
+   $m12 = []
+   # Mỗi bài ghi đủ: input, mong đợi, thực tế, bằng chứng
+   def m12(so, input, mong, dat, thuc, chung)
++    return $m12_thu = [dat, thuc] if $m12_thu # chỉ dùng cho nhóm M12F: thử chính bộ kiểm fixture, không ghi thành bài
+     $m12 << [so, input, mong, thuc, dat ? 'PASS' : 'FAIL', chung]
+     ok "M12.#{so} #{input}: #{mong}", dat, "#{thuc} | #{chung}"
+   end
+@@ -483,30 +484,64 @@ if co_nhom?('M12')
+   def td(o) (o.attribute_dictionaries || []).map { |t| [t.name, t.h.dup, (t.con || []).size] } end
+   def nd(m) { 'entities' => m.entities.to_a, 'definitions' => m.definitions.to_a, 'materials' => m.materials.to_a, 'tags' => m.layers.to_a, 'scenes' => m.pages.to_a } end
+   HAI = LOI_VAO.first(2) # Kiểm môi trường và ca BASE đầu tiên
++  # [1.4.0, FIX-01 của 036] Dựng fixture theo ĐÚNG nội dung bài cần, ở cả hai cấu hình. Trước đây gan chỉ ghi thêm khóa,
++  # nên ở META từ điển có sẵn vẫn đủ khóa và bài "thiếu khóa" không còn thiếu.
++  # NEN: từ điển mà model mới của cấu hình đang chạy phải có sẵn, viết độc lập với gia_lap.rb để kiểm chéo
++  NEN = (ENV['LQD_META'] ? { 'temp' => T0, 'GeoReference' => GEO0, 'GSU_ContributorsInfo' => GSU0 } : {}).freeze
++  # Sửa ngay trên từ điển đang có; chưa có mới tạo. Không bao giờ tạo từ điển trùng tên
++  def dat_td(m, ten, h)
++    ds = (m.attribute_dictionaries || []).select { |t| t.name == ten }
++    raise "LỖI FIXTURE: có #{ds.size} từ điển #{ten}" if ds.size > 1
++    ds.empty? ? gan(m, ten, h) : ds[0].h.replace(h.dup)
++    m
++  end
++  # Model chỉ có đúng các từ điển hs. Chỉ dùng trên model giả lập riêng của bài
++  def chi_td(m, hs) (m.instance_variable_get(:@d) || {}).delete_if { |_, t| !hs.key?(t.name) }; hs.each { |t, h| dat_td(m, t, h) }; m end
++  # nil là đúng. mong: toàn bộ từ điển ở cấp model, so tên, khóa, kiểu, giá trị. them: phần riêng ngoài từ điển cấp model
++  def loi_fix(m, mong, them = nil, moi = false)
++    viet = ->(h) { h.map { |k, v| [k, v.class.name, v.inspect] }.sort }
++    co = td(m); l = []
++    l << 'có từ điển trùng tên' unless co.map(&:first).uniq.size == co.size
++    l << "từ điển ở model là #{co.map(&:first).sort}, cần #{mong.keys.sort}" unless co.map(&:first).sort == mong.keys.sort
++    co.each { |t, h, _| l << "nội dung #{t} không đúng như bài cần" if mong[t] && viet[h] != viet[mong[t]] }
++    l << 'có từ điển con' if !them && co.any? { |x| x[2] > 0 }
++    l << 'model không trống' if !them && (nd(m).reject { |k, _| k == 'tags' }.values.any?(&:any?) || m.layers.to_a.size != 1)
++    l << 'model đã có đường dẫn hoặc đã bị đánh dấu sửa' if !moi && (m.path != '' || m.modified?)
++    l << 'phần riêng của bài không đúng' if them && !them.call(m)
++    l.empty? ? nil : l.join('; ')
++  end
++  FIX = {}.compare_by_identity # cách dựng => [từ điển mong đợi ở model, phép kiểm phần riêng]
++  def fx(mong, them = nil, &f) FIX[f] = [mong, them]; f end
++  def td_la?(o, ten, h) td(o) == [[ten, h, 0]] end
++  # Dựng, trả lại cờ sửa, rồi kiểm. Bài không khai fixture thì cũng là lỗi fixture
++  def dung_fix(m, tao) tao.call(m); m.instance_variable_set(:@mod, false); x = FIX[tao]; x ? loi_fix(m, *x) : 'bài chưa khai fixture' end
+ 
+   # Được bỏ qua: chạy thật tới cùng, mọi model mới sau đó cũng mang các từ điển này
+   nhan = lambda do |so, input, hs, them = nil|
+-    tao = ->(m) { hs.each { |ten, h| gan(m, ten, h) } }
++    tao = fx(hs) { |m| chi_td(m, hs) }; fix = []
+     # bài 4 chụp đủ 96 trong giả lập, các bài khác chụp 3 trường hợp cho nhanh
+     kq = HAI.map(&:first).zip([HAI[0][1], so == '4' ? HAI[1][1] : -> { $lenh = '2'; $chon_thu_muc = [A]; L.bang_lenh }]).map do |loi, vao|
+-      do_san; m_don; m = Sketchup.that; tao.call(m); m.instance_variable_set(:@mod, false); $template = tao; ly = L::ModelDau.ly_do(m); t = anh(m); $sua.clear; truoc = nil
++      do_san; m_don; m = Sketchup.that; fix << dung_fix(m, tao); $template = ->(x) { tao.call(x); fix << loi_fix(x, hs, nil, true) }; ly = L::ModelDau.ly_do(m); t = anh(m); $sua.clear; truoc = nil
+       $trong_hop = -> { truoc = con_nguyen?(m, t) }; vao.call; hoi = $hoi.dup; UI.chay_het
+       [loi, ly, truoc, hoi.size, $da_dong.size, !m.valid?, $hop.last.to_s !~ /KHÔNG ĐẠT  |KHÔNG ĐẠT,|lỗi|không trống/, nha_het?, them ? them.call(hoi[0].to_s) : true]
+     end
++    return m12(so, input, 'bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết', false, "LỖI FIXTURE: #{fix.compact.uniq.join(' / ')}", "#{fix.compact.size}/#{fix.size} model sai") if fix.any?
+     dat = kq.all? { |_, ly, tr, h, dg, bo, xong, nha, th| ly == [] && tr && h == 2 && dg > 0 && bo && xong && nha && th }
+     m12(so, input, 'bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết', dat, dat ? 'phép kiểm trống không báo gì, hỏi 1 lượt 2 hộp, chạy hết' : kq.inspect[0, 400], kq.map { |k| "#{k[0]}: #{k[4]} lần đóng model sau khi gõ DONG, trước đó model nguyên từng byte" }.join('; '))
+   end
+   # Bị từ chối: qua cả hai lối vào, model nguyên từng byte, không hỏi, không lệnh sửa nào
+   chan = lambda do |so, input, tim, tao, mong = 'từ chối, nêu lý do'|
++    fix = []
+     kq = HAI.map do |loi, vao|
+-      do_san; m_don; m = Sketchup.that; tao.call(m); m.instance_variable_set(:@mod, false); t = anh(m); n = nd(m); tdt = td(m); sl = so_luot(A); $sua.clear
++      do_san; m_don; m = Sketchup.that; fix << dung_fix(m, tao); t = anh(m); n = nd(m); tdt = td(m); sl = so_luot(A); $sua.clear
+       vao.call; UI.chay_het
+       [loi, con_nguyen?(m, t), nd(m) == n, td(m).to_s == tdt.to_s, $hoi.empty?, $hop.last.to_s =~ tim ? true : false, so_luot(A) == sl, nha_het?, $hop.last.to_s[/từ điển thuộc tính[^;\n]*|[^\n]*(?:không đọc được|Không xác định)[^\n]*/]]
+     end
++    return m12(so, input, mong, false, "LỖI FIXTURE: #{fix.compact.uniq.join(' / ')}", 'bài không được tính') if fix.any?
+     dat = kq.all? { |x| x[1..7].all? }
+     m12(so, input, mong, dat, dat ? 'từ chối' : kq.inspect[0, 500], "thông báo: #{kq.map(&:last).uniq.join(' / ').to_s[0, 200]}; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG")
+   end
+-  md = ->(ten, h) { ->(m) { gan(m, ten, h) } }
++  md = ->(ten, h) { fx(NEN.merge(ten => h)) { |m| dat_td(m, ten, h) } }
+   bo = ->(h, *k) { h.reject { |a, _| k.include?(a) } }
+ 
+   nhom('M12A') do
+@@ -525,13 +560,15 @@ if co_nhom?('M12')
+     chan.call('9', 'GeoReference có thêm khóa', /thừa khóa DiaChi/, md['GeoReference', GEO0.merge('DiaChi' => 'x')])
+     GEO0.each_key { |k| chan.call("10 (#{k})", "GeoReference thiếu khóa #{k}", /thiếu khóa #{k}/, md['GeoReference', bo[GEO0, k]]) }
+     [true, 'false', nil, 0].each { |v| chan.call("11 (#{v.inspect})", "UsesGeoReferencing = #{v.inspect}", /UsesGeoReferencing = /, md['GeoReference', GEO0.merge('UsesGeoReferencing' => v)]) }
+-    chan.call('12', 'georeferenced? = true, từ điển vẫn ghi false', /georeferenced\? không phải false/, ->(m) { gan(m, 'GeoReference', GEO0); m.geo = true })
++    chan.call('12', 'georeferenced? = true, từ điển vẫn ghi false', /georeferenced\? không phải false/, fx(NEN.merge('GeoReference' => GEO0), ->(m) { m.georeferenced? == true }) { |m| dat_td(m, 'GeoReference', GEO0); m.geo = true })
+     HONG = lambda do |so, input, lop, ham, khoi, hs|
++      fix = []; dung = fx(NEN.merge(hs)) { |m| hs.each { |a, h| dat_td(m, a, h) } }
+       kq = HAI.map do |loi, vao|
+-        do_san; m_don; m = Sketchup.that; hs.each { |a, h| gan(m, a, h) }; m.instance_variable_set(:@mod, false); t = anh(m); $sua.clear
++        do_san; m_don; m = Sketchup.that; fix << dung_fix(m, dung); t = anh(m); $sua.clear
+         thay(lop, ham, khoi) { vao.call }; $khoa_hong = nil
+         [loi, con_nguyen?(m, t), $hoi.empty?, $hop.last.to_s =~ /không đọc được|Không xác định được|không phải false/ ? true : false, nha_het?, $hop.last.to_s[/[^\n]*(?:không đọc được|Không xác định được|không phải false)[^\n]*/]]
+       end
++      return m12(so, input, 'từ chối', false, "LỖI FIXTURE: #{fix.compact.uniq.join(' / ')}", 'bài không được tính') if fix.any?
+       dat = kq.all? { |x| x[1..4].all? }
+       m12(so, input, 'từ chối', dat, dat ? 'từ chối' : kq.inspect[0, 500], "thông báo: #{kq[1].last.to_s[-160..-1] || kq[1].last}; model nguyên từng byte, không hỏi DONG")
+     end
+@@ -547,20 +584,21 @@ if co_nhom?('M12')
+     chan.call('15', 'GSU_ContributorsInfo có thêm khóa', /thừa 1 khóa/, md['GSU_ContributorsInfo', GSU0.merge('NicknamesKey' => ['a'])])
+     GSU0.each_key { |k| chan.call("16 (#{k})", "GSU_ContributorsInfo thiếu khóa #{k}", /thiếu khóa #{k}/, md['GSU_ContributorsInfo', bo[GSU0, k]]) }
+     chan.call('16 (kiểu)', 'VersionKey là chuỗi', /VersionKey sai kiểu hoặc sai giá trị \(kiểu String\)/, md['GSU_ContributorsInfo', GSU0.merge('VersionKey' => '1000')])
+-    chan.call('17', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở definition', /"GSU_ContributorsInfo" ở definition/, ->(m) { gan(m.definitions.add('Niraj'), 'GSU_ContributorsInfo', GSU0) })
+-    chan.call('18 (group)', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở group', /"GSU_ContributorsInfo" ở đối tượng/, ->(m) { gan(m.entities.add_group, 'GSU_ContributorsInfo', GSU0) })
+-    chan.call('18 (component)', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở component', /"GSU_ContributorsInfo" ở đối tượng/, ->(m) { gan(m.entities.add_instance(m.definitions.add('C'), Geom::Transformation.new), 'GSU_ContributorsInfo', GSU0) })
+-    { 'temp' => T0, 'GeoReference' => GEO0 }.each { |ten, h| chan.call("18 (#{ten} ở tag)", "#{ten} đúng khuôn nhưng nằm ở tag mặc định", /"#{ten}" ở tag/, ->(m) { gan(m.layers[0], ten, h) }) }
+-    ba = ->(m) { gan(m, 'temp', T0); gan(m, 'GeoReference', GEO0); gan(m, 'GSU_ContributorsInfo', GSU0) }
+-    chan.call('19', 'VRayInfo, kèm ba từ điển hợp lệ', /"VRayInfo" ở model/, ->(m) { ba[m]; gan(m, 'VRayInfo', 'version' => 1) })
+-    chan.call('20', 'VRayPlugins, kèm ba từ điển hợp lệ', /"VRayPlugins" ở model/, ->(m) { ba[m]; gan(m, 'VRayPlugins', '/RenderView' => 'x') })
++    chan.call('17', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở definition', /"GSU_ContributorsInfo" ở definition/, fx(NEN, ->(m) { m.definitions.to_a.size == 1 && td_la?(m.definitions.to_a[0], 'GSU_ContributorsInfo', GSU0) }) { |m| gan(m.definitions.add('Niraj'), 'GSU_ContributorsInfo', GSU0) })
++    chan.call('18 (group)', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở group', /"GSU_ContributorsInfo" ở đối tượng/, fx(NEN, ->(m) { m.entities.to_a.size == 1 && td_la?(m.entities.to_a[0], 'GSU_ContributorsInfo', GSU0) }) { |m| gan(m.entities.add_group, 'GSU_ContributorsInfo', GSU0) })
++    chan.call('18 (component)', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở component', /"GSU_ContributorsInfo" ở đối tượng/, fx(NEN, ->(m) { m.entities.to_a.size == 1 && td_la?(m.entities.to_a[0], 'GSU_ContributorsInfo', GSU0) }) { |m| gan(m.entities.add_instance(m.definitions.add('C'), Geom::Transformation.new), 'GSU_ContributorsInfo', GSU0) })
++    { 'temp' => T0, 'GeoReference' => GEO0 }.each { |ten, h| chan.call("18 (#{ten} ở tag)", "#{ten} đúng khuôn nhưng nằm ở tag mặc định", /"#{ten}" ở tag/, fx(NEN, ->(m) { td_la?(m.layers[0], ten, h) }) { |m| gan(m.layers[0], ten, h) }) }
++    ba_td = { 'temp' => T0, 'GeoReference' => GEO0, 'GSU_ContributorsInfo' => GSU0 }; ba = ->(m) { ba_td.each { |a, h| dat_td(m, a, h) } }
++    chan.call('19', 'VRayInfo, kèm ba từ điển hợp lệ', /"VRayInfo" ở model/, fx(ba_td.merge('VRayInfo' => { 'version' => 1 })) { |m| ba[m]; gan(m, 'VRayInfo', 'version' => 1) })
++    chan.call('20', 'VRayPlugins, kèm ba từ điển hợp lệ', /"VRayPlugins" ở model/, fx(ba_td.merge('VRayPlugins' => { '/RenderView' => 'x' })) { |m| ba[m]; gan(m, 'VRayPlugins', '/RenderView' => 'x') })
+     ['DuAn', 'Temp', 'temp ', 'temp2', 'georeference', 'GeoReference2', 'My_GeoReference', 'GSU_Contributors', 'TempShadowInfo'].each { |ten| chan.call("21 (#{ten})", "Từ điển lạ tên \"#{ten}\"", /"#{ten}" ở model/, md[ten, T0]) }
+-    chan.call('21 (từ điển con)', 'temp đúng khuôn nhưng chứa từ điển con', /có từ điển con/, ->(m) { gan(m, 'temp', T0); m.attribute_dictionaries[0].con = [Sketchup::Dict.new('an')] })
++    chan.call('21 (từ điển con)', 'temp đúng khuôn nhưng chứa từ điển con', /có từ điển con/, fx(NEN.merge('temp' => T0), ->(m) { td(m).select { |x| x[2] == 1 }.map(&:first) == ['temp'] }) { |m| dat_td(m, 'temp', T0); m.attribute_dictionaries.find { |t| t.name == 'temp' }.con = [Sketchup::Dict.new('an')] })
+     HONG.call('22', 'Danh sách từ điển không đọc được', Sketchup::Model, :attribute_dictionaries, ->(*) { raise 'hỏng' }, { 'temp' => T0 })
+     HONG.call('22 (khóa)', 'Danh sách khóa không đọc được', Sketchup::Dict, :keys, ->(*) { raise 'hỏng' }, { 'temp' => T0 })
+   end
+   nhom('M12C') do
+-    ba = ->(m) { gan(m, 'temp', T0); gan(m, 'GeoReference', GEO0); gan(m, 'GSU_ContributorsInfo', GSU0); m.instance_variable_set(:@mod, false) }
++    ba_td = { 'temp' => T0, 'GeoReference' => GEO0, 'GSU_ContributorsInfo' => GSU0 }
++    ba = ->(m) { chi_td(m, ba_td); m.instance_variable_set(:@mod, false); x = loi_fix(m, ba_td); raise "LỖI FIXTURE: #{x}" if x }
+     do_san; m_don; m = Sketchup.that; ba[m]; t = anh(m); a = td(m); n = nd(m); mo = m.modified?; $sua.clear
+     3.times { L::ModelDau.xet(m); L::ModelDau.dau(m); L::ModelDau.canh_bao_geo(L::ModelDau.thuoc_tinh_model(m)) }
+     m12('23', 'Chạy phép kiểm 3 lần trên model có cả ba từ điển', 'không từ điển nào đổi', td(m) == a && $sua.empty?, "#{td(m).size} từ điển, #{td(m).sum { |x| x[1].size }} khóa, trùng trước và sau", 'so từng khóa và giá trị; bộ đếm set_attribute = 0')
+@@ -650,5 +688,32 @@ if co_nhom?('M13')
+     ['DON', 'DONGG', 'D ONG', 'ĐÓNG', '', 'có'].each { |g| do_san; m_don; m = Sketchup.that; t0 = anh(m); $go = [g]; $sua.clear; LOI_VAO.values[0].call; ok "M13 Gõ \"#{g}\" thay vì DONG: vẫn là hủy", $hop.last.include?('Đã hủy') && con_nguyen?(m, t0) }
+   end
+ end
++# ================= M12F: thử chính cách dựng fixture của M12 (036, FIX-01). Đặt cuối để không đổi ID bài cũ =================
++if co_nhom?('M12')
++  nhom('M12F') do
++    moi = -> { do_san; m_don; Sketchup.that }; geo = 'GeoReference'; gsu = 'GSU_ContributorsInfo'
++    ok 'M12F.1 Model mới của cấu hình đang chạy có đúng tập từ điển nền đã khai', loi_fix(moi.call, NEN).nil?, loi_fix(Sketchup.that, NEN)
++    # Đúng 11 bài từng hỏng ở META: đủ khóa thì phép kiểm trống không báo gì, bỏ đúng một khóa thì có đúng một lý do nêu tên khóa đó
++    { geo => GEO0, gsu => GSU0 }.each do |ten, h|
++      h.each_key do |k|
++        a = L::ModelDau.ly_do(dat_td(moi.call, ten, h).tap { |m| m.instance_variable_set(:@mod, false) }); m = moi.call; dat_td(m, ten, h.reject { |x, _| x == k }); m.instance_variable_set(:@mod, false); b = L::ModelDau.ly_do(m)
++        ok "M12F.2 (#{ten}, #{k}) Cùng một cách dựng: đủ khóa thì được nhận, thiếu riêng khóa này thì bị từ chối vì đúng khóa này", a == [] && b.size == 1 && b[0].include?("thiếu khóa #{k}"), [a, b].inspect
++      end
++    end
++    { 'temp' => T0, gsu => GSU0 }.each { |ten, h| m = chi_td(moi.call, ten => h); m.instance_variable_set(:@mod, false); ok "M12F.3 Model chỉ có #{ten}: đúng một từ điển, đúng nội dung, được nhận", td(m) == [[ten, h, 0]] && L::ModelDau.ly_do(m) == [], td(m).inspect }
++    # Fixture sai thì phải bị bắt
++    cu = ->(m, ten, h) { Sketchup.dat_san(m); gan(m, ten, h); m.instance_variable_set(:@mod, false) }
++    m = moi.call; cu.call(m, geo, GEO0.reject { |k, _| k == 'Latitude' }); ok 'M12F.4 Cách dựng cũ (ghi thêm khóa vào từ điển có sẵn) bị phép kiểm fixture bắt', loi_fix(m, NEN.merge(geo => GEO0.reject { |k, _| k == 'Latitude' })).to_s.include?('nội dung GeoReference')
++    m = moi.call; Sketchup.dat_san(m); ok 'M12F.5 Bài "chỉ có temp" mà model còn từ điển khác: bị bắt', loi_fix(m, 'temp' => T0).to_s.include?('từ điển ở model là')
++    m = moi.call; dat_td(m, geo, GEO0); m.instance_variable_get(:@d)['x'] = Sketchup::Dict.new(geo).tap { |x| x.h.merge!(GEO0) }; m.instance_variable_set(:@mod, false); e = begin; dat_td(m, geo, GEO0); nil; rescue RuntimeError => x; x; end
++    ok 'M12F.6 Hai từ điển trùng tên: bị bắt, và hàm dựng từ chối sửa', loi_fix(m, NEN.merge(geo => GEO0)).to_s.include?('trùng tên') && e && e.message.include?('LỖI FIXTURE')
++    m = moi.call; dat_td(m, geo, GEO0.merge('Latitude' => 40)); m.instance_variable_set(:@mod, false); ok 'M12F.7 Sai kiểu dữ liệu, đúng tên khóa: bị bắt', loi_fix(m, NEN.merge(geo => GEO0)).to_s.include?('nội dung GeoReference')
++    thu = ->(&b) { $m12_thu = true; b.call; x = $m12_thu; $m12_thu = nil; x }
++    a = thu.call { chan.call('F', 'x', /thiếu khóa Latitude/, fx(NEN.merge(geo => GEO0)) { |x| dat_td(x, geo, GEO0.reject { |k, _| k == 'Latitude' }) }) }
++    b = thu.call { chan.call('F', 'x', /thiếu khóa Latitude/, ->(x) { dat_td(x, geo, GEO0.reject { |k, _| k == 'Latitude' }) }) }
++    ok 'M12F.8 Fixture sai hoặc chưa khai: bài bị tính là không đạt vì LỖI FIXTURE, dù công cụ có từ chối đúng', [a, b].all? { |x| x[0] == false && x[1].start_with?('LỖI FIXTURE') }, [a, b].inspect
++    c = thu.call { chan.call('F', 'x', /thiếu khóa Latitude/, md[geo, GEO0]) }; ok 'M12F.9 Đối chứng: từ điển đủ khóa mà mong bị từ chối thì bài phải hỏng, không tự đạt', c[0] == false && !c[1].start_with?('LỖI FIXTURE'), c.inspect[0, 300]
++  end
++end
+ $hoi_that = false
+ puts "TỔNG: #{$tong}"
+diff --git a/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb b/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb
+index 3f3c397..4349277 100644
+--- a/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb
++++ b/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb
+@@ -188,6 +188,14 @@ nhomn('N4') do
+     $bat_con = false; ra = $con + $hop.join + G.liet_ke(l.dir).reject { |f| f =~ /\.(skp|rbz|png)\z/ }.map { |f| File.binread(File.join(l.dir, f)).force_encoding('UTF-8') }.join
+     ok "N4-K#{i + 1} GSU sai khuôn (#{t}) sau save_copy: L2, dừng, không lộ khóa thừa hay giá trị", dung?(l) && dut(l)['loai'] == 'L2' && !hs0(l)['sig01']['dat'] && !ra.include?('KhoaLaBiMat') && !ra.include?('giaTriLaBiMat'), dut(l)['loi_goc']
+   end
++  # Sai khuôn CÓ SẴN trong A và giữ nguyên ở B: phép so A với B không thấy gì, chỉ phép kiểm khuôn bắt được.
++  # Cần cho META, nơi GSU đã có từ trước: ở N4-K, phép so A với B đã chặn trước phép kiểm khuôn
++  ly_khuon = [/LastModifiedByKey sai kiểu/, /LastModifiedByKey sai kiểu/, /thiếu khóa LastModifiedByKey/, /thiếu khóa VersionKey/, /VersionKey sai kiểu/, /VersionKey sai kiểu/, /VersionKey sai kiểu/, /thừa 1 khóa/, /thiếu khóa LastModifiedByKey/]
++  sai.each_with_index do |(t, h), i|
++    thay(SC, :chup_anh, ->(m, d, id) { r = g5_chup_anh(m, d, id); gan_td(Sketchup.that, GSU, h); r }) do
++      l, = chay_loi {}; ok "N4-S#{i + 1} GSU sai khuôn (#{t}) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn", dung?(l) && dut(l)['loai'] == 'L2' && tep(l, 'BASE-001', '_delta.json')['file']['skp']['dong'] == 6 && dut(l)['loi_goc'] =~ ly_khuon[i] ? true : false, dut(l).inspect[0, 400]
++    end
++  end
+   # Giá trị trùng với chữ hoặc cú pháp JSON không được làm hỏng file bằng chứng
+   ['true', 'null', '","dat":"', 'khoa', 'String', '1000'].each_with_index { |v, i| l, = chay_loi { $gsu_moi = { NG => v, 'VersionKey' => 1000 }; $khi_luu = ->(m, _) { gan_td(m, GSU, NG => v, 'VersionKey' => 1001) } }; x = Dir.glob("#{l.dir}/**/*.json*").map { |f| (f.end_with?('l') ? G.doc_jsonl(f) : G.doc_json(f)) && nil rescue File.basename(f) }.compact; ok "N4-J#{i + 1} Giá trị GSU là #{v.inspect}: mọi file JSON vẫn đọc được, vẫn dừng vì sai khuôn", x.empty? && dung?(l), [x, dut(l) && dut(l)['loi_goc']].inspect }
+   l, = chay_loi { $khi_luu = ->(m, _) { m.them_gsu; m.attribute_dictionaries.find { |x| x.name == GSU }.con = [Sketchup::Dict.new('con')] } }; ok 'N4-K10 GSU có từ điển con: L2, dừng', dung?(l) && dut(l)['loi_goc'].include?('từ điển con')
+@@ -486,7 +494,40 @@ nhomn('N14') do
+   ok 'N14-EX1 Có extension khác đang nạp: từ chối trước khi hỏi model, chỉ nêu số lượng, không nêu tên', a.all?, $hop.inspect
+   def la.loaded?; false end; ex << la; ok 'N14-EX2 Extension khác đã tắt: không chặn', MT.extension_la == 0; ex.delete(la)
+   thay(Sketchup.singleton_class, :extensions, -> { raise 'hỏng' }) { ok 'N14-EX3 Không đọc được danh sách extension: không đạt', MT.kiem.find { |x| x[0].include?('extension duy nhất') }[1] == false }
+-  don; ok 'N14-L2 Lệnh 2 đúng bốn ca đã chốt', L.singleton_class::CHUP_THU == %w[BASE-001 BASE-064 BASE-085 BASE-087]
++  nam = %w[BASE-001 BASE-064 BASE-085 BASE-087 BASE-082]; ct = SC::CHUP_THU
++  don; ok 'N14-L2 Lệnh 2 đúng năm ca đã chốt, đúng thứ tự, không trùng, đều thuộc 96 ca, BASE-082 cuối cùng', ct == nam && ct.uniq.size == 5 && (ct - DN.tat_ca.map { |c| c[:id] }).empty? && DN.tat_ca.find { |c| c[:id] == ct.last }[:ma] == 'DOILC-SATGO' && SC::LENH[1] == '2. Chụp thử 5 trường hợp', ct.inspect
++  # Đi đúng đường của người dùng: bảng lệnh, chọn lệnh 2, chọn thư mục
++  UI.define_singleton_method(:select_directory) { |*| A }; hn = UI.method(:inputbox)
++  lenh2 = lambda do |&b|
++    san; $thu_tu = []; $lan_sig = 0
++    UI.define_singleton_method(:inputbox) { |*| [SC::LENH[1]] }
++    thay(L::Luot, :mo_ca, ->(id) { $thu_tu << id; g5_mo_ca(id) }) do
++      thay(SC, :chay_sig02, ->(lu, *a) { next if $bo_sig; $lan_sig += 1; $thu_tu << (lu.ho_so.any? { |h| h['id'] == 'BASE-082' } ? 'SIG-02 sau khi 082 có hồ sơ' : 'SIG-02'); g5_chay_sig02(lu, *a) }) do
++        L.bang_lenh; b&.call; begin; UI.chay_het; rescue Interrupt; nil; end
++      end
++    end
++    l = L.luot; [l, L::BaoCao.moi_nhat(l.dir, 'CHUP_THU'), L::BaoCao.moi_nhat(l.dir, 'SIG-02'), File.read(File.join(l.dir, 'nhat_ky.log'))]
++  end
++  l, kl, sig, nk = lenh2.call
++  ok 'N14-L2a Lệnh 2 từ bảng lệnh: chạy đúng năm ca theo thứ tự, SIG-02 được gọi đúng một lần, sau khi BASE-082 xong', $thu_tu == nam + ['SIG-02 sau khi 082 có hồ sơ'] && $lan_sig == 1 && l.ho_so.map { |h| [h['id'], h['trang_thai'], h['sig01']['dat']] }.sort == nam.sort.map { |i| [i, 'ĐÃ CHỤP', true] }, $thu_tu.inspect
++  bai = sig['ket_qua'].reject { |r| r['tham_khao'] }
++  ok 'N14-L2b SIG-02 của lệnh 2 chạy trên SKP BASE-082 của chính lượt này, đủ chín bài a đến i, bài nào cũng đạt', sig['dat'] && sig['model'] == 'BASE-082' && bai.map { |r| r['loi_gai'][0] } == %w[a b c d e f g h i] && bai.all? { |r| r['dat'] == true } && (x = sig['ban_chep'].select { |q| q['file'] == 'BASE-082.skp' }).size == 3 && x.all? { |q| q['sha256'] == l.ho_so.find { |h| h['id'] == 'BASE-082' }['file']['skp']['sha256'] }, bai.map { |r| [r['loi_gai'], r['dat']] }.inspect
++  ok 'N14-L2c Lệnh 2 kết luận ĐẠT ở file, hộp thoại và báo cáo; không có dòng "SIG-02 CHƯA CHẠY"', kl['dat'] && kl['can'] == nam && kl['ly_do'].empty? && $hop.last.include?('LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài') && !nk.include?('CHƯA CHẠY') && File.read(Dir.glob("#{l.dir}/BAO_CAO_*.md").max).include?('Lệnh 2: năm ca và SIG-02'), [$hop.last, kl].inspect[0, 500]
++  File.write(File.join(RA, 'LENH_2.json'), JSON.pretty_generate('nguon' => 'GIẢ LẬP, không phải SketchUp thật', 'thu_tu_chay' => $thu_tu, 'ket_luan' => kl.reject { |k, _| k == 'luc' }, 'sig02' => { 'model' => sig['model'], 'dat' => sig['dat'], 'bai' => sig['ket_qua'].map { |r| [r['loi_gai'], r['tham_khao'] ? 'tham khảo' : (r['dat'] ? 'ĐẠT' : 'KHÔNG ĐẠT')] } }) + "\n")
++  khong = lambda do |ma, ten, ly, b = nil, &boc|
++    l, kl, sig, nk = boc ? boc.call(-> { lenh2.call(&b) }) : lenh2.call(&b)
++    ok "#{ma} #{ten}: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua", kl && kl['dat'] == false && kl['ly_do'].any? { |y| y.include?(ly) } && $hop.last.include?('LỆNH 2: KHÔNG ĐẠT') && !$hop.last.include?('LỆNH 2: ĐẠT') && !(sig && sig['dat'] && ly.include?('SIG')) && !nk.include?('SIG-02 CHƯA CHẠY'), [$hop.last, kl && kl['ly_do'], sig && sig['dat']].inspect[0, 500]
++  end
++  khong.call('N14-L2d', 'BASE-082 lỗi khi dựng (L1)', 'SIG-02 không đạt') { |c| thay(L::ThucHien, :doi_lan_can, -> { raise 'hỏng' }) { c.call } }
++  khong.call('N14-L2e', 'Danh sách thiếu BASE-082', 'SIG-02 không đạt') { |c| cu = SC.send(:remove_const, :CHUP_THU); SC.const_set(:CHUP_THU, cu - ['BASE-082']); begin; c.call; ensure; SC.send(:remove_const, :CHUP_THU); SC.const_set(:CHUP_THU, cu); end }
++  khong.call('N14-L2f', 'File SKP của BASE-082 mất trước khi SIG-02 chạy', 'SIG-02 không đạt') { |c| thay(SC, :ghi_ho_so, ->(lu, tt) { r = g5_ghi_ho_so(lu, tt); if tt[:ca][:id] == 'BASE-082' then f = tt[:file]['skp']; File.chmod(0o644, f); File.delete(f) end; r }) { c.call } }
++  khong.call('N14-L2g', 'Một bài SIG-02 bị lỗi', 'SIG-02 không đạt') { |c| thay(L::Sig02, :doi_dinh_that, ->(_) { raise 'hỏng' }) { c.call } }
++  khong.call('N14-L2h', 'SIG-02 chỉ ghi tám bài, bài nào cũng đạt', 'đủ chín bài') { |c| thay(L::Sig02, :qua_dia, ->(*a) { g5_qua_dia(*a).first(1) }) { c.call } }
++  khong.call('N14-L2i', 'SIG-02 sập giữa chừng', 'SIG-02 không đạt') { |c| thay(L::Sig02, :chay, -> { raise 'hỏng' }) { c.call } }
++  khong.call('N14-L2j', 'BASE-087 có GSU sai cấp, lượt đứt trước BASE-082', 'lượt bị đứt', -> { $gsu_save_as = true })
++  khong.call('N14-L2k', 'Người dùng dừng sau ca đầu', 'bị dừng giữa chừng', -> { nhip(1); L.dung })
++  khong.call('N14-L2l', 'SIG-02 bị bỏ hẳn, không được gọi', 'SIG-02 chưa chạy') { |c| $bo_sig = true; begin; c.call; ensure; $bo_sig = false; end }
++  UI.define_singleton_method(:inputbox, hn)
+   m1 = lambda { don; quen; do_mt; L.xin_model_dau!; [L.moi_truong_da_dat?, L.instance_variable_set(:@moi_truong_pid, 1), L.moi_truong_da_dat?].values_at(0, 2) }; ok 'N14-P1 Kết quả lệnh 1 không dùng được ở lần mở SketchUp khác', m1.call == [true, false]
+ end
+ $template = nil
+diff --git a/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem_nguoc.py b/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem_nguoc.py
+index cc36744..a2b9f05 100644
+--- a/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem_nguoc.py
++++ b/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem_nguoc.py
+@@ -181,6 +181,15 @@ C6=[
+ ('N14 Nêu tên extension',MO,"\"Có #{la} extension khác đang nạp.","\"Có #{la} extension khác đang nạp: #{Sketchup.extensions.map(&:name)}.",'N14'),
+ ('N14 Kết quả dùng được ở lần mở khác',M," && @moi_truong_pid == Process.pid"," && true",'N14'),
+ ('N14 Tệp thử lạ không bị thấy',M,"      l << \"tệp lạ trong thư mục tạm: #{la.map { |f| File.basename(f) }.join(', ')}\" unless la.empty?\n","",'N14'),
++# Lệnh 2 có BASE-082 và SIG-02 (trao_doi/036, FIX-02)
++('N14 Lệnh 2 thiếu BASE-082',D,"BASE-087 BASE-082].freeze","BASE-087].freeze",'N14'),
++('N14 BASE-082 không đứng cuối',D,"      ds = ds.sort_by { |c| chi.index(c[:id]) } if chi # đúng thứ tự danh sách được giao\n","",'N14'),
++('N14 Lệnh 2 không gọi SIG-02',D,"      viec << -> { chay_sig02(luot, thu) }\n","",'N14'),
++('N14 Không có model BASE-082 thì chỉ ghi nhật ký',D," if bat_buoc\n"," if false\n",'N14'),
++('N14 Không đòi đủ chín bài',D,"unless bai.map { |r| r['loi_gai'].to_s[0] } == CHIN_BAI\n","if false\n",'N14'),
++('N14 Lệnh 2 bỏ qua kết quả SIG-02',D,"unless s['dat'] == true && dat == 9\n","if false\n",'N14'),
++('N14 Lượt đứt không có kết luận lệnh 2',D,"      hong = thu ? ->(e) { xet_chup_thu(luot, false, [], e) } : nil\n","      hong = nil\n",'N14'),
++('N14 Bị dừng vẫn không nêu',D,"      l << 'bị dừng giữa chừng' if bi_dung\n","",'N14'),
+ ]
+ src=open(f'{G}/ma/{S}',encoding='utf8').read()
+ line="      raise LoiSoHuu, \"Đã gọi đóng nhưng"
+diff --git a/LQD_BASE_1.4.0/ma/bao_cao.rb b/LQD_BASE_1.4.0/ma/bao_cao.rb
+index 2b53f38..10e416f 100644
+--- a/LQD_BASE_1.4.0/ma/bao_cao.rb
++++ b/LQD_BASE_1.4.0/ma/bao_cao.rb
+@@ -39,6 +39,7 @@ module LqdBase
+           ['BASE đủ 96 trường hợp', xong.size == 96, "#{xong.size}/96"],
+           ['Nhật ký API đủ cặp dòng', (nk = NhatKyApi.kiem(NhatKyApi.cac_file(luot.dir))).empty?, nk.empty? ? 'Đủ' : nk.first(5).join('; ') + (nk.size > 5 ? "; còn #{nk.size - 5} dòng" : '')],
+           ['SIG-01', xong.size == 96 && xong.all? { |h| h['sig01']['dat'] }, "#{xong.count { |h| h['sig01']['dat'] }}/96 không có khác biệt"],
++          *((ct = moi_nhat(luot.dir, 'CHUP_THU')) ? [['Lệnh 2: năm ca và SIG-02', ct['dat'], ([ct['tom_tat']] + ct['ly_do']).join('; ')]] : []),
+           ['SIG-02', sig2 && sig2['dat'], sig2 ? "#{sig2['ket_qua'].count { |r| r['dat'] && !r['tham_khao'] }}/#{sig2['ket_qua'].count { |r| !r['tham_khao'] }} bài đạt" : 'Chưa chạy'],
+           *%w[BAK-01 BAK-02 BAK-03].map { |b| r = moi_nhat(luot.dir, b); [b, r && r['dat'], r ? r['tom_tat'] : 'Chưa chạy'] }
+         ] }
+diff --git a/LQD_BASE_1.4.0/ma/dieu_phoi.rb b/LQD_BASE_1.4.0/ma/dieu_phoi.rb
+index d6bf139..5d5107a 100644
+--- a/LQD_BASE_1.4.0/ma/dieu_phoi.rb
++++ b/LQD_BASE_1.4.0/ma/dieu_phoi.rb
+@@ -218,14 +218,14 @@ module LqdBase
+           sot.each { |x| l.log("LỖI DỌN DẸP. #{x}") }
+           l.kiem('DUT', 'luot' => 'CHƯA HOÀN THÀNH', 'loai' => LqdBase.loai_dut(loi), 'loi_goc' => ten, 'nguyen_nhan' => loi.cause && CuaRa.loi(loi.cause), 'vet' => (loi.backtrace || []).first(8), 'loi_don_dep' => sot)
+         end
+-        khi_loi.call(loi) if khi_loi
++        them = khi_loi.call(loi) if khi_loi
+       rescue StandardError => e
+         CuaRa.console("Không ghi được nhật ký: #{CuaRa.loi(e)}")
+       end
+       CuaRa.console "#{ten}\n#{(loi.backtrace || []).first(8).join("\n")}", sot
+       raise loi unless loi.is_a?(StandardError) || loi.is_a?(NotImplementedError)
+       return if tu_bao
+-      bao("Dừng vì lỗi: #{CuaRa.chu_loi(loi)}\n#{sot.map { |x| "#{x}\n" }.join}#{dir ? 'Lượt này CHƯA hoàn thành. Các trường hợp đã xong vẫn còn, dùng lệnh 4 để chạy nốt.' : 'Chưa chụp gì.'}")
++      bao("#{"#{them}\n" if them.is_a?(String)}Dừng vì lỗi: #{CuaRa.chu_loi(loi)}\n#{sot.map { |x| "#{x}\n" }.join}#{dir ? 'Lượt này CHƯA hoàn thành. Các trường hợp đã xong vẫn còn, dùng lệnh 4 để chạy nốt.' : 'Chưa chụp gì.'}")
+     end
+ 
+     # Chỉ có tác dụng giữa hai trường hợp. Trường hợp đang chạy sẽ chạy hết
+@@ -641,17 +641,20 @@ module LqdBase
+       luot.log("#{id} #{ca[:ma]} #{h['trang_thai']} SIG-01=#{ly_do.empty? ? 'đạt' : "không đạt (#{ly_do.join('; ')})"} #{h['giay']}s")
+     end
+ 
++    SIG02_CA = 'BASE-082'.freeze # DOILC-SATGO: thang sắt hộp bậc gỗ, đã đổi lan can
++
+     attr_reader :luot # lượt gần nhất
+ 
+     # Bắt đầu lượt mới. Kiểm môi trường chạy qua nhiều nhịp trước, đạt mới tạo thư mục lượt
+-    def chup(cha, chi: nil, khac: false)
++    # thu: đây là lệnh 2, có kết luận riêng ĐẠT hoặc KHÔNG ĐẠT
++    def chup(cha, chi: nil, khac: false, thu: false)
+       @luot = nil
+       return unless san_sang?(khac)
+       dam_bao_moi_truong(cha) do
+         mo_phien do
+           @luot = Luot.tao(cha, khac, moi_truong_do)
+           vao_luot(@luot)
+-          chay_tiep(@luot, chi)
++          chay_tiep(@luot, chi, thu)
+         end
+       end
+     end
+@@ -688,24 +691,58 @@ module LqdBase
+       xin_model_dau!
+     end
+ 
+-    def chay_tiep(luot, chi)
++    def chay_tiep(luot, chi, thu = false)
+       xong = luot.ho_so.select { |h| h['trang_thai'] == 'ĐÃ CHỤP' && h['sig01']['dat'] }.map { |h| h['id'] }
+       ds = DanhSach.tat_ca.reject { |c| xong.include?(c[:id]) || (chi && !chi.include?(c[:id])) }
++      ds = ds.sort_by { |c| chi.index(c[:id]) } if chi # đúng thứ tự danh sách được giao
+       viec = ds.map { |c| viec_ca(luot, c) }
+-      viec << -> { chay_sig02(luot) }
++      viec << -> { chay_sig02(luot, thu) }
+       viec << -> { kiem_lai_plugin(luot) }
+       xong_het = lambda do |bi_dung, sot|
+         sot.each { |x| luot.log("LỖI DỌN DẸP. #{x}") }
++        kl = thu ? xet_chup_thu(luot, bi_dung, sot) : nil
+         BaoCao.viet(luot)
+         luot.ky_sha
+         t = BaoCao.tong(luot)
+         dau = sot.empty? ? (bi_dung ? 'Đã dừng theo yêu cầu.' : 'Xong.') : "Lượt đã kết thúc nhưng CHƯA dọn sạch:\n#{sot.join("\n")}\n"
+-        bao("#{dau} Đã chụp #{t[:xong].size}/96.\nKết quả: #{luot.dir}\nBước tiếp theo: Sao lưu (BAK-01, BAK-02).")
++        bao("#{dau} Đã chụp #{t[:xong].size}/96.\n#{kl || 'Bước tiếp theo: Sao lưu (BAK-01, BAK-02).'}\nKết quả: #{luot.dir}")
+       end
+-      chay_hang(viec, luot.dir, ten: 'chụp', sau: xong_het) { |_| nil }
++      hong = thu ? ->(e) { xet_chup_thu(luot, false, [], e) } : nil
++      chay_hang(viec, luot.dir, ten: 'chụp', khi_loi: hong, sau: xong_het) { |_| nil }
+       luot
+     end
+ 
++    CHIN_BAI = %w[a b c d e f g h i].freeze
++
++    # Kết luận của lệnh 2, tính lại từ file đã ghi: đủ các ca đã chốt, và đủ chín bài SIG-02 trên chính BASE-082 của lượt này.
++    # Thiếu, lỗi, bị dừng hay bị đứt đều là KHÔNG ĐẠT. Trả về câu để báo
++    def xet_chup_thu(luot, bi_dung, sot, loi = nil)
++      hs = luot.ho_so.map { |h| [h['id'], h] }.to_h
++      l = []
++      l << "lượt bị đứt: #{CuaRa.chu_loi(loi)}" if loi
++      l << 'bị dừng giữa chừng' if bi_dung
++      l << 'chưa dọn sạch' unless sot.empty?
++      CHUP_THU.each do |id|
++        h = hs[id]
++        l << "#{id}: #{h ? h['trang_thai'] : 'chưa chụp'}" unless h && h['trang_thai'] == 'ĐÃ CHỤP' && h['sig01']['dat']
++      end
++      s = BaoCao.moi_nhat(luot.dir, 'SIG-02')
++      bai = s ? s['ket_qua'].reject { |r| r['tham_khao'] } : []
++      dat = bai.count { |r| r['dat'] == true }
++      if s
++        l << 'SIG-02 không chạy trên BASE-082' unless s['model'] == SIG02_CA
++        l << "SIG-02 phải có đủ chín bài a đến i, có: #{bai.map { |r| r['loi_gai'].to_s[0] }.join(', ')}" unless bai.map { |r| r['loi_gai'].to_s[0] } == CHIN_BAI
++        l << "SIG-02 không đạt (#{dat}/9#{", #{s['loi']}" if s['loi']})" unless s['dat'] == true && dat == 9
++      else
++        l << 'SIG-02 chưa chạy'
++      end
++      pl = BaoCao.moi_nhat(luot.dir, 'PLUGIN_SAU_KHI_CHUP')
++      l << 'chưa kiểm lại hoặc plugin không còn nguyên' unless pl && pl['dat'] == true
++      tt = "#{CHUP_THU.count { |id| hs[id] && hs[id]['trang_thai'] == 'ĐÃ CHỤP' && hs[id]['sig01']['dat'] }}/#{CHUP_THU.size} ca, SIG-02 #{dat}/9 bài"
++      luot.kiem('CHUP_THU', 'dat' => l.empty?, 'tom_tat' => tt, 'can' => CHUP_THU, 'ly_do' => l)
++      l.empty? ? "LỆNH 2: ĐẠT. #{tt}." : "LỆNH 2: KHÔNG ĐẠT. #{tt}.\n#{l.map { |x| "- #{x}" }.join("\n")}"
++    end
++
+     # Plugin phải còn nguyên sau khi chụp, không chỉ trước khi chụp
+     def kiem_lai_plugin(luot)
+       kq = MoiTruong.kiem(luot.moi_truong['cho_phep_khac'])
+@@ -715,11 +752,16 @@ module LqdBase
+ 
+     # Thang sắt có lan can: có đủ group lồng nhau, Component, tag và vật liệu.
+     # Đứt ở đâu, kể cả Interrupt, cũng ghi kết quả KHÔNG ĐẠT rồi ném tiếp lỗi gốc
+-    def chay_sig02(luot)
+-      ca = DanhSach.tat_ca.find { |c| c[:ma] == 'DOILC-SATGO' }
++    # bat_buoc: lệnh 2. Không có model đạt thì ghi KHÔNG ĐẠT, không được bỏ qua
++    def chay_sig02(luot, bat_buoc = false)
++      ca = DanhSach.tat_ca.find { |c| c[:id] == SIG02_CA }
+       f = File.join(luot.thu_muc(ca[:id]), "#{ca[:id]}.skp")
+       h = luot.ho_so.find { |x| x['id'] == ca[:id] }
+-      return luot.log('SIG-02 CHƯA CHẠY: lượt này chưa có model của DOILC-SATGO') unless File.exist?(f) && h && h['trang_thai'] == 'ĐÃ CHỤP'
++      unless File.exist?(f) && h && h['trang_thai'] == 'ĐÃ CHỤP' && h['sig01']['dat']
++        ly = "không có model #{SIG02_CA} đạt trong lượt này (#{h ? h['trang_thai'] : 'chưa chụp'}#{', mất file SKP' if h && !File.exist?(f)})"
++        luot.kiem('SIG-02', 'model' => SIG02_CA, 'dat' => false, 'loi' => ly, 'ket_qua' => []) if bat_buoc
++        return luot.log("SIG-02 #{bat_buoc ? 'KHÔNG ĐẠT' : 'CHƯA CHẠY'}: #{ly}")
++      end
+       truoc = h['file']['skp']['sha256']
+       NhatKyApi.vao(File.join(luot.dir, 'kiem_cong_cu', luot.ten_moi('kiem_cong_cu', 'SIG-02', '_su_kien.jsonl')))
+       sig = nil
+@@ -962,8 +1004,8 @@ module LqdBase
+     end
+ 
+     # ---------- Bảng lệnh ----------
+-    CHUP_THU = %w[BASE-001 BASE-064 BASE-085 BASE-087].freeze # chốt ở trao_doi/034
+-    LENH = ['1. Kiểm môi trường', '2. Chụp thử 4 trường hợp', '3. Chụp đủ 96 trường hợp', '4. Tiếp tục lượt bị dừng',
++    CHUP_THU = %w[BASE-001 BASE-064 BASE-085 BASE-087 BASE-082].freeze # chốt ở trao_doi/036. BASE-082 cuối cùng, SIG-02 chạy ngay sau nó
++    LENH = ['1. Kiểm môi trường', '2. Chụp thử 5 trường hợp', '3. Chụp đủ 96 trường hợp', '4. Tiếp tục lượt bị dừng',
+             '5. Sao lưu, chạy BAK-01 và BAK-02', '6. Chạy BAK-03', '7. Đối chiếu hai lượt', '8. Dừng sau trường hợp đang chạy', '9. Tạo bản công khai của một lượt'].freeze
+ 
+     def bang_lenh
+@@ -982,7 +1024,7 @@ module LqdBase
+         return unless noi && xin_model_dau!
+         @moi_truong_do = nil # lệnh 1 luôn đo lại
+         dam_bao_moi_truong(noi) { bao("#{bang}\nĐẠT  Kiểm môi trường: #{moi_truong_do['tom_tat']}\nBằng chứng: #{moi_truong_do['thu_muc']}\nChỉ có giá trị cho lần mở SketchUp này.") }
+-      when 2 then (d = chon['Chọn nơi lưu kết quả']) && chup(d, chi: CHUP_THU)
++      when 2 then (d = chon['Chọn nơi lưu kết quả']) && chup(d, chi: CHUP_THU, thu: true)
+       when 3 then (d = chon['Chọn nơi lưu kết quả']) && chup(d)
+       when 4 then (d = chon['Chọn thư mục BASE_... cần chạy tiếp']) && tiep_tuc(d)
+       when 5
+diff --git a/README.md b/README.md
+index 573d84f..9e7c893 100644
+--- a/README.md
++++ b/README.md
+@@ -1,11 +1,11 @@
+ # LQD Stair: bộ công cụ BASE và tài liệu 2.5
+ 
+-Trạng thái: **BASE 1.4.0 đã có mã và thử giả lập, chờ rà soát (cổng G2). Chưa chạy 1.4.0 trên SketchUp thật, chưa nghiệm thu GĐ1, chưa có kết quả BASE thật, chưa được phép sửa mã plugin.**
++Trạng thái: **BASE 1.4.0 đã có mã và thử giả lập, đã sửa theo 036, chờ rà soát lại (cổng G2). Chưa chạy 1.4.0 trên SketchUp thật, chưa nghiệm thu GĐ1, chưa có kết quả BASE thật, chưa được phép sửa mã plugin.**
+ 
+ | Đọc | Ở đâu |
+ |---|---|
+ | **Trao đổi ChatGPT và Claude, số lớn nhất là mới nhất** | `trao_doi/` |
+-| **Mới nhất: mã BASE 1.4.0, báo cáo thử giả lập** | `LQD_BASE_1.4.0/README.md`, `LQD_BASE_1.4.0/BAO_CAO_KIEM_THU_1.4.0.md` |
++| **Mới nhất: mã BASE 1.4.0, báo cáo thử giả lập** | `LQD_BASE_1.4.0/README.md`, `LQD_BASE_1.4.0/BAO_CAO_KIEM_THU_1.4.0_LAN_2.md` |
+ | **Thiết kế 1.4.0, đã ĐẠT** | `thiet_ke/BASE_1.4.0/` |
+ | Dò API lần hai trên SketchUp thật, 17/17 bước | `ket_qua_sketchup_that/do_api_lan_2/BAO_CAO.md` |
+ | Dò API lần một, dừng ở bước 4 trên 17, có số liệu về `save` và `save_copy` | `ket_qua_sketchup_that/do_api_lan_1/BAO_CAO.md` |
+diff --git a/thiet_ke/BASE_1.4.0/DOI_CHIEU_YEU_CAU.md b/thiet_ke/BASE_1.4.0/DOI_CHIEU_YEU_CAU.md
+index bd46705..250fccd 100644
+--- a/thiet_ke/BASE_1.4.0/DOI_CHIEU_YEU_CAU.md
++++ b/thiet_ke/BASE_1.4.0/DOI_CHIEU_YEU_CAU.md
+@@ -44,7 +44,7 @@ Số ở cột cuối là mục trong `THIET_KE_LQD_BASE_1.4.0.md`. P-x là dòn
+ | 5.3 | Xử lý GSU | 5.3, 5.4 |
+ | 5.3 | So hình, phép biến đổi, group và component lồng nhau, thuộc tính, tag, vật liệu, từ điển | 5.1 |
+ | 5.3 | Báo cáo mọi sai khác, không giới hạn số lượng | 7.2, P-6 |
+-| 5.3 | SIG-02 | 5.5 |
++| 5.3 | SIG-02 | 5.5; chạy ở cuối lệnh 2 trên BASE-082 (036, FIX-02), mục 14.2 |
+ | 5.4 | BAK-01 đến BAK-03 | 6.4, 6.5 |
+ | 5.4 | Quyền sở hữu model và file | 6.1 |
+ | 5.4 | Không đóng model người dùng | 6.1, 6.2, 12.1 |
+@@ -74,7 +74,7 @@ Tổng: 59 yêu cầu, yêu cầu nào cũng có mục tương ứng. Một ch
+ 
+ | FIX | Yêu cầu | Trạng thái | Sửa ở |
+ |---|---|---|---|
+-| 01 | GSU chỉ ở cấp model, đúng khuôn; ở nơi khác là không đạt, kể cả có sẵn trong A | Đã sửa. Hệ quả đã chốt ở 034: lệnh 2 thêm BASE-087, mục 14.2 | 5.3, 5.4, 5.6, 6.5, 11 (C-4, C-7), 12.2, ma trận 96 ca |
++| 01 | GSU chỉ ở cấp model, đúng khuôn; ở nơi khác là không đạt, kể cả có sẵn trong A | Đã sửa. Hệ quả đã chốt ở 034: lệnh 2 thêm BASE-087; 036 thêm BASE-082 cuối danh sách, mục 14.2 | 5.3, 5.4, 5.6, 6.5, 11 (C-4, C-7), 12.2, ma trận 96 ca |
+ | 02 | Chuyển DA_LUU về NHAP khi có `_truoc` | Đã sửa | 3.1, 3.2, 3.2.1, 4.2 |
+ | 03 | Trạng thái không ổn định: dừng, không lặp, không đóng | Đã sửa | 3.1, 3.3, 6.2 |
+ | 04 | Đủ điều kiện mới được qua ca sau L1 | Đã sửa, chín điều | 6.2, 6.2.1 |
+diff --git a/thiet_ke/BASE_1.4.0/SHA256SUMS b/thiet_ke/BASE_1.4.0/SHA256SUMS
+index c876216..1268f08 100644
+--- a/thiet_ke/BASE_1.4.0/SHA256SUMS
++++ b/thiet_ke/BASE_1.4.0/SHA256SUMS
+@@ -1,4 +1,4 @@
+ c1fac0c4e35885fe6be5394c7f8d3a1835918795412d04e5a2342eb0abd79aaa  BANG_80_LAN_LENH_1.md
+-3d61c4d6769a6533f9f696b2196d8353bc6bbd832c15a454dde95eb5c2fba16a  DOI_CHIEU_YEU_CAU.md
++f32150ffc3afe2bdac0bdf6ccf82e7e148ae62c879cc55f73a07bf7268765dec  DOI_CHIEU_YEU_CAU.md
+ b47e86d99d798b7c2926c1ee6c648bc13968a845df236f2c6d3e13f2972018a5  MA_TRAN_96_CA.md
+-8715bc50055ad93d11b394e882c674d77942ed2bfa941639b54908698a917b95  THIET_KE_LQD_BASE_1.4.0.md
++726cdc618d257c0a63732a739d48ce51725854e66a73ff578b8c7a55b167c741  THIET_KE_LQD_BASE_1.4.0.md
+diff --git a/thiet_ke/BASE_1.4.0/THIET_KE_LQD_BASE_1.4.0.md b/thiet_ke/BASE_1.4.0/THIET_KE_LQD_BASE_1.4.0.md
+index 5361b17..2d1d565 100644
+--- a/thiet_ke/BASE_1.4.0/THIET_KE_LQD_BASE_1.4.0.md
++++ b/thiet_ke/BASE_1.4.0/THIET_KE_LQD_BASE_1.4.0.md
+@@ -4,7 +4,7 @@
+ |---|---|
+ | Ngày | 30/12/2026 |
+ | Bản | Sửa lần 1, theo FIX-01 đến FIX-09 ở `trao_doi/032_tu_chatgpt.md` |
+-| Trạng thái | **ĐẠT, cổng G1 (`trao_doi/034_tu_chatgpt.md`).** Mã ở `LQD_BASE_1.4.0/`, chờ rà soát cổng G2. Chưa chạy SketchUp, chưa phải nghiệm thu GĐ1 |
++| Trạng thái | **ĐẠT, cổng G1 (`trao_doi/034_tu_chatgpt.md`).** Mã ở `LQD_BASE_1.4.0/`, chờ rà soát lại cổng G2 sau `trao_doi/036_tu_chatgpt.md`. Chưa chạy SketchUp, chưa phải nghiệm thu GĐ1 |
+ | Căn cứ giao việc | `trao_doi/030_tu_chatgpt.md`, `trao_doi/032_tu_chatgpt.md` |
+ | Thay cho | `thiet_ke/THIET_KE_LQD_BASE_1.3.1.md` ở phần vòng đời model, SIG-01 và bằng chứng. Phần còn lại của 1.3.1 vẫn dùng |
+ | Đi kèm | `MA_TRAN_96_CA.md`, `BANG_80_LAN_LENH_1.md`, `DOI_CHIEU_YEU_CAU.md` |
+@@ -18,7 +18,7 @@
+ 3. **Nhận dạng model** bằng ba mốc cùng lúc, đường dẫn, nội dung và sự kiện. Không dùng đối tượng `Model`.
+ 4. **Giữ nguyên:** 96 ID, danh sách ca, cách thực hiện ca, chuẩn chữ ký, ngưỡng 0,01 mm, khuôn model trống, plugin và RBZ.
+ 5. **Rà 1.3.1 tìm thấy 12 chỗ phải sửa** (mục 2). Nặng nhất: 1.3.1 không thể chạy vì gọi `save_copy` trên model chưa lưu; và nó cắt bớt danh sách khác biệt khi ghi báo cáo.
+-6. Bốn câu hỏi của bản trước đã được chốt ở 032. Điểm phát sinh từ FIX-01 đã được chốt ở 034: lệnh 2 chụp bốn ca (mục 14).
++6. Bốn câu hỏi của bản trước đã được chốt ở 032. Điểm phát sinh từ FIX-01 đã được chốt ở 034. Lệnh 2 chụp năm ca theo 036 (mục 14.2).
+ 
+ ## 1. Căn cứ
+ 
+@@ -631,7 +631,7 @@ Nhóm bài mới tối thiểu:
+ 
+ | Yêu cầu | Thiết kế đáp ứng ở | Giả lập | SketchUp thật |
+ |---|---|---|---|
+-| BASE 96 ca | `MA_TRAN_96_CA.md`, mục 4, 3.2.1 | N1, N7, N9 | Lệnh 2 (4 ca), lệnh 3 (96 ca) |
++| BASE 96 ca | `MA_TRAN_96_CA.md`, mục 4, 3.2.1 | N1, N7, N9 | Lệnh 2 (5 ca), lệnh 3 (96 ca) |
+ | SIG-01 | 5.2, 5.3, 5.4 | N3, N4, N6 | Lệnh 2, 3 |
+ | SIG-02 | 5.5 | N3, N8, và chín bài | Cuối lệnh 2, 3 |
+ | BAK-01 | 6.4, 7.1 | N8 | Lệnh 5 |
+@@ -655,7 +655,7 @@ Nhóm bài mới tối thiểu:
+ | G1 | Chốt thiết kế | FIX-01 đến FIX-09 đã sửa | ChatGPT kết luận ĐẠT | ChatGPT |
+ | G2 | Viết mã, giả lập, kiểm ngược, trong `LQD_BASE_1.4.0/` | G1 | Bài cũ và N1 đến N14 đạt; mọi lớp bảo vệ khi gỡ đều bị bắt; file khóa không đổi | ChatGPT rà soát mã |
+ | G3 | Lệnh 1 trên SketchUp thật, một lần | G2 | Mục 9.3 | ChatGPT, và **chủ dự án duyệt trực tiếp** |
+-| G4 | Lệnh 2, bốn ca BASE-001, BASE-064, BASE-085, BASE-087 | G3 đạt trong cùng lần mở SketchUp | SIG-01 cả bốn ca, SIG-02 | Như trên |
++| G4 | Lệnh 2, năm ca BASE-001, BASE-064, BASE-085, BASE-087, BASE-082 | G3 đạt trong cùng lần mở SketchUp | SIG-01 cả năm ca, SIG-02 đủ chín bài trên BASE-082, plugin còn nguyên; công cụ báo "LỆNH 2: ĐẠT" | Như trên |
+ | G5 | Lệnh 3, đủ 96 ca | G4 | 96/96, SIG-01, SIG-02, plugin còn nguyên | Như trên |
+ | G6 | Lệnh 5 và 6 | G5 | BAK-01, BAK-02, BAK-03 | Như trên |
+ | G7 | Xét cho sửa mã plugin | G3 đến G6, không còn sai lệch chưa giải thích | | **Chỉ chủ dự án** |
+@@ -730,9 +730,13 @@ Không sửa plugin, RBZ, `do_api.rb`, ngưỡng, ID, danh sách ca, tài liệu
+ | 3 | Được công khai một mã SHA256 của `SHA256SUMS`, kèm giới hạn | 7.4 |
+ | 4 | L2 dừng cả lượt | 6.2.2 |
+ 
+-### 14.2 Đã chốt ở 034: lệnh 2 chụp bốn ca
++### 14.2 Đã chốt ở 034 và 036: lệnh 2 chụp năm ca
+ 
+-BASE-001, BASE-064, BASE-085, **BASE-087**. BASE-087 đi qua `Definition#save_as` và `definitions.load`, nên thử sớm giả định C-7: SketchUp có đưa GSU vào definition không.
++Theo thứ tự: BASE-001, BASE-064, BASE-085, BASE-087, **BASE-082**.
++
++- **BASE-082 đặt cuối** (036, FIX-02): SIG-02 cần model của ca này và chạy ngay sau nó, trên chính SKP của lượt đó.
++- Lệnh 2 có kết luận riêng, ĐẠT hoặc KHÔNG ĐẠT, tính lại từ các file đã ghi. Thiếu ca, ca lỗi, SIG-02 không chạy, không đủ chín bài a đến i, bị dừng hoặc bị đứt đều là KHÔNG ĐẠT.
++- BASE-087 đi qua `Definition#save_as` và `definitions.load`, nên thử sớm giả định C-7: SketchUp có đưa GSU vào definition không.
+ 
+ - Không đổi ID, cách thực hiện ca, danh sách 96 ca. Không nới FIX-01.
+ - BASE-087 có GSU sai cấp: không đạt, dừng lượt.
