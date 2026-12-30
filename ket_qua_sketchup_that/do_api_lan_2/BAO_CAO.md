@@ -62,6 +62,7 @@ Sáu file SKP còn khớp lúc tạo, do script kiểm lúc kết thúc, và Cla
 
 - Tắt tạm 63 extension, chỉ nạp LQD_Stair, đổi template mặc định sang Plan View (Millimeters), khởi động lại. Hộp thoại của Curviloft đóng bằng No trước khi mở script.
 - Claude mở script tới hộp cảnh báo rồi dừng. **Chủ dự án tự bấm OK và tự gõ `DONG`.**
+- Chủ dự án xác nhận nhãn "Gõ DONG: KHÔNG LƯU" **hiện đủ chữ**. Không có ảnh chụp ô gõ.
 - Sau khi xong, Claude đóng hộp kết quả và chạy script khôi phục hai lần, vì 5 công cụ Fredo6 cần khởi động lại. Kết quả: template cũ, 64 trên 64 extension, file template không đổi.
 - Claude ẩn 8 thanh công cụ nổi hiện ra sau khi bật lại plugin. Còn 2 thanh nhỏ chưa đóng.
 
