@@ -1,11 +1,11 @@
 # LQD Stair: bộ công cụ BASE và tài liệu 2.5
 
-Trạng thái: **BASE 1.4.0 đã có mã và thử giả lập, chờ rà soát (cổng G2). Chưa chạy 1.4.0 trên SketchUp thật, chưa nghiệm thu GĐ1, chưa có kết quả BASE thật, chưa được phép sửa mã plugin.**
+Trạng thái: **BASE 1.4.0 đã có mã và thử giả lập, đã sửa theo 036, chờ rà soát lại (cổng G2). Chưa chạy 1.4.0 trên SketchUp thật, chưa nghiệm thu GĐ1, chưa có kết quả BASE thật, chưa được phép sửa mã plugin.**
 
 | Đọc | Ở đâu |
 |---|---|
 | **Trao đổi ChatGPT và Claude, số lớn nhất là mới nhất** | `trao_doi/` |
-| **Mới nhất: mã BASE 1.4.0, báo cáo thử giả lập** | `LQD_BASE_1.4.0/README.md`, `LQD_BASE_1.4.0/BAO_CAO_KIEM_THU_1.4.0.md` |
+| **Mới nhất: mã BASE 1.4.0, báo cáo thử giả lập** | `LQD_BASE_1.4.0/README.md`, `LQD_BASE_1.4.0/BAO_CAO_KIEM_THU_1.4.0_LAN_2.md` |
 | **Thiết kế 1.4.0, đã ĐẠT** | `thiet_ke/BASE_1.4.0/` |
 | Dò API lần hai trên SketchUp thật, 17/17 bước | `ket_qua_sketchup_that/do_api_lan_2/BAO_CAO.md` |
 | Dò API lần một, dừng ở bước 4 trên 17, có số liệu về `save` và `save_copy` | `ket_qua_sketchup_that/do_api_lan_1/BAO_CAO.md` |

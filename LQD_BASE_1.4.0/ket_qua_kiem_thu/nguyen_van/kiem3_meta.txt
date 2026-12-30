@@ -1,4 +1,4 @@
-LqdBase::LoiMoFile: Không mở lại được BASE-078_truoc.skp. Không mở được tam_4_BASE-078_truoc_9767975f.skp: TypeError: incompatible marshal file format (can't be read)
+LqdBase::LoiMoFile: Không mở lại được BASE-078_truoc.skp. Không mở được tam_4_BASE-078_truoc_4596a4ae.skp: TypeError: incompatible marshal file format (can't be read)
 	format version 4.8 required; 114.97 given
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
@@ -10,7 +10,7 @@ LqdBase::LoiMoFile: Không mở lại được BASE-078_truoc.skp. Không mở �
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:437:in `block in viec_ca'
 ĐẠT  A1 _truoc.skp hỏng: đúng ca đó KHÔNG ĐẠT, ca trước vẫn đạt, dừng cả lượt
 ĐẠT  A2 Ca có _truoc: mở lại và so cả hai SKP
-LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_17_BASE-001_7a36f46b.skp: TypeError: incompatible marshal file format (can't be read)
+LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_17_BASE-001_83c4915c.skp: TypeError: incompatible marshal file format (can't be read)
 	format version 4.8 required; 114.97 given
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'

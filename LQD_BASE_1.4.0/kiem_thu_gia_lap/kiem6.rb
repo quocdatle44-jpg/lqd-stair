@@ -188,6 +188,14 @@ nhomn('N4') do
     $bat_con = false; ra = $con + $hop.join + G.liet_ke(l.dir).reject { |f| f =~ /\.(skp|rbz|png)\z/ }.map { |f| File.binread(File.join(l.dir, f)).force_encoding('UTF-8') }.join
     ok "N4-K#{i + 1} GSU sai khuôn (#{t}) sau save_copy: L2, dừng, không lộ khóa thừa hay giá trị", dung?(l) && dut(l)['loai'] == 'L2' && !hs0(l)['sig01']['dat'] && !ra.include?('KhoaLaBiMat') && !ra.include?('giaTriLaBiMat'), dut(l)['loi_goc']
   end
+  # Sai khuôn CÓ SẴN trong A và giữ nguyên ở B: phép so A với B không thấy gì, chỉ phép kiểm khuôn bắt được.
+  # Cần cho META, nơi GSU đã có từ trước: ở N4-K, phép so A với B đã chặn trước phép kiểm khuôn
+  ly_khuon = [/LastModifiedByKey sai kiểu/, /LastModifiedByKey sai kiểu/, /thiếu khóa LastModifiedByKey/, /thiếu khóa VersionKey/, /VersionKey sai kiểu/, /VersionKey sai kiểu/, /VersionKey sai kiểu/, /thừa 1 khóa/, /thiếu khóa LastModifiedByKey/]
+  sai.each_with_index do |(t, h), i|
+    thay(SC, :chup_anh, ->(m, d, id) { r = g5_chup_anh(m, d, id); gan_td(Sketchup.that, GSU, h); r }) do
+      l, = chay_loi {}; ok "N4-S#{i + 1} GSU sai khuôn (#{t}) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn", dung?(l) && dut(l)['loai'] == 'L2' && tep(l, 'BASE-001', '_delta.json')['file']['skp']['dong'] == 6 && dut(l)['loi_goc'] =~ ly_khuon[i] ? true : false, dut(l).inspect[0, 400]
+    end
+  end
   # Giá trị trùng với chữ hoặc cú pháp JSON không được làm hỏng file bằng chứng
   ['true', 'null', '","dat":"', 'khoa', 'String', '1000'].each_with_index { |v, i| l, = chay_loi { $gsu_moi = { NG => v, 'VersionKey' => 1000 }; $khi_luu = ->(m, _) { gan_td(m, GSU, NG => v, 'VersionKey' => 1001) } }; x = Dir.glob("#{l.dir}/**/*.json*").map { |f| (f.end_with?('l') ? G.doc_jsonl(f) : G.doc_json(f)) && nil rescue File.basename(f) }.compact; ok "N4-J#{i + 1} Giá trị GSU là #{v.inspect}: mọi file JSON vẫn đọc được, vẫn dừng vì sai khuôn", x.empty? && dung?(l), [x, dut(l) && dut(l)['loi_goc']].inspect }
   l, = chay_loi { $khi_luu = ->(m, _) { m.them_gsu; m.attribute_dictionaries.find { |x| x.name == GSU }.con = [Sketchup::Dict.new('con')] } }; ok 'N4-K10 GSU có từ điển con: L2, dừng', dung?(l) && dut(l)['loi_goc'].include?('từ điển con')
@@ -486,7 +494,40 @@ nhomn('N14') do
   ok 'N14-EX1 Có extension khác đang nạp: từ chối trước khi hỏi model, chỉ nêu số lượng, không nêu tên', a.all?, $hop.inspect
   def la.loaded?; false end; ex << la; ok 'N14-EX2 Extension khác đã tắt: không chặn', MT.extension_la == 0; ex.delete(la)
   thay(Sketchup.singleton_class, :extensions, -> { raise 'hỏng' }) { ok 'N14-EX3 Không đọc được danh sách extension: không đạt', MT.kiem.find { |x| x[0].include?('extension duy nhất') }[1] == false }
-  don; ok 'N14-L2 Lệnh 2 đúng bốn ca đã chốt', L.singleton_class::CHUP_THU == %w[BASE-001 BASE-064 BASE-085 BASE-087]
+  nam = %w[BASE-001 BASE-064 BASE-085 BASE-087 BASE-082]; ct = SC::CHUP_THU
+  don; ok 'N14-L2 Lệnh 2 đúng năm ca đã chốt, đúng thứ tự, không trùng, đều thuộc 96 ca, BASE-082 cuối cùng', ct == nam && ct.uniq.size == 5 && (ct - DN.tat_ca.map { |c| c[:id] }).empty? && DN.tat_ca.find { |c| c[:id] == ct.last }[:ma] == 'DOILC-SATGO' && SC::LENH[1] == '2. Chụp thử 5 trường hợp', ct.inspect
+  # Đi đúng đường của người dùng: bảng lệnh, chọn lệnh 2, chọn thư mục
+  UI.define_singleton_method(:select_directory) { |*| A }; hn = UI.method(:inputbox)
+  lenh2 = lambda do |&b|
+    san; $thu_tu = []; $lan_sig = 0
+    UI.define_singleton_method(:inputbox) { |*| [SC::LENH[1]] }
+    thay(L::Luot, :mo_ca, ->(id) { $thu_tu << id; g5_mo_ca(id) }) do
+      thay(SC, :chay_sig02, ->(lu, *a) { next if $bo_sig; $lan_sig += 1; $thu_tu << (lu.ho_so.any? { |h| h['id'] == 'BASE-082' } ? 'SIG-02 sau khi 082 có hồ sơ' : 'SIG-02'); g5_chay_sig02(lu, *a) }) do
+        L.bang_lenh; b&.call; begin; UI.chay_het; rescue Interrupt; nil; end
+      end
+    end
+    l = L.luot; [l, L::BaoCao.moi_nhat(l.dir, 'CHUP_THU'), L::BaoCao.moi_nhat(l.dir, 'SIG-02'), File.read(File.join(l.dir, 'nhat_ky.log'))]
+  end
+  l, kl, sig, nk = lenh2.call
+  ok 'N14-L2a Lệnh 2 từ bảng lệnh: chạy đúng năm ca theo thứ tự, SIG-02 được gọi đúng một lần, sau khi BASE-082 xong', $thu_tu == nam + ['SIG-02 sau khi 082 có hồ sơ'] && $lan_sig == 1 && l.ho_so.map { |h| [h['id'], h['trang_thai'], h['sig01']['dat']] }.sort == nam.sort.map { |i| [i, 'ĐÃ CHỤP', true] }, $thu_tu.inspect
+  bai = sig['ket_qua'].reject { |r| r['tham_khao'] }
+  ok 'N14-L2b SIG-02 của lệnh 2 chạy trên SKP BASE-082 của chính lượt này, đủ chín bài a đến i, bài nào cũng đạt', sig['dat'] && sig['model'] == 'BASE-082' && bai.map { |r| r['loi_gai'][0] } == %w[a b c d e f g h i] && bai.all? { |r| r['dat'] == true } && (x = sig['ban_chep'].select { |q| q['file'] == 'BASE-082.skp' }).size == 3 && x.all? { |q| q['sha256'] == l.ho_so.find { |h| h['id'] == 'BASE-082' }['file']['skp']['sha256'] }, bai.map { |r| [r['loi_gai'], r['dat']] }.inspect
+  ok 'N14-L2c Lệnh 2 kết luận ĐẠT ở file, hộp thoại và báo cáo; không có dòng "SIG-02 CHƯA CHẠY"', kl['dat'] && kl['can'] == nam && kl['ly_do'].empty? && $hop.last.include?('LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài') && !nk.include?('CHƯA CHẠY') && File.read(Dir.glob("#{l.dir}/BAO_CAO_*.md").max).include?('Lệnh 2: năm ca và SIG-02'), [$hop.last, kl].inspect[0, 500]
+  File.write(File.join(RA, 'LENH_2.json'), JSON.pretty_generate('nguon' => 'GIẢ LẬP, không phải SketchUp thật', 'thu_tu_chay' => $thu_tu, 'ket_luan' => kl.reject { |k, _| k == 'luc' }, 'sig02' => { 'model' => sig['model'], 'dat' => sig['dat'], 'bai' => sig['ket_qua'].map { |r| [r['loi_gai'], r['tham_khao'] ? 'tham khảo' : (r['dat'] ? 'ĐẠT' : 'KHÔNG ĐẠT')] } }) + "\n")
+  khong = lambda do |ma, ten, ly, b = nil, &boc|
+    l, kl, sig, nk = boc ? boc.call(-> { lenh2.call(&b) }) : lenh2.call(&b)
+    ok "#{ma} #{ten}: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua", kl && kl['dat'] == false && kl['ly_do'].any? { |y| y.include?(ly) } && $hop.last.include?('LỆNH 2: KHÔNG ĐẠT') && !$hop.last.include?('LỆNH 2: ĐẠT') && !(sig && sig['dat'] && ly.include?('SIG')) && !nk.include?('SIG-02 CHƯA CHẠY'), [$hop.last, kl && kl['ly_do'], sig && sig['dat']].inspect[0, 500]
+  end
+  khong.call('N14-L2d', 'BASE-082 lỗi khi dựng (L1)', 'SIG-02 không đạt') { |c| thay(L::ThucHien, :doi_lan_can, -> { raise 'hỏng' }) { c.call } }
+  khong.call('N14-L2e', 'Danh sách thiếu BASE-082', 'SIG-02 không đạt') { |c| cu = SC.send(:remove_const, :CHUP_THU); SC.const_set(:CHUP_THU, cu - ['BASE-082']); begin; c.call; ensure; SC.send(:remove_const, :CHUP_THU); SC.const_set(:CHUP_THU, cu); end }
+  khong.call('N14-L2f', 'File SKP của BASE-082 mất trước khi SIG-02 chạy', 'SIG-02 không đạt') { |c| thay(SC, :ghi_ho_so, ->(lu, tt) { r = g5_ghi_ho_so(lu, tt); if tt[:ca][:id] == 'BASE-082' then f = tt[:file]['skp']; File.chmod(0o644, f); File.delete(f) end; r }) { c.call } }
+  khong.call('N14-L2g', 'Một bài SIG-02 bị lỗi', 'SIG-02 không đạt') { |c| thay(L::Sig02, :doi_dinh_that, ->(_) { raise 'hỏng' }) { c.call } }
+  khong.call('N14-L2h', 'SIG-02 chỉ ghi tám bài, bài nào cũng đạt', 'đủ chín bài') { |c| thay(L::Sig02, :qua_dia, ->(*a) { g5_qua_dia(*a).first(1) }) { c.call } }
+  khong.call('N14-L2i', 'SIG-02 sập giữa chừng', 'SIG-02 không đạt') { |c| thay(L::Sig02, :chay, -> { raise 'hỏng' }) { c.call } }
+  khong.call('N14-L2j', 'BASE-087 có GSU sai cấp, lượt đứt trước BASE-082', 'lượt bị đứt', -> { $gsu_save_as = true })
+  khong.call('N14-L2k', 'Người dùng dừng sau ca đầu', 'bị dừng giữa chừng', -> { nhip(1); L.dung })
+  khong.call('N14-L2l', 'SIG-02 bị bỏ hẳn, không được gọi', 'SIG-02 chưa chạy') { |c| $bo_sig = true; begin; c.call; ensure; $bo_sig = false; end }
+  UI.define_singleton_method(:inputbox, hn)
   m1 = lambda { don; quen; do_mt; L.xin_model_dau!; [L.moi_truong_da_dat?, L.instance_variable_set(:@moi_truong_pid, 1), L.moi_truong_da_dat?].values_at(0, 2) }; ok 'N14-P1 Kết quả lệnh 1 không dùng được ở lần mở SketchUp khác', m1.call == [true, false]
 end
 $template = nil

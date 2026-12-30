@@ -35,7 +35,8 @@ Cột "Thiết kế" là mục trong `../thiet_ke/BASE_1.4.0/THIET_KE_LQD_BASE_1
 | 7.5 | Nhật ký trước, sau API | `api_model.rb` `NhatKyApi` | N11 |
 | 8 | Ba file giữ nguyên từng byte | | `sha256sum`, báo cáo mục 6 |
 | 9 | Bảng 80 lần, 36 lần để yên, chu trình đầy đủ, 252 lệnh | `thu_moi_truong.rb` | D, N14 |
-| 14.2 | Lệnh 2 bốn ca | `dieu_phoi.rb` `CHUP_THU` | N14-L2, N4-C7a, C7b |
+| 14.2 | Lệnh 2 năm ca, BASE-082 cuối, rồi SIG-02 | `dieu_phoi.rb` `CHUP_THU`, `chay_tiep`, `chay_sig02` | N14-L2, L2a, L2b; N4-C7a, C7b |
+| 14.2 | Kết luận riêng của lệnh 2: thiếu ca hoặc SIG-02 không đủ chín bài thì KHÔNG ĐẠT | `dieu_phoi.rb` `xet_chup_thu`; `bao_cao.rb` | N14-L2c đến L2l; KN-167 đến KN-174 |
 
 Yêu cầu riêng ở `trao_doi/034`, mục 3.2:
 

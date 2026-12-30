@@ -1,0 +1,163 @@
+diff --git a/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem5.rb b/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem5.rb
+index edfecda..32b04c3 100644
+--- a/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem5.rb
++++ b/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem5.rb
+@@ -473,6 +473,7 @@ if co_nhom?('M12')
+   $m12 = []
+   # Mỗi bài ghi đủ: input, mong đợi, thực tế, bằng chứng
+   def m12(so, input, mong, dat, thuc, chung)
++    return $m12_thu = [dat, thuc] if $m12_thu # chỉ dùng cho nhóm M12F: thử chính bộ kiểm fixture, không ghi thành bài
+     $m12 << [so, input, mong, thuc, dat ? 'PASS' : 'FAIL', chung]
+     ok "M12.#{so} #{input}: #{mong}", dat, "#{thuc} | #{chung}"
+   end
+@@ -483,30 +484,64 @@ if co_nhom?('M12')
+   def td(o) (o.attribute_dictionaries || []).map { |t| [t.name, t.h.dup, (t.con || []).size] } end
+   def nd(m) { 'entities' => m.entities.to_a, 'definitions' => m.definitions.to_a, 'materials' => m.materials.to_a, 'tags' => m.layers.to_a, 'scenes' => m.pages.to_a } end
+   HAI = LOI_VAO.first(2) # Kiểm môi trường và ca BASE đầu tiên
++  # [1.4.0, FIX-01 của 036] Dựng fixture theo ĐÚNG nội dung bài cần, ở cả hai cấu hình. Trước đây gan chỉ ghi thêm khóa,
++  # nên ở META từ điển có sẵn vẫn đủ khóa và bài "thiếu khóa" không còn thiếu.
++  # NEN: từ điển mà model mới của cấu hình đang chạy phải có sẵn, viết độc lập với gia_lap.rb để kiểm chéo
++  NEN = (ENV['LQD_META'] ? { 'temp' => T0, 'GeoReference' => GEO0, 'GSU_ContributorsInfo' => GSU0 } : {}).freeze
++  # Sửa ngay trên từ điển đang có; chưa có mới tạo. Không bao giờ tạo từ điển trùng tên
++  def dat_td(m, ten, h)
++    ds = (m.attribute_dictionaries || []).select { |t| t.name == ten }
++    raise "LỖI FIXTURE: có #{ds.size} từ điển #{ten}" if ds.size > 1
++    ds.empty? ? gan(m, ten, h) : ds[0].h.replace(h.dup)
++    m
++  end
++  # Model chỉ có đúng các từ điển hs. Chỉ dùng trên model giả lập riêng của bài
++  def chi_td(m, hs) (m.instance_variable_get(:@d) || {}).delete_if { |_, t| !hs.key?(t.name) }; hs.each { |t, h| dat_td(m, t, h) }; m end
++  # nil là đúng. mong: toàn bộ từ điển ở cấp model, so tên, khóa, kiểu, giá trị. them: phần riêng ngoài từ điển cấp model
++  def loi_fix(m, mong, them = nil, moi = false)
++    viet = ->(h) { h.map { |k, v| [k, v.class.name, v.inspect] }.sort }
++    co = td(m); l = []
++    l << 'có từ điển trùng tên' unless co.map(&:first).uniq.size == co.size
++    l << "từ điển ở model là #{co.map(&:first).sort}, cần #{mong.keys.sort}" unless co.map(&:first).sort == mong.keys.sort
++    co.each { |t, h, _| l << "nội dung #{t} không đúng như bài cần" if mong[t] && viet[h] != viet[mong[t]] }
++    l << 'có từ điển con' if !them && co.any? { |x| x[2] > 0 }
++    l << 'model không trống' if !them && (nd(m).reject { |k, _| k == 'tags' }.values.any?(&:any?) || m.layers.to_a.size != 1)
++    l << 'model đã có đường dẫn hoặc đã bị đánh dấu sửa' if !moi && (m.path != '' || m.modified?)
++    l << 'phần riêng của bài không đúng' if them && !them.call(m)
++    l.empty? ? nil : l.join('; ')
++  end
++  FIX = {}.compare_by_identity # cách dựng => [từ điển mong đợi ở model, phép kiểm phần riêng]
++  def fx(mong, them = nil, &f) FIX[f] = [mong, them]; f end
++  def td_la?(o, ten, h) td(o) == [[ten, h, 0]] end
++  # Dựng, trả lại cờ sửa, rồi kiểm. Bài không khai fixture thì cũng là lỗi fixture
++  def dung_fix(m, tao) tao.call(m); m.instance_variable_set(:@mod, false); x = FIX[tao]; x ? loi_fix(m, *x) : 'bài chưa khai fixture' end
+ 
+   # Được bỏ qua: chạy thật tới cùng, mọi model mới sau đó cũng mang các từ điển này
+   nhan = lambda do |so, input, hs, them = nil|
+-    tao = ->(m) { hs.each { |ten, h| gan(m, ten, h) } }
++    tao = fx(hs) { |m| chi_td(m, hs) }; fix = []
+     # bài 4 chụp đủ 96 trong giả lập, các bài khác chụp 3 trường hợp cho nhanh
+     kq = HAI.map(&:first).zip([HAI[0][1], so == '4' ? HAI[1][1] : -> { $lenh = '2'; $chon_thu_muc = [A]; L.bang_lenh }]).map do |loi, vao|
+-      do_san; m_don; m = Sketchup.that; tao.call(m); m.instance_variable_set(:@mod, false); $template = tao; ly = L::ModelDau.ly_do(m); t = anh(m); $sua.clear; truoc = nil
++      do_san; m_don; m = Sketchup.that; fix << dung_fix(m, tao); $template = ->(x) { tao.call(x); fix << loi_fix(x, hs, nil, true) }; ly = L::ModelDau.ly_do(m); t = anh(m); $sua.clear; truoc = nil
+       $trong_hop = -> { truoc = con_nguyen?(m, t) }; vao.call; hoi = $hoi.dup; UI.chay_het
+       [loi, ly, truoc, hoi.size, $da_dong.size, !m.valid?, $hop.last.to_s !~ /KHÔNG ĐẠT  |KHÔNG ĐẠT,|lỗi|không trống/, nha_het?, them ? them.call(hoi[0].to_s) : true]
+     end
++    return m12(so, input, 'bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết', false, "LỖI FIXTURE: #{fix.compact.uniq.join(' / ')}", "#{fix.compact.size}/#{fix.size} model sai") if fix.any?
+     dat = kq.all? { |_, ly, tr, h, dg, bo, xong, nha, th| ly == [] && tr && h == 2 && dg > 0 && bo && xong && nha && th }
+     m12(so, input, 'bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết', dat, dat ? 'phép kiểm trống không báo gì, hỏi 1 lượt 2 hộp, chạy hết' : kq.inspect[0, 400], kq.map { |k| "#{k[0]}: #{k[4]} lần đóng model sau khi gõ DONG, trước đó model nguyên từng byte" }.join('; '))
+   end
+   # Bị từ chối: qua cả hai lối vào, model nguyên từng byte, không hỏi, không lệnh sửa nào
+   chan = lambda do |so, input, tim, tao, mong = 'từ chối, nêu lý do'|
++    fix = []
+     kq = HAI.map do |loi, vao|
+-      do_san; m_don; m = Sketchup.that; tao.call(m); m.instance_variable_set(:@mod, false); t = anh(m); n = nd(m); tdt = td(m); sl = so_luot(A); $sua.clear
++      do_san; m_don; m = Sketchup.that; fix << dung_fix(m, tao); t = anh(m); n = nd(m); tdt = td(m); sl = so_luot(A); $sua.clear
+       vao.call; UI.chay_het
+       [loi, con_nguyen?(m, t), nd(m) == n, td(m).to_s == tdt.to_s, $hoi.empty?, $hop.last.to_s =~ tim ? true : false, so_luot(A) == sl, nha_het?, $hop.last.to_s[/từ điển thuộc tính[^;\n]*|[^\n]*(?:không đọc được|Không xác định)[^\n]*/]]
+     end
++    return m12(so, input, mong, false, "LỖI FIXTURE: #{fix.compact.uniq.join(' / ')}", 'bài không được tính') if fix.any?
+     dat = kq.all? { |x| x[1..7].all? }
+     m12(so, input, mong, dat, dat ? 'từ chối' : kq.inspect[0, 500], "thông báo: #{kq.map(&:last).uniq.join(' / ').to_s[0, 200]}; model nguyên từng byte, 0 lệnh sửa hay đóng, không hỏi DONG")
+   end
+-  md = ->(ten, h) { ->(m) { gan(m, ten, h) } }
++  md = ->(ten, h) { fx(NEN.merge(ten => h)) { |m| dat_td(m, ten, h) } }
+   bo = ->(h, *k) { h.reject { |a, _| k.include?(a) } }
+ 
+   nhom('M12A') do
+@@ -525,13 +560,15 @@ if co_nhom?('M12')
+     chan.call('9', 'GeoReference có thêm khóa', /thừa khóa DiaChi/, md['GeoReference', GEO0.merge('DiaChi' => 'x')])
+     GEO0.each_key { |k| chan.call("10 (#{k})", "GeoReference thiếu khóa #{k}", /thiếu khóa #{k}/, md['GeoReference', bo[GEO0, k]]) }
+     [true, 'false', nil, 0].each { |v| chan.call("11 (#{v.inspect})", "UsesGeoReferencing = #{v.inspect}", /UsesGeoReferencing = /, md['GeoReference', GEO0.merge('UsesGeoReferencing' => v)]) }
+-    chan.call('12', 'georeferenced? = true, từ điển vẫn ghi false', /georeferenced\? không phải false/, ->(m) { gan(m, 'GeoReference', GEO0); m.geo = true })
++    chan.call('12', 'georeferenced? = true, từ điển vẫn ghi false', /georeferenced\? không phải false/, fx(NEN.merge('GeoReference' => GEO0), ->(m) { m.georeferenced? == true }) { |m| dat_td(m, 'GeoReference', GEO0); m.geo = true })
+     HONG = lambda do |so, input, lop, ham, khoi, hs|
++      fix = []; dung = fx(NEN.merge(hs)) { |m| hs.each { |a, h| dat_td(m, a, h) } }
+       kq = HAI.map do |loi, vao|
+-        do_san; m_don; m = Sketchup.that; hs.each { |a, h| gan(m, a, h) }; m.instance_variable_set(:@mod, false); t = anh(m); $sua.clear
++        do_san; m_don; m = Sketchup.that; fix << dung_fix(m, dung); t = anh(m); $sua.clear
+         thay(lop, ham, khoi) { vao.call }; $khoa_hong = nil
+         [loi, con_nguyen?(m, t), $hoi.empty?, $hop.last.to_s =~ /không đọc được|Không xác định được|không phải false/ ? true : false, nha_het?, $hop.last.to_s[/[^\n]*(?:không đọc được|Không xác định được|không phải false)[^\n]*/]]
+       end
++      return m12(so, input, 'từ chối', false, "LỖI FIXTURE: #{fix.compact.uniq.join(' / ')}", 'bài không được tính') if fix.any?
+       dat = kq.all? { |x| x[1..4].all? }
+       m12(so, input, 'từ chối', dat, dat ? 'từ chối' : kq.inspect[0, 500], "thông báo: #{kq[1].last.to_s[-160..-1] || kq[1].last}; model nguyên từng byte, không hỏi DONG")
+     end
+@@ -547,20 +584,21 @@ if co_nhom?('M12')
+     chan.call('15', 'GSU_ContributorsInfo có thêm khóa', /thừa 1 khóa/, md['GSU_ContributorsInfo', GSU0.merge('NicknamesKey' => ['a'])])
+     GSU0.each_key { |k| chan.call("16 (#{k})", "GSU_ContributorsInfo thiếu khóa #{k}", /thiếu khóa #{k}/, md['GSU_ContributorsInfo', bo[GSU0, k]]) }
+     chan.call('16 (kiểu)', 'VersionKey là chuỗi', /VersionKey sai kiểu hoặc sai giá trị \(kiểu String\)/, md['GSU_ContributorsInfo', GSU0.merge('VersionKey' => '1000')])
+-    chan.call('17', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở definition', /"GSU_ContributorsInfo" ở definition/, ->(m) { gan(m.definitions.add('Niraj'), 'GSU_ContributorsInfo', GSU0) })
+-    chan.call('18 (group)', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở group', /"GSU_ContributorsInfo" ở đối tượng/, ->(m) { gan(m.entities.add_group, 'GSU_ContributorsInfo', GSU0) })
+-    chan.call('18 (component)', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở component', /"GSU_ContributorsInfo" ở đối tượng/, ->(m) { gan(m.entities.add_instance(m.definitions.add('C'), Geom::Transformation.new), 'GSU_ContributorsInfo', GSU0) })
+-    { 'temp' => T0, 'GeoReference' => GEO0 }.each { |ten, h| chan.call("18 (#{ten} ở tag)", "#{ten} đúng khuôn nhưng nằm ở tag mặc định", /"#{ten}" ở tag/, ->(m) { gan(m.layers[0], ten, h) }) }
+-    ba = ->(m) { gan(m, 'temp', T0); gan(m, 'GeoReference', GEO0); gan(m, 'GSU_ContributorsInfo', GSU0) }
+-    chan.call('19', 'VRayInfo, kèm ba từ điển hợp lệ', /"VRayInfo" ở model/, ->(m) { ba[m]; gan(m, 'VRayInfo', 'version' => 1) })
+-    chan.call('20', 'VRayPlugins, kèm ba từ điển hợp lệ', /"VRayPlugins" ở model/, ->(m) { ba[m]; gan(m, 'VRayPlugins', '/RenderView' => 'x') })
++    chan.call('17', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở definition', /"GSU_ContributorsInfo" ở definition/, fx(NEN, ->(m) { m.definitions.to_a.size == 1 && td_la?(m.definitions.to_a[0], 'GSU_ContributorsInfo', GSU0) }) { |m| gan(m.definitions.add('Niraj'), 'GSU_ContributorsInfo', GSU0) })
++    chan.call('18 (group)', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở group', /"GSU_ContributorsInfo" ở đối tượng/, fx(NEN, ->(m) { m.entities.to_a.size == 1 && td_la?(m.entities.to_a[0], 'GSU_ContributorsInfo', GSU0) }) { |m| gan(m.entities.add_group, 'GSU_ContributorsInfo', GSU0) })
++    chan.call('18 (component)', 'GSU_ContributorsInfo đúng khuôn nhưng nằm ở component', /"GSU_ContributorsInfo" ở đối tượng/, fx(NEN, ->(m) { m.entities.to_a.size == 1 && td_la?(m.entities.to_a[0], 'GSU_ContributorsInfo', GSU0) }) { |m| gan(m.entities.add_instance(m.definitions.add('C'), Geom::Transformation.new), 'GSU_ContributorsInfo', GSU0) })
++    { 'temp' => T0, 'GeoReference' => GEO0 }.each { |ten, h| chan.call("18 (#{ten} ở tag)", "#{ten} đúng khuôn nhưng nằm ở tag mặc định", /"#{ten}" ở tag/, fx(NEN, ->(m) { td_la?(m.layers[0], ten, h) }) { |m| gan(m.layers[0], ten, h) }) }
++    ba_td = { 'temp' => T0, 'GeoReference' => GEO0, 'GSU_ContributorsInfo' => GSU0 }; ba = ->(m) { ba_td.each { |a, h| dat_td(m, a, h) } }
++    chan.call('19', 'VRayInfo, kèm ba từ điển hợp lệ', /"VRayInfo" ở model/, fx(ba_td.merge('VRayInfo' => { 'version' => 1 })) { |m| ba[m]; gan(m, 'VRayInfo', 'version' => 1) })
++    chan.call('20', 'VRayPlugins, kèm ba từ điển hợp lệ', /"VRayPlugins" ở model/, fx(ba_td.merge('VRayPlugins' => { '/RenderView' => 'x' })) { |m| ba[m]; gan(m, 'VRayPlugins', '/RenderView' => 'x') })
+     ['DuAn', 'Temp', 'temp ', 'temp2', 'georeference', 'GeoReference2', 'My_GeoReference', 'GSU_Contributors', 'TempShadowInfo'].each { |ten| chan.call("21 (#{ten})", "Từ điển lạ tên \"#{ten}\"", /"#{ten}" ở model/, md[ten, T0]) }
+-    chan.call('21 (từ điển con)', 'temp đúng khuôn nhưng chứa từ điển con', /có từ điển con/, ->(m) { gan(m, 'temp', T0); m.attribute_dictionaries[0].con = [Sketchup::Dict.new('an')] })
++    chan.call('21 (từ điển con)', 'temp đúng khuôn nhưng chứa từ điển con', /có từ điển con/, fx(NEN.merge('temp' => T0), ->(m) { td(m).select { |x| x[2] == 1 }.map(&:first) == ['temp'] }) { |m| dat_td(m, 'temp', T0); m.attribute_dictionaries.find { |t| t.name == 'temp' }.con = [Sketchup::Dict.new('an')] })
+     HONG.call('22', 'Danh sách từ điển không đọc được', Sketchup::Model, :attribute_dictionaries, ->(*) { raise 'hỏng' }, { 'temp' => T0 })
+     HONG.call('22 (khóa)', 'Danh sách khóa không đọc được', Sketchup::Dict, :keys, ->(*) { raise 'hỏng' }, { 'temp' => T0 })
+   end
+   nhom('M12C') do
+-    ba = ->(m) { gan(m, 'temp', T0); gan(m, 'GeoReference', GEO0); gan(m, 'GSU_ContributorsInfo', GSU0); m.instance_variable_set(:@mod, false) }
++    ba_td = { 'temp' => T0, 'GeoReference' => GEO0, 'GSU_ContributorsInfo' => GSU0 }
++    ba = ->(m) { chi_td(m, ba_td); m.instance_variable_set(:@mod, false); x = loi_fix(m, ba_td); raise "LỖI FIXTURE: #{x}" if x }
+     do_san; m_don; m = Sketchup.that; ba[m]; t = anh(m); a = td(m); n = nd(m); mo = m.modified?; $sua.clear
+     3.times { L::ModelDau.xet(m); L::ModelDau.dau(m); L::ModelDau.canh_bao_geo(L::ModelDau.thuoc_tinh_model(m)) }
+     m12('23', 'Chạy phép kiểm 3 lần trên model có cả ba từ điển', 'không từ điển nào đổi', td(m) == a && $sua.empty?, "#{td(m).size} từ điển, #{td(m).sum { |x| x[1].size }} khóa, trùng trước và sau", 'so từng khóa và giá trị; bộ đếm set_attribute = 0')
+@@ -650,5 +688,32 @@ if co_nhom?('M13')
+     ['DON', 'DONGG', 'D ONG', 'ĐÓNG', '', 'có'].each { |g| do_san; m_don; m = Sketchup.that; t0 = anh(m); $go = [g]; $sua.clear; LOI_VAO.values[0].call; ok "M13 Gõ \"#{g}\" thay vì DONG: vẫn là hủy", $hop.last.include?('Đã hủy') && con_nguyen?(m, t0) }
+   end
+ end
++# ================= M12F: thử chính cách dựng fixture của M12 (036, FIX-01). Đặt cuối để không đổi ID bài cũ =================
++if co_nhom?('M12')
++  nhom('M12F') do
++    moi = -> { do_san; m_don; Sketchup.that }; geo = 'GeoReference'; gsu = 'GSU_ContributorsInfo'
++    ok 'M12F.1 Model mới của cấu hình đang chạy có đúng tập từ điển nền đã khai', loi_fix(moi.call, NEN).nil?, loi_fix(Sketchup.that, NEN)
++    # Đúng 11 bài từng hỏng ở META: đủ khóa thì phép kiểm trống không báo gì, bỏ đúng một khóa thì có đúng một lý do nêu tên khóa đó
++    { geo => GEO0, gsu => GSU0 }.each do |ten, h|
++      h.each_key do |k|
++        a = L::ModelDau.ly_do(dat_td(moi.call, ten, h).tap { |m| m.instance_variable_set(:@mod, false) }); m = moi.call; dat_td(m, ten, h.reject { |x, _| x == k }); m.instance_variable_set(:@mod, false); b = L::ModelDau.ly_do(m)
++        ok "M12F.2 (#{ten}, #{k}) Cùng một cách dựng: đủ khóa thì được nhận, thiếu riêng khóa này thì bị từ chối vì đúng khóa này", a == [] && b.size == 1 && b[0].include?("thiếu khóa #{k}"), [a, b].inspect
++      end
++    end
++    { 'temp' => T0, gsu => GSU0 }.each { |ten, h| m = chi_td(moi.call, ten => h); m.instance_variable_set(:@mod, false); ok "M12F.3 Model chỉ có #{ten}: đúng một từ điển, đúng nội dung, được nhận", td(m) == [[ten, h, 0]] && L::ModelDau.ly_do(m) == [], td(m).inspect }
++    # Fixture sai thì phải bị bắt
++    cu = ->(m, ten, h) { Sketchup.dat_san(m); gan(m, ten, h); m.instance_variable_set(:@mod, false) }
++    m = moi.call; cu.call(m, geo, GEO0.reject { |k, _| k == 'Latitude' }); ok 'M12F.4 Cách dựng cũ (ghi thêm khóa vào từ điển có sẵn) bị phép kiểm fixture bắt', loi_fix(m, NEN.merge(geo => GEO0.reject { |k, _| k == 'Latitude' })).to_s.include?('nội dung GeoReference')
++    m = moi.call; Sketchup.dat_san(m); ok 'M12F.5 Bài "chỉ có temp" mà model còn từ điển khác: bị bắt', loi_fix(m, 'temp' => T0).to_s.include?('từ điển ở model là')
++    m = moi.call; dat_td(m, geo, GEO0); m.instance_variable_get(:@d)['x'] = Sketchup::Dict.new(geo).tap { |x| x.h.merge!(GEO0) }; m.instance_variable_set(:@mod, false); e = begin; dat_td(m, geo, GEO0); nil; rescue RuntimeError => x; x; end
++    ok 'M12F.6 Hai từ điển trùng tên: bị bắt, và hàm dựng từ chối sửa', loi_fix(m, NEN.merge(geo => GEO0)).to_s.include?('trùng tên') && e && e.message.include?('LỖI FIXTURE')
++    m = moi.call; dat_td(m, geo, GEO0.merge('Latitude' => 40)); m.instance_variable_set(:@mod, false); ok 'M12F.7 Sai kiểu dữ liệu, đúng tên khóa: bị bắt', loi_fix(m, NEN.merge(geo => GEO0)).to_s.include?('nội dung GeoReference')
++    thu = ->(&b) { $m12_thu = true; b.call; x = $m12_thu; $m12_thu = nil; x }
++    a = thu.call { chan.call('F', 'x', /thiếu khóa Latitude/, fx(NEN.merge(geo => GEO0)) { |x| dat_td(x, geo, GEO0.reject { |k, _| k == 'Latitude' }) }) }
++    b = thu.call { chan.call('F', 'x', /thiếu khóa Latitude/, ->(x) { dat_td(x, geo, GEO0.reject { |k, _| k == 'Latitude' }) }) }
++    ok 'M12F.8 Fixture sai hoặc chưa khai: bài bị tính là không đạt vì LỖI FIXTURE, dù công cụ có từ chối đúng', [a, b].all? { |x| x[0] == false && x[1].start_with?('LỖI FIXTURE') }, [a, b].inspect
++    c = thu.call { chan.call('F', 'x', /thiếu khóa Latitude/, md[geo, GEO0]) }; ok 'M12F.9 Đối chứng: từ điển đủ khóa mà mong bị từ chối thì bài phải hỏng, không tự đạt', c[0] == false && !c[1].start_with?('LỖI FIXTURE'), c.inspect[0, 300]
++  end
++end
+ $hoi_that = false
+ puts "TỔNG: #{$tong}"

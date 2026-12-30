@@ -42,7 +42,7 @@ Bảng lệnh hiện ra. Chạy theo thứ tự, mỗi lần gõ lại dòng tr�
 | Bước | Lệnh | Kết quả cần thấy |
 |---|---|---|
 | 1 | Kiểm môi trường | Chọn nơi lưu bằng chứng. Công cụ gọi 252 lệnh, thay model 80 lần, rồi báo kết quả. KHÔNG ĐẠT thì dừng, xem mục 5 |
-| 2 | Chụp thử 4 trường hợp (BASE-001, 064, 085, 087) | Báo 4/96. Mở `BAO_CAO_01.html`, xem ảnh có đúng thang không. Đây cũng là cách ước thời gian cho cả 96 |
+| 2 | Chụp thử 5 trường hợp (BASE-001, 064, 085, 087, 082), rồi SIG-02 trên BASE-082 | Báo 5/96 và "LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài". Báo KHÔNG ĐẠT thì dừng, gửi kết quả. Mở `BAO_CAO_01.html`, xem ảnh có đúng thang không. Đây cũng là cách ước thời gian cho cả 96 |
 | 3 | Chụp đủ 96 trường hợp | Báo 96/96. SIG-01, SIG-02 (9 bài) và kiểm lại plugin chạy luôn trong bước này |
 | 5 | Sao lưu, BAK-01 và BAK-02 | Chọn thư mục `BASE_...` vừa chụp, rồi chọn nơi thứ hai |
 | 6 | BAK-03 | Chọn thư mục gốc, rồi thư mục cùng tên ở nơi sao lưu |
@@ -69,7 +69,7 @@ BASE_20261229_090000_a1b2c3/     một lượt chụp
   DANH_SACH_01.csv               bảng ID, model, ảnh, log, SHA256
   SHA256SUMS_01.txt              SHA256 của mọi file, trừ nhat_ky.log vì file này còn ghi tiếp
   goc/                           RBZ gốc và manifest
-  kiem_cong_cu/                  SIG-02, BAK-01, BAK-02, BAK-03; DUT nếu lượt bị đứt
+  kiem_cong_cu/                  SIG-02, BAK-01, BAK-02, BAK-03; CHUP_THU (kết luận lệnh 2); DUT nếu lượt bị đứt
   truong_hop/BASE-082/
     BASE-082.skp                 model sau cùng, chỉ đọc
     BASE-082_truoc.skp           model trước thao tác sửa (16 ca có sửa)

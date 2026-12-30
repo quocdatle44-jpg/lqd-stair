@@ -7,8 +7,8 @@ LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:33:in `block (2 levels) in <main>'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611620_13c893/nhap_c33f7843.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611620_13c893/nhap_c33f7843.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628780_694243/nhap_32349584.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628780_694243/nhap_32349584.skp
 ĐẠT  N1-SAVE-1 save trả về false: dừng, L4, không gọi thêm API
 LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến: save trả về nil, cần true. Để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:282:in `nhan_tu_trong!'
@@ -19,8 +19,8 @@ LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:33:in `block (2 levels) in <main>'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611620_f8a056/nhap_2686ae6f.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611620_f8a056/nhap_2686ae6f.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628780_6def19/nhap_31efdd5f.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628780_6def19/nhap_31efdd5f.skp
 ĐẠT  N1-SAVE-2 save trả về nil: dừng, L4, không gọi thêm API
 LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến: save trả về "(kiểu String)", cần true. Để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:282:in `nhan_tu_trong!'
@@ -31,8 +31,8 @@ LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:33:in `block (2 levels) in <main>'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611620_e7bc90/nhap_462bbfb1.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611620_e7bc90/nhap_462bbfb1.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628780_aa7e6/nhap_b5e6777e.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628780_aa7e6/nhap_b5e6777e.skp
 ĐẠT  N1-SAVE-3 save trả về chuỗi "true": dừng, L4, không gọi thêm API
 LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến: save trả về 1, cần true. Để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:282:in `nhan_tu_trong!'
@@ -43,8 +43,8 @@ LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:33:in `block (2 levels) in <main>'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611620_d8314e/nhap_d0022120.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611620_d8314e/nhap_d0022120.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628780_c1ec35/nhap_4bcde872.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628780_c1ec35/nhap_4bcde872.skp
 ĐẠT  N1-SAVE-4 save trả về 1: dừng, L4, không gọi thêm API
 LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến: save không tạo được tệp nháp. Để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:282:in `nhan_tu_trong!'
@@ -55,7 +55,7 @@ LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:33:in `block (2 levels) in <main>'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611620_71e67d/nhap_16e6e5ad.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628780_fd6884/nhap_1291cea9.skp
 ĐẠT  N1-SAVE-5 save trả về true nhưng không tạo tệp: dừng, L4, không gọi thêm API
 LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến: đường dẫn sau save không đúng. Để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:282:in `nhan_tu_trong!'
@@ -76,8 +76,8 @@ LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:33:in `block (2 levels) in <main>'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611620_ab9e0c/nhap_26761caa.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611620_ab9e0c/nhap_26761caa.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628780_35a111/nhap_3eaaf74e.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628780_35a111/nhap_3eaaf74e.skp
 ĐẠT  N1-SAVE-7 save làm đổi tên model: dừng, L4, không gọi thêm API
 LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến: save làm đổi thêm 5 chỗ: chu_ky / thuoc_tinh_model / GSU_ContributorsInfo; tu_dien / model 1 / GSU_ContributorsInfo; gsu / model. Để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:282:in `nhan_tu_trong!'
@@ -88,8 +88,8 @@ LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:33:in `block (2 levels) in <main>'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611620_25c34d/nhap_13bb8601.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611620_25c34d/nhap_13bb8601.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628780_65e2fb/nhap_3b35ec4c.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628780_65e2fb/nhap_3b35ec4c.skp
 ĐẠT  N1-SAVE-8 save làm xuất hiện từ điển GSU: dừng, L4, không gọi thêm API
 LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến: save sinh 1 sự kiện ngoài dự kiến. Để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:282:in `nhan_tu_trong!'
@@ -100,8 +100,8 @@ LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:33:in `block (2 levels) in <main>'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611620_c37b33/nhap_cc950b0f.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611620_c37b33/nhap_cc950b0f.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628780_ba0453/nhap_cacb71ae.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628780_ba0453/nhap_cacb71ae.skp
 ĐẠT  N1-SAVE-9 save sinh sự kiện mở file: dừng, L4, không gọi thêm API
 LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến: save sinh 1 sự kiện ngoài dự kiến; mốc nhận dạng đổi sau save. Để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:282:in `nhan_tu_trong!'
@@ -112,8 +112,8 @@ LqdBase::LoiLuu: Lưu model trống thành tệp nháp không đúng dự kiến
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:33:in `block (2 levels) in <main>'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611620_ab47a/nhap_17ccc050.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611620_ab47a/nhap_17ccc050.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628780_473cf5/nhap_ae8bfc3d.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628780_473cf5/nhap_ae8bfc3d.skp
 ĐẠT  N1-SAVE-10 model bị thay ngay trong lúc save: dừng, L4, không gọi thêm API
 LqdBase::LoiLuu: save báo lỗi với tệp nháp: IOError: hỏng đĩa
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:264:in `rescue in nhan_tu_trong!'
@@ -135,9 +135,9 @@ LqdBase::LoiLuu: save_copy không tạo được BASE-001.skp (trả về false)
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 Không đóng model đang mở: nội dung model đã bị sửa ngoài công cụ
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611620_9811a1/nhap_fff61082.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611620_9811a1/nhap_fff61082.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611620_9811a1/nhap_fff61082.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628780_e8c640/nhap_b883ecec.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628780_e8c640/nhap_b883ecec.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628780_e8c640/nhap_b883ecec.skp
 ĐẠT  N1-SC-1 save_copy trả về false dù đã tạo file: dừng, L4, không gọi thêm API ngoài 1 lần đóng
 LqdBase::LoiLuu: save_copy không tạo được BASE-001.skp (trả về nil)
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:336:in `luu_ban_sao'
@@ -149,9 +149,9 @@ LqdBase::LoiLuu: save_copy không tạo được BASE-001.skp (trả về nil)
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 Không đóng model đang mở: nội dung model đã bị sửa ngoài công cụ
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611620_8e9790/nhap_e50958db.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611620_8e9790/nhap_e50958db.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611620_8e9790/nhap_e50958db.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628781_e7e7f5/nhap_846f04ca.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628781_e7e7f5/nhap_846f04ca.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628781_e7e7f5/nhap_846f04ca.skp
 ĐẠT  N1-SC-2 save_copy trả về nil dù đã tạo file: dừng, L4, không gọi thêm API ngoài 1 lần đóng
 LqdBase::LoiLuu: save_copy không tạo được BASE-001.skp (trả về 1)
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:336:in `luu_ban_sao'
@@ -163,9 +163,9 @@ LqdBase::LoiLuu: save_copy không tạo được BASE-001.skp (trả về 1)
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 Không đóng model đang mở: nội dung model đã bị sửa ngoài công cụ
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611620_e400c5/nhap_5490bc87.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611620_e400c5/nhap_5490bc87.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611620_e400c5/nhap_5490bc87.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628781_9845e5/nhap_99572b31.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628781_9845e5/nhap_99572b31.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628781_9845e5/nhap_99572b31.skp
 ĐẠT  N1-SC-3 save_copy trả về 1 dù đã tạo file: dừng, L4, không gọi thêm API ngoài 1 lần đóng
 LqdBase::LoiLuu: save_copy không tạo được BASE-001.skp (trả về true)
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:336:in `luu_ban_sao'
@@ -187,9 +187,9 @@ LqdBase::LoiLuu: save_copy làm đổi đường dẫn của model đang mở
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 Không đóng model đang mở: các dấu hiệu nhận biết mâu thuẫn hoặc không đủ
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611621_bb9d63/nhap_dbb79f95.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611621_bb9d63/nhap_dbb79f95.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611621_bb9d63/nhap_dbb79f95.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628781_73440c/nhap_f36eeca0.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628781_73440c/nhap_f36eeca0.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628781_73440c/nhap_f36eeca0.skp
 ĐẠT  N1-SC-5 save_copy làm đổi đường dẫn model: dừng, L4, không gọi thêm API
 LqdBase::LoiSoHuu: save_copy sinh 1 sự kiện ngoài dự kiến
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:341:in `luu_ban_sao'
@@ -201,9 +201,9 @@ LqdBase::LoiSoHuu: save_copy sinh 1 sự kiện ngoài dự kiến
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611621_df3767/nhap_3bfdb8e1.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611621_df3767/nhap_3bfdb8e1.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611621_df3767/nhap_3bfdb8e1.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628782_33c05a/nhap_b746786a.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628782_33c05a/nhap_b746786a.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628782_33c05a/nhap_b746786a.skp
 ĐẠT  N1-SC-6 save_copy sinh sự kiện tạo model: dừng, L3, không gọi thêm API
 LqdBase::LoiLuu: save_copy báo lỗi với BASE-001.skp: RuntimeError: Model must be saved before copying.
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:334:in `rescue in luu_ban_sao'
@@ -334,7 +334,7 @@ LqdBase::LoiSoHuu: Sau khi đóng, SketchUp không ở model mới, trống như
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:33:in `block (2 levels) in <main>'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
 ĐẠT  N1-CLOSE-11 model mới sau close đã bị đánh dấu sửa: dừng, L3, không gọi thêm API
-LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_3_BASE-001_193ffe3e.skp: open_file trả về true, không phải mã thành công
+LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_3_BASE-001_7c5e7c8b.skp: open_file trả về true, không phải mã thành công
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
@@ -344,7 +344,7 @@ LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở đượ
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:516:in `doc_lai_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:437:in `block in viec_ca'
 ĐẠT  N1-OPEN-1 open_file trả về true: dừng, L4, không gọi thêm API ngoài 1 lần đóng
-LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_4_BASE-001_ace02a39.skp: open_file trả về false, không phải mã thành công
+LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_4_BASE-001_59252abd.skp: open_file trả về false, không phải mã thành công
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
@@ -354,7 +354,7 @@ LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở đượ
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:516:in `doc_lai_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:437:in `block in viec_ca'
 ĐẠT  N1-OPEN-2 open_file trả về false: dừng, L4, không gọi thêm API ngoài 1 lần đóng
-LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_5_BASE-001_a31d22fe.skp: open_file trả về 2, không phải mã thành công
+LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_5_BASE-001_370c50ca.skp: open_file trả về 2, không phải mã thành công
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
@@ -364,7 +364,7 @@ LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở đượ
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:516:in `doc_lai_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:437:in `block in viec_ca'
 ĐẠT  N1-OPEN-3 open_file trả về 2: dừng, L4, không gọi thêm API ngoài 1 lần đóng
-LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_6_BASE-001_06eebfd6.skp: open_file trả về "(kiểu Float)", không phải mã thành công
+LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_6_BASE-001_12f7da62.skp: open_file trả về "(kiểu Float)", không phải mã thành công
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
@@ -374,7 +374,7 @@ LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở đượ
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:516:in `doc_lai_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:437:in `block in viec_ca'
 ĐẠT  N1-OPEN-4 open_file trả về 0.0: dừng, L4, không gọi thêm API ngoài 1 lần đóng
-LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_7_BASE-001_f8e074f3.skp: open_file trả về "(kiểu String)", không phải mã thành công
+LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_7_BASE-001_d1d21999.skp: open_file trả về "(kiểu String)", không phải mã thành công
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
@@ -384,7 +384,7 @@ LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở đượ
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:516:in `doc_lai_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:437:in `block in viec_ca'
 ĐẠT  N1-OPEN-5 open_file trả về chuỗi "0": dừng, L4, không gọi thêm API ngoài 1 lần đóng
-LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_8_BASE-001_cab1563f.skp: open_file trả về nil, không phải mã thành công
+LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_8_BASE-001_da541d6b.skp: open_file trả về nil, không phải mã thành công
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
@@ -394,7 +394,7 @@ LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở đượ
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:516:in `doc_lai_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:437:in `block in viec_ca'
 ĐẠT  N1-OPEN-6 open_file trả về nil: dừng, L4, không gọi thêm API ngoài 1 lần đóng
-LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_9_BASE-001_9aa52657.skp
+LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_9_BASE-001_b92ca6d4.skp
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
@@ -434,8 +434,8 @@ LqdBase::LoiBangChung: SIG-01 của skp không đạt: S3: model đã bị đán
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 ĐẠT  N1-OPEN-10 modified? là true ngay khi mở: dừng, L2, không gọi thêm API ngoài 1 lần đóng
-LỖI DỌN DẸP: Không đóng được model tạm /tmp/LQD_BASE_11257_1798611629_27f075/tam_13_BASE-001_b9be8494.skp: LqdBase::LoiSoHuu: không đủ dấu hiệu để nhận model vừa mở
-LỖI DỌN DẸP: Còn file tạm: /tmp/LQD_BASE_11257_1798611629_27f075/tam_13_BASE-001_b9be8494.skp
+LỖI DỌN DẸP: Không đóng được model tạm /tmp/LQD_BASE_16405_1798628790_e4c2db/tam_13_BASE-001_96e71a1d.skp: LqdBase::LoiSoHuu: không đủ dấu hiệu để nhận model vừa mở
+LỖI DỌN DẸP: Còn file tạm: /tmp/LQD_BASE_16405_1798628790_e4c2db/tam_13_BASE-001_96e71a1d.skp
 LqdBase::LoiSoHuu: Đã mở file nhưng mốc của model trước vẫn còn khớp (layer)
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:492:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:518:in `mo_ban_sao'
@@ -445,12 +445,12 @@ LqdBase::LoiSoHuu: Đã mở file nhưng mốc của model trước vẫn còn k
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:525:in `doc_lai'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:516:in `doc_lai_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:437:in `block in viec_ca'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611629_27f075/tam_13_BASE-001_b9be8494.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611629_27f075/tam_13_BASE-001_b9be8494.skp
-Không đóng được model tạm /tmp/LQD_BASE_11257_1798611629_27f075/tam_13_BASE-001_b9be8494.skp: LqdBase::LoiSoHuu: không đủ dấu hiệu để nhận model vừa mở
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628790_e4c2db/tam_13_BASE-001_96e71a1d.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628790_e4c2db/tam_13_BASE-001_96e71a1d.skp
+Không đóng được model tạm /tmp/LQD_BASE_16405_1798628790_e4c2db/tam_13_BASE-001_96e71a1d.skp: LqdBase::LoiSoHuu: không đủ dấu hiệu để nhận model vừa mở
 ĐẠT  N1-OPEN-11 sau open_file, riêng mốc layer của model trống vẫn khớp: dừng, L3, không gọi thêm API ngoài 1 lần đóng
-LỖI DỌN DẸP: Không đóng được model tạm /tmp/LQD_BASE_11257_1798611629_c8866a/tam_14_BASE-001_b9fdf958.skp: LqdBase::LoiSoHuu: không đủ dấu hiệu để nhận model vừa mở
-LỖI DỌN DẸP: Còn file tạm: /tmp/LQD_BASE_11257_1798611629_c8866a/tam_14_BASE-001_b9fdf958.skp
+LỖI DỌN DẸP: Không đóng được model tạm /tmp/LQD_BASE_16405_1798628791_7626fe/tam_14_BASE-001_10fb017e.skp: LqdBase::LoiSoHuu: không đủ dấu hiệu để nhận model vừa mở
+LỖI DỌN DẸP: Còn file tạm: /tmp/LQD_BASE_16405_1798628791_7626fe/tam_14_BASE-001_10fb017e.skp
 LqdBase::LoiSoHuu: Đã mở file nhưng mốc của model trước vẫn còn khớp (style)
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:492:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:518:in `mo_ban_sao'
@@ -460,12 +460,12 @@ LqdBase::LoiSoHuu: Đã mở file nhưng mốc của model trước vẫn còn k
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:525:in `doc_lai'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:516:in `doc_lai_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:437:in `block in viec_ca'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611629_c8866a/tam_14_BASE-001_b9fdf958.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611629_c8866a/tam_14_BASE-001_b9fdf958.skp
-Không đóng được model tạm /tmp/LQD_BASE_11257_1798611629_c8866a/tam_14_BASE-001_b9fdf958.skp: LqdBase::LoiSoHuu: không đủ dấu hiệu để nhận model vừa mở
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628791_7626fe/tam_14_BASE-001_10fb017e.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628791_7626fe/tam_14_BASE-001_10fb017e.skp
+Không đóng được model tạm /tmp/LQD_BASE_16405_1798628791_7626fe/tam_14_BASE-001_10fb017e.skp: LqdBase::LoiSoHuu: không đủ dấu hiệu để nhận model vừa mở
 ĐẠT  N1-OPEN-12 sau open_file, riêng mốc style của model trống vẫn khớp: dừng, L3, không gọi thêm API ngoài 1 lần đóng
-LỖI DỌN DẸP: Không đóng được model tạm /tmp/LQD_BASE_11257_1798611629_4747c5/tam_15_BASE-001_8b30b282.skp: LqdBase::LoiSoHuu: không đủ dấu hiệu để nhận model vừa mở
-LỖI DỌN DẸP: Còn file tạm: /tmp/LQD_BASE_11257_1798611629_4747c5/tam_15_BASE-001_8b30b282.skp
+LỖI DỌN DẸP: Không đóng được model tạm /tmp/LQD_BASE_16405_1798628791_a7901c/tam_15_BASE-001_44dd2fba.skp: LqdBase::LoiSoHuu: không đủ dấu hiệu để nhận model vừa mở
+LỖI DỌN DẸP: Còn file tạm: /tmp/LQD_BASE_16405_1798628791_a7901c/tam_15_BASE-001_44dd2fba.skp
 LqdBase::LoiSoHuu: Đã mở file nhưng mốc của model trước vẫn còn khớp (entities)
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:492:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:518:in `mo_ban_sao'
@@ -475,9 +475,9 @@ LqdBase::LoiSoHuu: Đã mở file nhưng mốc của model trước vẫn còn k
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:525:in `doc_lai'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:516:in `doc_lai_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:437:in `block in viec_ca'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611629_4747c5/tam_15_BASE-001_8b30b282.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611629_4747c5/tam_15_BASE-001_8b30b282.skp
-Không đóng được model tạm /tmp/LQD_BASE_11257_1798611629_4747c5/tam_15_BASE-001_8b30b282.skp: LqdBase::LoiSoHuu: không đủ dấu hiệu để nhận model vừa mở
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628791_a7901c/tam_15_BASE-001_44dd2fba.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628791_a7901c/tam_15_BASE-001_44dd2fba.skp
+Không đóng được model tạm /tmp/LQD_BASE_16405_1798628791_a7901c/tam_15_BASE-001_44dd2fba.skp: LqdBase::LoiSoHuu: không đủ dấu hiệu để nhận model vừa mở
 ĐẠT  N1-OPEN-13 sau open_file, riêng mốc entities của model trống vẫn khớp: dừng, L3, không gọi thêm API ngoài 1 lần đóng
 LqdBase::LoiBangChung: SIG-01 của skp không đạt: S6: sai chữ ký (2 khác biệt so với file chữ ký); S4: sai chữ ký trong bộ nhớ (2 khác biệt)
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:533:in `block in doc_lai'
@@ -528,9 +528,9 @@ LqdBase::LoiKhongOnDinh: KHÔNG ỔN ĐỊNH: hai lần đọc liền nhau sau k
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611631_ed0ee8/nhap_8a27b643.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611631_ed0ee8/nhap_8a27b643.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611631_ed0ee8/nhap_8a27b643.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628793_679a1f/nhap_aad247f0.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628793_679a1f/nhap_aad247f0.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628793_679a1f/nhap_aad247f0.skp
 ĐẠT  N1-DOC-2 Hai lần đọc sau khi lưu nháp khác nhau: dừng, L3, không đọc lần ba, không đóng, không gọi API, ghi KHÔNG ỔN ĐỊNH
 LqdBase::LoiKhongOnDinh: KHÔNG ỔN ĐỊNH: hai lần đọc liền nhau trước save_copy khác nhau ở 1 chỗ (ma_doi_tuong). Dừng, không đọc lại, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/chup_trang_thai.rb:60:in `on_dinh!'
@@ -542,9 +542,9 @@ LqdBase::LoiKhongOnDinh: KHÔNG ỔN ĐỊNH: hai lần đọc liền nhau trư�
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thuc_hien.rb:23:in `chay'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:487:in `block (2 levels) in dung_ca'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611631_96db99/nhap_e5fd5030.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611631_96db99/nhap_e5fd5030.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611631_96db99/nhap_e5fd5030.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628793_9d1d78/nhap_df39572f.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628793_9d1d78/nhap_df39572f.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628793_9d1d78/nhap_df39572f.skp
 ĐẠT  N1-DOC-3 Hai lần đọc trước save_copy khác nhau: dừng, L3, không đọc lần ba, không đóng, không gọi API, ghi KHÔNG ỔN ĐỊNH
 LqdBase::LoiKhongOnDinh: KHÔNG ỔN ĐỊNH: hai lần đọc liền nhau sau save_copy khác nhau ở 1 chỗ (ma_doi_tuong). Dừng, không đọc lại, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/chup_trang_thai.rb:60:in `on_dinh!'
@@ -556,9 +556,9 @@ LqdBase::LoiKhongOnDinh: KHÔNG ỔN ĐỊNH: hai lần đọc liền nhau sau s
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thuc_hien.rb:23:in `chay'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:487:in `block (2 levels) in dung_ca'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611632_b0f679/nhap_c6d50ed6.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611632_b0f679/nhap_c6d50ed6.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611632_b0f679/nhap_c6d50ed6.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628793_e0cdcb/nhap_8a7f8656.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628793_e0cdcb/nhap_8a7f8656.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628793_e0cdcb/nhap_8a7f8656.skp
 ĐẠT  N1-DOC-4 Hai lần đọc sau save_copy khác nhau: dừng, L3, không đọc lần ba, không đóng, không gọi API, ghi KHÔNG ỔN ĐỊNH
 LqdBase::LoiKhongOnDinh: KHÔNG ỔN ĐỊNH: hai lần đọc liền nhau trước thao tác sửa khác nhau ở 1 chỗ (ma_doi_tuong). Dừng, không đọc lại, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/chup_trang_thai.rb:60:in `on_dinh!'
@@ -570,9 +570,9 @@ LqdBase::LoiKhongOnDinh: KHÔNG ỔN ĐỊNH: hai lần đọc liền nhau trư�
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/giao_dien.rb:75:in `chay'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:487:in `block in dung_ca'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611632_6618a3/nhap_b825f51b.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611632_6618a3/nhap_b825f51b.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611632_6618a3/nhap_b825f51b.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628794_bc1630/nhap_176d30c3.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628794_bc1630/nhap_176d30c3.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628794_bc1630/nhap_176d30c3.skp
 ĐẠT  N1-DOC-5 Hai lần đọc trước thao tác sửa khác nhau: dừng, L3, không đọc lần ba, không đóng, không gọi API, ghi KHÔNG ỔN ĐỊNH
 LqdBase::LoiKhongOnDinh: KHÔNG ỔN ĐỊNH: hai lần đọc BASE-001.skp liền nhau khác nhau ở 1 chỗ. Dừng, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:261:in `kiem_mo_lai'
@@ -584,8 +584,8 @@ LqdBase::LoiKhongOnDinh: KHÔNG ỔN ĐỊNH: hai lần đọc BASE-001.skp li�
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611633_7a9d85/tam_19_BASE-001_05c3747a.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611633_7a9d85/tam_19_BASE-001_05c3747a.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628795_d62c9b/tam_19_BASE-001_58cdfc38.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628795_d62c9b/tam_19_BASE-001_58cdfc38.skp
 ĐẠT  N1-DOC-6 Hai lần đọc file mở lại khác nhau: dừng, L3, không đóng model
 LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (không đọc được: truc (RuntimeError: hỏng)). Công cụ đã dừng, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:178:in `kiem_nghi!'
@@ -627,11 +627,11 @@ LqdBase::LoiSoHuu: Không chắc model đang mở (x.skp) là của công cụ: 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:463:in `an_toan'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611635_baa0aa/nhap_f232f19d.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611635_baa0aa/nhap_f232f19d.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611635_baa0aa/nhap_f232f19d.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628798_babb4f/nhap_0f82f27c.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628798_babb4f/nhap_0f82f27c.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628798_babb4f/nhap_0f82f27c.skp
 ĐẠT  N1-VE-3 đường dẫn đổi sau khi lưu _truoc: dừng, L3, không gọi thêm API
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_2ce1994c.skp) là của công cụ: cùng đường dẫn nhưng đã được mở lại, không còn là model của công cụ; có thao tác mở model ngoài công cụ (mở file: nhap_2ce1994c.skp). Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_c7ef81c2.skp) là của công cụ: cùng đường dẫn nhưng đã được mở lại, không còn là model của công cụ; có thao tác mở model ngoài công cụ (mở file: nhap_c7ef81c2.skp). Công cụ đã dừng, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:355:in `bao_mat_so_huu'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:380:in `nhan_noi_dung_moi!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:365:in `rescue in trong_luc_sua'
@@ -641,8 +641,8 @@ LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_2ce1994c.skp) là của 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:463:in `an_toan'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Còn file tạm: /tmp/LQD_BASE_11257_1798611636_24978c/nhap_2ce1994c.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611636_24978c/nhap_2ce1994c.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628799_4bc33e/nhap_c7ef81c2.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628799_4bc33e/nhap_c7ef81c2.skp
 ĐẠT  N1-VE-4 model bị thay sau khi lưu _truoc: dừng, L3, không gọi thêm API
 LqdBase::LoiBangChung: Thao tác sửa làm đổi thứ ngoài phạm vi: GSU đổi trong lúc sửa
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:390:in `kiem_sau_sua!'
@@ -989,9 +989,9 @@ LqdBase::LoiKhongOnDinh: KHÔNG ỔN ĐỊNH: hai lần đọc liền nhau sau s
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:463:in `an_toan'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611653_32c6d7/nhap_b324df70.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611653_32c6d7/nhap_b324df70.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611653_32c6d7/nhap_b324df70.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628820_90bbc0/nhap_b17a0d92.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628820_90bbc0/nhap_b17a0d92.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628820_90bbc0/nhap_b17a0d92.skp
 ĐẠT  N3-25 Có mục không đọc được ở B: không đạt, dừng
 LqdBase::LoiBangChung: BASE-001.skp: S1: 11 khác biệt ngoài dự kiến: dinh_nghia / doi_tuong / 0 / hinh; dinh_nghia / hinh / 2bf1093dde7ba0c12979 / dinh; dinh_nghia / hinh / 2bf1093dde7ba0c12979 / canh; dinh_nghia / hinh / 2bf1093dde7ba0c12979 / mat; dinh_nghia / hinh / 2bf1093dde7ba0c12979 / khac
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:354:in `luu_ban_sao'
@@ -1106,6 +1106,96 @@ LqdBase::LoiBangChung: BASE-001.skp: S1: GSU_ContributorsInfo thiếu khóa Last
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 ĐẠT  N4-K9 GSU sai khuôn (rỗng) sau save_copy: L2, dừng, không lộ khóa thừa hay giá trị
+LqdBase::LoiBangChung: BASE-001.skp: S1: GSU_ContributorsInfo: LastModifiedByKey sai kiểu hoặc sai giá trị (kiểu Integer); S1: GSU rơi vào dòng 6 của bảng delta
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:354:in `luu_ban_sao'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:492:in `dung_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:432:in `block (2 levels) in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:463:in `an_toan'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+ĐẠT  N4-S1 GSU sai khuôn (NguoiSua là số) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn
+LqdBase::LoiBangChung: BASE-001.skp: S1: GSU_ContributorsInfo: LastModifiedByKey sai kiểu hoặc sai giá trị (kiểu NilClass); S1: GSU rơi vào dòng 6 của bảng delta
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:354:in `luu_ban_sao'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:492:in `dung_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:432:in `block (2 levels) in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:463:in `an_toan'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+ĐẠT  N4-S2 GSU sai khuôn (NguoiSua là nil) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn
+LqdBase::LoiBangChung: BASE-001.skp: S1: GSU_ContributorsInfo thiếu khóa LastModifiedByKey; S1: GSU rơi vào dòng 6 của bảng delta
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:354:in `luu_ban_sao'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:492:in `dung_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:432:in `block (2 levels) in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:463:in `an_toan'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+ĐẠT  N4-S3 GSU sai khuôn (thiếu LastModifiedByKey) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn
+LqdBase::LoiBangChung: BASE-001.skp: S1: GSU_ContributorsInfo thiếu khóa VersionKey; S1: GSU rơi vào dòng 6 của bảng delta
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:354:in `luu_ban_sao'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:492:in `dung_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:432:in `block (2 levels) in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:463:in `an_toan'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+ĐẠT  N4-S4 GSU sai khuôn (thiếu VersionKey) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn
+LqdBase::LoiBangChung: BASE-001.skp: S1: GSU_ContributorsInfo: VersionKey sai kiểu hoặc sai giá trị (kiểu Integer); S1: GSU rơi vào dòng 6 của bảng delta
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:354:in `luu_ban_sao'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:492:in `dung_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:432:in `block (2 levels) in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:463:in `an_toan'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+ĐẠT  N4-S5 GSU sai khuôn (VersionKey = 1001) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn
+LqdBase::LoiBangChung: BASE-001.skp: S1: GSU_ContributorsInfo: VersionKey sai kiểu hoặc sai giá trị (kiểu Float); S1: GSU rơi vào dòng 6 của bảng delta
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:354:in `luu_ban_sao'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:492:in `dung_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:432:in `block (2 levels) in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:463:in `an_toan'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+ĐẠT  N4-S6 GSU sai khuôn (VersionKey = 1000.0) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn
+LqdBase::LoiBangChung: BASE-001.skp: S1: GSU_ContributorsInfo: VersionKey sai kiểu hoặc sai giá trị (kiểu String); S1: GSU rơi vào dòng 6 của bảng delta
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:354:in `luu_ban_sao'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:492:in `dung_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:432:in `block (2 levels) in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:463:in `an_toan'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+ĐẠT  N4-S7 GSU sai khuôn (VersionKey là chuỗi) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn
+LqdBase::LoiBangChung: BASE-001.skp: S1: GSU_ContributorsInfo thừa 1 khóa; S1: GSU rơi vào dòng 6 của bảng delta
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:354:in `luu_ban_sao'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:492:in `dung_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:432:in `block (2 levels) in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:463:in `an_toan'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+ĐẠT  N4-S8 GSU sai khuôn (thừa một khóa) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn
+LqdBase::LoiBangChung: BASE-001.skp: S1: GSU_ContributorsInfo thiếu khóa LastModifiedByKey; S1: GSU_ContributorsInfo thiếu khóa VersionKey; S1: GSU rơi vào dòng 6 của bảng delta
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:354:in `luu_ban_sao'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:492:in `dung_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:432:in `block (2 levels) in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:463:in `an_toan'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:430:in `block in viec_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+ĐẠT  N4-S9 GSU sai khuôn (rỗng) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn
 LqdBase::LoiBangChung: BASE-001.skp: S1: GSU_ContributorsInfo: VersionKey sai kiểu hoặc sai giá trị (kiểu Integer); S1: GSU rơi vào dòng 4 của bảng delta; S1: 4 khác biệt ngoài dự kiến: chu_ky / thuoc_tinh_model / GSU_ContributorsInfo; tu_dien / model 1 / GSU_ContributorsInfo
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:354:in `luu_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
@@ -1510,7 +1600,7 @@ LqdBase::LoiBangChung: SIG-01 của skp_truoc không đạt: S6: sai chữ ký (
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 ĐẠT  N5-2a2 Lượt hỏng (r_khac): không lộ trong bằng chứng, chẩn đoán, thông báo
-LqdBase::LoiMoFile: Không mở lại được BASE-078_truoc.skp. Không mở được tam_51_BASE-078_truoc_51e61068.skp: ArgumentError: nội dung có nhắc từ điển GSU hoặc khóa của nó nên đã được ẩn
+LqdBase::LoiMoFile: Không mở lại được BASE-078_truoc.skp. Không mở được tam_51_BASE-078_truoc_21d6ccb3.skp: ArgumentError: nội dung có nhắc từ điển GSU hoặc khóa của nó nên đã được ẩn
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
@@ -1541,7 +1631,7 @@ LqdBase::LoiBangChung: SIG-01 của skp_truoc không đạt: S6: sai chữ ký (
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 ĐẠT  N5-2b2 Lượt hỏng (r_khac): không lộ trong bằng chứng, chẩn đoán, thông báo
-LqdBase::LoiMoFile: Không mở lại được BASE-078_truoc.skp. Không mở được tam_63_BASE-078_truoc_664cfd09.skp: ArgumentError: nội dung có nhắc từ điển GSU hoặc khóa của nó nên đã được ẩn
+LqdBase::LoiMoFile: Không mở lại được BASE-078_truoc.skp. Không mở được tam_63_BASE-078_truoc_d41790dd.skp: ArgumentError: nội dung có nhắc từ điển GSU hoặc khóa của nó nên đã được ẩn
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
@@ -1572,7 +1662,7 @@ LqdBase::LoiBangChung: SIG-01 của skp_truoc không đạt: S6: sai chữ ký (
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 ĐẠT  N5-2c2 Lượt hỏng (r_khac): không lộ trong bằng chứng, chẩn đoán, thông báo
-LqdBase::LoiMoFile: Không mở lại được BASE-078_truoc.skp. Không mở được tam_75_BASE-078_truoc_8a8a6bc2.skp: ArgumentError: nội dung có nhắc từ điển GSU hoặc khóa của nó nên đã được ẩn
+LqdBase::LoiMoFile: Không mở lại được BASE-078_truoc.skp. Không mở được tam_75_BASE-078_truoc_50a63cda.skp: ArgumentError: nội dung có nhắc từ điển GSU hoặc khóa của nó nên đã được ẩn
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
@@ -1603,7 +1693,7 @@ LqdBase::LoiBangChung: SIG-01 của skp_truoc không đạt: S6: sai chữ ký (
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 ĐẠT  N5-2d2 Lượt hỏng (r_khac): không lộ trong bằng chứng, chẩn đoán, thông báo
-LqdBase::LoiMoFile: Không mở lại được BASE-078_truoc.skp. Không mở được tam_87_BASE-078_truoc_4f199600.skp: ArgumentError: nội dung có nhắc từ điển GSU hoặc khóa của nó nên đã được ẩn
+LqdBase::LoiMoFile: Không mở lại được BASE-078_truoc.skp. Không mở được tam_87_BASE-078_truoc_06b430dd.skp: ArgumentError: nội dung có nhắc từ điển GSU hoặc khóa của nó nên đã được ẩn
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
@@ -1615,7 +1705,7 @@ LqdBase::LoiMoFile: Không mở lại được BASE-078_truoc.skp. Không mở �
 ĐẠT  N5-2d3 Lượt hỏng (loi_doc): không lộ trong bằng chứng, chẩn đoán, thông báo
 ĐẠT  N5-3 Khóa LastModifiedByKey nằm trong một từ điển khác: vẫn bị che ở chữ ký và mọi file
 ĐẠT  N5-4 Model của người dùng có GSU thừa khóa: từ chối, không nêu tên khóa thừa hay giá trị
-LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_90_BASE-001_8d9d12c7.skp: ArgumentError: lỗi thường, không nhắc từ điển
+LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_90_BASE-001_9f6982a0.skp: ArgumentError: lỗi thường, không nhắc từ điển
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
@@ -1646,10 +1736,10 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:287:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:295:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
 ĐẠT  N7-2 L1 nhưng (1) bằng chứng của ca lỗi không ghi đủ: dừng cả lượt, không sang ca sau
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_7683a23e.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ; đã đổi: cờ đã sửa. Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_d4d30294.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ; đã đổi: cờ đã sửa. Công cụ đã dừng, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:355:in `bao_mat_so_huu'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:343:in `kiem_so_huu!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:408:in `dong_tho'
@@ -1659,9 +1749,9 @@ LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_7683a23e.skp) là của 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611710_89ef0c/nhap_7683a23e.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611710_89ef0c/nhap_7683a23e.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611710_89ef0c/nhap_7683a23e.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628884_a95db0/nhap_d4d30294.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628884_a95db0/nhap_d4d30294.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628884_a95db0/nhap_d4d30294.skp
 ĐẠT  N7-3 L1 nhưng (2) không chắc quyền sở hữu khi đóng: dừng cả lượt, không sang ca sau
 LqdBase::LoiSoHuu: Model mới không trống (1 tag (La)). Thường là do template mặc định có sẵn dữ liệu. Công cụ đã dừng, không xóa gì, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/model_dau.rb:252:in `kiem_that_trong!'
@@ -1680,7 +1770,7 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:287:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:295:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
 ĐẠT  N7-5 L1 nhưng (4) một mốc của model mới không khớp: dừng cả lượt, không sang ca sau
 LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: có tệp lạ trong thư mục tạm: cua_ai.txt; 5. không có tệp lạ
@@ -1690,22 +1780,22 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:287:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:295:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
-Còn file tạm: /tmp/LQD_BASE_11257_1798611710_f08418/cua_ai.txt
+Còn file tạm: /tmp/LQD_BASE_16405_1798628885_374150/cua_ai.txt
 ĐẠT  N7-6b Tệp lạ được để nguyên, không bị xóa
 ĐẠT  N7-6 L1 nhưng (5) có tệp lạ trong thư mục tạm: dừng cả lượt, không sang ca sau
-LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: còn tệp tạm chưa xóa: nhap_380cfec9.skb, nhap_380cfec9.skp; 6. đã xóa mọi tệp tạm của ca
+LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: còn tệp tạm chưa xóa: nhap_ffec7794.skb, nhap_ffec7794.skp; 6. đã xóa mọi tệp tạm của ca
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:449:in `block in viec_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:287:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:295:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
-Còn file tạm: /tmp/LQD_BASE_11257_1798611710_e01608/nhap_380cfec9.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611710_e01608/nhap_380cfec9.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628885_4feae3/nhap_ffec7794.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628885_4feae3/nhap_ffec7794.skp
 ĐẠT  N7-7 L1 nhưng (6) tệp tạm của ca không xóa được: dừng cả lượt, không sang ca sau
 LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: hộp thoại của plugin chưa được trả lại; 7. hộp thoại và công cụ của plugin đã trả lại
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:449:in `block in viec_ca'
@@ -1714,7 +1804,7 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:287:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:295:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
 ĐẠT  N7-8 L1 nhưng (7) hộp thoại của plugin chưa trả lại: dừng cả lượt, không sang ca sau
 LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: còn công cụ Ruby đang bật; 7. hộp thoại và công cụ của plugin đã trả lại
@@ -1724,7 +1814,7 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:287:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:295:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
 ĐẠT  N7-9 L1 nhưng (7) công cụ Ruby còn bật: dừng cả lượt, không sang ca sau
 LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: biến plugin: PickTool.@@last còn khác; 8. biến plugin đã trả lại
@@ -1734,12 +1824,12 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:287:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:295:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
 ĐẠT  N7-10 L1 nhưng (8) biến plugin không trả lại được: dừng cả lượt, không sang ca sau
 LqdBase::LoiKhongOnDinh: KHÔNG ỔN ĐỊNH: hai lần đọc liền nhau của model nghỉ khác nhau (đã đổi: camera). Dừng, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:165:in `kiem_hai_lan!'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:298:in `block (3 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:306:in `block (3 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:155:in `chup_nghi!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:187:in `xac_nhan_nghi!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:139:in `nhip_kin'
@@ -1749,14 +1839,14 @@ LqdBase::LoiKhongOnDinh: KHÔNG ỔN ĐỊNH: hai lần đọc liền nhau của
 ĐẠT  N7-11 L1 nhưng (9) hai lần chụp lại model nghỉ khác nhau: dừng cả lượt, không sang ca sau
 ĐẠT  N7-12 Mỗi loại lỗi xếp đúng L1 đến L5
 IOError: đĩa đầy
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:302:in `block (2 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:310:in `block (2 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:440:in `block in viec_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:302:in `block (2 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:310:in `block (2 levels) in <main>'
 ĐẠT  N7-15 Lỗi thường ở bước ghi hồ sơ, không có loại riêng: coi là L3, dừng, không có hồ sơ
 LqdBase::LoiBangChung: BASE-001.skp: S1: 1 khác biệt ngoài dự kiến: trang_thai / ten_mo_ta / 0
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:354:in `luu_ban_sao'
@@ -1797,18 +1887,18 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:326:in `block (3 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:334:in `block (3 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
-Còn file tạm: /tmp/LQD_BASE_11257_1798611716_722e4e/la.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628890_efe1d5/la.skp
 ĐẠT  N9-1 Ca trước để lại tệp lạ trong thư mục tạm: phát hiện, dừng, không sang ca sau
-LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: còn tệp tạm chưa xóa: nhap_217d878a.skp
+LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: còn tệp tạm chưa xóa: nhap_0f600afb.skp
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:449:in `block in viec_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:326:in `block (3 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:334:in `block (3 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
 ĐẠT  N9-2 Ca trước để lại tệp tạm trong sổ chưa xóa: phát hiện, dừng, không sang ca sau
 LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: vùng chọn không trống
@@ -1818,7 +1908,7 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:326:in `block (3 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:334:in `block (3 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
 ĐẠT  N9-3 Ca trước để lại vùng chọn: phát hiện, dừng, không sang ca sau
 LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: còn công cụ Ruby đang bật
@@ -1828,7 +1918,7 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:326:in `block (3 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:334:in `block (3 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
 ĐẠT  N9-4 Ca trước để lại công cụ Ruby đang bật: phát hiện, dừng, không sang ca sau
 LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: biến plugin: PickTool.@@last không trở lại như trước phiên (kiểu Hash)
@@ -1838,7 +1928,7 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:326:in `block (3 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:334:in `block (3 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
 ĐẠT  N9-5 Ca trước để lại PickTool.@@last: phát hiện, dừng, không sang ca sau
 LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: biến plugin: LQD_Stair.@rail_stair không trở lại như trước phiên (kiểu Sketchup::Group)
@@ -1848,7 +1938,7 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:326:in `block (3 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:334:in `block (3 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
 ĐẠT  N9-6 Ca trước để lại LQD_Stair.@rail_stair: phát hiện, dừng, không sang ca sau
 LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: biến plugin: LQD_Stair.@rail_dialog đang giữ một cửa sổ
@@ -1858,7 +1948,7 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:326:in `block (3 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:334:in `block (3 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
 Biến plugin chưa trả lại: LQD_Stair.@rail_dialog đang giữ một cửa sổ. Hãy khởi động lại SketchUp
 ĐẠT  N9-7 Ca trước để lại cửa sổ lan can của plugin: phát hiện, dừng, không sang ca sau
@@ -1869,7 +1959,7 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:326:in `block (3 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:334:in `block (3 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
 ĐẠT  N9-8 Ca trước để lại hàm hộp thoại bị thay: phát hiện, dừng, không sang ca sau
 ĐẠT  N9-11 Tệp lạ xuất hiện ở bước cuối lượt: báo CHƯA dọn sạch, không báo Xong, tệp lạ còn nguyên
@@ -1882,7 +1972,7 @@ LqdBase::LoiBangChung: Có 1 extension ngoài phạm vi đang nạp. Dừng trư
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:341:in `block (2 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:349:in `block (2 levels) in <main>'
 ĐẠT  N9-10 Extension khác được bật giữa lượt: dừng trước khi chụp ca sau
 LqdBase::LoiNhatKy: Không ghi được dòng "trước" của save số 1 (Errno::ENOSPC). Chưa gọi lệnh này. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -1903,9 +1993,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "sau" của save số 1 (Errno::EN
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:429:in `block in viec_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611722_3f402d/nhap_139fbfbd.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611722_3f402d/nhap_139fbfbd.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611722_3f402d/nhap_139fbfbd.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628897_33c08e/nhap_bb121cc5.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628897_33c08e/nhap_bb121cc5.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628897_33c08e/nhap_bb121cc5.skp
 ĐẠT  N11-S1a Không ghi được dòng "sau" của save (đĩa đầy): dừng ngay, THIẾU BẰNG CHỨNG, không gọi close
 LqdBase::LoiNhatKy: Không ghi được dòng "trước" của save số 1 (Errno::EACCES). Chưa gọi lệnh này. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -1926,9 +2016,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "sau" của save số 1 (Errno::EA
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:429:in `block in viec_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611722_9b7ad3/nhap_6fc63a26.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611722_9b7ad3/nhap_6fc63a26.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611722_9b7ad3/nhap_6fc63a26.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628897_5b6952/nhap_572d95c8.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628897_5b6952/nhap_572d95c8.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628897_5b6952/nhap_572d95c8.skp
 ĐẠT  N11-S1b Không ghi được dòng "sau" của save (file bị khóa): dừng ngay, THIẾU BẰNG CHỨNG, không gọi close
 LqdBase::LoiNhatKy: Không ghi được dòng "trước" của save số 1 (IOError). Chưa gọi lệnh này. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -1949,9 +2039,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "sau" của save số 1 (IOError).
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:429:in `block in viec_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611722_453c3a/nhap_59ee134c.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611722_453c3a/nhap_59ee134c.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611722_453c3a/nhap_59ee134c.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628897_871021/nhap_8c62d47d.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628897_871021/nhap_8c62d47d.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628897_871021/nhap_8c62d47d.skp
 ĐẠT  N11-S1c Không ghi được dòng "sau" của save (IOError): dừng ngay, THIẾU BẰNG CHỨNG, không gọi close
 LqdBase::LoiNhatKy: Không ghi được dòng "trước" của save_copy số 2 (Errno::ENOSPC). Chưa gọi lệnh này. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -1963,9 +2053,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "trước" của save_copy số 2 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
 Không đóng model đang mở: không ghi được dòng "trước" của save_copy số 2, nên không gọi close. Hãy tự đóng model tạm này, không lưu
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611722_3703e6/nhap_6aee86df.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611722_3703e6/nhap_6aee86df.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611722_3703e6/nhap_6aee86df.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628897_c1452d/nhap_252d6a28.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628897_c1452d/nhap_252d6a28.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628897_c1452d/nhap_252d6a28.skp
 ĐẠT  N11-T2a Không ghi được dòng "trước" của save_copy (đĩa đầy): KHÔNG gọi save_copy, không gọi API nào nữa, dừng L2
 LqdBase::LoiNhatKy: Không ghi được dòng "sau" của save_copy số 2 (Errno::ENOSPC). Lệnh đã chạy nhưng THIẾU BẰNG CHỨNG, không tính là xong. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -1977,9 +2067,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "sau" của save_copy số 2 (Errn
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:492:in `dung_ca'
 Không đóng model đang mở: không ghi được dòng "sau" của save_copy số 2, nên không gọi close. Hãy tự đóng model tạm này, không lưu
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611723_23bcc/nhap_fb0c515a.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611723_23bcc/nhap_fb0c515a.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611723_23bcc/nhap_fb0c515a.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628897_59aa23/nhap_ae2f5195.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628897_59aa23/nhap_ae2f5195.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628897_59aa23/nhap_ae2f5195.skp
 ĐẠT  N11-S2a Không ghi được dòng "sau" của save_copy (đĩa đầy): dừng ngay, THIẾU BẰNG CHỨNG, không gọi close
 LqdBase::LoiNhatKy: Không ghi được dòng "trước" của save_copy số 2 (Errno::EACCES). Chưa gọi lệnh này. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -1991,9 +2081,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "trước" của save_copy số 2 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
 Không đóng model đang mở: không ghi được dòng "trước" của save_copy số 2, nên không gọi close. Hãy tự đóng model tạm này, không lưu
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611723_94898c/nhap_10efecea.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611723_94898c/nhap_10efecea.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611723_94898c/nhap_10efecea.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628897_11dda/nhap_855c629a.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628897_11dda/nhap_855c629a.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628897_11dda/nhap_855c629a.skp
 ĐẠT  N11-T2b Không ghi được dòng "trước" của save_copy (file bị khóa): KHÔNG gọi save_copy, không gọi API nào nữa, dừng L2
 LqdBase::LoiNhatKy: Không ghi được dòng "sau" của save_copy số 2 (Errno::EACCES). Lệnh đã chạy nhưng THIẾU BẰNG CHỨNG, không tính là xong. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -2005,9 +2095,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "sau" của save_copy số 2 (Errn
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:492:in `dung_ca'
 Không đóng model đang mở: không ghi được dòng "sau" của save_copy số 2, nên không gọi close. Hãy tự đóng model tạm này, không lưu
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611723_f77a9a/nhap_0c448097.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611723_f77a9a/nhap_0c448097.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611723_f77a9a/nhap_0c448097.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628897_3e29b/nhap_59f82712.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628897_3e29b/nhap_59f82712.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628897_3e29b/nhap_59f82712.skp
 ĐẠT  N11-S2b Không ghi được dòng "sau" của save_copy (file bị khóa): dừng ngay, THIẾU BẰNG CHỨNG, không gọi close
 LqdBase::LoiNhatKy: Không ghi được dòng "trước" của save_copy số 2 (IOError). Chưa gọi lệnh này. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -2019,9 +2109,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "trước" của save_copy số 2 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
 Không đóng model đang mở: không ghi được dòng "trước" của save_copy số 2, nên không gọi close. Hãy tự đóng model tạm này, không lưu
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611723_4733c0/nhap_ede0f81b.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611723_4733c0/nhap_ede0f81b.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611723_4733c0/nhap_ede0f81b.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628898_557a50/nhap_1a5da10c.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628898_557a50/nhap_1a5da10c.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628898_557a50/nhap_1a5da10c.skp
 ĐẠT  N11-T2c Không ghi được dòng "trước" của save_copy (IOError): KHÔNG gọi save_copy, không gọi API nào nữa, dừng L2
 LqdBase::LoiNhatKy: Không ghi được dòng "sau" của save_copy số 2 (IOError). Lệnh đã chạy nhưng THIẾU BẰNG CHỨNG, không tính là xong. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -2033,9 +2123,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "sau" của save_copy số 2 (IOEr
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:492:in `dung_ca'
 Không đóng model đang mở: không ghi được dòng "sau" của save_copy số 2, nên không gọi close. Hãy tự đóng model tạm này, không lưu
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611724_fe1ca7/nhap_a9aaac07.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611724_fe1ca7/nhap_a9aaac07.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611724_fe1ca7/nhap_a9aaac07.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628898_2f4ded/nhap_83680109.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628898_2f4ded/nhap_83680109.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628898_2f4ded/nhap_83680109.skp
 ĐẠT  N11-S2c Không ghi được dòng "sau" của save_copy (IOError): dừng ngay, THIẾU BẰNG CHỨNG, không gọi close
 LqdBase::LoiNhatKy: Không ghi được dòng "trước" của close số 3 (Errno::ENOSPC). Chưa gọi lệnh này. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -2047,9 +2137,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "trước" của close số 3 (Err
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:423:in `dong_model'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:436:in `block in viec_ca'
 Không đóng model đang mở: không ghi được dòng "trước" của close số 3, nên không gọi close. Hãy tự đóng model tạm này, không lưu
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611724_3e8006/nhap_256122f3.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611724_3e8006/nhap_256122f3.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611724_3e8006/nhap_256122f3.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628898_aefd03/nhap_5e5faaab.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628898_aefd03/nhap_5e5faaab.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628898_aefd03/nhap_5e5faaab.skp
 ĐẠT  N11-T3a Không ghi được dòng "trước" của close (đĩa đầy): KHÔNG gọi close, không gọi API nào nữa, dừng L2
 LqdBase::LoiNhatKy: Không ghi được dòng "sau" của close số 3 (Errno::ENOSPC). Lệnh đã chạy nhưng THIẾU BẰNG CHỨNG, không tính là xong. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -2072,9 +2162,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "trước" của close số 3 (Err
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:423:in `dong_model'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:436:in `block in viec_ca'
 Không đóng model đang mở: không ghi được dòng "trước" của close số 3, nên không gọi close. Hãy tự đóng model tạm này, không lưu
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611725_b5b1f5/nhap_c5aa9b6f.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611725_b5b1f5/nhap_c5aa9b6f.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611725_b5b1f5/nhap_c5aa9b6f.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628899_51e462/nhap_78b12104.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628899_51e462/nhap_78b12104.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628899_51e462/nhap_78b12104.skp
 ĐẠT  N11-T3b Không ghi được dòng "trước" của close (file bị khóa): KHÔNG gọi close, không gọi API nào nữa, dừng L2
 LqdBase::LoiNhatKy: Không ghi được dòng "sau" của close số 3 (Errno::EACCES). Lệnh đã chạy nhưng THIẾU BẰNG CHỨNG, không tính là xong. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -2097,9 +2187,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "trước" của close số 3 (IOE
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:423:in `dong_model'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:436:in `block in viec_ca'
 Không đóng model đang mở: không ghi được dòng "trước" của close số 3, nên không gọi close. Hãy tự đóng model tạm này, không lưu
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611725_f9573/nhap_b19146cc.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611725_f9573/nhap_b19146cc.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611725_f9573/nhap_b19146cc.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628899_ab3aa/nhap_82b7ed94.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628899_ab3aa/nhap_82b7ed94.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628899_ab3aa/nhap_82b7ed94.skp
 ĐẠT  N11-T3c Không ghi được dòng "trước" của close (IOError): KHÔNG gọi close, không gọi API nào nữa, dừng L2
 LqdBase::LoiNhatKy: Không ghi được dòng "sau" của close số 3 (IOError). Lệnh đã chạy nhưng THIẾU BẰNG CHỨNG, không tính là xong. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -2122,8 +2212,8 @@ LqdBase::LoiNhatKy: Không ghi được dòng "trước" của open_file số 4 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:518:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
 ĐẠT  N11-T4a Không ghi được dòng "trước" của open_file (đĩa đầy): KHÔNG gọi open_file, không gọi API nào nữa, dừng L2
-LỖI DỌN DẸP: Không đóng được model tạm /tmp/LQD_BASE_11257_1798611726_ad75ef/tam_113_BASE-001_7bfca306.skp: LqdBase::LoiNhatKy: nhật ký API đã hỏng nên không gọi close
-LỖI DỌN DẸP: Còn file tạm: /tmp/LQD_BASE_11257_1798611726_ad75ef/tam_113_BASE-001_7bfca306.skp
+LỖI DỌN DẸP: Không đóng được model tạm /tmp/LQD_BASE_16405_1798628900_4d4a8e/tam_113_BASE-001_eafec694.skp: LqdBase::LoiNhatKy: nhật ký API đã hỏng nên không gọi close
+LỖI DỌN DẸP: Còn file tạm: /tmp/LQD_BASE_16405_1798628900_4d4a8e/tam_113_BASE-001_eafec694.skp
 LqdBase::LoiNhatKy: Không ghi được dòng "sau" của open_file số 4 (Errno::ENOSPC). Lệnh đã chạy nhưng THIẾU BẰNG CHỨNG, không tính là xong. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:49:in `ghi'
@@ -2133,9 +2223,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "sau" của open_file số 4 (Errn
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:518:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:529:in `block in doc_lai'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611726_ad75ef/tam_113_BASE-001_7bfca306.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611726_ad75ef/tam_113_BASE-001_7bfca306.skp
-Không đóng được model tạm /tmp/LQD_BASE_11257_1798611726_ad75ef/tam_113_BASE-001_7bfca306.skp: LqdBase::LoiNhatKy: nhật ký API đã hỏng nên không gọi close
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628900_4d4a8e/tam_113_BASE-001_eafec694.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628900_4d4a8e/tam_113_BASE-001_eafec694.skp
+Không đóng được model tạm /tmp/LQD_BASE_16405_1798628900_4d4a8e/tam_113_BASE-001_eafec694.skp: LqdBase::LoiNhatKy: nhật ký API đã hỏng nên không gọi close
 ĐẠT  N11-S4a Không ghi được dòng "sau" của open_file (đĩa đầy): dừng ngay, THIẾU BẰNG CHỨNG, không gọi close
 LqdBase::LoiNhatKy: Không ghi được dòng "trước" của open_file số 4 (Errno::EACCES). Chưa gọi lệnh này. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -2147,8 +2237,8 @@ LqdBase::LoiNhatKy: Không ghi được dòng "trước" của open_file số 4 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:518:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
 ĐẠT  N11-T4b Không ghi được dòng "trước" của open_file (file bị khóa): KHÔNG gọi open_file, không gọi API nào nữa, dừng L2
-LỖI DỌN DẸP: Không đóng được model tạm /tmp/LQD_BASE_11257_1798611727_a6e12f/tam_115_BASE-001_dfb01e5a.skp: LqdBase::LoiNhatKy: nhật ký API đã hỏng nên không gọi close
-LỖI DỌN DẸP: Còn file tạm: /tmp/LQD_BASE_11257_1798611727_a6e12f/tam_115_BASE-001_dfb01e5a.skp
+LỖI DỌN DẸP: Không đóng được model tạm /tmp/LQD_BASE_16405_1798628901_26c789/tam_115_BASE-001_da859a7e.skp: LqdBase::LoiNhatKy: nhật ký API đã hỏng nên không gọi close
+LỖI DỌN DẸP: Còn file tạm: /tmp/LQD_BASE_16405_1798628901_26c789/tam_115_BASE-001_da859a7e.skp
 LqdBase::LoiNhatKy: Không ghi được dòng "sau" của open_file số 4 (Errno::EACCES). Lệnh đã chạy nhưng THIẾU BẰNG CHỨNG, không tính là xong. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:49:in `ghi'
@@ -2158,9 +2248,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "sau" của open_file số 4 (Errn
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:518:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:529:in `block in doc_lai'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611727_a6e12f/tam_115_BASE-001_dfb01e5a.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611727_a6e12f/tam_115_BASE-001_dfb01e5a.skp
-Không đóng được model tạm /tmp/LQD_BASE_11257_1798611727_a6e12f/tam_115_BASE-001_dfb01e5a.skp: LqdBase::LoiNhatKy: nhật ký API đã hỏng nên không gọi close
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628901_26c789/tam_115_BASE-001_da859a7e.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628901_26c789/tam_115_BASE-001_da859a7e.skp
+Không đóng được model tạm /tmp/LQD_BASE_16405_1798628901_26c789/tam_115_BASE-001_da859a7e.skp: LqdBase::LoiNhatKy: nhật ký API đã hỏng nên không gọi close
 ĐẠT  N11-S4b Không ghi được dòng "sau" của open_file (file bị khóa): dừng ngay, THIẾU BẰNG CHỨNG, không gọi close
 LqdBase::LoiNhatKy: Không ghi được dòng "trước" của open_file số 4 (IOError). Chưa gọi lệnh này. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -2172,8 +2262,8 @@ LqdBase::LoiNhatKy: Không ghi được dòng "trước" của open_file số 4 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:518:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
 ĐẠT  N11-T4c Không ghi được dòng "trước" của open_file (IOError): KHÔNG gọi open_file, không gọi API nào nữa, dừng L2
-LỖI DỌN DẸP: Không đóng được model tạm /tmp/LQD_BASE_11257_1798611727_bf3d37/tam_117_BASE-001_f0f26780.skp: LqdBase::LoiNhatKy: nhật ký API đã hỏng nên không gọi close
-LỖI DỌN DẸP: Còn file tạm: /tmp/LQD_BASE_11257_1798611727_bf3d37/tam_117_BASE-001_f0f26780.skp
+LỖI DỌN DẸP: Không đóng được model tạm /tmp/LQD_BASE_16405_1798628901_faf779/tam_117_BASE-001_54a5d5db.skp: LqdBase::LoiNhatKy: nhật ký API đã hỏng nên không gọi close
+LỖI DỌN DẸP: Còn file tạm: /tmp/LQD_BASE_16405_1798628901_faf779/tam_117_BASE-001_54a5d5db.skp
 LqdBase::LoiNhatKy: Không ghi được dòng "sau" của open_file số 4 (IOError). Lệnh đã chạy nhưng THIẾU BẰNG CHỨNG, không tính là xong. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:49:in `ghi'
@@ -2183,9 +2273,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "sau" của open_file số 4 (IOEr
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:518:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:529:in `block in doc_lai'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611727_bf3d37/tam_117_BASE-001_f0f26780.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611727_bf3d37/tam_117_BASE-001_f0f26780.skp
-Không đóng được model tạm /tmp/LQD_BASE_11257_1798611727_bf3d37/tam_117_BASE-001_f0f26780.skp: LqdBase::LoiNhatKy: nhật ký API đã hỏng nên không gọi close
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628901_faf779/tam_117_BASE-001_54a5d5db.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628901_faf779/tam_117_BASE-001_54a5d5db.skp
+Không đóng được model tạm /tmp/LQD_BASE_16405_1798628901_faf779/tam_117_BASE-001_54a5d5db.skp: LqdBase::LoiNhatKy: nhật ký API đã hỏng nên không gọi close
 ĐẠT  N11-S4c Không ghi được dòng "sau" của open_file (IOError): dừng ngay, THIẾU BẰNG CHỨNG, không gọi close
 LqdBase::LoiNhatKy: Không ghi được dòng "sau" của save số 1 (IOError). Lệnh đã chạy nhưng THIẾU BẰNG CHỨNG, không tính là xong. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -2196,9 +2286,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "sau" của save số 1 (IOError).
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:429:in `block in viec_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611728_c987cc/nhap_9ca7359e.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611728_c987cc/nhap_9ca7359e.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611728_c987cc/nhap_9ca7359e.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628902_e1b3f9/nhap_616de876.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628902_e1b3f9/nhap_616de876.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628902_e1b3f9/nhap_616de876.skp
 ĐẠT  N11-G1 Cỡ file nhật ký không tăng đủ: coi là không ghi được, dừng
 LqdBase::LoiNhatKy: Không ghi được dòng "sau" của save_copy số 2 (IOError). Lệnh đã chạy nhưng THIẾU BẰNG CHỨNG, không tính là xong. Từ đây công cụ không gọi thêm lệnh API nào
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/api_model.rb:54:in `rescue in ghi'
@@ -2210,9 +2300,9 @@ LqdBase::LoiNhatKy: Không ghi được dòng "sau" của save_copy số 2 (IOEr
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:492:in `dung_ca'
 Không đóng model đang mở: không ghi được dòng "sau" của save_copy số 2, nên không gọi close. Hãy tự đóng model tạm này, không lưu
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611728_a5972f/nhap_d0330654.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611728_a5972f/nhap_d0330654.skb
-Còn file tạm: /tmp/LQD_BASE_11257_1798611728_a5972f/nhap_d0330654.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798628902_6a4289/nhap_846bd835.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798628902_6a4289/nhap_846bd835.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798628902_6a4289/nhap_846bd835.skp
 ĐẠT  N11-G2 Mất nhật ký khi model tạm còn mở: để nguyên model, giữ tệp tạm, hộp thoại nêu tên tệp và bước dở
 ĐẠT  N11-G3 Chưa chỉ định chỗ ghi nhật ký: từ chối gọi API
 ĐẠT  N11-G4 Nhật ký đã hỏng một lần: mọi lệnh sau đều bị từ chối, dù file nay ghi được
@@ -2235,7 +2325,7 @@ Còn file tạm: /tmp/LQD_BASE_11257_1798611728_a5972f/nhap_d0330654.skp
 ĐẠT  N12-10 bảng chọn kiểu của plugin đang mở: từ chối chạy, yêu cầu khởi động lại, không gọi API, không tự sửa biến
 ĐẠT  N12-11 BUG-02 lỗi đúng lúc @rail_stair đang trỏ tới group: L1, biến được trả lại, không còn tham chiếu chết, ca sau vẫn đạt
 Interrupt: Interrupt
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:399:in `block (2 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:407:in `block (2 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thuc_hien.rb:172:in `bug02'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thuc_hien.rb:23:in `chay'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:487:in `block (2 levels) in dung_ca'
@@ -2252,7 +2342,7 @@ LqdBase::LoiBienPlugin: Dừng trước khi chụp: PickTool.@@last không trở
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:400:in `block (2 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:408:in `block (2 levels) in <main>'
 ĐẠT  N12-13 Giá trị trả lại trông giống nhưng khác kiểu (Length thành số thực): không được coi là đã khôi phục, dừng
 LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: biến plugin: PickTool.@@last không trở lại như trước phiên (kiểu Hash)
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:449:in `block in viec_ca'
@@ -2261,7 +2351,7 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:16:in `chay_loi'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:401:in `block (2 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:409:in `block (2 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/khung.rb:38:in `thay'
 ĐẠT  N12-15 Gán xong nhưng đọc lại không khớp, ở ca cuối cùng: thấy ngay ở ca đó
 ĐẠT  N12-14 So từng phần tử: "giống nhau" đòi đúng kiểu
@@ -2271,70 +2361,70 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 ĐẠT  N13-3 file sao lưu sai SHA256: không mở file nào, nêu đúng file
 ĐẠT  N13-4 Thiếu hai file ở hai ca: liệt kê cả hai trong một lần, không mở file nào
 LqdBase::LoiBangChung: BASE-003, skp: SHA256 bản gốc hoặc bản sao lưu không khớp hồ sơ
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:915:in `bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:883:in `block (2 levels) in chay_bak03'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:957:in `bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:409:in `block (2 levels) in <main>'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:418:in `block (2 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:417:in `block (2 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:426:in `block (2 levels) in <main>'
 ĐẠT  N13-5 bước 1: SHA256 file gốc lệch ngay trước khi mở: dừng, không mở thêm file, 109 cặp ghi CHƯA KIỂM
 LqdBase::LoiBangChung: BASE-003, skp: SHA256 bản gốc hoặc bản sao lưu không khớp hồ sơ
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:915:in `bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:883:in `block (2 levels) in chay_bak03'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:957:in `bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:409:in `block (2 levels) in <main>'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:418:in `block (2 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:417:in `block (2 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:426:in `block (2 levels) in <main>'
 ĐẠT  N13-6 bước 2, 3: SHA256 file sao lưu lệch ngay trước khi mở: dừng, không mở thêm file, 109 cặp ghi CHƯA KIỂM
 LqdBase::LoiBangChung: Bản chép của BASE-003.skp sai SHA256, không mở
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:515:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:918:in `block in bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `each'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:883:in `block (2 levels) in chay_bak03'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:960:in `block in bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `each'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 ĐẠT  N13-7 bước 5: bản chép của file gốc sai SHA256: dừng, không mở thêm file, 109 cặp ghi CHƯA KIỂM
 LqdBase::LoiBangChung: Bản chép của BASE-003.skp sai SHA256, không mở
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:515:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:918:in `block in bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `each'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:883:in `block (2 levels) in chay_bak03'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:960:in `block in bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `each'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 ĐẠT  N13-8 bước 11: bản chép của file sao lưu sai SHA256: dừng, không mở thêm file, 109 cặp ghi CHƯA KIỂM
-LqdBase::LoiMoFile: Không mở lại được BASE-003.skp. Không mở được tam_498_BASE-003_9e4e8e31.skp: IOError: hỏng
+LqdBase::LoiMoFile: Không mở lại được BASE-003.skp. Không mở được tam_498_BASE-003_25a77914.skp: IOError: hỏng
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:918:in `block in bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `each'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:883:in `block (2 levels) in chay_bak03'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:960:in `block in bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `each'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 ĐẠT  N13-9 bước 6: không mở được file gốc: dừng, không mở thêm file, 109 cặp ghi CHƯA KIỂM
 LqdBase::LoiBangChung: BASE-003, skp, bản gốc: S6: sai chữ ký (2 khác biệt so với file chữ ký)
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:922:in `block in bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `each'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:883:in `block (2 levels) in chay_bak03'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:964:in `block in bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `each'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 ĐẠT  N13-10 bước 7: chữ ký file gốc khác file chữ ký: dừng, không mở thêm file, 109 cặp ghi CHƯA KIỂM
 LqdBase::LoiBangChung: BASE-003, skp, bản gốc: S5: GSU sai quy tắc (có từ điển GSU_ContributorsInfo ở tag, chỉ được phép ở cấp model)
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:922:in `block in bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `each'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:883:in `block (2 levels) in chay_bak03'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:964:in `block in bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `each'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
@@ -2344,37 +2434,37 @@ LqdBase::LoiSoHuu: Model mới không trống (1 tag (La)). Thường là do tem
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/model_dau.rb:252:in `kiem_that_trong!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:434:in `dong_model'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:264:in `kiem_mo_lai'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:918:in `block in bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `each'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:883:in `block (2 levels) in chay_bak03'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:960:in `block in bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `each'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 ĐẠT  N13-12 bước 8, 9: đóng bản gốc xong model mới không trống: dừng, không mở thêm file, 109 cặp ghi CHƯA KIỂM
-LqdBase::LoiMoFile: Không mở lại được BASE-003.skp. Không mở được tam_519_BASE-003_1f207e72.skp: IOError: hỏng
+LqdBase::LoiMoFile: Không mở lại được BASE-003.skp. Không mở được tam_519_BASE-003_afcaa3da.skp: IOError: hỏng
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:918:in `block in bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `each'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:883:in `block (2 levels) in chay_bak03'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:960:in `block in bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `each'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 ĐẠT  N13-13 bước 12: không mở được file sao lưu: dừng, không mở thêm file, 109 cặp ghi CHƯA KIỂM
 LqdBase::LoiBangChung: BASE-003, skp, bản sao lưu: S4: sai chữ ký trong bộ nhớ (1 khác biệt); S5: GSU khác lúc lưu
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:922:in `block in bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `each'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:883:in `block (2 levels) in chay_bak03'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:964:in `block in bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `each'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 ĐẠT  N13-14 bước 13: GSU bản sao lưu khác bản gốc, chỉ thấy được trong bộ nhớ: dừng, không mở thêm file, 109 cặp ghi CHƯA KIỂM
 LqdBase::LoiBangChung: BASE-003, skp, bản sao lưu: S7: dữ liệu bổ sung khác lúc lưu (1 chỗ)
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:922:in `block in bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `each'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:883:in `block (2 levels) in chay_bak03'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:964:in `block in bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `each'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
@@ -2383,23 +2473,23 @@ LqdBase::LoiBangChung: BASE-003, skp, bản sao lưu: S7: dữ liệu bổ sung 
 LqdBase::LoiSoHuu: Sau khi đóng: close phải có đúng một sự kiện "tạo mới", nhận được 0 ()
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:430:in `dong_model'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:264:in `kiem_mo_lai'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:918:in `block in bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `each'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:916:in `bak03_mot_cap'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:883:in `block (2 levels) in chay_bak03'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:960:in `block in bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `each'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:958:in `bak03_mot_cap'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
 ĐẠT  N13-16 bước 14, 15: đóng bản sao lưu không sinh sự kiện: dừng, không mở thêm file, 109 cặp ghi CHƯA KIỂM
 Interrupt: x
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:436:in `block (2 levels) in <main>'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:883:in `block (2 levels) in chay_bak03'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:444:in `block (2 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:409:in `block (2 levels) in <main>'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:436:in `block (2 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:417:in `block (2 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:444:in `block (2 levels) in <main>'
 ĐẠT  N13-17 Interrupt giữa BAK-03: ghi KHÔNG ĐẠT, 110 cặp CHƯA KIỂM
 ĐẠT  N13-18 Kết quả BAK-03 không chứa dữ liệu gốc của model
 ĐẠT  N13-19 BAK-01: _delta.json có khác biệt lạ dù cờ "dat" vẫn true và SHA256 đã sửa theo: không đạt
@@ -2417,20 +2507,20 @@ LqdBase::LoiMoFile: Không mở được thu_p.skp: open_file trả về 7, khô
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:489:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611881_560e4f/thu_p.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611881_560e4f/thu_p.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798629055_7933e/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798629055_7933e/thu_p.skp
 ĐẠT  N14-TM-01 giá trị trả về sai ở lần 19 của "Tạo model mới": từ chối, dừng tại đó, có bằng chứng của lần sai
 LqdBase::LoiSoHuu: Không tiếp tục được: các dấu hiệu nhận biết mâu thuẫn hoặc không đủ. Để nguyên model đang mở
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:454:in `kiem_trong!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:475:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2440,7 +2530,7 @@ LqdBase::LoiSoHuu: Không tiếp tục được: các dấu hiệu nhận biết
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:475:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2450,7 +2540,7 @@ LqdBase::LoiSoHuu: Không tiếp tục được: các dấu hiệu nhận biết
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:475:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2459,31 +2549,31 @@ LqdBase::LoiSoHuu: Sau khi mở: open_file phải có đúng một sự kiện "
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:494:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611881_2d128/thu_p.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611881_2d128/thu_p.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798629055_526b50/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798629055_526b50/thu_p.skp
 ĐẠT  N14-TM-05 sự kiện thiếu sai ở lần 18 của "Tạo model mới": từ chối, dừng tại đó, có bằng chứng của lần sai
 LqdBase::LoiSoHuu: Sau khi mở: open_file phải có đúng một sự kiện "mở file", nhận được 2 (mở file, mở file)
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:494:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611881_4be8ca/thu_p.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611881_4be8ca/thu_p.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798629055_d5c02d/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798629055_d5c02d/thu_p.skp
 ĐẠT  N14-TM-06 sự kiện thừa sai ở lần 17 của "Tạo model mới": từ chối, dừng tại đó, có bằng chứng của lần sai
 LqdBase::LoiMoFile: Không mở được thu_p.skp
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:490:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2493,7 +2583,7 @@ LqdBase::LoiSoHuu: Model mới không trống (1 tag (La)). Thường là do tem
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/model_dau.rb:252:in `kiem_that_trong!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:434:in `dong_model'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:125:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2502,7 +2592,7 @@ LqdBase::LoiSoHuu: Model mới không trống (1 tag (La)). Thường là do tem
 LqdBase::LoiBangChung: thu_p.skp: nội dung khác lúc tạo ở 1 chỗ
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:105:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2513,20 +2603,20 @@ LqdBase::LoiMoFile: Không mở được thu_p.skp: open_file trả về 7, khô
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:489:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611881_9678c7/thu_p.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611881_9678c7/thu_p.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798629055_fb8e44/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798629055_fb8e44/thu_p.skp
 ĐẠT  N14-MK-10 giá trị trả về sai ở lần 13 của "Mở file khác": từ chối, dừng tại đó, có bằng chứng của lần sai
 LqdBase::LoiSoHuu: Không tiếp tục được: các dấu hiệu nhận biết mâu thuẫn hoặc không đủ. Để nguyên model đang mở
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:454:in `kiem_trong!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:475:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2536,7 +2626,7 @@ LqdBase::LoiSoHuu: Không tiếp tục được: các dấu hiệu nhận biết
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:475:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2546,7 +2636,7 @@ LqdBase::LoiSoHuu: Không tiếp tục được: các dấu hiệu nhận biết
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:475:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2555,31 +2645,31 @@ LqdBase::LoiSoHuu: Sau khi mở: open_file phải có đúng một sự kiện "
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:494:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611882_589975/thu_p.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611882_589975/thu_p.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798629056_873465/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798629056_873465/thu_p.skp
 ĐẠT  N14-MK-14 sự kiện thiếu sai ở lần 6 của "Mở file khác": từ chối, dừng tại đó, có bằng chứng của lần sai
 LqdBase::LoiSoHuu: Sau khi mở: open_file phải có đúng một sự kiện "mở file", nhận được 2 (mở file, mở file)
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:494:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611882_305361/thu_p.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611882_305361/thu_p.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798629056_3ab966/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798629056_3ab966/thu_p.skp
 ĐẠT  N14-MK-15 sự kiện thừa sai ở lần 20 của "Mở file khác": từ chối, dừng tại đó, có bằng chứng của lần sai
 LqdBase::LoiMoFile: Không mở được thu_p.skp
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:490:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2589,7 +2679,7 @@ LqdBase::LoiSoHuu: Model mới không trống (1 tag (La)). Thường là do tem
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/model_dau.rb:252:in `kiem_that_trong!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:434:in `dong_model'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:139:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2598,7 +2688,7 @@ LqdBase::LoiSoHuu: Model mới không trống (1 tag (La)). Thường là do tem
 LqdBase::LoiBangChung: thu_p.skp: nội dung khác lúc tạo ở 1 chỗ
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:105:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2609,20 +2699,20 @@ LqdBase::LoiMoFile: Không mở được thu_p.skp: open_file trả về 7, khô
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:489:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611882_975fe1/thu_p.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611882_975fe1/thu_p.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798629056_db8fe1/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798629056_db8fe1/thu_p.skp
 ĐẠT  N14-ML-19 giá trị trả về sai ở lần 10 của "Mở lại đúng file cũ": từ chối, dừng tại đó, có bằng chứng của lần sai
 LqdBase::LoiSoHuu: Không tiếp tục được: các dấu hiệu nhận biết mâu thuẫn hoặc không đủ. Để nguyên model đang mở
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:454:in `kiem_trong!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:475:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2632,7 +2722,7 @@ LqdBase::LoiSoHuu: Không tiếp tục được: các dấu hiệu nhận biết
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:475:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2642,7 +2732,7 @@ LqdBase::LoiSoHuu: Không tiếp tục được: các dấu hiệu nhận biết
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:475:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2651,31 +2741,31 @@ LqdBase::LoiSoHuu: Sau khi mở: open_file phải có đúng một sự kiện "
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:494:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611883_46343d/thu_p.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611883_46343d/thu_p.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798629057_53e685/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798629057_53e685/thu_p.skp
 ĐẠT  N14-ML-23 sự kiện thiếu sai ở lần 8 của "Mở lại đúng file cũ": từ chối, dừng tại đó, có bằng chứng của lần sai
 LqdBase::LoiSoHuu: Sau khi mở: open_file phải có đúng một sự kiện "mở file", nhận được 2 (mở file, mở file)
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:494:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611883_7a1d5e/thu_p.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611883_7a1d5e/thu_p.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798629057_a0ea0/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798629057_a0ea0/thu_p.skp
 ĐẠT  N14-ML-24 sự kiện thừa sai ở lần 19 của "Mở lại đúng file cũ": từ chối, dừng tại đó, có bằng chứng của lần sai
 LqdBase::LoiMoFile: Không mở được thu_p.skp
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:490:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2685,7 +2775,7 @@ LqdBase::LoiSoHuu: Model mới không trống (1 tag (La)). Thường là do tem
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/model_dau.rb:252:in `kiem_that_trong!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:434:in `dong_model'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:132:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2694,7 +2784,7 @@ LqdBase::LoiSoHuu: Model mới không trống (1 tag (La)). Thường là do tem
 LqdBase::LoiBangChung: thu_p.skp: nội dung khác lúc tạo ở 1 chỗ
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:105:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2705,20 +2795,20 @@ LqdBase::LoiMoFile: Không mở được thu_p.skp: open_file trả về 7, khô
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:489:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611884_73038b/thu_p.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611884_73038b/thu_p.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798629058_11a80e/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798629058_11a80e/thu_p.skp
 ĐẠT  N14-BS-28 giá trị trả về sai ở lần 4 của "Mở bản sao cùng nội dung": từ chối, dừng tại đó, có bằng chứng của lần sai
 LqdBase::LoiSoHuu: Không tiếp tục được: các dấu hiệu nhận biết mâu thuẫn hoặc không đủ. Để nguyên model đang mở
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:454:in `kiem_trong!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:475:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2728,7 +2818,7 @@ LqdBase::LoiSoHuu: Không tiếp tục được: các dấu hiệu nhận biết
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:475:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2738,7 +2828,7 @@ LqdBase::LoiSoHuu: Không tiếp tục được: các dấu hiệu nhận biết
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:475:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2747,31 +2837,31 @@ LqdBase::LoiSoHuu: Sau khi mở: open_file phải có đúng một sự kiện "
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:494:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611885_56884a/thu_p.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611885_56884a/thu_p.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798629059_43a1b6/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798629059_43a1b6/thu_p.skp
 ĐẠT  N14-BS-32 sự kiện thiếu sai ở lần 12 của "Mở bản sao cùng nội dung": từ chối, dừng tại đó, có bằng chứng của lần sai
 LqdBase::LoiSoHuu: Sau khi mở: open_file phải có đúng một sự kiện "mở file", nhận được 2 (mở file, mở file)
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:494:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
-Model tạm còn mở: /tmp/LQD_BASE_11257_1798611886_9cfe1d/thu_p.skp
-Còn file tạm: /tmp/LQD_BASE_11257_1798611886_9cfe1d/thu_p.skp
+Model tạm còn mở: /tmp/LQD_BASE_16405_1798629059_5e2430/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_16405_1798629059_5e2430/thu_p.skp
 ĐẠT  N14-BS-33 sự kiện thừa sai ở lần 12 của "Mở bản sao cùng nội dung": từ chối, dừng tại đó, có bằng chứng của lần sai
 LqdBase::LoiMoFile: Không mở được thu_p.skp
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:490:in `mo_tho'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:98:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2781,7 +2871,7 @@ LqdBase::LoiSoHuu: Model mới không trống (1 tag (La)). Thường là do tem
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/model_dau.rb:252:in `kiem_that_trong!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:434:in `dong_model'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:139:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2790,7 +2880,7 @@ LqdBase::LoiSoHuu: Model mới không trống (1 tag (La)). Thường là do tem
 LqdBase::LoiBangChung: thu_p.skp: nội dung khác lúc tạo ở 1 chỗ
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:105:in `mo'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:118:in `mot_lan'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:470:in `block (4 levels) in <main>'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem6.rb:478:in `block (4 levels) in <main>'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
@@ -2828,7 +2918,7 @@ LqdBase::LoiBangChung: MT-TM-01: không đạt đủ các cột
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/gia_lap.rb:565:in `chay_het'
 ĐẠT  N14-3c Riêng mốc entities của lần mở P thứ nhất vẫn khớp ở lần mở thứ hai, mọi phép kiểm khác đều đúng: từ chối
 ĐẠT  N14-4 Mọi lần đều đạt nhưng tổng số lệnh API không phải 252: từ chối
-LqdBase::LoiBangChung: ct_truoc_4bfce160.skp: S1: GSU_ContributorsInfo thiếu khóa VersionKey; S1: GSU_ContributorsInfo: LastModifiedByKey sai kiểu hoặc sai giá trị (kiểu Integer); S1: GSU rơi vào dòng 4 của bảng delta; S1: 2 khác biệt ngoài dự kiến: chu_ky / thuoc_tinh_model / GSU_ContributorsInfo; tu_dien / model 1 / GSU_ContributorsInfo
+LqdBase::LoiBangChung: ct_truoc_aad9c52c.skp: S1: GSU_ContributorsInfo thiếu khóa VersionKey; S1: GSU_ContributorsInfo: LastModifiedByKey sai kiểu hoặc sai giá trị (kiểu Integer); S1: GSU rơi vào dòng 4 của bảng delta; S1: 2 khác biệt ngoài dự kiến: chu_ky / thuoc_tinh_model / GSU_ContributorsInfo; tu_dien / model 1 / GSU_ContributorsInfo
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:354:in `luu_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
@@ -2838,7 +2928,7 @@ LqdBase::LoiBangChung: ct_truoc_4bfce160.skp: S1: GSU_ContributorsInfo thiếu k
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thu_moi_truong.rb:34:in `block in viec'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 ĐẠT  N14-CT1 Chu trình đầy đủ: GSU sai khuôn: từ chối chụp
-LqdBase::LoiBangChung: ct_cuoi_2b9c4c21.skp: S1: GSU rơi vào dòng 5 của bảng delta; S1: 2 khác biệt ngoài dự kiến: chu_ky / thuoc_tinh_model / GSU_ContributorsInfo; tu_dien / model 1 / GSU_ContributorsInfo
+LqdBase::LoiBangChung: ct_cuoi_d7a205e6.skp: S1: GSU rơi vào dòng 5 của bảng delta; S1: 2 khác biệt ngoài dự kiến: chu_ky / thuoc_tinh_model / GSU_ContributorsInfo; tu_dien / model 1 / GSU_ContributorsInfo
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:354:in `luu_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
@@ -2867,12 +2957,33 @@ LqdBase::LoiBangChung: tệp lạ trong thư mục tạm: thu_p.skb
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
-Còn file tạm: /tmp/LQD_BASE_11257_1798611888_8cc69b/thu_p.skb
+Còn file tạm: /tmp/LQD_BASE_16405_1798629062_553b60/thu_p.skb
 ĐẠT  N14-CB2 Xuất hiện tệp .skb lạ cạnh file thử: từ chối chụp
 ĐẠT  N14-EX1 Có extension khác đang nạp: từ chối trước khi hỏi model, chỉ nêu số lượng, không nêu tên
 ĐẠT  N14-EX2 Extension khác đã tắt: không chặn
 ĐẠT  N14-EX3 Không đọc được danh sách extension: không đạt
-ĐẠT  N14-L2 Lệnh 2 đúng bốn ca đã chốt
+ĐẠT  N14-L2 Lệnh 2 đúng năm ca đã chốt, đúng thứ tự, không trùng, đều thuộc 96 ca, BASE-082 cuối cùng
+ĐẠT  N14-L2a Lệnh 2 từ bảng lệnh: chạy đúng năm ca theo thứ tự, SIG-02 được gọi đúng một lần, sau khi BASE-082 xong
+ĐẠT  N14-L2b SIG-02 của lệnh 2 chạy trên SKP BASE-082 của chính lượt này, đủ chín bài a đến i, bài nào cũng đạt
+ĐẠT  N14-L2c Lệnh 2 kết luận ĐẠT ở file, hộp thoại và báo cáo; không có dòng "SIG-02 CHƯA CHẠY"
+ĐẠT  N14-L2d BASE-082 lỗi khi dựng (L1): lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
+ĐẠT  N14-L2e Danh sách thiếu BASE-082: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
+ĐẠT  N14-L2f File SKP của BASE-082 mất trước khi SIG-02 chạy: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
+ĐẠT  N14-L2g Một bài SIG-02 bị lỗi: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
+ĐẠT  N14-L2h SIG-02 chỉ ghi tám bài, bài nào cũng đạt: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
+ĐẠT  N14-L2i SIG-02 sập giữa chừng: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
+LqdBase::LoiBangChung: BASE-087_truoc.skp: S1: có từ điển GSU_ContributorsInfo ở definition, chỉ được phép ở cấp model; S1: GSU rơi vào dòng 7 của bảng delta; S1: 4 khác biệt ngoài dự kiến: chu_ky / thuoc_tinh_model / GSU_ContributorsInfo; tu_dien / model 1 / GSU_ContributorsInfo
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:354:in `luu_ban_sao'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:314:in `luu'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:505:in `luu_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:481:in `block in dung_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thuc_hien.rb:196:in `bug03'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/thuc_hien.rb:23:in `chay'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:487:in `block (2 levels) in dung_ca'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/giao_dien.rb:75:in `chay'
+ĐẠT  N14-L2j BASE-087 có GSU sai cấp, lượt đứt trước BASE-082: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
+ĐẠT  N14-L2k Người dùng dừng sau ca đầu: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
+ĐẠT  N14-L2l SIG-02 bị bỏ hẳn, không được gọi: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
 ĐẠT  N14-P1 Kết quả lệnh 1 không dùng được ở lần mở SketchUp khác
 ĐẠT  CUỐI Không lần nào thử xóa file của model đang mở
-TỔNG: {"ĐẠT"=>360}
+TỔNG: {"ĐẠT"=>381}

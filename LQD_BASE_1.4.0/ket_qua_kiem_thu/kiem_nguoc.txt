@@ -25,7 +25,7 @@ KN-024 | BẮT ĐƯỢC | Không xét scene | model_dau.rb | kiem5.rb nhóm M7 |
 KN-025 | BẮT ĐƯỢC | Không xét thuộc tính | model_dau.rb | kiem5.rb nhóm M6 | 4 bài hỏng, 0 bài đạt | ví dụ: M6 thuộc tính ở model, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
 KN-026 | BẮT ĐƯỢC | Mục không đọc được coi như trống | model_dau.rb | kiem5.rb nhóm M7k | 1 bài hỏng, 1 bài đạt | ví dụ: M7 Không đọc được thực thể (RuntimeError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
 KN-027 | BẮT ĐƯỢC | Không hỏi người dùng | model_dau.rb | kiem5.rb nhóm M9 | 1 bài hỏng, 0 bài đạt | ví dụ: M9 Model bị vẽ thêm trong lúc hộp hỏi đang mở, vẫn gõ DONG, Kiểm môi trường (lệnh 1): từ chối, nét vẽ còn
-KN-028 | BẮT ĐƯỢC | Bỏ bước gõ chữ, chỉ còn nút OK | model_dau.rb | kiem5.rb nhóm M8 | 20 bài hỏng, 10 bài đạt | ví dụ: M8 Người dùng bấm Cancel ở ô gõ, Kiểm môi trường (lệnh 1): không thay đổi gì
+KN-028 | BẮT ĐƯỢC | Bỏ bước gõ chữ, chỉ còn nút OK | model_dau.rb | kiem5.rb nhóm M8 | 16 bài hỏng, 10 bài đạt | ví dụ: M8 Người dùng bấm Cancel ở ô gõ, Kiểm môi trường (lệnh 1): không thay đổi gì
 KN-029 | BẮT ĐƯỢC | Không kiểm lại model sau khi hỏi | model_dau.rb | kiem5.rb nhóm M9 | 4 bài hỏng, 4 bài đạt | ví dụ: M9 Model bị vẽ thêm trong lúc hộp hỏi đang mở, vẫn gõ DONG, Kiểm môi trường (lệnh 1): từ chối, nét vẽ còn
 KN-030 | BẮT ĐƯỢC | Phiên bắt đầu không cần quyền | vong_doi.rb | kiem5.rb nhóm M9 | 2 bài hỏng, 6 bài đạt | ví dụ: M9 Bắt đầu phiên mà không qua bước xác nhận: bị chặn trong mã
 KN-031 | BẮT ĐƯỢC | Quyền dùng lại được nhiều lần | model_dau.rb | kiem5.rb nhóm M9 | 1 bài hỏng, 7 bài đạt | ví dụ: M9 Một lần xác nhận chỉ dùng được một lần
@@ -46,21 +46,21 @@ KN-045 | BẮT ĐƯỢC | Bỏ qua từ điển con | model_dau.rb | kiem5.rb nh
 KN-046 | BẮT ĐƯỢC | Bỏ cảnh báo GeoReference | model_dau.rb | kiem5.rb nhóm M12A | 3 bài hỏng, 2 bài đạt | ví dụ: M12.2 Model chỉ có GeoReference đúng khuôn: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết
 KN-047 | BẮT ĐƯỢC | Hiện tọa độ mẫu thay vì tọa độ thật | model_dau.rb | kiem5.rb nhóm M12A | 1 bài hỏng, 4 bài đạt | ví dụ: M12.5 GeoReference có tọa độ khác giá trị mẫu (TP.HCM), một giá trị là số nguyên: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết
 KN-048 | BẮT ĐƯỢC | Đếm VRayInfo là từ điển đặt sẵn | model_dau.rb | kiem5.rb nhóm M12B | 1 bài hỏng, 66 bài đạt | ví dụ: M12.19 VRayInfo, kèm ba từ điển hợp lệ: từ chối, nêu lý do
-KN-049 | BẮT ĐƯỢC | Mọi nhóm rỗng đều được nhận | trang_thai.rb | kiem5.rb nhóm M13 | 6 bài hỏng, 55 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+KN-049 | BẮT ĐƯỢC | Mọi nhóm rỗng đều được nhận | trang_thai.rb | kiem5.rb nhóm M13 | 3 bài hỏng, 8 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
 KN-050 | BẮT ĐƯỢC | NamedOptions rỗng vẫn bị từ chối như cũ | trang_thai.rb | kiem5.rb nhóm S2 | 11 bài hỏng, 0 bài đạt | ví dụ: S2 xóa scene: phép đọc trạng thái thấy, modified? vẫn false
 KN-051 | BẮT ĐƯỢC | Không so size với số mục đã duyệt | trang_thai.rb | kiem5.rb nhóm M13 | 3 bài hỏng, 58 bài đạt | ví dụ: M13 NamedOptions có size = 1 nhưng duyệt được 0 mục: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
 KN-052 | BẮT ĐƯỢC | Không kiểm kiểu của size | trang_thai.rb | kiem5.rb nhóm M13 | 4 bài hỏng, 57 bài đạt | ví dụ: M13 NamedOptions có size trả về nil: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
 KN-053 | BẮT ĐƯỢC | Lỗi khi duyệt NamedOptions thành danh sách rỗng | trang_thai.rb | kiem5.rb nhóm M13 | 2 bài hỏng, 59 bài đạt | ví dụ: M13 NamedOptions: each_pair báo lỗi RuntimeError: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
 KN-054 | BẮT ĐƯỢC | Bỏ NamedOptions rỗng khỏi ảnh chụp | trang_thai.rb | kiem5.rb nhóm M13 | 5 bài hỏng, 56 bài đạt | ví dụ: M13 NamedOptions rỗng: đọc được, vẫn ghi tên nhóm kèm danh sách rỗng
-KN-055 | BẮT ĐƯỢC | RenderingOptions và ShadowInfo rỗng cũng được nhận | trang_thai.rb | kiem5.rb nhóm M13 | 8 bài hỏng, 53 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+KN-055 | BẮT ĐƯỢC | RenderingOptions và ShadowInfo rỗng cũng được nhận | trang_thai.rb | kiem5.rb nhóm M13 | 3 bài hỏng, 8 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
 KN-056 | BẮT ĐƯỢC | Có mục không đọc được vẫn cho đi tiếp | model_dau.rb | kiem5.rb nhóm M13 | 29 bài hỏng, 32 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
-KN-057 | BẮT ĐƯỢC | Có mục đã đổi vẫn cho đi tiếp | model_dau.rb | kiem5.rb nhóm M13 | 9 bài hỏng, 52 bài đạt | ví dụ: M13 Đổi một giá trị trong UnitsOptions lúc đang hỏi, modified? vẫn false, cả hai lối vào: phát hiện, báo ĐÃ THAY ĐỔI và nêu đơn vị
+KN-057 | BẮT ĐƯỢC | Có mục đã đổi vẫn cho đi tiếp | model_dau.rb | kiem5.rb nhóm M13 | 3 bài hỏng, 35 bài đạt | ví dụ: M13 Đổi một giá trị trong UnitsOptions lúc đang hỏi, modified? vẫn false, cả hai lối vào: phát hiện, báo ĐÃ THAY ĐỔI và nêu đơn vị
 KN-058 | BẮT ĐƯỢC | Gộp không đọc được vào đã thay đổi | model_dau.rb | kiem5.rb nhóm M13 | 30 bài hỏng, 31 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
-KN-059 | BẮT ĐƯỢC | Bỏ so từ điển thuộc tính khi kiểm lại | model_dau.rb | kiem5.rb nhóm M12,M13 | 1 bài hỏng, 141 bài đạt | ví dụ: M13 Đổi thuộc tính DuAn lúc đang hỏi: báo ĐÃ THAY ĐỔI, nêu đúng tên, không nói không đọc được
+KN-059 | BẮT ĐƯỢC | Bỏ so từ điển thuộc tính khi kiểm lại | model_dau.rb | kiem5.rb nhóm M12,M13 | 1 bài hỏng, 159 bài đạt | ví dụ: M13 Đổi thuộc tính DuAn lúc đang hỏi: báo ĐÃ THAY ĐỔI, nêu đúng tên, không nói không đọc được
 KN-060 | BẮT ĐƯỢC | Nhãn ô gõ quay lại bản dài | model_dau.rb | kiem5.rb nhóm M13 | 1 bài hỏng, 60 bài đạt | ví dụ: M13 Nhãn ô gõ: ngắn hơn phần SketchUp thật hiện được (43 ký tự), có DONG, ĐÓNG và KHÔNG LƯU
 KN-061 | BẮT ĐƯỢC | Coi không đọc được là không đổi | trang_thai.rb | kiem6.rb nhóm N1 | 1 bài hỏng, 67 bài đạt | ví dụ: N1-DOC-7 Đầu nhịp, model nghỉ có mục không đọc được: dừng ngay, chưa gọi API nào, không đóng
 KN-062 | BẮT ĐƯỢC | Luôn báo Xong dù còn file tạm | dieu_phoi.rb | kiem6.rb nhóm N9 | 1 bài hỏng, 11 bài đạt | ví dụ: N9-11 Tệp lạ xuất hiện ở bước cuối lượt: báo CHƯA dọn sạch, không báo Xong, tệp lạ còn nguyên
-KN-063 | BẮT ĐƯỢC | Môi trường không đạt vẫn chụp | thu_moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 51 bài đạt | ví dụ: N14-4 Mọi lần đều đạt nhưng tổng số lệnh API không phải 252: từ chối
+KN-063 | BẮT ĐƯỢC | Môi trường không đạt vẫn chụp | thu_moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-4 Mọi lần đều đạt nhưng tổng số lệnh API không phải 252: từ chối
 KN-064 | BẮT ĐƯỢC | N1 Không kiểm save trả về true | vong_doi.rb | kiem6.rb nhóm N1 | 4 bài hỏng, 64 bài đạt | ví dụ: N1-SAVE-1 save trả về false: dừng, L4, không gọi thêm API
 KN-065 | BẮT ĐƯỢC | N1 Không kiểm tệp nháp có thật | vong_doi.rb | kiem6.rb nhóm N1 | 1 bài hỏng, 67 bài đạt | ví dụ: N1-SAVE-5 save trả về true nhưng không tạo tệp: dừng, L4, không gọi thêm API
 KN-066 | BẮT ĐƯỢC | N1 Không kiểm save chỉ đổi đường dẫn | vong_doi.rb | kiem6.rb nhóm N1 | 2 bài hỏng, 66 bài đạt | ví dụ: N1-SAVE-7 save làm đổi tên model: dừng, L4, không gọi thêm API
@@ -97,18 +97,18 @@ KN-096 | BẮT ĐƯỢC | N3 Bỏ qua persistent_id | chup_trang_thai.rb | kiem6
 KN-097 | BẮT ĐƯỢC | N3 Bỏ qua từ điển ngoài chữ ký | chup_trang_thai.rb | kiem6.rb nhóm N3 | 4 bài hỏng, 35 bài đạt | ví dụ: N3-16 save_copy làm đổi từ điển ở tag: L2, dừng, nêu trong _delta.json
 KN-098 | BẮT ĐƯỢC | N3 Bỏ qua definition chưa đặt | chup_trang_thai.rb | kiem6.rb nhóm N3 | 2 bài hỏng, 37 bài đạt | ví dụ: N3-11 save_copy làm đổi thêm definition chưa đặt: L2, dừng, nêu trong _delta.json
 KN-099 | BẮT ĐƯỢC | N3 Mục không đọc được vẫn đạt | chup_trang_thai.rb | kiem6.rb nhóm N3 | 1 bài hỏng, 38 bài đạt | ví dụ: N3-D12 Một mục không đọc được ở CẢ A và B, giống hệt nhau: vẫn không đạt
-KN-100 | BẮT ĐƯỢC | N4 Chỉ xét GSU ở cấp model | gsu.rb | kiem6.rb nhóm N4 | 27 bài hỏng, 25 bài đạt | ví dụ: N4-A1 GSU đúng khuôn ở definition, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng
-KN-101 | BẮT ĐƯỢC | N4 GSU có sẵn trong A thì tha | gsu.rb | kiem6.rb nhóm N4,N3 | 9 bài hỏng, 81 bài đạt | ví dụ: N3-D9 Bảng delta dòng 7: không đạt
-KN-102 | BẮT ĐƯỢC | N4 Không quét definition | gsu.rb | kiem6.rb nhóm N4 | 4 bài hỏng, 48 bài đạt | ví dụ: N4-A1 GSU đúng khuôn ở definition, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng
-KN-103 | BẮT ĐƯỢC | N4 Không quét cạnh, mặt, group, component | gsu.rb | kiem6.rb nhóm N4 | 13 bài hỏng, 39 bài đạt | ví dụ: N4-A2 GSU đúng khuôn ở group, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng
-KN-104 | BẮT ĐƯỢC | N4 Chỉ tin danh sách definition của model | trang_thai.rb | kiem6.rb nhóm N4 | 12 bài hỏng, 40 bài đạt | ví dụ: N4-A1 GSU đúng khuôn ở definition, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng
-KN-105 | BẮT ĐƯỢC | N4 Nhận VersionKey bất kỳ | gsu.rb | kiem6.rb nhóm N4 | 7 bài hỏng, 45 bài đạt | ví dụ: N4-K5 GSU sai khuôn (VersionKey = 1001) sau save_copy: L2, dừng, không lộ khóa thừa hay giá trị
-KN-106 | BẮT ĐƯỢC | N4 Nhận LastModifiedByKey không phải chuỗi | gsu.rb | kiem6.rb nhóm N4 | 2 bài hỏng, 50 bài đạt | ví dụ: N4-K1 GSU sai khuôn (NguoiSua là số) sau save_copy: L2, dừng, không lộ khóa thừa hay giá trị
-KN-107 | BẮT ĐƯỢC | N4 Bỏ qua khóa thừa của GSU | gsu.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 51 bài đạt | ví dụ: N4-K8 GSU sai khuôn (thừa một khóa) sau save_copy: L2, dừng, không lộ khóa thừa hay giá trị
-KN-108 | BẮT ĐƯỢC | N4 Bỏ qua khóa thiếu của GSU | gsu.rb | kiem6.rb nhóm N4 | 3 bài hỏng, 49 bài đạt | ví dụ: N4-K3 GSU sai khuôn (thiếu LastModifiedByKey) sau save_copy: L2, dừng, không lộ khóa thừa hay giá trị
-KN-109 | BẮT ĐƯỢC | N4 Bỏ qua từ điển con của GSU | gsu.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 51 bài đạt | ví dụ: N4-K10 GSU có từ điển con: L2, dừng
+KN-100 | BẮT ĐƯỢC | N4 Chỉ xét GSU ở cấp model | gsu.rb | kiem6.rb nhóm N4 | 27 bài hỏng, 34 bài đạt | ví dụ: N4-A1 GSU đúng khuôn ở definition, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng
+KN-101 | BẮT ĐƯỢC | N4 GSU có sẵn trong A thì tha | gsu.rb | kiem6.rb nhóm N4,N3 | 9 bài hỏng, 90 bài đạt | ví dụ: N3-D9 Bảng delta dòng 7: không đạt
+KN-102 | BẮT ĐƯỢC | N4 Không quét definition | gsu.rb | kiem6.rb nhóm N4 | 4 bài hỏng, 57 bài đạt | ví dụ: N4-A1 GSU đúng khuôn ở definition, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng
+KN-103 | BẮT ĐƯỢC | N4 Không quét cạnh, mặt, group, component | gsu.rb | kiem6.rb nhóm N4 | 13 bài hỏng, 48 bài đạt | ví dụ: N4-A2 GSU đúng khuôn ở group, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng
+KN-104 | BẮT ĐƯỢC | N4 Chỉ tin danh sách definition của model | trang_thai.rb | kiem6.rb nhóm N4 | 12 bài hỏng, 49 bài đạt | ví dụ: N4-A1 GSU đúng khuôn ở definition, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng
+KN-105 | BẮT ĐƯỢC | N4 Nhận VersionKey bất kỳ | gsu.rb | kiem6.rb nhóm N4 | 8 bài hỏng, 53 bài đạt | ví dụ: N4-K5 GSU sai khuôn (VersionKey = 1001) sau save_copy: L2, dừng, không lộ khóa thừa hay giá trị
+KN-106 | BẮT ĐƯỢC | N4 Nhận LastModifiedByKey không phải chuỗi | gsu.rb | kiem6.rb nhóm N4 | 4 bài hỏng, 57 bài đạt | ví dụ: N4-K1 GSU sai khuôn (NguoiSua là số) sau save_copy: L2, dừng, không lộ khóa thừa hay giá trị
+KN-107 | BẮT ĐƯỢC | N4 Bỏ qua khóa thừa của GSU | gsu.rb | kiem6.rb nhóm N4 | 2 bài hỏng, 59 bài đạt | ví dụ: N4-K8 GSU sai khuôn (thừa một khóa) sau save_copy: L2, dừng, không lộ khóa thừa hay giá trị
+KN-108 | BẮT ĐƯỢC | N4 Bỏ qua khóa thiếu của GSU | gsu.rb | kiem6.rb nhóm N4 | 6 bài hỏng, 55 bài đạt | ví dụ: N4-K3 GSU sai khuôn (thiếu LastModifiedByKey) sau save_copy: L2, dừng, không lộ khóa thừa hay giá trị
+KN-109 | BẮT ĐƯỢC | N4 Bỏ qua từ điển con của GSU | gsu.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 60 bài đạt | ví dụ: N4-K10 GSU có từ điển con: L2, dừng
 KN-110 | BẮT ĐƯỢC | N4 Không so GSU khi mở lại | dieu_phoi.rb | kiem6.rb nhóm N13 | 1 bài hỏng, 28 bài đạt | ví dụ: N13-14 bước 13: GSU bản sao lưu khác bản gốc, chỉ thấy được trong bộ nhớ: dừng, không mở thêm file, 109 cặp ghi CHƯA KIỂM
-KN-111 | BẮT ĐƯỢC | N4 Nới khuôn model trống cho GSU rỗng | model_dau.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 51 bài đạt | ví dụ: N4-T1 GSU có LastModifiedByKey rỗng ở model TRỐNG: vẫn bị coi là không trống, khuôn cũ không đổi
+KN-111 | BẮT ĐƯỢC | N4 Nới khuôn model trống cho GSU rỗng | model_dau.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 60 bài đạt | ví dụ: N4-T1 GSU có LastModifiedByKey rỗng ở model TRỐNG: vẫn bị coi là không trống, khuôn cũ không đổi
 KN-112 | BẮT ĐƯỢC | N5 Không che giá trị trong khác biệt | cua_ra.rb | kiem6.rb nhóm N5,N4 | 2 bài hỏng, 77 bài đạt | ví dụ: N5-S2 Che theo cấu trúc: giá trị trong danh sách khác biệt, mọi kiểu khóa
 KN-113 | BẮT ĐƯỢC | N5 Không che từ điển GSU | cua_ra.rb | kiem6.rb nhóm N4,N5 | 1 bài hỏng, 78 bài đạt | ví dụ: N5-S1 Che theo cấu trúc: giá trị 2 ký tự, số, mảng trong từ điển GSU và khóa thừa
 KN-114 | BẮT ĐƯỢC | N5 Che kèm độ dài | cua_ra.rb | kiem6.rb nhóm N5 | 18 bài hỏng, 10 bài đạt | ví dụ: N5-1a Lượt đạt, giá trị có ký tự đặc biệt: không có ở file, Console, hộp thoại, dưới mọi dạng viết và mã băm
@@ -155,13 +155,53 @@ KN-154 | BẮT ĐƯỢC | N13 Không mở bản gốc, chỉ mở bản sao lưu
 KN-155 | BẮT ĐƯỢC | N13 BAK-01 tin số lượng trong hồ sơ | dieu_phoi.rb | kiem6.rb nhóm N13 | 1 bài hỏng, 28 bài đạt | ví dụ: N13-19 BAK-01: _delta.json có khác biệt lạ dù cờ "dat" vẫn true và SHA256 đã sửa theo: không đạt
 KN-156 | BẮT ĐƯỢC | N13 BAK-01 không xem nhật ký API | dieu_phoi.rb | kiem6.rb nhóm N13 | 1 bài hỏng, 28 bài đạt | ví dụ: N13-22 BAK-01: nhật ký API thiếu một dòng: không đạt
 KN-157 | BẮT ĐƯỢC | N13 Bản công khai không quét lại | cong_khai.rb | kiem6.rb nhóm N13 | 2 bài hỏng, 27 bài đạt | ví dụ: N5-CK4 Còn sót một địa chỉ email: không tạo bản công khai nào, không nêu giá trị bị sót
-KN-158 | BẮT ĐƯỢC | N14 Sai một lần vẫn đo tiếp | thu_moi_truong.rb | kiem6.rb nhóm N14 | 34 bài hỏng, 18 bài đạt | ví dụ: N14-TM-01 giá trị trả về sai ở lần 19 của "Tạo model mới": từ chối, dừng tại đó, có bằng chứng của lần sai
-KN-159 | BẮT ĐƯỢC | N14 Không kiểm ba mốc trong bảng 80 lần | thu_moi_truong.rb | kiem6.rb nhóm N14 | 3 bài hỏng, 49 bài đạt | ví dụ: N14-3a Riêng mốc layer của lần mở P thứ nhất vẫn khớp ở lần mở thứ hai, mọi phép kiểm khác đều đúng: từ chối
-KN-160 | BẮT ĐƯỢC | N14 Không kiểm nội dung file thử | thu_moi_truong.rb | kiem6.rb nhóm N14 | 4 bài hỏng, 48 bài đạt | ví dụ: N14-TM-09 nội dung file mở khác sai ở lần 1 của "Tạo model mới": từ chối, dừng tại đó, có bằng chứng của lần sai
-KN-161 | BẮT ĐƯỢC | N14 Bỏ chu trình đầy đủ | thu_moi_truong.rb | kiem6.rb nhóm N14 | 6 bài hỏng, 46 bài đạt | ví dụ: N14-1 Đủ mọi ID của bảng 80 lần và 18 nhịp để yên, mỗi ID một file bằng chứng, kèm MT-CB, MT-CT, KET_QUA, SHA256SUMS
-KN-162 | BẮT ĐƯỢC | N14 Không đòi đủ 252 lệnh | thu_moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 51 bài đạt | ví dụ: N14-4 Mọi lần đều đạt nhưng tổng số lệnh API không phải 252: từ chối
-KN-163 | BẮT ĐƯỢC | N14 Extension khác vẫn chạy | moi_truong.rb | kiem6.rb nhóm N14 | 2 bài hỏng, 50 bài đạt | ví dụ: N14-EX1 Có extension khác đang nạp: từ chối trước khi hỏi model, chỉ nêu số lượng, không nêu tên
-KN-164 | BẮT ĐƯỢC | N14 Nêu tên extension | moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 51 bài đạt | ví dụ: N14-EX1 Có extension khác đang nạp: từ chối trước khi hỏi model, chỉ nêu số lượng, không nêu tên
-KN-165 | BẮT ĐƯỢC | N14 Kết quả dùng được ở lần mở khác | thu_moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 51 bài đạt | ví dụ: N14-P1 Kết quả lệnh 1 không dùng được ở lần mở SketchUp khác
-KN-166 | BẮT ĐƯỢC | N14 Tệp thử lạ không bị thấy | thu_moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 51 bài đạt | ví dụ: N14-CB2 Xuất hiện tệp .skb lạ cạnh file thử: từ chối chụp
-TỔNG: 166/166 bắt được
+KN-158 | BẮT ĐƯỢC | N14 Sai một lần vẫn đo tiếp | thu_moi_truong.rb | kiem6.rb nhóm N14 | 34 bài hỏng, 30 bài đạt | ví dụ: N14-TM-01 giá trị trả về sai ở lần 19 của "Tạo model mới": từ chối, dừng tại đó, có bằng chứng của lần sai
+KN-159 | BẮT ĐƯỢC | N14 Không kiểm ba mốc trong bảng 80 lần | thu_moi_truong.rb | kiem6.rb nhóm N14 | 3 bài hỏng, 61 bài đạt | ví dụ: N14-3a Riêng mốc layer của lần mở P thứ nhất vẫn khớp ở lần mở thứ hai, mọi phép kiểm khác đều đúng: từ chối
+KN-160 | BẮT ĐƯỢC | N14 Không kiểm nội dung file thử | thu_moi_truong.rb | kiem6.rb nhóm N14 | 4 bài hỏng, 60 bài đạt | ví dụ: N14-TM-09 nội dung file mở khác sai ở lần 1 của "Tạo model mới": từ chối, dừng tại đó, có bằng chứng của lần sai
+KN-161 | BẮT ĐƯỢC | N14 Bỏ chu trình đầy đủ | thu_moi_truong.rb | kiem6.rb nhóm N14 | 5 bài hỏng, 46 bài đạt | ví dụ: N14-1 Đủ mọi ID của bảng 80 lần và 18 nhịp để yên, mỗi ID một file bằng chứng, kèm MT-CB, MT-CT, KET_QUA, SHA256SUMS
+KN-162 | BẮT ĐƯỢC | N14 Không đòi đủ 252 lệnh | thu_moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-4 Mọi lần đều đạt nhưng tổng số lệnh API không phải 252: từ chối
+KN-163 | BẮT ĐƯỢC | N14 Extension khác vẫn chạy | moi_truong.rb | kiem6.rb nhóm N14 | 2 bài hỏng, 62 bài đạt | ví dụ: N14-EX1 Có extension khác đang nạp: từ chối trước khi hỏi model, chỉ nêu số lượng, không nêu tên
+KN-164 | BẮT ĐƯỢC | N14 Nêu tên extension | moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-EX1 Có extension khác đang nạp: từ chối trước khi hỏi model, chỉ nêu số lượng, không nêu tên
+KN-165 | BẮT ĐƯỢC | N14 Kết quả dùng được ở lần mở khác | thu_moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-P1 Kết quả lệnh 1 không dùng được ở lần mở SketchUp khác
+KN-166 | BẮT ĐƯỢC | N14 Tệp thử lạ không bị thấy | thu_moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-CB2 Xuất hiện tệp .skb lạ cạnh file thử: từ chối chụp
+KN-167 | BẮT ĐƯỢC | N14 Lệnh 2 thiếu BASE-082 | dieu_phoi.rb | kiem6.rb nhóm N14 | 4 bài hỏng, 60 bài đạt | ví dụ: N14-L2 Lệnh 2 đúng năm ca đã chốt, đúng thứ tự, không trùng, đều thuộc 96 ca, BASE-082 cuối cùng
+KN-168 | BẮT ĐƯỢC | N14 BASE-082 không đứng cuối | dieu_phoi.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-L2a Lệnh 2 từ bảng lệnh: chạy đúng năm ca theo thứ tự, SIG-02 được gọi đúng một lần, sau khi BASE-082 xong
+KN-169 | BẮT ĐƯỢC | N14 Lệnh 2 không gọi SIG-02 | dieu_phoi.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 51 bài đạt | ví dụ: N14-L2a Lệnh 2 từ bảng lệnh: chạy đúng năm ca theo thứ tự, SIG-02 được gọi đúng một lần, sau khi BASE-082 xong
+KN-170 | BẮT ĐƯỢC | N14 Không có model BASE-082 thì chỉ ghi nhật ký | dieu_phoi.rb | kiem6.rb nhóm N14 | 3 bài hỏng, 61 bài đạt | ví dụ: N14-L2d BASE-082 lỗi khi dựng (L1): lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
+KN-171 | BẮT ĐƯỢC | N14 Không đòi đủ chín bài | dieu_phoi.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-L2h SIG-02 chỉ ghi tám bài, bài nào cũng đạt: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
+KN-172 | BẮT ĐƯỢC | N14 Lệnh 2 bỏ qua kết quả SIG-02 | dieu_phoi.rb | kiem6.rb nhóm N14 | 5 bài hỏng, 59 bài đạt | ví dụ: N14-L2d BASE-082 lỗi khi dựng (L1): lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
+KN-173 | BẮT ĐƯỢC | N14 Lượt đứt không có kết luận lệnh 2 | dieu_phoi.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-L2j BASE-087 có GSU sai cấp, lượt đứt trước BASE-082: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
+KN-174 | BẮT ĐƯỢC | N14 Bị dừng vẫn không nêu | dieu_phoi.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-L2k Người dùng dừng sau ca đầu: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
+TỔNG: 174/174 bắt được. KN-001 đến KN-166 là các phép của lần 1: 166/166. KN-167 đến KN-174 là phép mới cho lệnh 2: 8/8.
+
+CÁC PHÉP M12 CHẠY LẠI Ở CẤU HÌNH META (LQD_META=1), theo 036, FIX-01:
+KN-036 META | BẮT ĐƯỢC | Chấp nhận theo tên, không xem nội dung | model_dau.rb | kiem5.rb nhóm M12B | 47 bài hỏng, 20 bài đạt | ví dụ: M12.6 temp có thêm khóa: từ chối, nêu lý do
+KN-037 META | BẮT ĐƯỢC | Chấp nhận cả khi không nằm ở model | model_dau.rb | kiem5.rb nhóm M12B | 5 bài hỏng, 62 bài đạt | ví dụ: M12.17 GSU_ContributorsInfo đúng khuôn nhưng nằm ở definition: từ chối, nêu lý do
+KN-038 META | BẮT ĐƯỢC | So tên gần đúng thay vì đúng hẳn | model_dau.rb | kiem5.rb nhóm M12B | 4 bài hỏng, 63 bài đạt | ví dụ: M12.21 (Temp) Từ điển lạ tên "Temp": từ chối, nêu lý do
+KN-039 META | BẮT ĐƯỢC | Bỏ qua khóa thừa | model_dau.rb | kiem5.rb nhóm M12B | 3 bài hỏng, 64 bài đạt | ví dụ: M12.6 temp có thêm khóa: từ chối, nêu lý do
+KN-040 META | BẮT ĐƯỢC | Bỏ qua khóa thiếu | model_dau.rb | kiem5.rb nhóm M12B | 9 bài hỏng, 58 bài đạt | ví dụ: M12.10 (GeoReferenceNorthAngle) GeoReference thiếu khóa GeoReferenceNorthAngle: từ chối, nêu lý do
+KN-041 META | BẮT ĐƯỢC | Không kiểm georeferenced? | model_dau.rb | kiem5.rb nhóm M12B | 2 bài hỏng, 65 bài đạt | ví dụ: M12.12 georeferenced? = true, từ điển vẫn ghi false: từ chối, nêu lý do
+KN-042 META | BẮT ĐƯỢC | Không kiểm UsesGeoReferencing | model_dau.rb | kiem5.rb nhóm M12B | 4 bài hỏng, 63 bài đạt | ví dụ: M12.11 (true) UsesGeoReferencing = true: từ chối, nêu lý do
+KN-043 META | BẮT ĐƯỢC | Nhận NaN và Infinity | model_dau.rb | kiem5.rb nhóm M12B | 15 bài hỏng, 52 bài đạt | ví dụ: M12.14 (Latitude, NaN) Latitude = NaN: từ chối, nêu lý do
+KN-044 META | BẮT ĐƯỢC | Nhận temp khác 0 | model_dau.rb | kiem5.rb nhóm M12B | 2 bài hỏng, 65 bài đạt | ví dụ: M12.7 (1) temp = 1: từ chối, nêu lý do
+KN-045 META | BẮT ĐƯỢC | Bỏ qua từ điển con | model_dau.rb | kiem5.rb nhóm M12B | 1 bài hỏng, 66 bài đạt | ví dụ: M12.21 (từ điển con) temp đúng khuôn nhưng chứa từ điển con: từ chối, nêu lý do
+KN-046 META | BẮT ĐƯỢC | Bỏ cảnh báo GeoReference | model_dau.rb | kiem5.rb nhóm M12A | 3 bài hỏng, 2 bài đạt | ví dụ: M12.2 Model chỉ có GeoReference đúng khuôn: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết
+KN-047 META | BẮT ĐƯỢC | Hiện tọa độ mẫu thay vì tọa độ thật | model_dau.rb | kiem5.rb nhóm M12A | 1 bài hỏng, 4 bài đạt | ví dụ: M12.5 GeoReference có tọa độ khác giá trị mẫu (TP.HCM), một giá trị là số nguyên: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết
+KN-048 META | BẮT ĐƯỢC | Đếm VRayInfo là từ điển đặt sẵn | model_dau.rb | kiem5.rb nhóm M12B | 1 bài hỏng, 66 bài đạt | ví dụ: M12.19 VRayInfo, kèm ba từ điển hợp lệ: từ chối, nêu lý do
+KN-059 META | BẮT ĐƯỢC | Bỏ so từ điển thuộc tính khi kiểm lại | model_dau.rb | kiem5.rb nhóm M12,M13 | 1 bài hỏng, 159 bài đạt | ví dụ: M13 Đổi thuộc tính DuAn lúc đang hỏi: báo ĐÃ THAY ĐỔI, nêu đúng tên, không nói không đọc được
+TỔNG META: 14/14 bắt được
+
+CÁC PHÉP N4 (GSU) CHẠY LẠI Ở CẤU HÌNH META, sau khi thêm bài N4-S1 đến S9:
+KN-100 META | BẮT ĐƯỢC | N4 Chỉ xét GSU ở cấp model | gsu.rb | kiem6.rb nhóm N4 | 27 bài hỏng, 34 bài đạt | ví dụ: N4-A1 GSU đúng khuôn ở definition, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng
+KN-101 META | BẮT ĐƯỢC | N4 GSU có sẵn trong A thì tha | gsu.rb | kiem6.rb nhóm N4,N3 | 8 bài hỏng, 82 bài đạt | ví dụ: N4-A1 GSU đúng khuôn ở definition, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng
+KN-102 META | BẮT ĐƯỢC | N4 Không quét definition | gsu.rb | kiem6.rb nhóm N4 | 4 bài hỏng, 57 bài đạt | ví dụ: N4-A1 GSU đúng khuôn ở definition, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng
+KN-103 META | BẮT ĐƯỢC | N4 Không quét cạnh, mặt, group, component | gsu.rb | kiem6.rb nhóm N4 | 13 bài hỏng, 48 bài đạt | ví dụ: N4-A2 GSU đúng khuôn ở group, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng
+KN-104 META | BẮT ĐƯỢC | N4 Chỉ tin danh sách definition của model | trang_thai.rb | kiem6.rb nhóm N4 | 12 bài hỏng, 49 bài đạt | ví dụ: N4-A1 GSU đúng khuôn ở definition, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng
+KN-105 META | BẮT ĐƯỢC | N4 Nhận VersionKey bất kỳ | gsu.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 60 bài đạt | ví dụ: N4-S5 GSU sai khuôn (VersionKey = 1001) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn
+KN-106 META | BẮT ĐƯỢC | N4 Nhận LastModifiedByKey không phải chuỗi | gsu.rb | kiem6.rb nhóm N4 | 2 bài hỏng, 59 bài đạt | ví dụ: N4-S1 GSU sai khuôn (NguoiSua là số) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn
+KN-107 META | BẮT ĐƯỢC | N4 Bỏ qua khóa thừa của GSU | gsu.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 60 bài đạt | ví dụ: N4-S8 GSU sai khuôn (thừa một khóa) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn
+KN-108 META | BẮT ĐƯỢC | N4 Bỏ qua khóa thiếu của GSU | gsu.rb | kiem6.rb nhóm N4 | 3 bài hỏng, 58 bài đạt | ví dụ: N4-S3 GSU sai khuôn (thiếu LastModifiedByKey) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn
+KN-109 META | BẮT ĐƯỢC | N4 Bỏ qua từ điển con của GSU | gsu.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 60 bài đạt | ví dụ: N4-K10 GSU có từ điển con: L2, dừng
+KN-110 META | BẮT ĐƯỢC | N4 Không so GSU khi mở lại | dieu_phoi.rb | kiem6.rb nhóm N13 | 1 bài hỏng, 30 bài đạt | ví dụ: N13-14 bước 13: GSU bản sao lưu khác bản gốc, chỉ thấy được trong bộ nhớ: dừng, không mở thêm file, 109 cặp ghi CHƯA KIỂM
+KN-111 META | BẮT ĐƯỢC | N4 Nới khuôn model trống cho GSU rỗng | model_dau.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 60 bài đạt | ví dụ: N4-T1 GSU có LastModifiedByKey rỗng ở model TRỐNG: vẫn bị coi là không trống, khuôn cũ không đổi
+TỔNG META N4: 12/12 bắt được

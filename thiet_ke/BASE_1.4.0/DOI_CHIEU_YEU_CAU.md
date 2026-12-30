@@ -44,7 +44,7 @@ Số ở cột cuối là mục trong `THIET_KE_LQD_BASE_1.4.0.md`. P-x là dòn
 | 5.3 | Xử lý GSU | 5.3, 5.4 |
 | 5.3 | So hình, phép biến đổi, group và component lồng nhau, thuộc tính, tag, vật liệu, từ điển | 5.1 |
 | 5.3 | Báo cáo mọi sai khác, không giới hạn số lượng | 7.2, P-6 |
-| 5.3 | SIG-02 | 5.5 |
+| 5.3 | SIG-02 | 5.5; chạy ở cuối lệnh 2 trên BASE-082 (036, FIX-02), mục 14.2 |
 | 5.4 | BAK-01 đến BAK-03 | 6.4, 6.5 |
 | 5.4 | Quyền sở hữu model và file | 6.1 |
 | 5.4 | Không đóng model người dùng | 6.1, 6.2, 12.1 |
@@ -74,7 +74,7 @@ Tổng: 59 yêu cầu, yêu cầu nào cũng có mục tương ứng. Một ch�
 
 | FIX | Yêu cầu | Trạng thái | Sửa ở |
 |---|---|---|---|
-| 01 | GSU chỉ ở cấp model, đúng khuôn; ở nơi khác là không đạt, kể cả có sẵn trong A | Đã sửa. Hệ quả đã chốt ở 034: lệnh 2 thêm BASE-087, mục 14.2 | 5.3, 5.4, 5.6, 6.5, 11 (C-4, C-7), 12.2, ma trận 96 ca |
+| 01 | GSU chỉ ở cấp model, đúng khuôn; ở nơi khác là không đạt, kể cả có sẵn trong A | Đã sửa. Hệ quả đã chốt ở 034: lệnh 2 thêm BASE-087; 036 thêm BASE-082 cuối danh sách, mục 14.2 | 5.3, 5.4, 5.6, 6.5, 11 (C-4, C-7), 12.2, ma trận 96 ca |
 | 02 | Chuyển DA_LUU về NHAP khi có `_truoc` | Đã sửa | 3.1, 3.2, 3.2.1, 4.2 |
 | 03 | Trạng thái không ổn định: dừng, không lặp, không đóng | Đã sửa | 3.1, 3.3, 6.2 |
 | 04 | Đủ điều kiện mới được qua ca sau L1 | Đã sửa, chín điều | 6.2, 6.2.1 |

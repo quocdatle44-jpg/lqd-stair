@@ -6,7 +6,8 @@ Công cụ chụp chuẩn BASE cho LQD_Stair 1.30.1 nguyên gốc. Độc lập,
 
 | File | Nội dung |
 |---|---|
-| `BAO_CAO_KIEM_THU_1.4.0.md` | Kết quả, lỗi tìm thấy, chỗ bài cũ đổi kỳ vọng, điều chưa chắc |
+| **`BAO_CAO_KIEM_THU_1.4.0_LAN_2.md`** | Mới nhất: sửa theo 036, kết quả chạy lại toàn bộ |
+| `BAO_CAO_KIEM_THU_1.4.0.md` | Lần 1, giữ nguyên. Kết quả, lỗi tìm thấy, chỗ bài cũ đổi kỳ vọng, điều chưa chắc |
 | `DOI_CHIEU_MODULE.md` | Từng yêu cầu thiết kế ứng với module và bài thử nào |
 | `HUONG_DAN.md` | Cách chạy trên SketchUp 2022, chỉ sau khi được cho phép |
 | `GIOI_HAN.md` | Điều chưa kiểm được |

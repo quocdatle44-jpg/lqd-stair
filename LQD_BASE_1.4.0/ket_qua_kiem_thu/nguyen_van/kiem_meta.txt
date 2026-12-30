@@ -58,4 +58,4 @@ LqdBase::LoiLuu: save_copy không tạo được BASE-003.skp (trả về false)
 ĐẠT  Bộ công cụ và RBZ gốc không đổi
 ĐẠT  File plugin không đổi
 ĐẠT  Hộp thoại thật của plugin được trả lại sau khi chạy
-/home/claude/thu/cuoi/kiemmeta/a/BASE_20261230_131503_82748f
+/home/claude/thu/lai/meta/a/BASE_20261230_154437_fd86f1

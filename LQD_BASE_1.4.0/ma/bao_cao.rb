@@ -39,6 +39,7 @@ module LqdBase
           ['BASE đủ 96 trường hợp', xong.size == 96, "#{xong.size}/96"],
           ['Nhật ký API đủ cặp dòng', (nk = NhatKyApi.kiem(NhatKyApi.cac_file(luot.dir))).empty?, nk.empty? ? 'Đủ' : nk.first(5).join('; ') + (nk.size > 5 ? "; còn #{nk.size - 5} dòng" : '')],
           ['SIG-01', xong.size == 96 && xong.all? { |h| h['sig01']['dat'] }, "#{xong.count { |h| h['sig01']['dat'] }}/96 không có khác biệt"],
+          *((ct = moi_nhat(luot.dir, 'CHUP_THU')) ? [['Lệnh 2: năm ca và SIG-02', ct['dat'], ([ct['tom_tat']] + ct['ly_do']).join('; ')]] : []),
           ['SIG-02', sig2 && sig2['dat'], sig2 ? "#{sig2['ket_qua'].count { |r| r['dat'] && !r['tham_khao'] }}/#{sig2['ket_qua'].count { |r| !r['tham_khao'] }} bài đạt" : 'Chưa chạy'],
           *%w[BAK-01 BAK-02 BAK-03].map { |b| r = moi_nhat(luot.dir, b); [b, r && r['dat'], r ? r['tom_tat'] : 'Chưa chạy'] }
         ] }

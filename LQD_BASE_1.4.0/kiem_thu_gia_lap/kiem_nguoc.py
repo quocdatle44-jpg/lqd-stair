@@ -181,6 +181,15 @@ C6=[
 ('N14 Nêu tên extension',MO,"\"Có #{la} extension khác đang nạp.","\"Có #{la} extension khác đang nạp: #{Sketchup.extensions.map(&:name)}.",'N14'),
 ('N14 Kết quả dùng được ở lần mở khác',M," && @moi_truong_pid == Process.pid"," && true",'N14'),
 ('N14 Tệp thử lạ không bị thấy',M,"      l << \"tệp lạ trong thư mục tạm: #{la.map { |f| File.basename(f) }.join(', ')}\" unless la.empty?\n","",'N14'),
+# Lệnh 2 có BASE-082 và SIG-02 (trao_doi/036, FIX-02)
+('N14 Lệnh 2 thiếu BASE-082',D,"BASE-087 BASE-082].freeze","BASE-087].freeze",'N14'),
+('N14 BASE-082 không đứng cuối',D,"      ds = ds.sort_by { |c| chi.index(c[:id]) } if chi # đúng thứ tự danh sách được giao\n","",'N14'),
+('N14 Lệnh 2 không gọi SIG-02',D,"      viec << -> { chay_sig02(luot, thu) }\n","",'N14'),
+('N14 Không có model BASE-082 thì chỉ ghi nhật ký',D," if bat_buoc\n"," if false\n",'N14'),
+('N14 Không đòi đủ chín bài',D,"unless bai.map { |r| r['loi_gai'].to_s[0] } == CHIN_BAI\n","if false\n",'N14'),
+('N14 Lệnh 2 bỏ qua kết quả SIG-02',D,"unless s['dat'] == true && dat == 9\n","if false\n",'N14'),
+('N14 Lượt đứt không có kết luận lệnh 2',D,"      hong = thu ? ->(e) { xet_chup_thu(luot, false, [], e) } : nil\n","      hong = nil\n",'N14'),
+('N14 Bị dừng vẫn không nêu',D,"      l << 'bị dừng giữa chừng' if bi_dung\n","",'N14'),
 ]
 src=open(f'{G}/ma/{S}',encoding='utf8').read()
 line="      raise LoiSoHuu, \"Đã gọi đóng nhưng"

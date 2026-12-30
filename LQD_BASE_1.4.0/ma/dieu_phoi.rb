@@ -218,14 +218,14 @@ module LqdBase
           sot.each { |x| l.log("LỖI DỌN DẸP. #{x}") }
           l.kiem('DUT', 'luot' => 'CHƯA HOÀN THÀNH', 'loai' => LqdBase.loai_dut(loi), 'loi_goc' => ten, 'nguyen_nhan' => loi.cause && CuaRa.loi(loi.cause), 'vet' => (loi.backtrace || []).first(8), 'loi_don_dep' => sot)
         end
-        khi_loi.call(loi) if khi_loi
+        them = khi_loi.call(loi) if khi_loi
       rescue StandardError => e
         CuaRa.console("Không ghi được nhật ký: #{CuaRa.loi(e)}")
       end
       CuaRa.console "#{ten}\n#{(loi.backtrace || []).first(8).join("\n")}", sot
       raise loi unless loi.is_a?(StandardError) || loi.is_a?(NotImplementedError)
       return if tu_bao
-      bao("Dừng vì lỗi: #{CuaRa.chu_loi(loi)}\n#{sot.map { |x| "#{x}\n" }.join}#{dir ? 'Lượt này CHƯA hoàn thành. Các trường hợp đã xong vẫn còn, dùng lệnh 4 để chạy nốt.' : 'Chưa chụp gì.'}")
+      bao("#{"#{them}\n" if them.is_a?(String)}Dừng vì lỗi: #{CuaRa.chu_loi(loi)}\n#{sot.map { |x| "#{x}\n" }.join}#{dir ? 'Lượt này CHƯA hoàn thành. Các trường hợp đã xong vẫn còn, dùng lệnh 4 để chạy nốt.' : 'Chưa chụp gì.'}")
     end
 
     # Chỉ có tác dụng giữa hai trường hợp. Trường hợp đang chạy sẽ chạy hết
@@ -641,17 +641,20 @@ module LqdBase
       luot.log("#{id} #{ca[:ma]} #{h['trang_thai']} SIG-01=#{ly_do.empty? ? 'đạt' : "không đạt (#{ly_do.join('; ')})"} #{h['giay']}s")
     end
 
+    SIG02_CA = 'BASE-082'.freeze # DOILC-SATGO: thang sắt hộp bậc gỗ, đã đổi lan can
+
     attr_reader :luot # lượt gần nhất
 
     # Bắt đầu lượt mới. Kiểm môi trường chạy qua nhiều nhịp trước, đạt mới tạo thư mục lượt
-    def chup(cha, chi: nil, khac: false)
+    # thu: đây là lệnh 2, có kết luận riêng ĐẠT hoặc KHÔNG ĐẠT
+    def chup(cha, chi: nil, khac: false, thu: false)
       @luot = nil
       return unless san_sang?(khac)
       dam_bao_moi_truong(cha) do
         mo_phien do
           @luot = Luot.tao(cha, khac, moi_truong_do)
           vao_luot(@luot)
-          chay_tiep(@luot, chi)
+          chay_tiep(@luot, chi, thu)
         end
       end
     end
@@ -688,22 +691,56 @@ module LqdBase
       xin_model_dau!
     end
 
-    def chay_tiep(luot, chi)
+    def chay_tiep(luot, chi, thu = false)
       xong = luot.ho_so.select { |h| h['trang_thai'] == 'ĐÃ CHỤP' && h['sig01']['dat'] }.map { |h| h['id'] }
       ds = DanhSach.tat_ca.reject { |c| xong.include?(c[:id]) || (chi && !chi.include?(c[:id])) }
+      ds = ds.sort_by { |c| chi.index(c[:id]) } if chi # đúng thứ tự danh sách được giao
       viec = ds.map { |c| viec_ca(luot, c) }
-      viec << -> { chay_sig02(luot) }
+      viec << -> { chay_sig02(luot, thu) }
       viec << -> { kiem_lai_plugin(luot) }
       xong_het = lambda do |bi_dung, sot|
         sot.each { |x| luot.log("LỖI DỌN DẸP. #{x}") }
+        kl = thu ? xet_chup_thu(luot, bi_dung, sot) : nil
         BaoCao.viet(luot)
         luot.ky_sha
         t = BaoCao.tong(luot)
         dau = sot.empty? ? (bi_dung ? 'Đã dừng theo yêu cầu.' : 'Xong.') : "Lượt đã kết thúc nhưng CHƯA dọn sạch:\n#{sot.join("\n")}\n"
-        bao("#{dau} Đã chụp #{t[:xong].size}/96.\nKết quả: #{luot.dir}\nBước tiếp theo: Sao lưu (BAK-01, BAK-02).")
+        bao("#{dau} Đã chụp #{t[:xong].size}/96.\n#{kl || 'Bước tiếp theo: Sao lưu (BAK-01, BAK-02).'}\nKết quả: #{luot.dir}")
       end
-      chay_hang(viec, luot.dir, ten: 'chụp', sau: xong_het) { |_| nil }
+      hong = thu ? ->(e) { xet_chup_thu(luot, false, [], e) } : nil
+      chay_hang(viec, luot.dir, ten: 'chụp', khi_loi: hong, sau: xong_het) { |_| nil }
       luot
+    end
+
+    CHIN_BAI = %w[a b c d e f g h i].freeze
+
+    # Kết luận của lệnh 2, tính lại từ file đã ghi: đủ các ca đã chốt, và đủ chín bài SIG-02 trên chính BASE-082 của lượt này.
+    # Thiếu, lỗi, bị dừng hay bị đứt đều là KHÔNG ĐẠT. Trả về câu để báo
+    def xet_chup_thu(luot, bi_dung, sot, loi = nil)
+      hs = luot.ho_so.map { |h| [h['id'], h] }.to_h
+      l = []
+      l << "lượt bị đứt: #{CuaRa.chu_loi(loi)}" if loi
+      l << 'bị dừng giữa chừng' if bi_dung
+      l << 'chưa dọn sạch' unless sot.empty?
+      CHUP_THU.each do |id|
+        h = hs[id]
+        l << "#{id}: #{h ? h['trang_thai'] : 'chưa chụp'}" unless h && h['trang_thai'] == 'ĐÃ CHỤP' && h['sig01']['dat']
+      end
+      s = BaoCao.moi_nhat(luot.dir, 'SIG-02')
+      bai = s ? s['ket_qua'].reject { |r| r['tham_khao'] } : []
+      dat = bai.count { |r| r['dat'] == true }
+      if s
+        l << 'SIG-02 không chạy trên BASE-082' unless s['model'] == SIG02_CA
+        l << "SIG-02 phải có đủ chín bài a đến i, có: #{bai.map { |r| r['loi_gai'].to_s[0] }.join(', ')}" unless bai.map { |r| r['loi_gai'].to_s[0] } == CHIN_BAI
+        l << "SIG-02 không đạt (#{dat}/9#{", #{s['loi']}" if s['loi']})" unless s['dat'] == true && dat == 9
+      else
+        l << 'SIG-02 chưa chạy'
+      end
+      pl = BaoCao.moi_nhat(luot.dir, 'PLUGIN_SAU_KHI_CHUP')
+      l << 'chưa kiểm lại hoặc plugin không còn nguyên' unless pl && pl['dat'] == true
+      tt = "#{CHUP_THU.count { |id| hs[id] && hs[id]['trang_thai'] == 'ĐÃ CHỤP' && hs[id]['sig01']['dat'] }}/#{CHUP_THU.size} ca, SIG-02 #{dat}/9 bài"
+      luot.kiem('CHUP_THU', 'dat' => l.empty?, 'tom_tat' => tt, 'can' => CHUP_THU, 'ly_do' => l)
+      l.empty? ? "LỆNH 2: ĐẠT. #{tt}." : "LỆNH 2: KHÔNG ĐẠT. #{tt}.\n#{l.map { |x| "- #{x}" }.join("\n")}"
     end
 
     # Plugin phải còn nguyên sau khi chụp, không chỉ trước khi chụp
@@ -715,11 +752,16 @@ module LqdBase
 
     # Thang sắt có lan can: có đủ group lồng nhau, Component, tag và vật liệu.
     # Đứt ở đâu, kể cả Interrupt, cũng ghi kết quả KHÔNG ĐẠT rồi ném tiếp lỗi gốc
-    def chay_sig02(luot)
-      ca = DanhSach.tat_ca.find { |c| c[:ma] == 'DOILC-SATGO' }
+    # bat_buoc: lệnh 2. Không có model đạt thì ghi KHÔNG ĐẠT, không được bỏ qua
+    def chay_sig02(luot, bat_buoc = false)
+      ca = DanhSach.tat_ca.find { |c| c[:id] == SIG02_CA }
       f = File.join(luot.thu_muc(ca[:id]), "#{ca[:id]}.skp")
       h = luot.ho_so.find { |x| x['id'] == ca[:id] }
-      return luot.log('SIG-02 CHƯA CHẠY: lượt này chưa có model của DOILC-SATGO') unless File.exist?(f) && h && h['trang_thai'] == 'ĐÃ CHỤP'
+      unless File.exist?(f) && h && h['trang_thai'] == 'ĐÃ CHỤP' && h['sig01']['dat']
+        ly = "không có model #{SIG02_CA} đạt trong lượt này (#{h ? h['trang_thai'] : 'chưa chụp'}#{', mất file SKP' if h && !File.exist?(f)})"
+        luot.kiem('SIG-02', 'model' => SIG02_CA, 'dat' => false, 'loi' => ly, 'ket_qua' => []) if bat_buoc
+        return luot.log("SIG-02 #{bat_buoc ? 'KHÔNG ĐẠT' : 'CHƯA CHẠY'}: #{ly}")
+      end
       truoc = h['file']['skp']['sha256']
       NhatKyApi.vao(File.join(luot.dir, 'kiem_cong_cu', luot.ten_moi('kiem_cong_cu', 'SIG-02', '_su_kien.jsonl')))
       sig = nil
@@ -962,8 +1004,8 @@ module LqdBase
     end
 
     # ---------- Bảng lệnh ----------
-    CHUP_THU = %w[BASE-001 BASE-064 BASE-085 BASE-087].freeze # chốt ở trao_doi/034
-    LENH = ['1. Kiểm môi trường', '2. Chụp thử 4 trường hợp', '3. Chụp đủ 96 trường hợp', '4. Tiếp tục lượt bị dừng',
+    CHUP_THU = %w[BASE-001 BASE-064 BASE-085 BASE-087 BASE-082].freeze # chốt ở trao_doi/036. BASE-082 cuối cùng, SIG-02 chạy ngay sau nó
+    LENH = ['1. Kiểm môi trường', '2. Chụp thử 5 trường hợp', '3. Chụp đủ 96 trường hợp', '4. Tiếp tục lượt bị dừng',
             '5. Sao lưu, chạy BAK-01 và BAK-02', '6. Chạy BAK-03', '7. Đối chiếu hai lượt', '8. Dừng sau trường hợp đang chạy', '9. Tạo bản công khai của một lượt'].freeze
 
     def bang_lenh
@@ -982,7 +1024,7 @@ module LqdBase
         return unless noi && xin_model_dau!
         @moi_truong_do = nil # lệnh 1 luôn đo lại
         dam_bao_moi_truong(noi) { bao("#{bang}\nĐẠT  Kiểm môi trường: #{moi_truong_do['tom_tat']}\nBằng chứng: #{moi_truong_do['thu_muc']}\nChỉ có giá trị cho lần mở SketchUp này.") }
-      when 2 then (d = chon['Chọn nơi lưu kết quả']) && chup(d, chi: CHUP_THU)
+      when 2 then (d = chon['Chọn nơi lưu kết quả']) && chup(d, chi: CHUP_THU, thu: true)
       when 3 then (d = chon['Chọn nơi lưu kết quả']) && chup(d)
       when 4 then (d = chon['Chọn thư mục BASE_... cần chạy tiếp']) && tiep_tuc(d)
       when 5

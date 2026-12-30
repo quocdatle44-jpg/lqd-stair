@@ -190,7 +190,7 @@ Thường 79/79. META 79/79.
 
 ## kiem5.rb, bài cũ
 
-Thường 502/502. META 491/502.
+Thường 520/520. META 520/520. K5-001 đến K5-502 là bài cũ, giữ nguyên ID và kỳ vọng. Từ K5-503 (nhóm M12F) là bài mới, thử chính cách dựng fixture theo 036, FIX-01.
 
 | ID | Bài | Thường | META |
 |---|---|---|---|
@@ -554,9 +554,9 @@ Thường 502/502. META 491/502.
 | K5-358 | M11 Cảnh báo hệ phân loại và watermark, chạy tiếp lượt cũ (lệnh 4): hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy | ĐẠT | ĐẠT |
 | K5-359 | M11 Cảnh báo hệ phân loại và watermark, BAK-03 (lệnh 6): hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy | ĐẠT | ĐẠT |
 | K5-360 | M11 Đọc cảnh báo rồi bấm Cancel: ô gõ DONG không hiện, model nguyên vẹn | ĐẠT | ĐẠT |
-| K5-361 | M12.1 Model chỉ có temp = 0: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết | ĐẠT | **HỎNG** |
+| K5-361 | M12.1 Model chỉ có temp = 0: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết | ĐẠT | ĐẠT |
 | K5-362 | M12.2 Model chỉ có GeoReference đúng khuôn: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết | ĐẠT | ĐẠT |
-| K5-363 | M12.3 Model chỉ có GSU_ContributorsInfo đúng khuôn: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết | ĐẠT | **HỎNG** |
+| K5-363 | M12.3 Model chỉ có GSU_ContributorsInfo đúng khuôn: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết | ĐẠT | ĐẠT |
 | K5-364 | M12.4 Model có cả ba từ điển, giá trị như template AEC thật: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết | ĐẠT | ĐẠT |
 | K5-365 | M12.5 GeoReference có tọa độ khác giá trị mẫu (TP.HCM), một giá trị là số nguyên: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết | ĐẠT | ĐẠT |
 | K5-366 | M12.6 temp có thêm khóa: từ chối, nêu lý do | ĐẠT | ĐẠT |
@@ -568,13 +568,13 @@ Thường 502/502. META 491/502.
 | K5-372 | M12.8 (số thực 0.0) temp sai kiểu: số thực 0.0: từ chối, nêu lý do | ĐẠT | ĐẠT |
 | K5-373 | M12.8 (mảng) temp sai kiểu: mảng: từ chối, nêu lý do | ĐẠT | ĐẠT |
 | K5-374 | M12.9 GeoReference có thêm khóa: từ chối, nêu lý do | ĐẠT | ĐẠT |
-| K5-375 | M12.10 (GeoReferenceNorthAngle) GeoReference thiếu khóa GeoReferenceNorthAngle: từ chối, nêu lý do | ĐẠT | **HỎNG** |
-| K5-376 | M12.10 (Latitude) GeoReference thiếu khóa Latitude: từ chối, nêu lý do | ĐẠT | **HỎNG** |
-| K5-377 | M12.10 (LocationSource) GeoReference thiếu khóa LocationSource: từ chối, nêu lý do | ĐẠT | **HỎNG** |
-| K5-378 | M12.10 (Longitude) GeoReference thiếu khóa Longitude: từ chối, nêu lý do | ĐẠT | **HỎNG** |
-| K5-379 | M12.10 (ModelTranslationX) GeoReference thiếu khóa ModelTranslationX: từ chối, nêu lý do | ĐẠT | **HỎNG** |
-| K5-380 | M12.10 (ModelTranslationY) GeoReference thiếu khóa ModelTranslationY: từ chối, nêu lý do | ĐẠT | **HỎNG** |
-| K5-381 | M12.10 (UsesGeoReferencing) GeoReference thiếu khóa UsesGeoReferencing: từ chối, nêu lý do | ĐẠT | **HỎNG** |
+| K5-375 | M12.10 (GeoReferenceNorthAngle) GeoReference thiếu khóa GeoReferenceNorthAngle: từ chối, nêu lý do | ĐẠT | ĐẠT |
+| K5-376 | M12.10 (Latitude) GeoReference thiếu khóa Latitude: từ chối, nêu lý do | ĐẠT | ĐẠT |
+| K5-377 | M12.10 (LocationSource) GeoReference thiếu khóa LocationSource: từ chối, nêu lý do | ĐẠT | ĐẠT |
+| K5-378 | M12.10 (Longitude) GeoReference thiếu khóa Longitude: từ chối, nêu lý do | ĐẠT | ĐẠT |
+| K5-379 | M12.10 (ModelTranslationX) GeoReference thiếu khóa ModelTranslationX: từ chối, nêu lý do | ĐẠT | ĐẠT |
+| K5-380 | M12.10 (ModelTranslationY) GeoReference thiếu khóa ModelTranslationY: từ chối, nêu lý do | ĐẠT | ĐẠT |
+| K5-381 | M12.10 (UsesGeoReferencing) GeoReference thiếu khóa UsesGeoReferencing: từ chối, nêu lý do | ĐẠT | ĐẠT |
 | K5-382 | M12.11 (true) UsesGeoReferencing = true: từ chối, nêu lý do | ĐẠT | ĐẠT |
 | K5-383 | M12.11 ("false") UsesGeoReferencing = "false": từ chối, nêu lý do | ĐẠT | ĐẠT |
 | K5-384 | M12.11 (nil) UsesGeoReferencing = nil: từ chối, nêu lý do | ĐẠT | ĐẠT |
@@ -604,8 +604,8 @@ Thường 502/502. META 491/502.
 | K5-408 | M12.14 (sai kiểu) Longitude là chuỗi: từ chối, nêu lý do | ĐẠT | ĐẠT |
 | K5-409 | M12.14 (LocationSource) LocationSource là số: từ chối, nêu lý do | ĐẠT | ĐẠT |
 | K5-410 | M12.15 GSU_ContributorsInfo có thêm khóa: từ chối, nêu lý do | ĐẠT | ĐẠT |
-| K5-411 | M12.16 (LastModifiedByKey) GSU_ContributorsInfo thiếu khóa LastModifiedByKey: từ chối, nêu lý do | ĐẠT | **HỎNG** |
-| K5-412 | M12.16 (VersionKey) GSU_ContributorsInfo thiếu khóa VersionKey: từ chối, nêu lý do | ĐẠT | **HỎNG** |
+| K5-411 | M12.16 (LastModifiedByKey) GSU_ContributorsInfo thiếu khóa LastModifiedByKey: từ chối, nêu lý do | ĐẠT | ĐẠT |
+| K5-412 | M12.16 (VersionKey) GSU_ContributorsInfo thiếu khóa VersionKey: từ chối, nêu lý do | ĐẠT | ĐẠT |
 | K5-413 | M12.16 (kiểu) VersionKey là chuỗi: từ chối, nêu lý do | ĐẠT | ĐẠT |
 | K5-414 | M12.17 GSU_ContributorsInfo đúng khuôn nhưng nằm ở definition: từ chối, nêu lý do | ĐẠT | ĐẠT |
 | K5-415 | M12.18 (group) GSU_ContributorsInfo đúng khuôn nhưng nằm ở group: từ chối, nêu lý do | ĐẠT | ĐẠT |
@@ -696,10 +696,28 @@ Thường 502/502. META 491/502.
 | K5-500 | M13 Gõ "ĐÓNG" thay vì DONG: vẫn là hủy | ĐẠT | ĐẠT |
 | K5-501 | M13 Gõ "" thay vì DONG: vẫn là hủy | ĐẠT | ĐẠT |
 | K5-502 | M13 Gõ "có" thay vì DONG: vẫn là hủy | ĐẠT | ĐẠT |
+| K5-503 | M12F.1 Model mới của cấu hình đang chạy có đúng tập từ điển nền đã khai | ĐẠT | ĐẠT |
+| K5-504 | M12F.2 (GeoReference, GeoReferenceNorthAngle) Cùng một cách dựng: đủ khóa thì được nhận, thiếu riêng khóa này thì bị từ chối vì đúng khóa này | ĐẠT | ĐẠT |
+| K5-505 | M12F.2 (GeoReference, Latitude) Cùng một cách dựng: đủ khóa thì được nhận, thiếu riêng khóa này thì bị từ chối vì đúng khóa này | ĐẠT | ĐẠT |
+| K5-506 | M12F.2 (GeoReference, LocationSource) Cùng một cách dựng: đủ khóa thì được nhận, thiếu riêng khóa này thì bị từ chối vì đúng khóa này | ĐẠT | ĐẠT |
+| K5-507 | M12F.2 (GeoReference, Longitude) Cùng một cách dựng: đủ khóa thì được nhận, thiếu riêng khóa này thì bị từ chối vì đúng khóa này | ĐẠT | ĐẠT |
+| K5-508 | M12F.2 (GeoReference, ModelTranslationX) Cùng một cách dựng: đủ khóa thì được nhận, thiếu riêng khóa này thì bị từ chối vì đúng khóa này | ĐẠT | ĐẠT |
+| K5-509 | M12F.2 (GeoReference, ModelTranslationY) Cùng một cách dựng: đủ khóa thì được nhận, thiếu riêng khóa này thì bị từ chối vì đúng khóa này | ĐẠT | ĐẠT |
+| K5-510 | M12F.2 (GeoReference, UsesGeoReferencing) Cùng một cách dựng: đủ khóa thì được nhận, thiếu riêng khóa này thì bị từ chối vì đúng khóa này | ĐẠT | ĐẠT |
+| K5-511 | M12F.2 (GSU_ContributorsInfo, LastModifiedByKey) Cùng một cách dựng: đủ khóa thì được nhận, thiếu riêng khóa này thì bị từ chối vì đúng khóa này | ĐẠT | ĐẠT |
+| K5-512 | M12F.2 (GSU_ContributorsInfo, VersionKey) Cùng một cách dựng: đủ khóa thì được nhận, thiếu riêng khóa này thì bị từ chối vì đúng khóa này | ĐẠT | ĐẠT |
+| K5-513 | M12F.3 Model chỉ có temp: đúng một từ điển, đúng nội dung, được nhận | ĐẠT | ĐẠT |
+| K5-514 | M12F.3 Model chỉ có GSU_ContributorsInfo: đúng một từ điển, đúng nội dung, được nhận | ĐẠT | ĐẠT |
+| K5-515 | M12F.4 Cách dựng cũ (ghi thêm khóa vào từ điển có sẵn) bị phép kiểm fixture bắt | ĐẠT | ĐẠT |
+| K5-516 | M12F.5 Bài "chỉ có temp" mà model còn từ điển khác: bị bắt | ĐẠT | ĐẠT |
+| K5-517 | M12F.6 Hai từ điển trùng tên: bị bắt, và hàm dựng từ chối sửa | ĐẠT | ĐẠT |
+| K5-518 | M12F.7 Sai kiểu dữ liệu, đúng tên khóa: bị bắt | ĐẠT | ĐẠT |
+| K5-519 | M12F.8 Fixture sai hoặc chưa khai: bài bị tính là không đạt vì LỖI FIXTURE, dù công cụ có từ chối đúng | ĐẠT | ĐẠT |
+| K5-520 | M12F.9 Đối chứng: từ điển đủ khóa mà mong bị từ chối thì bài phải hỏng, không tự đạt | ĐẠT | ĐẠT |
 
 ## kiem6.rb, bài mới N1 đến N14
 
-Thường 360/360. META 353/353.
+Thường 381/381. META 374/374.
 
 | ID | Bài | Thường | META |
 |---|---|---|---|
@@ -830,6 +848,15 @@ Thường 360/360. META 353/353.
 | N4-K7 | N4-K7 GSU sai khuôn (VersionKey là chuỗi) sau save_copy: L2, dừng, không lộ khóa thừa hay giá trị | ĐẠT | ĐẠT |
 | N4-K8 | N4-K8 GSU sai khuôn (thừa một khóa) sau save_copy: L2, dừng, không lộ khóa thừa hay giá trị | ĐẠT | ĐẠT |
 | N4-K9 | N4-K9 GSU sai khuôn (rỗng) sau save_copy: L2, dừng, không lộ khóa thừa hay giá trị | ĐẠT | ĐẠT |
+| N4-S1 | N4-S1 GSU sai khuôn (NguoiSua là số) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn | ĐẠT | ĐẠT |
+| N4-S2 | N4-S2 GSU sai khuôn (NguoiSua là nil) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn | ĐẠT | ĐẠT |
+| N4-S3 | N4-S3 GSU sai khuôn (thiếu LastModifiedByKey) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn | ĐẠT | ĐẠT |
+| N4-S4 | N4-S4 GSU sai khuôn (thiếu VersionKey) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn | ĐẠT | ĐẠT |
+| N4-S5 | N4-S5 GSU sai khuôn (VersionKey = 1001) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn | ĐẠT | ĐẠT |
+| N4-S6 | N4-S6 GSU sai khuôn (VersionKey = 1000.0) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn | ĐẠT | ĐẠT |
+| N4-S7 | N4-S7 GSU sai khuôn (VersionKey là chuỗi) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn | ĐẠT | ĐẠT |
+| N4-S8 | N4-S8 GSU sai khuôn (thừa một khóa) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn | ĐẠT | ĐẠT |
+| N4-S9 | N4-S9 GSU sai khuôn (rỗng) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn | ĐẠT | ĐẠT |
 | N4-J1 | N4-J1 Giá trị GSU là "true": mọi file JSON vẫn đọc được, vẫn dừng vì sai khuôn | ĐẠT | ĐẠT |
 | N4-J2 | N4-J2 Giá trị GSU là "null": mọi file JSON vẫn đọc được, vẫn dừng vì sai khuôn | ĐẠT | ĐẠT |
 | N4-J3 | N4-J3 Giá trị GSU là "\",\"dat\":\"": mọi file JSON vẫn đọc được, vẫn dừng vì sai khuôn | ĐẠT | ĐẠT |
@@ -1060,7 +1087,19 @@ Thường 360/360. META 353/353.
 | N14-EX1 | N14-EX1 Có extension khác đang nạp: từ chối trước khi hỏi model, chỉ nêu số lượng, không nêu tên | ĐẠT | ĐẠT |
 | N14-EX2 | N14-EX2 Extension khác đã tắt: không chặn | ĐẠT | ĐẠT |
 | N14-EX3 | N14-EX3 Không đọc được danh sách extension: không đạt | ĐẠT | ĐẠT |
-| N14-L2 | N14-L2 Lệnh 2 đúng bốn ca đã chốt | ĐẠT | ĐẠT |
+| N14-L2 | N14-L2 Lệnh 2 đúng năm ca đã chốt, đúng thứ tự, không trùng, đều thuộc 96 ca, BASE-082 cuối cùng | ĐẠT | ĐẠT |
+| N14-L2a | N14-L2a Lệnh 2 từ bảng lệnh: chạy đúng năm ca theo thứ tự, SIG-02 được gọi đúng một lần, sau khi BASE-082 xong | ĐẠT | ĐẠT |
+| N14-L2b | N14-L2b SIG-02 của lệnh 2 chạy trên SKP BASE-082 của chính lượt này, đủ chín bài a đến i, bài nào cũng đạt | ĐẠT | ĐẠT |
+| N14-L2c | N14-L2c Lệnh 2 kết luận ĐẠT ở file, hộp thoại và báo cáo; không có dòng "SIG-02 CHƯA CHẠY" | ĐẠT | ĐẠT |
+| N14-L2d | N14-L2d BASE-082 lỗi khi dựng (L1): lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua | ĐẠT | ĐẠT |
+| N14-L2e | N14-L2e Danh sách thiếu BASE-082: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua | ĐẠT | ĐẠT |
+| N14-L2f | N14-L2f File SKP của BASE-082 mất trước khi SIG-02 chạy: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua | ĐẠT | ĐẠT |
+| N14-L2g | N14-L2g Một bài SIG-02 bị lỗi: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua | ĐẠT | ĐẠT |
+| N14-L2h | N14-L2h SIG-02 chỉ ghi tám bài, bài nào cũng đạt: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua | ĐẠT | ĐẠT |
+| N14-L2i | N14-L2i SIG-02 sập giữa chừng: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua | ĐẠT | ĐẠT |
+| N14-L2j | N14-L2j BASE-087 có GSU sai cấp, lượt đứt trước BASE-082: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua | ĐẠT | ĐẠT |
+| N14-L2k | N14-L2k Người dùng dừng sau ca đầu: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua | ĐẠT | ĐẠT |
+| N14-L2l | N14-L2l SIG-02 bị bỏ hẳn, không được gọi: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua | ĐẠT | ĐẠT |
 | N14-P1 | N14-P1 Kết quả lệnh 1 không dùng được ở lần mở SketchUp khác | ĐẠT | ĐẠT |
 | CUỐI | CUỐI Không lần nào thử xóa file của model đang mở | ĐẠT | ĐẠT |
 | N5-CK6 | N5-CK6 Còn sót một tọa độ: không tạo bản công khai nào, không nêu giá trị bị sót | - | ĐẠT |

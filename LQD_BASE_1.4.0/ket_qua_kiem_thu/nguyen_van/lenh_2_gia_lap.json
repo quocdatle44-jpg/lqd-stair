@@ -1,0 +1,72 @@
+{
+  "nguon": "GIẢ LẬP, không phải SketchUp thật",
+  "thu_tu_chay": [
+    "BASE-001",
+    "BASE-064",
+    "BASE-085",
+    "BASE-087",
+    "BASE-082",
+    "SIG-02 sau khi 082 có hồ sơ"
+  ],
+  "ket_luan": {
+    "dat": true,
+    "tom_tat": "5/5 ca, SIG-02 9/9 bài",
+    "can": [
+      "BASE-001",
+      "BASE-064",
+      "BASE-085",
+      "BASE-087",
+      "BASE-082"
+    ],
+    "ly_do": [
+
+    ],
+    "nguon": "GIẢ LẬP. Không phải kết quả trong SketchUp thật: CHƯA XÁC MINH"
+  },
+  "sig02": {
+    "model": "BASE-082",
+    "dat": true,
+    "bai": [
+      [
+        "a. Dời một đỉnh 0,02 mm",
+        "ĐẠT"
+      ],
+      [
+        "a. Dời một đỉnh 0,05 mm",
+        "tham khảo"
+      ],
+      [
+        "b. Xoay group con 0,01°",
+        "ĐẠT"
+      ],
+      [
+        "c. Co giãn một Component 0,1%",
+        "ĐẠT"
+      ],
+      [
+        "d. Xóa một group lồng bên trong",
+        "ĐẠT"
+      ],
+      [
+        "e. Đổi tag",
+        "ĐẠT"
+      ],
+      [
+        "f. Đổi vật liệu",
+        "ĐẠT"
+      ],
+      [
+        "g. Bộ so sánh: thêm thuộc tính lạ vào bản chữ ký",
+        "ĐẠT"
+      ],
+      [
+        "h. Ghi thuộc tính lạ vào Attribute Dictionary của SKP tạm, lưu, mở lại",
+        "ĐẠT"
+      ],
+      [
+        "i. Dời một đỉnh 0,02 mm trong SKP tạm, lưu, mở lại",
+        "ĐẠT"
+      ]
+    ]
+  }
+}

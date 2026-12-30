@@ -21,7 +21,7 @@ LqdBase::LoiBangChung: Thiếu chữ ký bắt buộc của skp_truoc
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 ĐẠT  A Thiếu _truoc_chu_ky.json: KHÔNG ĐẠT
-LqdBase::LoiMoFile: Không mở lại được BASE-082_truoc.skp. Không mở được tam_344_BASE-082_truoc_240e3016.skp: TypeError: incompatible marshal file format (can't be read)
+LqdBase::LoiMoFile: Không mở lại được BASE-082_truoc.skp. Không mở được tam_344_BASE-082_truoc_d55e1609.skp: TypeError: incompatible marshal file format (can't be read)
 	format version 4.8 required; 114.97 given
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:524:in `rescue in mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:523:in `mo_ban_sao'
@@ -329,7 +329,7 @@ LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã b�
 ĐẠT  C Mở lại đúng file tạm, cùng nội dung (đối tượng model mới, không có sự kiện): không nhận lại, không đóng
 ĐẠT  C Mở lại đúng file tạm, cùng nội dung (dùng lại đối tượng model, có sự kiện): không nhận lại, không đóng
 ĐẠT  C Mở lại đúng file tạm, cùng nội dung (dùng lại đối tượng model, không có sự kiện): không nhận lại, không đóng
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_de2c6a36.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_546d0933.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:355:in `bao_mat_so_huu'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:343:in `kiem_so_huu!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:408:in `dong_tho'
@@ -339,11 +339,11 @@ LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_de2c6a36.skp) là của 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Model tạm còn mở: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_de2c6a36.skp
-Còn file tạm: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_de2c6a36.skb
-Còn file tạm: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_de2c6a36.skp
+Model tạm còn mở: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_546d0933.skp
+Còn file tạm: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_546d0933.skb
+Còn file tạm: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_546d0933.skp
 ĐẠT  C Người dùng dời đỉnh trong group: dừng, không đóng, giữ nguyên phần đã sửa
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_03947c5f.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_d2b18f67.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:355:in `bao_mat_so_huu'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:343:in `kiem_so_huu!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:408:in `dong_tho'
@@ -353,11 +353,11 @@ LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_03947c5f.skp) là của 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Model tạm còn mở: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_03947c5f.skp
-Còn file tạm: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_03947c5f.skb
-Còn file tạm: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_03947c5f.skp
+Model tạm còn mở: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_d2b18f67.skp
+Còn file tạm: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_d2b18f67.skb
+Còn file tạm: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_d2b18f67.skp
 ĐẠT  C Người dùng xóa đối tượng trong group: dừng, không đóng, giữ nguyên phần đã sửa
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_157d6ac0.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ; đã đổi: tag. Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_b9414178.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ; đã đổi: tag. Công cụ đã dừng, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:355:in `bao_mat_so_huu'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:343:in `kiem_so_huu!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:408:in `dong_tho'
@@ -367,11 +367,11 @@ LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_157d6ac0.skp) là của 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Model tạm còn mở: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_157d6ac0.skp
-Còn file tạm: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_157d6ac0.skb
-Còn file tạm: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_157d6ac0.skp
+Model tạm còn mở: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_b9414178.skp
+Còn file tạm: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_b9414178.skb
+Còn file tạm: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_b9414178.skp
 ĐẠT  C Người dùng đổi tag trong group: dừng, không đóng, giữ nguyên phần đã sửa
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_3267b3fc.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_c44ab9dd.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:355:in `bao_mat_so_huu'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:343:in `kiem_so_huu!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:408:in `dong_tho'
@@ -381,11 +381,11 @@ LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_3267b3fc.skp) là của 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Model tạm còn mở: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_3267b3fc.skp
-Còn file tạm: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_3267b3fc.skb
-Còn file tạm: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_3267b3fc.skp
+Model tạm còn mở: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_c44ab9dd.skp
+Còn file tạm: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_c44ab9dd.skb
+Còn file tạm: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_c44ab9dd.skp
 ĐẠT  C Người dùng ghi thuộc tính trong group: dừng, không đóng, giữ nguyên phần đã sửa
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_89bdf871.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_c8959186.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:355:in `bao_mat_so_huu'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:343:in `kiem_so_huu!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:408:in `dong_tho'
@@ -395,11 +395,11 @@ LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_89bdf871.skp) là của 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Model tạm còn mở: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_89bdf871.skp
-Còn file tạm: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_89bdf871.skb
-Còn file tạm: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_89bdf871.skp
+Model tạm còn mở: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_c8959186.skp
+Còn file tạm: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_c8959186.skb
+Còn file tạm: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_c8959186.skp
 ĐẠT  C Người dùng thêm đối tượng ngoài cùng: dừng, không đóng, giữ nguyên phần đã sửa
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_efefb525.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_f54887f8.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:355:in `bao_mat_so_huu'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:343:in `kiem_so_huu!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:408:in `dong_tho'
@@ -409,11 +409,11 @@ LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_efefb525.skp) là của 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Model tạm còn mở: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_efefb525.skp
-Còn file tạm: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_efefb525.skb
-Còn file tạm: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_efefb525.skp
+Model tạm còn mở: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_f54887f8.skp
+Còn file tạm: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_f54887f8.skb
+Còn file tạm: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_f54887f8.skp
 ĐẠT  C Người dùng xóa đối tượng ngoài cùng: dừng, không đóng, giữ nguyên phần đã sửa
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_3f4a6654.skp) là của công cụ: đã đổi: group đang mở để sửa. Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_3aae8215.skp) là của công cụ: đã đổi: group đang mở để sửa. Công cụ đã dừng, để nguyên model này
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:355:in `bao_mat_so_huu'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:343:in `kiem_so_huu!'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:408:in `dong_tho'
@@ -423,9 +423,9 @@ LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_3f4a6654.skp) là của 
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
-Model tạm còn mở: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_3f4a6654.skp
-Còn file tạm: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_3f4a6654.skb
-Còn file tạm: /tmp/LQD_BASE_11253_1798611610_7326f0/nhap_3f4a6654.skp
+Model tạm còn mở: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_3aae8215.skp
+Còn file tạm: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_3aae8215.skb
+Còn file tạm: /tmp/LQD_BASE_13734_1798619247_92053d/nhap_3aae8215.skp
 ĐẠT  C Người dùng đang mở group để sửa: dừng, không đóng, giữ nguyên phần đã sửa
 Interrupt: Ctrl+C
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem4.rb:169:in `block (2 levels) in <main>'
@@ -474,8 +474,8 @@ Interrupt: Ctrl+C
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:363:in `trong_luc_sua'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/sig02.rb:102:in `mot_bai'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/sig02.rb:79:in `qua_dia'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:731:in `chay_sig02'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:695:in `block in chay_tiep'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:773:in `chay_sig02'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:699:in `block in chay_tiep'
 ĐẠT  C Interrupt từ SIG-02h qua chay_sig02 lên chay_hang: ghi không đạt, dọn sạch, nhả hết
 ĐẠT  C Chạy tiếp được sau Interrupt
 LqdBase::LoiSoHuu: Không chắc model đang mở (khach.skp) là của công cụ: đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp). Công cụ đã dừng, để nguyên model này
@@ -486,12 +486,12 @@ LqdBase::LoiSoHuu: Không chắc model đang mở (khach.skp) là của công c�
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:500:in `mo_ban_sao'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/sig02.rb:108:in `mot_bai'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/sig02.rb:79:in `qua_dia'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:731:in `chay_sig02'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:773:in `chay_sig02'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
 ĐẠT  C Người dùng chuyển model lúc SIG-02h chạy trong hàng đợi: dừng, model còn nguyên, SIG-02 không đạt
 Interrupt: Interrupt
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem4.rb:180:in `block in <main>'
-/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:883:in `block (2 levels) in chay_bak03'
+/home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
@@ -500,7 +500,7 @@ Interrupt: Interrupt
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem4.rb:36:in `thay'
 ĐẠT  C Interrupt giữa BAK-03: ghi KHÔNG ĐẠT, không giữ kết quả đạt cũ
 ĐẠT  C Không tạo được timer: nhả khóa, bỏ @dang_chay
-LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: còn tệp tạm chưa xóa: tam_520_BASE-001_251d0a0b.skp
+LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: còn tệp tạm chưa xóa: tam_520_BASE-001_32e3fc4a.skp
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:449:in `block in viec_ca'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/ma/vong_doi.rb:138:in `nhip_kin'
@@ -509,7 +509,7 @@ LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau:
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem4.rb:35:in `times'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem4.rb:35:in `nhip'
 /home/claude/lqd-stair/LQD_BASE_1.4.0/kiem_thu_gia_lap/kiem4.rb:183:in `<main>'
-Còn file tạm: /tmp/LQD_BASE_11253_1798611621_f0a0f3/tam_520_BASE-001_251d0a0b.skp
+Còn file tạm: /tmp/LQD_BASE_13734_1798619259_2af266/tam_520_BASE-001_32e3fc4a.skp
 ĐẠT  C Hàng đợi đứt mà không xóa được file tạm: nói rõ, không báo sạch
 ĐẠT  Cuối: 112 SKP BASE của lượt 96 không đổi
 ĐẠT  Cuối: hàm giao diện gốc đã trả lại
