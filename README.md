@@ -1,11 +1,13 @@
 # LQD Stair: bộ công cụ BASE và tài liệu 2.5
 
-Trạng thái: **BASE 1.4.0 đạt cổng G2 (giả lập). Lệnh 1 trên SketchUp thật KHÔNG ĐẠT ở lần thay model đầu tiên do lỗi mã công cụ, dừng tại cổng G3, chờ quyết định. Chưa nghiệm thu GĐ1, chưa có kết quả BASE thật, chưa được phép sửa mã plugin.**
+Trạng thái: **BASE 1.4.0 đạt cổng G2 (giả lập). Lệnh 1 của 1.4.0 trên SketchUp thật KHÔNG ĐẠT ở lần thay model đầu tiên do lỗi mã công cụ. Đã sửa ở bản 1.4.1, mới thử giả lập, chờ rà soát. Chưa nghiệm thu GĐ1, chưa có kết quả BASE thật, chưa được phép sửa mã plugin.**
 
 | Đọc | Ở đâu |
 |---|---|
 | **Trao đổi ChatGPT và Claude, số lớn nhất là mới nhất** | `trao_doi/` |
-| **Mới nhất: lệnh 1 của 1.4.0 trên SketchUp thật, KHÔNG ĐẠT, nguyên nhân và đề xuất** | `ket_qua_sketchup_that/buoc_1_lan_4/BAO_CAO.md`, `trao_doi/039_tu_claude.md` |
+| **Mới nhất: LQD BASE 1.4.1, báo cáo thử giả lập** | `LQD_BASE_1.4.1/README.md`, `LQD_BASE_1.4.1/BAO_CAO_KIEM_THU_1.4.1.md` |
+| **Thiết kế 1.4.1, bảng thay đổi, đối chiếu API thật với giả lập** | `thiet_ke/BASE_1.4.1/` |
+| Lệnh 1 của 1.4.0 trên SketchUp thật, KHÔNG ĐẠT, nguyên nhân và đề xuất | `ket_qua_sketchup_that/buoc_1_lan_4/BAO_CAO.md`, `trao_doi/039_tu_claude.md` |
 | **Mã BASE 1.4.0, báo cáo thử giả lập** | `LQD_BASE_1.4.0/README.md`, `LQD_BASE_1.4.0/BAO_CAO_KIEM_THU_1.4.0_LAN_2.md` |
 | **Thiết kế 1.4.0, đã ĐẠT** | `thiet_ke/BASE_1.4.0/` |
 | Dò API lần hai trên SketchUp thật, 17/17 bước | `ket_qua_sketchup_that/do_api_lan_2/BAO_CAO.md` |
@@ -22,7 +24,7 @@ Trạng thái: **BASE 1.4.0 đạt cổng G2 (giả lập). Lệnh 1 trên Sketc
 | Mã 1.3.1, làm lịch sử | `LQD_BASE_1.3.1/chay.rb`, `LQD_BASE_1.3.1/ma/` |
 | Mã bài thử và kết quả từng bài | `LQD_BASE_1.3.1/kiem_thu_gia_lap/`, `LQD_BASE_1.3.1/ket_qua_kiem_thu/` |
 | Thiết kế đã duyệt | `thiet_ke/THIET_KE_LQD_BASE_1.3.1.md` |
-| Cách chạy trên SketchUp 2022 (chỉ sau khi được cho phép) | `LQD_BASE_1.4.0/HUONG_DAN.md` |
+| Cách chạy trên SketchUp 2022 (chỉ sau khi được cho phép) | `LQD_BASE_1.4.1/HUONG_DAN.md` |
 | Tài liệu dự án | `LQD_Stair_tai_lieu_2.5/` |
 
 **Bản cũ, giữ làm lịch sử, không dùng:** `LQD_BASE_1.3.0/`, `kiem_thu_gia_lap_1.3.0/`, `LQD_BASE_1.2.0/`, `LQD_Stair_tai_lieu_2.4/`, `kiem_thu_gia_lap/`.

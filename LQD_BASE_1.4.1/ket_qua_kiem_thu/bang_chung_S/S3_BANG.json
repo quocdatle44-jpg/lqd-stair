@@ -1,0 +1,319 @@
+{
+  "nguon": "GIẢ LẬP, không phải SketchUp thật",
+  "bang": [
+    {
+      "bai": "S3-01",
+      "DON_DEP": {
+        "dat": true,
+        "trang_thai": "SẠCH HOÀN TOÀN",
+        "file_con_lai": [
+
+        ],
+        "loi": [
+
+        ]
+      },
+      "KET_QUA.dat": true,
+      "KET_QUA.don_dep": {
+        "dat": true,
+        "trang_thai": "SẠCH HOÀN TOÀN",
+        "file_con_lai": [
+
+        ],
+        "loi": [
+
+        ],
+        "bang_chung": "DON_DEP.json"
+      },
+      "hop_thoai": "Dọn dẹp: SẠCH HOÀN TOÀN."
+    },
+    {
+      "bai": "S3-03",
+      "DON_DEP": {
+        "dat": false,
+        "trang_thai": "CÒN FILE CHƯA DỌN",
+        "file_con_lai": [
+          {
+            "ten": "thu_p.skp",
+            "ly_do": "không xóa được",
+            "loi": "Errno::EACCES"
+          }
+        ],
+        "loi": [
+
+        ]
+      },
+      "KET_QUA.dat": false,
+      "KET_QUA.don_dep": {
+        "dat": false,
+        "trang_thai": "CÒN FILE CHƯA DỌN",
+        "file_con_lai": [
+          {
+            "ten": "thu_p.skp",
+            "ly_do": "không xóa được",
+            "loi": "Errno::EACCES"
+          }
+        ],
+        "loi": [
+
+        ],
+        "bang_chung": "DON_DEP.json"
+      },
+      "hop_thoai": "Dọn dẹp: CÒN 1 FILE CHƯA DỌN: thu_p.skp (không xóa được, Errno::EACCES)."
+    },
+    {
+      "bai": "S3-04",
+      "DON_DEP": {
+        "dat": false,
+        "trang_thai": "CÒN FILE CHƯA DỌN",
+        "file_con_lai": [
+          {
+            "ten": "thu_q.skp",
+            "ly_do": "không xóa được",
+            "loi": null
+          }
+        ],
+        "loi": [
+
+        ]
+      },
+      "KET_QUA.dat": false,
+      "KET_QUA.don_dep": {
+        "dat": false,
+        "trang_thai": "CÒN FILE CHƯA DỌN",
+        "file_con_lai": [
+          {
+            "ten": "thu_q.skp",
+            "ly_do": "không xóa được",
+            "loi": null
+          }
+        ],
+        "loi": [
+
+        ],
+        "bang_chung": "DON_DEP.json"
+      },
+      "hop_thoai": "Dọn dẹp: CÒN 1 FILE CHƯA DỌN: thu_q.skp (không xóa được)."
+    },
+    {
+      "bai": "S3-05",
+      "DON_DEP": {
+        "dat": false,
+        "trang_thai": "CÒN FILE CHƯA DỌN",
+        "file_con_lai": [
+          {
+            "ten": "thu_p.skp",
+            "ly_do": "đang được mở",
+            "loi": null
+          },
+          {
+            "ten": "thu_khac.skp",
+            "ly_do": "không xóa được",
+            "loi": "Errno::EACCES"
+          }
+        ],
+        "loi": [
+          "Model tạm còn mở: <tạm>/thu_p.skp"
+        ]
+      },
+      "KET_QUA.dat": false,
+      "KET_QUA.don_dep": {
+        "dat": false,
+        "trang_thai": "CÒN FILE CHƯA DỌN",
+        "file_con_lai": [
+          {
+            "ten": "thu_p.skp",
+            "ly_do": "đang được mở",
+            "loi": null
+          },
+          {
+            "ten": "thu_khac.skp",
+            "ly_do": "không xóa được",
+            "loi": "Errno::EACCES"
+          }
+        ],
+        "loi": [
+          "Model tạm còn mở: <tạm>/thu_p.skp"
+        ],
+        "bang_chung": "DON_DEP.json"
+      },
+      "hop_thoai": "Dọn dẹp: CÒN 2 FILE CHƯA DỌN: thu_p.skp (đang được mở); thu_khac.skp (không xóa được, Errno::EACCES). Model tạm còn mở: <tạm>/thu_p.skp."
+    },
+    {
+      "bai": "S3-06",
+      "DON_DEP": {
+        "dat": false,
+        "trang_thai": "CÒN FILE CHƯA DỌN",
+        "file_con_lai": [
+          {
+            "ten": "ct_cuoi_0b682ab0.skp",
+            "ly_do": "không xóa được",
+            "loi": "Errno::EACCES"
+          }
+        ],
+        "loi": [
+
+        ]
+      },
+      "KET_QUA.dat": false,
+      "KET_QUA.don_dep": {
+        "dat": false,
+        "trang_thai": "CÒN FILE CHƯA DỌN",
+        "file_con_lai": [
+          {
+            "ten": "ct_cuoi_0b682ab0.skp",
+            "ly_do": "không xóa được",
+            "loi": "Errno::EACCES"
+          }
+        ],
+        "loi": [
+
+        ],
+        "bang_chung": "DON_DEP.json"
+      },
+      "hop_thoai": "Dọn dẹp: CÒN 1 FILE CHƯA DỌN: ct_cuoi_0b682ab0.skp (không xóa được, Errno::EACCES)."
+    },
+    {
+      "bai": "S3-08",
+      "DON_DEP": {
+        "dat": false,
+        "trang_thai": "CÒN FILE CHƯA DỌN",
+        "file_con_lai": [
+          {
+            "ten": "la.txt",
+            "ly_do": "không có trong sổ tệp của công cụ",
+            "loi": null
+          }
+        ],
+        "loi": [
+
+        ]
+      },
+      "KET_QUA.dat": false,
+      "KET_QUA.don_dep": {
+        "dat": false,
+        "trang_thai": "CÒN FILE CHƯA DỌN",
+        "file_con_lai": [
+          {
+            "ten": "la.txt",
+            "ly_do": "không có trong sổ tệp của công cụ",
+            "loi": null
+          }
+        ],
+        "loi": [
+
+        ],
+        "bang_chung": "DON_DEP.json"
+      },
+      "hop_thoai": "Dọn dẹp: CÒN 1 FILE CHƯA DỌN: la.txt (không có trong sổ tệp của công cụ)."
+    },
+    {
+      "bai": "S3-09",
+      "DON_DEP": {
+        "dat": true,
+        "trang_thai": "SẠCH HOÀN TOÀN",
+        "file_con_lai": [
+
+        ],
+        "loi": [
+
+        ]
+      },
+      "KET_QUA.dat": true,
+      "KET_QUA.don_dep": {
+        "dat": true,
+        "trang_thai": "SẠCH HOÀN TOÀN",
+        "file_con_lai": [
+
+        ],
+        "loi": [
+
+        ],
+        "bang_chung": "DON_DEP.json"
+      },
+      "hop_thoai": "Dọn dẹp: SẠCH HOÀN TOÀN."
+    },
+    {
+      "bai": "S3-10",
+      "DON_DEP": {
+        "dat": false,
+        "trang_thai": "KHÔNG XÁC ĐỊNH",
+        "file_con_lai": [
+
+        ],
+        "loi": [
+          "lỗi khi đang dọn: IOError: hỏng ở <tạm>/x",
+          "Model tạm còn mở: <tạm>/thu_p.skp"
+        ]
+      },
+      "KET_QUA.dat": false,
+      "KET_QUA.don_dep": {
+        "dat": false,
+        "trang_thai": "KHÔNG XÁC ĐỊNH",
+        "file_con_lai": [
+
+        ],
+        "loi": [
+          "lỗi khi đang dọn: IOError: hỏng ở <tạm>/x",
+          "Model tạm còn mở: <tạm>/thu_p.skp"
+        ],
+        "bang_chung": "DON_DEP.json"
+      },
+      "hop_thoai": "Dọn dẹp: KHÔNG XÁC ĐỊNH ĐƯỢC trạng thái. lỗi khi đang dọn: IOError: hỏng ở <tạm>/x; Model tạm còn mở: <tạm>/thu_p.skp."
+    },
+    {
+      "bai": "S3-12",
+      "DON_DEP": null,
+      "KET_QUA.dat": false,
+      "KET_QUA.don_dep": {
+        "dat": false,
+        "trang_thai": "SẠCH HOÀN TOÀN",
+        "file_con_lai": [
+
+        ],
+        "loi": [
+
+        ],
+        "bang_chung": null,
+        "loi_ghi": "KHÔNG GHI ĐƯỢC bằng chứng dọn dẹp DON_DEP.json (Errno::ENOSPC)"
+      },
+      "hop_thoai": "Dọn dẹp: SẠCH HOÀN TOÀN.\nKHÔNG GHI ĐƯỢC bằng chứng dọn dẹp DON_DEP.json (Errno::ENOSPC)"
+    },
+    {
+      "bai": "S3-18",
+      "DON_DEP": {
+        "dat": false,
+        "trang_thai": "CÒN FILE CHƯA DỌN",
+        "file_con_lai": [
+          {
+            "ten": "thu_p.skp",
+            "ly_do": "đang được mở",
+            "loi": null
+          }
+        ],
+        "loi": [
+          "Không đóng model đang mở: không chắc quyền sở hữu, để nguyên",
+          "Model tạm còn mở: <tạm>/thu_p.skp"
+        ]
+      },
+      "KET_QUA.dat": false,
+      "KET_QUA.don_dep": {
+        "dat": false,
+        "trang_thai": "CÒN FILE CHƯA DỌN",
+        "file_con_lai": [
+          {
+            "ten": "thu_p.skp",
+            "ly_do": "đang được mở",
+            "loi": null
+          }
+        ],
+        "loi": [
+          "Không đóng model đang mở: không chắc quyền sở hữu, để nguyên",
+          "Model tạm còn mở: <tạm>/thu_p.skp"
+        ],
+        "bang_chung": "DON_DEP.json"
+      },
+      "hop_thoai": "Dọn dẹp: CÒN 1 FILE CHƯA DỌN: thu_p.skp (đang được mở). Không đóng model đang mở: không chắc quyền sở hữu, để nguyên; Model tạm còn mở: <tạm>/thu_p.skp."
+    }
+  ]
+}

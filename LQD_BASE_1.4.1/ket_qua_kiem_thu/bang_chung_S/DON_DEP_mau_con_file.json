@@ -1,0 +1,98 @@
+{
+  "dat": false,
+  "trang_thai": "CÒN FILE CHƯA DỌN",
+  "thoi_diem": "2026-12-30 20:44:50 +0700",
+  "ket_qua_xoa": [
+    {
+      "lan": 1,
+      "luc": "2026-12-30 20:44:48.101",
+      "buoc": "sau khi đóng model",
+      "da_xoa": [
+        "nhap_28224d83.skp",
+        "nhap_28224d83.skb"
+      ],
+      "con_lai": [
+
+      ]
+    },
+    {
+      "lan": 2,
+      "luc": "2026-12-30 20:44:48.441",
+      "buoc": "sau khi đóng model",
+      "da_xoa": [
+        "nhap_782b98bb.skp",
+        "nhap_782b98bb.skb"
+      ],
+      "con_lai": [
+
+      ]
+    },
+    {
+      "lan": 3,
+      "luc": "2026-12-30 20:44:48.444",
+      "buoc": "sau khi đóng model",
+      "da_xoa": [
+        "tam_13_ct_truoc_5b1628cd_256e9a57.skp"
+      ],
+      "con_lai": [
+
+      ]
+    },
+    {
+      "lan": 4,
+      "luc": "2026-12-30 20:44:48.447",
+      "buoc": "sau khi đóng model",
+      "da_xoa": [
+        "tam_14_ct_cuoi_ae3cb261_6e8006ce.skp"
+      ],
+      "con_lai": [
+
+      ]
+    },
+    {
+      "lan": 5,
+      "luc": "2026-12-30 20:44:49.450",
+      "buoc": "CT-9",
+      "da_xoa": [
+        "ct_cuoi_ae3cb261.skp",
+        "ct_truoc_5b1628cd.skp",
+        "thu_khac.skp",
+        "thu_q.skp"
+      ],
+      "con_lai": [
+        {
+          "ten": "thu_p.skp",
+          "ly_do": "không xóa được",
+          "loi": "Errno::EACCES"
+        }
+      ]
+    },
+    {
+      "lan": 6,
+      "luc": "2026-12-30 20:44:50.453",
+      "buoc": "cuối phiên",
+      "da_xoa": [
+
+      ],
+      "con_lai": [
+        {
+          "ten": "thu_p.skp",
+          "ly_do": "không xóa được",
+          "loi": "Errno::EACCES"
+        }
+      ]
+    }
+  ],
+  "file_con_lai": [
+    {
+      "ten": "thu_p.skp",
+      "ly_do": "không xóa được",
+      "loi": "Errno::EACCES"
+    }
+  ],
+  "loi": [
+
+  ],
+  "nguon": "GIẢ LẬP. Không phải kết quả trong SketchUp thật: CHƯA XÁC MINH",
+  "ghi_chu": "ket_qua_xoa ghi từng lần xóa theo thứ tự. trang_thai, file_con_lai là tình trạng sau lần dọn cuối cùng. Chỉ ghi tên file"
+}

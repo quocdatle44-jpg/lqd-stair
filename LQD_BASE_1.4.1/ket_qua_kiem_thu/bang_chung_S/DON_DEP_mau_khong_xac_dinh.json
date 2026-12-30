@@ -1,0 +1,28 @@
+{
+  "dat": false,
+  "trang_thai": "KHÔNG XÁC ĐỊNH",
+  "thoi_diem": "2026-12-30 20:44:57 +0700",
+  "ket_qua_xoa": [
+    {
+      "lan": 1,
+      "luc": "2026-12-30 20:44:57.909",
+      "buoc": "sau khi đóng model",
+      "da_xoa": [
+        "nhap_3d35ef88.skp",
+        "nhap_3d35ef88.skb"
+      ],
+      "con_lai": [
+
+      ]
+    }
+  ],
+  "file_con_lai": [
+
+  ],
+  "loi": [
+    "lỗi khi đang dọn: IOError: hỏng ở <tạm>/x",
+    "Model tạm còn mở: <tạm>/thu_p.skp"
+  ],
+  "nguon": "GIẢ LẬP. Không phải kết quả trong SketchUp thật: CHƯA XÁC MINH",
+  "ghi_chu": "ket_qua_xoa ghi từng lần xóa theo thứ tự. trang_thai, file_con_lai là tình trạng sau lần dọn cuối cùng. Chỉ ghi tên file"
+}

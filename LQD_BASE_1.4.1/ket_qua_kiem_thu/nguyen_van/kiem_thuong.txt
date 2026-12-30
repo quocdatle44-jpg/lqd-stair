@@ -1,0 +1,61 @@
+ĐẠT  Plugin bị sửa một file: từ chối, không tạo gì
+ĐẠT  Có file lạ trong plugin: từ chối
+ĐẠT  Model đang mở đã sửa: từ chối
+ĐẠT  Sai phiên bản SketchUp: từ chối
+ĐẠT  File lạ ở thư mục Plugins (LQD_Stair (1).rb): từ chối
+ĐẠT  File lạ ở thư mục Plugins (lqd-stair-fix.rbe): từ chối
+ĐẠT  File lạ ở thư mục Plugins (va_loi.rb): từ chối
+ĐẠT  Bản cài thứ hai ở thư mục Plugins khác: từ chối
+ĐẠT  Plugin khác chèn hàm vào LQD_Stair trong bộ nhớ: từ chối
+ĐẠT  Plugin không nằm trong thư mục Plugins: từ chối
+LqdBase::LoiLuu: save_copy không tạo được thu_p.skp (trả về false)
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:336:in `luu_ban_sao'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:60:in `chuan_bi'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:28:in `block in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem.rb:18:in `chup_'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem.rb:38:in `block in <main>'
+ĐẠT  save_copy hỏng ngay từ đầu: từ chối, không chuyển sang save
+LqdBase::LoiLuu: save_copy không tạo được BASE-003.skp (trả về false)
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:336:in `luu_ban_sao'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:314:in `luu'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:505:in `luu_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:492:in `dung_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:432:in `block (2 levels) in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:463:in `an_toan'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:430:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+ĐẠT  save_copy hỏng ở ca 3: dừng cả lượt, model đang mở không gắn file BASE
+ĐẠT  Plugin khác gọi hộp thoại khi đang chụp: tới hàm gốc
+ĐẠT  Plugin khác đọc cấu hình: nhận giá trị thật
+ĐẠT  Chạy chồng: bị chặn, hàm gốc đã trả lại
+ĐẠT  Lỗi khi đang thay hàm thứ hai: trả lại đủ, nhả khóa
+ĐẠT  Ngắt đột ngột giữa ca: trả lại đủ, nhả khóa
+ĐẠT  Hai cửa sổ xử lý cùng một lượt: bị chặn
+ĐẠT  Dừng giữa chừng: còn 6 ca đã xong
+ĐẠT  Ca lỗi được ghi, các ca khác vẫn chạy (BASE-076, BASE-077)
+ĐẠT  Chạy tiếp đủ 96, ca lỗi cũ được giữ lại
+ĐẠT  Chạy tiếp không đụng ca đã xong
+ĐẠT  sha256sum -c của lượt chụp
+ĐẠT  BAK-01, BAK-02 đạt
+ĐẠT  Sao lưu lần hai cùng chỗ: không ghi đè
+ĐẠT  BAK-03 đạt
+ĐẠT  File BASE không đổi sau BAK-03
+ĐẠT  Mọi mục cổng đạt trong giả lập, riêng Môi trường thật thì không
+ĐẠT  Báo cáo giả lập không in ĐẠT ở cổng
+ĐẠT  BAK-03 bắt được model sao lưu bị sửa
+ĐẠT  BAK-01 bắt được ảnh bị thiếu
+ĐẠT  Chụp đủ 96 xong: không sót thư mục hay file tạm
+ĐẠT  Chạy lại lượt hai: 96/96 trùng, thư mục riêng
+ĐẠT  Khác biệt không khai báo: NGOÀI Ý MUỐN
+ĐẠT  Khác biệt đã khai báo: CHỦ ĐÍCH
+ĐẠT  Ghi đè bị chặn
+ĐẠT  SIG-02a: SketchUp bỏ qua 0,02 mm thì ghi chưa đủ bằng chứng, không ghi đạt
+ĐẠT  SIG-02i: SketchUp không giữ 0,02 mm khi lưu thì chưa đủ bằng chứng
+ĐẠT  SIG-02 đủ 9 bài, file BASE không đổi
+ĐẠT  Bộ công cụ và RBZ gốc không đổi
+ĐẠT  File plugin không đổi
+ĐẠT  Hộp thoại thật của plugin được trả lại sau khi chạy
+/home/claude/thu/cuoi/kiemthuong/a/BASE_20261230_200317_2832e5

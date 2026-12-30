@@ -1,0 +1,517 @@
+ĐẠT  0 Lượt đủ 96: 96/96 SIG-01, SIG-02 đạt, không sót gì
+ĐẠT  0 BAK-01, BAK-02 đạt khi đủ
+ĐẠT  0 BAK-03 đạt khi đủ, đọc 112 SKP
+LqdBase::LoiBangChung: Thiếu file bắt buộc: skp_truoc
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:527:in `block in doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `reverse_each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:55:in `block in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:516:in `doc_lai_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:437:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+ĐẠT  A Thiếu _truoc.skp: KHÔNG ĐẠT, SIG-01 không đạt
+LqdBase::LoiBangChung: Thiếu chữ ký bắt buộc của skp_truoc
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:528:in `block in doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `reverse_each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:58:in `block in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:516:in `doc_lai_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:437:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+ĐẠT  A Thiếu _truoc_chu_ky.json: KHÔNG ĐẠT
+LqdBase::LoiMoFile: Không mở lại được BASE-082_truoc.skp. Không mở được tam_344_BASE-082_truoc_e998224b.skp: TypeError: incompatible marshal file format (can't be read)
+	format version 4.8 required; 114.97 given
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:528:in `rescue in mo_ban_sao'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:527:in `mo_ban_sao'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:529:in `block in doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `reverse_each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:516:in `doc_lai_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:437:in `block in viec_ca'
+ĐẠT  A _truoc.skp không mở được: KHÔNG ĐẠT, không sót file tạm
+LqdBase::LoiBangChung: SIG-01 của skp_truoc không đạt: S6: sai chữ ký (1 khác biệt so với file chữ ký)
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:533:in `block in doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `reverse_each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:62:in `block in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:516:in `doc_lai_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:437:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+ĐẠT  A _truoc.skp mở được nhưng sai chữ ký: SIG-01 không đạt, nêu lý do
+LqdBase::LoiBangChung: SIG-01 của skp_truoc không đạt: S3: phép đọc làm model bị đánh dấu sửa
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:533:in `block in doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `reverse_each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:516:in `doc_lai_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:437:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+ĐẠT  A modified? bật sau khi đọc: SIG-01 không đạt
+LqdBase::LoiBangChung: SIG-01 của skp không đạt: S3: model đã bị đánh dấu sửa ngay khi mở, không chứng minh được phép đọc vô hại
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:533:in `block in doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `reverse_each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:516:in `doc_lai_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:437:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+ĐẠT  A modified? đã bật ngay khi mở: SIG-01 không đạt
+ĐẠT  A SKP bị đổi sau khi đọc: BAK-01 báo sai
+ĐẠT  A BAK-01 thiếu file trước: không đạt
+ĐẠT  A BAK-01 thiếu bằng chứng đọc lại _truoc, dù cờ SIG-01 ghi đạt: không đạt
+ĐẠT  A BAK-03 hồ sơ mất khóa skp_truoc: không bỏ qua, không đạt
+ĐẠT  A BAK-03 bản sao lưu thiếu _truoc.skp: không đạt, đúng ca
+ĐẠT  A BAK-03 mất cả hồ sơ một ca: không đạt
+ĐẠT  A BAK-01 đạt lại khi đủ file, file BASE không đổi
+ĐẠT  Bh ArgumentError khi mở bản sao: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh Interrupt khi mở bản sao: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh ArgumentError khi mở xong nhưng lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh Interrupt khi mở xong nhưng lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh ArgumentError khi đọc lần đầu: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh Interrupt khi đọc lần đầu: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh ArgumentError khi gài lỗi: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh Interrupt khi gài lỗi: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh ArgumentError khi lưu SKP tạm: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh Interrupt khi lưu SKP tạm: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh ArgumentError khi mở lại, lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh Interrupt khi mở lại, lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh ArgumentError khi đọc chữ ký: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bh Interrupt khi đọc chữ ký: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi ArgumentError khi mở bản sao: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi Interrupt khi mở bản sao: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi ArgumentError khi mở xong nhưng lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi Interrupt khi mở xong nhưng lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi ArgumentError khi đọc lần đầu: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi Interrupt khi đọc lần đầu: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi ArgumentError khi gài lỗi: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi Interrupt khi gài lỗi: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi ArgumentError khi lưu SKP tạm: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi Interrupt khi lưu SKP tạm: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi ArgumentError khi mở lại, lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi Interrupt khi mở lại, lỗi trước khi trả về: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi ArgumentError khi đọc chữ ký: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  Bi Interrupt khi đọc chữ ký: không đạt, giữ lỗi gốc, dọn sạch thật
+ĐẠT  B Chuyển model giữa bài h (dùng lại đối tượng model): model tạm đã bị thay, dọn sạch
+ĐẠT  B Chuyển model giữa bài h (đối tượng model mới): model tạm đã bị thay, dọn sạch
+ĐẠT  B Chuyển model giữa bài h (nhiều cửa sổ): model tạm còn mở thì nêu tên, không xóa, không báo sạch
+ĐẠT  B Windows từ chối xóa file: không đạt, không báo sạch, nêu tên
+ĐẠT  B Không đóng được model tạm: file đang mở không bị xóa, không báo sạch, lỗi gốc còn
+ĐẠT  B xoa_tam từ chối file ngoài thư mục tạm
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+ĐẠT  C Người dùng mở model khác ở từng nhịp, đối tượng model mới: 5/5 dừng đúng, model còn nguyên
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng một model mới; có thao tác mở model ngoài công cụ (tạo mới: model chưa đặt tên)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng một model mới; có thao tác mở model ngoài công cụ (tạo mới: model chưa đặt tên)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng một model mới; có thao tác mở model ngoài công cụ (tạo mới: model chưa đặt tên)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng một model mới; có thao tác mở model ngoài công cụ (tạo mới: model chưa đặt tên)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+ĐẠT  C Người dùng mở model chưa lưu ở từng nhịp, đối tượng model mới: 5/5 dừng đúng, model còn nguyên
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+ĐẠT  C Người dùng mở model khác ở từng nhịp, dùng lại đối tượng model: 5/5 dừng đúng, model còn nguyên
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng một model mới; có thao tác mở model ngoài công cụ (tạo mới: model chưa đặt tên)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng một model mới; có thao tác mở model ngoài công cụ (tạo mới: model chưa đặt tên)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng một model mới; có thao tác mở model ngoài công cụ (tạo mới: model chưa đặt tên)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng một model mới; có thao tác mở model ngoài công cụ (tạo mới: model chưa đặt tên)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+ĐẠT  C Người dùng mở model chưa lưu ở từng nhịp, dùng lại đối tượng model: 5/5 dừng đúng, model còn nguyên
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+ĐẠT  C Người dùng mở model khác ở từng nhịp, nhiều cửa sổ: 5/5 dừng đúng, model còn nguyên
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng một model mới; có thao tác mở model ngoài công cụ (tạo mới: model chưa đặt tên)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng một model mới; có thao tác mở model ngoài công cụ (tạo mới: model chưa đặt tên)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng một model mới; có thao tác mở model ngoài công cụ (tạo mới: model chưa đặt tên)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng một model mới; có thao tác mở model ngoài công cụ (tạo mới: model chưa đặt tên)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:131:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:129:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:127:in `each'
+ĐẠT  C Người dùng mở model chưa lưu ở từng nhịp, nhiều cửa sổ: 5/5 dừng đúng, model còn nguyên
+ĐẠT  C Mở lại đúng file tạm, cùng nội dung (đối tượng model mới, có sự kiện): không nhận lại, không đóng
+ĐẠT  C Mở lại đúng file tạm, cùng nội dung (đối tượng model mới, không có sự kiện): không nhận lại, không đóng
+ĐẠT  C Mở lại đúng file tạm, cùng nội dung (dùng lại đối tượng model, có sự kiện): không nhận lại, không đóng
+ĐẠT  C Mở lại đúng file tạm, cùng nội dung (dùng lại đối tượng model, không có sự kiện): không nhận lại, không đóng
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_42be8d4e.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:356:in `bao_mat_so_huu'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:344:in `kiem_so_huu!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:409:in `dong_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:424:in `dong_model'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:159:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:436:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
+Model tạm còn mở: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_42be8d4e.skp
+Còn file tạm: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_42be8d4e.skb
+Còn file tạm: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_42be8d4e.skp
+ĐẠT  C Người dùng dời đỉnh trong group: dừng, không đóng, giữ nguyên phần đã sửa
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_3dac22a4.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:356:in `bao_mat_so_huu'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:344:in `kiem_so_huu!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:409:in `dong_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:424:in `dong_model'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:159:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:436:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
+Model tạm còn mở: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_3dac22a4.skp
+Còn file tạm: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_3dac22a4.skb
+Còn file tạm: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_3dac22a4.skp
+ĐẠT  C Người dùng xóa đối tượng trong group: dừng, không đóng, giữ nguyên phần đã sửa
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_70a9f683.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ; đã đổi: tag. Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:356:in `bao_mat_so_huu'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:344:in `kiem_so_huu!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:409:in `dong_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:424:in `dong_model'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:159:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:436:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
+Model tạm còn mở: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_70a9f683.skp
+Còn file tạm: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_70a9f683.skb
+Còn file tạm: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_70a9f683.skp
+ĐẠT  C Người dùng đổi tag trong group: dừng, không đóng, giữ nguyên phần đã sửa
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_739d00db.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:356:in `bao_mat_so_huu'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:344:in `kiem_so_huu!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:409:in `dong_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:424:in `dong_model'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:159:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:436:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
+Model tạm còn mở: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_739d00db.skp
+Còn file tạm: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_739d00db.skb
+Còn file tạm: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_739d00db.skp
+ĐẠT  C Người dùng ghi thuộc tính trong group: dừng, không đóng, giữ nguyên phần đã sửa
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_a68864aa.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:356:in `bao_mat_so_huu'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:344:in `kiem_so_huu!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:409:in `dong_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:424:in `dong_model'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:159:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:436:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
+Model tạm còn mở: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_a68864aa.skp
+Còn file tạm: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_a68864aa.skb
+Còn file tạm: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_a68864aa.skp
+ĐẠT  C Người dùng thêm đối tượng ngoài cùng: dừng, không đóng, giữ nguyên phần đã sửa
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_ba35efc4.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:356:in `bao_mat_so_huu'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:344:in `kiem_so_huu!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:409:in `dong_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:424:in `dong_model'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:159:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:436:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
+Model tạm còn mở: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_ba35efc4.skp
+Còn file tạm: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_ba35efc4.skb
+Còn file tạm: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_ba35efc4.skp
+ĐẠT  C Người dùng xóa đối tượng ngoài cùng: dừng, không đóng, giữ nguyên phần đã sửa
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_8d73a81b.skp) là của công cụ: đã đổi: group đang mở để sửa. Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:356:in `bao_mat_so_huu'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:344:in `kiem_so_huu!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:409:in `dong_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:424:in `dong_model'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:159:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:436:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
+Model tạm còn mở: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_8d73a81b.skp
+Còn file tạm: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_8d73a81b.skb
+Còn file tạm: /tmp/LQD_BASE_9959_1798636167_6cc7d7/nhap_8d73a81b.skp
+ĐẠT  C Người dùng đang mở group để sửa: dừng, không đóng, giữ nguyên phần đã sửa
+Interrupt: Ctrl+C
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:169:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:429:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:169:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:36:in `thay'
+ĐẠT  C Interrupt ở việc nhan_tu_trong!: ném tiếp, nhả khóa, bỏ @dang_chay, không báo xong
+Interrupt: Ctrl+C
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:169:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:432:in `block (2 levels) in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:463:in `an_toan'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:430:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+ĐẠT  C Interrupt ở việc dung_ca: ném tiếp, nhả khóa, bỏ @dang_chay, không báo xong
+Interrupt: Ctrl+C
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:169:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:516:in `doc_lai_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:437:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:169:in `block (2 levels) in <main>'
+ĐẠT  C Interrupt ở việc doc_lai: ném tiếp, nhả khóa, bỏ @dang_chay, không báo xong
+Interrupt: Ctrl+C
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:169:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:440:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:169:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:36:in `thay'
+ĐẠT  C Interrupt ở việc ghi_ho_so: ném tiếp, nhả khóa, bỏ @dang_chay, không báo xong
+Interrupt: Ctrl+C
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:174:in `block in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/sig02.rb:81:in `block in qua_dia'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/sig02.rb:102:in `block in mot_bai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:364:in `trong_luc_sua'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/sig02.rb:102:in `mot_bai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/sig02.rb:79:in `qua_dia'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:773:in `chay_sig02'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:699:in `block in chay_tiep'
+ĐẠT  C Interrupt từ SIG-02h qua chay_sig02 lên chay_hang: ghi không đạt, dọn sạch, nhả hết
+ĐẠT  C Chạy tiếp được sau Interrupt
+LqdBase::LoiSoHuu: Không chắc model đang mở (khach.skp) là của công cụ: đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:356:in `bao_mat_so_huu'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:344:in `kiem_so_huu!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:409:in `dong_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:424:in `dong_model'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:504:in `mo_ban_sao'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/sig02.rb:108:in `mot_bai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/sig02.rb:79:in `qua_dia'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:773:in `chay_sig02'
+Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
+ĐẠT  C Người dùng chuyển model lúc SIG-02h chạy trong hàng đợi: dừng, model còn nguyên, SIG-02 không đạt
+Interrupt: Interrupt
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:180:in `block in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:180:in `block in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:36:in `thay'
+ĐẠT  C Interrupt giữa BAK-03: ghi KHÔNG ĐẠT, không giữ kết quả đạt cũ
+ĐẠT  C Không tạo được timer: nhả khóa, bỏ @dang_chay
+Chưa xóa được sau khi đóng model: tam_520_BASE-001_d9ab7beb.skp
+LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: còn tệp tạm chưa xóa: tam_520_BASE-001_d9ab7beb.skp
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:449:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:35:in `block in nhip'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:35:in `times'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:35:in `nhip'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem4.rb:183:in `<main>'
+Còn file tạm: /tmp/LQD_BASE_9959_1798636182_7628a4/tam_520_BASE-001_d9ab7beb.skp
+ĐẠT  C Hàng đợi đứt mà không xóa được file tạm: nói rõ, không báo sạch
+ĐẠT  Cuối: 112 SKP BASE của lượt 96 không đổi
+ĐẠT  Cuối: hàm giao diện gốc đã trả lại
+TỔNG: {"ĐẠT"=>79}

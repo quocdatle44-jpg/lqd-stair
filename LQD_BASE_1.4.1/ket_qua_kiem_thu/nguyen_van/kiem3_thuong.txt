@@ -1,0 +1,105 @@
+LqdBase::LoiMoFile: Không mở lại được BASE-078_truoc.skp. Không mở được tam_4_BASE-078_truoc_e5805084.skp: TypeError: incompatible marshal file format (can't be read)
+	format version 4.8 required; 114.97 given
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:528:in `rescue in mo_ban_sao'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:527:in `mo_ban_sao'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:529:in `block in doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `reverse_each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:516:in `doc_lai_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:437:in `block in viec_ca'
+ĐẠT  A1 _truoc.skp hỏng: đúng ca đó KHÔNG ĐẠT, ca trước vẫn đạt, dừng cả lượt
+ĐẠT  A2 Ca có _truoc: mở lại và so cả hai SKP
+LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_17_BASE-001_c15e3cb7.skp: TypeError: incompatible marshal file format (can't be read)
+	format version 4.8 required; 114.97 given
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:528:in `rescue in mo_ban_sao'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:527:in `mo_ban_sao'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:245:in `kiem_mo_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:529:in `block in doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `reverse_each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:516:in `doc_lai_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:437:in `block in viec_ca'
+ĐẠT  A3 File .skp chính hỏng: KHÔNG ĐẠT
+LqdBase::LoiBangChung: SIG-01 của skp_truoc không đạt: S6: sai chữ ký (2 khác biệt so với file chữ ký); S4: sai chữ ký trong bộ nhớ (2 khác biệt)
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:533:in `block in doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `reverse_each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:525:in `doc_lai'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:516:in `doc_lai_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:437:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+ĐẠT  A4 _truoc.skp mở được nhưng khác nội dung: SIG-01 không đạt
+LqdBase::LoiMoFile: Không mở được thu_p.skp: TypeError: incompatible marshal file format (can't be read)
+	format version 4.8 required; 114.97 given
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:488:in `rescue in mo_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:485:in `mo_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:108:in `mo'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:128:in `mot_lan'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `times'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+ĐẠT  A5 Bản sao thử không mở lại được: từ chối chụp
+ĐẠT  A6 Danh sách ca có _truoc: 16
+ĐẠT  B StandardError ở bước mở bản sao: dọn ngay, ghi không đạt, bài i vẫn chạy
+ĐẠT  B Interrupt ở bước mở bản sao: dọn ngay, ghi không đạt
+ĐẠT  B StandardError ở bước lưu SKP tạm: dọn ngay, ghi không đạt, bài i vẫn chạy
+ĐẠT  B Interrupt ở bước lưu SKP tạm: dọn ngay, ghi không đạt
+ĐẠT  B StandardError ở bước mở lại SKP tạm: dọn ngay, ghi không đạt, bài i vẫn chạy
+ĐẠT  B Interrupt ở bước mở lại SKP tạm: dọn ngay, ghi không đạt
+ĐẠT  B StandardError ở bước đọc lần đầu: dọn ngay, ghi không đạt, bài i vẫn chạy
+ĐẠT  B Interrupt ở bước đọc lần đầu: dọn ngay, ghi không đạt
+ĐẠT  B StandardError ở bước đọc chữ ký: dọn ngay, ghi không đạt, bài i vẫn chạy
+ĐẠT  B Interrupt ở bước đọc chữ ký: dọn ngay, ghi không đạt
+ĐẠT  B StandardError ở bước ghi thuộc tính: dọn ngay, ghi không đạt, bài i vẫn chạy
+ĐẠT  B Interrupt ở bước ghi thuộc tính: dọn ngay, ghi không đạt
+ĐẠT  B Windows không cho xóa SKP tạm: bài KHÔNG ĐẠT, nêu tên file
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem3.rb:64:in `<main>'
+ĐẠT  C1 Người dùng mở model khác giữa hai nhịp: dừng, không đóng, không sửa
+ĐẠT  C2 Chạy tiếp được sau khi dừng vì đổi model
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng một model mới; có thao tác mở model ngoài công cụ (tạo mới: model chưa đặt tên)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem3.rb:67:in `block in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem3.rb:67:in `times'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem3.rb:67:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem3.rb:67:in `<main>'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng một model mới; có thao tác mở model ngoài công cụ (tạo mới: model chưa đặt tên)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem3.rb:67:in `block in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem3.rb:67:in `times'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem3.rb:67:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem3.rb:67:in `<main>'
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã bị đóng hoặc thay bằng một model mới; có thao tác mở model ngoài công cụ (tạo mới: model chưa đặt tên)). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem3.rb:67:in `block in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem3.rb:67:in `times'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem3.rb:67:in `each'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem3.rb:67:in `<main>'
+ĐẠT  C3 Đổi sang model chưa lưu ở mọi nhịp (4 nhịp): không lần nào bị đóng hay sửa
+LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã đổi: cờ đã sửa, nội dung hình học). Công cụ đã dừng, để nguyên model này
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:179:in `kiem_nghi!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:135:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem3.rb:69:in `<main>'
+ĐẠT  C4 Người dùng vẽ thêm vào model đang chụp: dừng, không đóng
+ĐẠT  C5 SIG-02 từ chối sửa model người dùng
+ĐẠT  C6 Ngoài thư mục tạm thì từ chối, kể cả khi dấu sở hữu khớp
+ĐẠT  C7 Model bị đổi giữa bài SIG-02h: dừng, để nguyên model người dùng, vẫn xóa SKP tạm
+ĐẠT  Không còn file tạm nào

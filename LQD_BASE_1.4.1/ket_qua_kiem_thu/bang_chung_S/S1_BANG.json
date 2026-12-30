@@ -1,0 +1,176 @@
+{
+  "nguon": "GIẢ LẬP, không phải SketchUp thật",
+  "bang": [
+    {
+      "bai": "S1-01",
+      "duong_dan_giu": "<tạm>/thu_p.skp",
+      "duong_dan_hoi": "<tạm>\\thu_p.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "bi_xoa": false
+    },
+    {
+      "bai": "S1-02",
+      "duong_dan_giu": "<tạm>\\thu_p.skp",
+      "duong_dan_hoi": "<tạm>/thu_p.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "bi_xoa": false
+    },
+    {
+      "bai": "S1-03",
+      "duong_dan_giu": "<tạm>/THU_P.SKP",
+      "duong_dan_hoi": "<tạm>\\thu_p.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "bi_xoa": false
+    },
+    {
+      "bai": "S1-04",
+      "duong_dan_giu": "<tạm>/con/.././thu_p.skp",
+      "duong_dan_hoi": "<tạm>\\thu_p.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "bi_xoa": false
+    },
+    {
+      "bai": "S1-05",
+      "duong_dan_giu": "<tạm>/thu_p.skp",
+      "duong_dan_hoi": "<tạm>\\con\\..\\.\\thu_p.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "bi_xoa": false
+    },
+    {
+      "bai": "S1-12",
+      "cach_viet_danh_sach_giu": "dấu /",
+      "duong_dan_ban_dau": "<tạm>/thu_p.skp",
+      "model_path": "<tạm>\\thu_p.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "vao_danh_sach_xoa": false,
+      "con_ton_tai_sau_dong_model": true
+    },
+    {
+      "bai": "S1-12",
+      "cach_viet_danh_sach_giu": "dấu /",
+      "duong_dan_ban_dau": "<tạm>/thu_khac.skp",
+      "model_path": "<tạm>\\thu_khac.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "vao_danh_sach_xoa": false,
+      "con_ton_tai_sau_dong_model": true
+    },
+    {
+      "bai": "S1-12",
+      "cach_viet_danh_sach_giu": "dấu /",
+      "duong_dan_ban_dau": "<tạm>/thu_q.skp",
+      "model_path": "<tạm>\\thu_q.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "vao_danh_sach_xoa": false,
+      "con_ton_tai_sau_dong_model": true
+    },
+    {
+      "bai": "S1-13",
+      "cach_viet_danh_sach_giu": "dấu \\",
+      "duong_dan_ban_dau": "<tạm>\\thu_p.skp",
+      "model_path": "<tạm>\\thu_p.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "vao_danh_sach_xoa": false,
+      "con_ton_tai_sau_dong_model": true
+    },
+    {
+      "bai": "S1-13",
+      "cach_viet_danh_sach_giu": "dấu \\",
+      "duong_dan_ban_dau": "<tạm>\\thu_khac.skp",
+      "model_path": "<tạm>\\thu_khac.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "vao_danh_sach_xoa": false,
+      "con_ton_tai_sau_dong_model": true
+    },
+    {
+      "bai": "S1-13",
+      "cach_viet_danh_sach_giu": "dấu \\",
+      "duong_dan_ban_dau": "<tạm>\\thu_q.skp",
+      "model_path": "<tạm>\\thu_q.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "vao_danh_sach_xoa": false,
+      "con_ton_tai_sau_dong_model": true
+    },
+    {
+      "bai": "S1-14",
+      "cach_viet_danh_sach_giu": "chữ hoa",
+      "duong_dan_ban_dau": "<tạm>/THU_P.SKP",
+      "model_path": "<tạm>\\thu_p.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "vao_danh_sach_xoa": false,
+      "con_ton_tai_sau_dong_model": true
+    },
+    {
+      "bai": "S1-14",
+      "cach_viet_danh_sach_giu": "chữ hoa",
+      "duong_dan_ban_dau": "<tạm>/THU_KHAC.SKP",
+      "model_path": "<tạm>\\thu_khac.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "vao_danh_sach_xoa": false,
+      "con_ton_tai_sau_dong_model": true
+    },
+    {
+      "bai": "S1-14",
+      "cach_viet_danh_sach_giu": "chữ hoa",
+      "duong_dan_ban_dau": "<tạm>/THU_Q.SKP",
+      "model_path": "<tạm>\\thu_q.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "vao_danh_sach_xoa": false,
+      "con_ton_tai_sau_dong_model": true
+    },
+    {
+      "bai": "S1-15",
+      "cach_viet_danh_sach_giu": "có . và ..",
+      "duong_dan_ban_dau": "<tạm>/k/.././thu_p.skp",
+      "model_path": "<tạm>\\thu_p.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "vao_danh_sach_xoa": false,
+      "con_ton_tai_sau_dong_model": true
+    },
+    {
+      "bai": "S1-15",
+      "cach_viet_danh_sach_giu": "có . và ..",
+      "duong_dan_ban_dau": "<tạm>/k/.././thu_khac.skp",
+      "model_path": "<tạm>\\thu_khac.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "vao_danh_sach_xoa": false,
+      "con_ton_tai_sau_dong_model": true
+    },
+    {
+      "bai": "S1-15",
+      "cach_viet_danh_sach_giu": "có . và ..",
+      "duong_dan_ban_dau": "<tạm>/k/.././thu_q.skp",
+      "model_path": "<tạm>\\thu_q.skp",
+      "chuan_hoa_trung": true,
+      "giu_tep?": true,
+      "vao_danh_sach_xoa": false,
+      "con_ton_tai_sau_dong_model": true
+    },
+    {
+      "bai": "S1-16",
+      "ghi_chu": "Bỏ S-1",
+      "tom_tat": "0/80 lần thay model, 20/36 lần để yên, chu trình đầy đủ KHÔNG ĐẠT, 6 lệnh API",
+      "ly_do": [
+        "Bị đứt: thu_p.skp không tồn tại",
+        "Thay model đạt 0/80",
+        "Để yên đạt 20/36",
+        "Chu trình đầy đủ chưa đạt"
+      ]
+    }
+  ]
+}

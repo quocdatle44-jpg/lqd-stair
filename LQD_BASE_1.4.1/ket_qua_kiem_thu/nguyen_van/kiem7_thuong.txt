@@ -1,0 +1,243 @@
+ĐẠT  S1-01 Giữ bằng /, hỏi bằng \: nhận ra là cùng một tệp, không xóa
+ĐẠT  S1-02 Giữ bằng \, hỏi bằng /: nhận ra là cùng một tệp, không xóa
+ĐẠT  S1-03 Khác chữ hoa, chữ thường: nhận ra là cùng một tệp, không xóa
+ĐẠT  S1-04 Có . và .. ở phía giữ: nhận ra là cùng một tệp, không xóa
+ĐẠT  S1-05 Có . và .. ở phía hỏi: nhận ra là cùng một tệp, không xóa
+ĐẠT  S1-06 Khác tên, khác đuôi, khác thư mục: không nhận nhầm là tệp giữ, và được dọn
+ĐẠT  S1-07 Tệp của công cụ, không trong danh sách giữ: xóa được dù viết bằng \
+ĐẠT  S1-08 Tệp lạ trong thư mục tạm và tệp ngoài thư mục tạm: không xóa, nêu đúng lý do
+ĐẠT  S1-09 Danh sách giữ có đường dẫn không chuẩn hóa được: coi như phải giữ, không xóa
+ĐẠT  S1-10 Tệp cần xóa có đường dẫn không chuẩn hóa được: không xóa, báo còn lại, không sập
+ĐẠT  S1-11 Tệp của model đang mở: không thử xóa, nêu lý do
+ĐẠT  S1-12 Trọn lệnh 1, danh sách giữ viết bằng dấu /: 80/80, P, Q, X còn nguyên sau mọi lần đóng model
+ĐẠT  S1-13 Trọn lệnh 1, danh sách giữ viết bằng dấu \: 80/80, P, Q, X còn nguyên sau mọi lần đóng model
+ĐẠT  S1-14 Trọn lệnh 1, danh sách giữ viết bằng chữ hoa: 80/80, P, Q, X còn nguyên sau mọi lần đóng model
+ĐẠT  S1-15 Trọn lệnh 1, danh sách giữ viết bằng có . và ..: 80/80, P, Q, X còn nguyên sau mọi lần đóng model
+LqdBase::LoiBangChung: thu_p.skp không tồn tại
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:102:in `kiem_tep!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:151:in `mot_lan'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `times'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+ĐẠT  S1-16 Bỏ S-1, so nguyên văn như 1.4.0: hỏng giống hệt lệnh 1 trên SketchUp thật (dừng ở MT-TM-01, 0/80, 20/36, 6 lệnh API)
+ĐẠT  S1-17 Tệp nháp không trong danh sách giữ: được dọn ngay sau khi đóng model, cả .skp và .skb
+ĐẠT  S1-18 Quét mã: @giu_tep chỉ được so ở giu_tep?; phần dọn dẹp không dùng rm_rf hay remove_dir (cong_khai.rb có một chỗ từ 1.4.0, chỉ cho thư mục công khai do chính lệnh đó vừa tạo)
+ĐẠT  S2-01 Console giả lập giống thật: write gọi được, $stdout.puts báo private method
+một
+ĐẠT  S2-02 Một dòng
+a
+b
+c
+d
+ĐẠT  S2-03 Nhiều dòng, nhiều tham số, mảng: đủ và đúng thứ tự, mỗi thông báo xuống dòng đúng một lần
+Đã dừng: tệp “nháp” ≤ 0,01 mm
+Đã dừng: tệp “nháp” ≤ 0,01 mm
+hỏng ?
+ĐẠT  S2-04 Chữ UTF-8, chuỗi nhị phân, byte hỏng: ghi được, đúng chữ
+a
+c
+ĐẠT  S2-05 Console lỗi ở dòng giữa: không ném lỗi, vẫn ghi dòng sau, có ghi nhận loại lỗi
+x (đã che) y
+LastModifiedByKey
+ĐẠT  S2-06 Vẫn che trước khi ghi
+ĐẠT  S2-07 Lệnh 1 lỗi trong khi Console cũng hỏng: lỗi gốc và kết quả dọn dẹp còn nguyên ở KET_QUA và hộp thoại
+LqdBase::LoiMoFile: Không mở được thu_p.skp: open_file trả về 7, không phải mã thành công
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:493:in `mo_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:108:in `mo'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:128:in `mot_lan'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `times'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+Model tạm còn mở: /tmp/LQD_BASE_10113_1798636651_250553/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_10113_1798636651_250553/thu_p.skp
+ĐẠT  S2-08 Lệnh 1 lỗi, Console bình thường: in được lỗi gốc và vết, không có NoMethodError
+ĐẠT  S2-09 Quét mã: không còn $stdout.puts, puts, print, warn
+ĐẠT  S3-01 Dọn sạch bình thường: ĐẠT, DON_DEP đủ trường, có từng lần dọn đánh số liên tục, ba nơi khớp nhau
+ĐẠT  S3-02 KET_QUA.json và SHA256SUMS ghi sau DON_DEP.json, SHA256SUMS có cả hai
+LqdBase::LoiBangChung: CT-9: chưa dọn sạch thư mục tạm: thu_p.skp
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:199:in `chu_trinh_day_du'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:34:in `block in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem7.rb:20:in `lenh1'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem7.rb:103:in `block (2 levels) in <main>'
+Còn file tạm: /tmp/LQD_BASE_10113_1798636652_32fe85/thu_p.skp
+ĐẠT  S3-03 Một tệp bị khóa, không xóa được: KHÔNG ĐẠT, nêu tên tệp, lý do, loại lỗi, ba nơi khớp nhau
+LqdBase::LoiBangChung: CT-9: chưa dọn sạch thư mục tạm: thu_q.skp
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:199:in `chu_trinh_day_du'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:34:in `block in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem7.rb:20:in `lenh1'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem7.rb:103:in `block (2 levels) in <main>'
+Còn file tạm: /tmp/LQD_BASE_10113_1798636654_cab38/thu_q.skp
+ĐẠT  S3-04 Lệnh xóa không báo lỗi nhưng tệp vẫn còn: KHÔNG ĐẠT, nêu tên tệp, lý do, loại lỗi, ba nơi khớp nhau
+LqdBase::LoiMoFile: Không mở được thu_p.skp: open_file trả về 7, không phải mã thành công
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:493:in `mo_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:108:in `mo'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:128:in `mot_lan'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `times'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+Model tạm còn mở: /tmp/LQD_BASE_10113_1798636657_e45704/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_10113_1798636657_e45704/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_10113_1798636657_e45704/thu_khac.skp
+ĐẠT  S3-05 Lỗi gốc xảy ra trước khi dọn, và có tệp không xóa được: KHÔNG ĐẠT, nêu tên tệp, lý do, loại lỗi, ba nơi khớp nhau
+LqdBase::LoiBangChung: CT-9: chưa dọn sạch thư mục tạm: ct_cuoi_3bea056d.skp
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:199:in `chu_trinh_day_du'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:34:in `block in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem7.rb:20:in `lenh1'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem7.rb:103:in `block (2 levels) in <main>'
+Còn file tạm: /tmp/LQD_BASE_10113_1798636658_9cabc0/ct_cuoi_3bea056d.skp
+ĐẠT  S3-06 Lỗi gốc xảy ra sau khi đã dọn một phần (CT-9): KHÔNG ĐẠT, nêu tên tệp, lý do, loại lỗi, ba nơi khớp nhau
+ĐẠT  S3-07 Lần dọn một phần có trong lịch sử: nêu tệp đã xóa và tệp còn
+LqdBase::LoiBangChung: tệp lạ trong thư mục tạm: la.txt
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:102:in `kiem_tep!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:151:in `mot_lan'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `times'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+Còn file tạm: /tmp/LQD_BASE_10113_1798636660_4fd3a1/la.txt
+ĐẠT  S3-08 Tệp lạ trong thư mục tạm lúc kết thúc: không xóa: KHÔNG ĐẠT, nêu tên tệp, lý do, loại lỗi, ba nơi khớp nhau
+Chưa xóa được sau khi đóng model: tam_19_ct_truoc_3231903b_af84843e.skp
+ĐẠT  S3-09 Tệp bị giữ tạm thời rồi xóa được ở lần sau: lịch sử nêu lần chưa xóa được, kết luận theo tình trạng cuối, ba nơi khớp
+LqdBase::LoiMoFile: Không mở được thu_p.skp: open_file trả về 7, không phải mã thành công
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:493:in `mo_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:108:in `mo'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:128:in `mot_lan'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `times'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+Model tạm còn mở: /tmp/LQD_BASE_10113_1798636662_900c54/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_10113_1798636662_900c54 (IOError: hỏng ở /tmp/LQD_BASE_10113_1798636662_900c54/x)
+ĐẠT  S3-10 Lỗi phát sinh trong khi dọn: KHÔNG XÁC ĐỊNH, không đạt, giữ cả lỗi gốc, không lộ thư mục máy
+ĐẠT  S3-11 Dọn dẹp không xác định được thì không bao giờ báo ĐẠT
+ĐẠT  S3-12 Không ghi được DON_DEP.json dù đo đạt và dọn sạch: KHÔNG ĐẠT, nêu ở KET_QUA và hộp thoại
+LqdBase::LoiMoFile: Không mở được thu_p.skp: open_file trả về 7, không phải mã thành công
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:493:in `mo_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:108:in `mo'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:128:in `mot_lan'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `times'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+Model tạm còn mở: /tmp/LQD_BASE_10113_1798636663_91bb0e/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_10113_1798636663_91bb0e/thu_p.skp
+ĐẠT  S3-13 Lệnh 1 đứt và không ghi được DON_DEP.json: hộp thoại có cả lỗi gốc và lỗi ghi
+ĐẠT  S3-14 Không ghi được KET_QUA.json: KHÔNG ĐẠT, có DON_DEP.json, hộp thoại nêu rõ
+Interrupt: ngắt
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem7.rb:126:in `block (2 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `times'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+ĐẠT  S3-15 Bị ngắt bằng Interrupt: vẫn ghi DON_DEP.json và KET_QUA.json, dọn sạch
+ĐẠT  S3-16 Người dùng dừng giữa chừng: có DON_DEP.json, hộp thoại nêu kết quả dọn dẹp
+LqdBase::LoiBangChung: CT-9: chưa dọn sạch thư mục tạm: thu_p.skp
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:199:in `chu_trinh_day_du'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:34:in `block in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem7.rb:129:in `block in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem7.rb:6:in `nhoms'
+Còn file tạm: /tmp/LQD_BASE_10113_1798636663_1c6f91/thu_p.skp
+ĐẠT  S3-17 Lệnh 1 chạy kèm lệnh chụp mà dọn chưa sạch: không chụp, không tạo lượt
+LqdBase::LoiDongModel: Không đóng được model tạm thu_p.skp: IOError: kẹt
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:418:in `rescue in dong_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:408:in `dong_tho'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:424:in `dong_model'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:135:in `mot_lan'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `times'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
+Model tạm còn mở: /tmp/LQD_BASE_10113_1798636666_f2d436/thu_p.skp
+Còn file tạm: /tmp/LQD_BASE_10113_1798636666_f2d436/thu_p.skp
+ĐẠT  S3-18 Không đóng được model thử: không thử xóa tệp đang mở, nêu lý do, ba nơi khớp
+ĐẠT  S3-19 Mọi DON_DEP.json và KET_QUA.json: không có thư mục tạm hay thư mục trên máy
+LqdBase::LoiBangChung: gài
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem7.rb:136:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:925:in `block (2 levels) in chay_bak03'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem7.rb:136:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/khung.rb:38:in `thay'
+Còn file tạm: /tmp/LQD_BASE_10113_1798636667_68a50b/ket.skp
+ĐẠT  S3-20 BAK-03 đứt mà còn tệp tạm: nêu ở file và hộp thoại
+ĐẠT  S3-21 Chưa từng chạy tới bước dọn thư mục tạm: KHÔNG XÁC ĐỊNH, không đạt
+ĐẠT  S4-01 Mọi tệp đúng SHA256: đạt
+ĐẠT  S4-02 Xóa tệp sau khi ghi SHA256: báo không tồn tại
+ĐẠT  S4-03 Đổi nội dung, giữ tên: báo SHA256 đã đổi
+ĐẠT  S4-04 Tệp còn nhưng không đọc được: báo đúng, kèm loại lỗi, không nói là mất hay đổi
+ĐẠT  S4-05 Lỗi đọc giữa chừng (IOError): cũng là không đọc được
+ĐẠT  S4-06 Tệp mất đúng lúc đang đọc: báo không tồn tại
+ĐẠT  S4-07 Nhiều tệp, mỗi tệp một tình trạng: nêu riêng từng tệp, không nêu tệp còn tốt
+ĐẠT  S4-08 Tệp lạ vẫn bị báo như cũ
+LqdBase::LoiBangChung: thu_p.skp còn nhưng SHA256 đã đổi
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:102:in `kiem_tep!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem7.rb:158:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `times'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+ĐẠT  S4-09 P bị đổi nội dung giữa lệnh 1: dừng, L2, thông báo đúng loại
+LqdBase::LoiBangChung: thu_p.skp không tồn tại
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:102:in `kiem_tep!'
+/home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem7.rb:158:in `block (3 levels) in <main>'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `times'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+ĐẠT  S4-10 P bị mất giữa lệnh 1: dừng, L2, thông báo đúng loại
+ĐẠT  S5-01 save, save_copy, open_file: model.path trả dấu \, không trả lại chuỗi đưa vào; sau close là chuỗi rỗng
+ĐẠT  S5-02 Cùng tệp, khác cách viết: chuẩn hóa ra bằng nhau; hai tệp khác nhau thì không
+ĐẠT  S5-03 Trọn lệnh 1 và hai ca chụp: mọi model.path mà công cụ đọc được đều là dấu \, không có dấu /
+ĐẠT  S5-04 Nhật ký vẫn ghi đường dẫn rút gọn, không lộ thư mục máy
+ĐẠT  S5-05 Quy tắc nằm trong lớp Model của bộ giả lập, không có cờ tắt, nên áp cho mọi bài
+ĐẠT  S6-01 save_copy khi model chưa lưu: báo lỗi
+ĐẠT  S6-02 save: trả true, modified? false, sinh .skb 0 byte, mốc giữ nguyên, không sự kiện
+ĐẠT  S6-03 save_copy khi chưa sửa: trả true, đường dẫn không đổi, không thêm GSU, không sinh .skb
+ĐẠT  S6-04 save_copy khi đang sửa: trả true, vẫn modified?, có GSU đủ hai khóa, mốc giữ nguyên
+ĐẠT  S6-05 close(true): trả nil, đúng một sự kiện "tạo mới" tới trước khi lệnh trả về, model mới trống, đường dẫn rỗng, chưa sửa
+ĐẠT  S6-06 Đối tượng Model không đổi khi thay model (object_id, equal?), cả ba mốc cũ đều hết khớp
+ĐẠT  S6-07 Tệp được nhả ngay khi close trả về: xóa được liền
+ĐẠT  S6-08 open_file: trả 0, đúng một sự kiện "mở file", đường dẫn dấu \, chưa sửa, không sinh .skb
+ĐẠT  S6-09 Tệp của model đang mở: không xóa được (Errno::EACCES)
+thử
+ĐẠT  S6-10 Kernel#puts dùng được trong khi $stdout.puts thì không
+ĐẠT  S6-11 Phiên bản SketchUp và Ruby của bộ giả lập đúng bản đã đo
+ĐẠT  CUỐI-7 Không lần nào thử xóa file của model đang mở
+TỔNG: {"ĐẠT"=>75}

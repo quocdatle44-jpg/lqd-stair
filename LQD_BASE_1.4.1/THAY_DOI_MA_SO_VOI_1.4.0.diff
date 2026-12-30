@@ -1,0 +1,425 @@
+diff -u -r -N LQD_BASE_1.4.0/ma/cua_ra.rb LQD_BASE_1.4.1/ma/cua_ra.rb
+--- LQD_BASE_1.4.0/ma/cua_ra.rb	2026-12-30 10:56:03.740042779 +0700
++++ LQD_BASE_1.4.1/ma/cua_ra.rb	2026-12-30 19:42:22.063922515 +0700
+@@ -213,8 +213,21 @@
+         path
+       end
+ 
++      # Lớp lỗi của lần ghi Console hỏng gần nhất, để chẩn đoán
++      attr_accessor :loi_console
++
++      # Trong SketchUp thật, $stdout là Sketchup::Console: puts là hàm riêng, chỉ write gọi được (đo ở lệnh 1, 30/12/2026).
++      # Console hỏng thì ghi nhận rồi đi tiếp, không ném lỗi, để không che lỗi gốc. Dòng này hỏng thì vẫn thử dòng sau
+       def console(*ds)
+-        ds.flatten.each { |x| $stdout.puts(chu(x)) }
++        ds.flatten.each do |x|
++          begin
++            t = chu(x)
++            $stdout.write(t.end_with?("\n") ? t : "#{t}\n")
++          rescue StandardError, NotImplementedError => e
++            @loi_console = e.class.to_s
++          end
++        end
++        nil
+       end
+ 
+       def hop(text, *kieu)
+diff -u -r -N LQD_BASE_1.4.0/ma/dieu_phoi.rb LQD_BASE_1.4.1/ma/dieu_phoi.rb
+--- LQD_BASE_1.4.0/ma/dieu_phoi.rb	2026-12-30 15:19:33.375963349 +0700
++++ LQD_BASE_1.4.1/ma/dieu_phoi.rb	2026-12-30 19:27:50.768371339 +0700
+@@ -218,7 +218,7 @@
+           sot.each { |x| l.log("LỖI DỌN DẸP. #{x}") }
+           l.kiem('DUT', 'luot' => 'CHƯA HOÀN THÀNH', 'loai' => LqdBase.loai_dut(loi), 'loi_goc' => ten, 'nguyen_nhan' => loi.cause && CuaRa.loi(loi.cause), 'vet' => (loi.backtrace || []).first(8), 'loi_don_dep' => sot)
+         end
+-        them = khi_loi.call(loi) if khi_loi
++        them = khi_loi.call(loi, sot) if khi_loi # kèm kết quả dọn dẹp, để nơi báo lỗi không bỏ sót
+       rescue StandardError => e
+         CuaRa.console("Không ghi được nhật ký: #{CuaRa.loi(e)}")
+       end
+@@ -707,7 +707,7 @@
+         dau = sot.empty? ? (bi_dung ? 'Đã dừng theo yêu cầu.' : 'Xong.') : "Lượt đã kết thúc nhưng CHƯA dọn sạch:\n#{sot.join("\n")}\n"
+         bao("#{dau} Đã chụp #{t[:xong].size}/96.\n#{kl || 'Bước tiếp theo: Sao lưu (BAK-01, BAK-02).'}\nKết quả: #{luot.dir}")
+       end
+-      hong = thu ? ->(e) { xet_chup_thu(luot, false, [], e) } : nil
++      hong = thu ? ->(e, sot) { xet_chup_thu(luot, false, sot, e) } : nil
+       chay_hang(viec, luot.dir, ten: 'chụp', khi_loi: hong, sau: xong_het) { |_| nil }
+       luot
+     end
+@@ -928,11 +928,11 @@
+         dat = kq.count { |r| r['dat'] }
+         luot.kiem('BAK-03', { 'ban_sao' => ban_sao, 'tom_tat' => "#{dat}/#{cap.size} cặp SKP trùng chữ ký#{", #{chua.size} cặp chưa kiểm" unless chua.empty?}", 'ket_qua' => kq + chua }.merge(them))
+       end
+-      hong = lambda do |e|
+-        ghi.call('dat' => false, 'loi' => CuaRa.loi(e), 'loai' => LqdBase.loai_dut(e))
++      hong = lambda do |e, sot|
++        ghi.call('dat' => false, 'loi' => CuaRa.loi(e), 'loai' => LqdBase.loai_dut(e), 'loi_don_dep' => sot)
+         next unless e.is_a?(StandardError) || e.is_a?(NotImplementedError)
+         BaoCao.viet(luot)
+-        bao("BAK-03: KHÔNG ĐẠT\nĐã dừng: #{CuaRa.chu_loi(e)}\nCác cặp còn lại CHƯA KIỂM.")
++        bao("BAK-03: KHÔNG ĐẠT\nĐã dừng: #{CuaRa.chu_loi(e)}\nCác cặp còn lại CHƯA KIỂM.#{"\nCHƯA dọn sạch:\n#{sot.join("\n")}" unless sot.empty?}")
+       end
+       het = lambda do |bi_dung, sot|
+         ok = !bi_dung && sot.empty? && kq.size == cap.size && kq.all? { |r| r['dat'] }
+@@ -1023,7 +1023,7 @@
+         noi = chon['Chọn nơi lưu bằng chứng kiểm môi trường']
+         return unless noi && xin_model_dau!
+         @moi_truong_do = nil # lệnh 1 luôn đo lại
+-        dam_bao_moi_truong(noi) { bao("#{bang}\nĐẠT  Kiểm môi trường: #{moi_truong_do['tom_tat']}\nBằng chứng: #{moi_truong_do['thu_muc']}\nChỉ có giá trị cho lần mở SketchUp này.") }
++        dam_bao_moi_truong(noi) { bao("#{bang}\nĐẠT  Kiểm môi trường: #{moi_truong_do['tom_tat']}\n#{moi_truong_do['cau_don']}\nBằng chứng: #{moi_truong_do['thu_muc']}\nChỉ có giá trị cho lần mở SketchUp này.") }
+       when 2 then (d = chon['Chọn nơi lưu kết quả']) && chup(d, chi: CHUP_THU, thu: true)
+       when 3 then (d = chon['Chọn nơi lưu kết quả']) && chup(d)
+       when 4 then (d = chon['Chọn thư mục BASE_... cần chạy tiếp']) && tiep_tuc(d)
+diff -u -r -N LQD_BASE_1.4.0/ma/moi_truong.rb LQD_BASE_1.4.1/ma/moi_truong.rb
+--- LQD_BASE_1.4.0/ma/moi_truong.rb	2026-12-30 10:09:38.989567784 +0700
++++ LQD_BASE_1.4.1/ma/moi_truong.rb	2026-12-30 19:27:50.766434512 +0700
+@@ -1,7 +1,7 @@
+ # encoding: UTF-8
+ # Kiểm môi trường và kiểm plugin đang cài đúng bản gốc 1.30.1
+ module LqdBase
+-  PHIEN_BAN = '1.4.0'.freeze
++  PHIEN_BAN = '1.4.1'.freeze
+   GOC = File.dirname(File.dirname(__FILE__.dup.force_encoding('UTF-8'))).freeze
+   RBZ = 'LQD_Stair_v1_30_1.rbz'.freeze
+ 
+diff -u -r -N LQD_BASE_1.4.0/ma/sig02.rb LQD_BASE_1.4.1/ma/sig02.rb
+--- LQD_BASE_1.4.0/ma/sig02.rb	2026-12-30 10:14:53.913556155 +0700
++++ LQD_BASE_1.4.1/ma/sig02.rb	2026-12-30 19:27:50.767754234 +0700
+@@ -148,7 +148,7 @@
+       end
+       so = LqdBase.model_tam_tu(moc)
+       mo = so.select(&:con_mo?).map(&:path)
+-      con = LqdBase.xoa_tam(file + so.map(&:path))
++      con = LqdBase.xoa_tam(file + so.map(&:path), 'SIG-02')
+       su_co = LqdBase.lay_su_co
+       r['model_tam_con_mo'] = mo unless mo.empty?
+       r['chua_xoa_duoc'] = con unless con.empty?
+diff -u -r -N LQD_BASE_1.4.0/ma/tep_tam.rb LQD_BASE_1.4.1/ma/tep_tam.rb
+--- LQD_BASE_1.4.0/ma/tep_tam.rb	2026-12-30 12:13:44.356680555 +0700
++++ LQD_BASE_1.4.1/ma/tep_tam.rb	2026-12-30 19:42:22.063523328 +0700
+@@ -38,16 +38,49 @@
+       File.join(tam, "#{dau}_#{rand(16**8).to_s(16).rjust(8, '0')}#{duoi}")
+     end
+ 
++    # Tệp đang được yêu cầu giữ lại (P, Q, X của lệnh 1). So bằng đường dẫn đã chuẩn hóa, vì SketchUp trên Windows
++    # trả model.path bằng dấu \, còn công cụ ghi bằng dấu /. Không chuẩn hóa được thì coi là phải giữ
++    def giu_tep?(f)
++      (@giu_tep || []).any? { |x| chuan_path(x) == chuan_path(f) }
++    rescue StandardError
++      true
++    end
++
++    # nil: được phép xóa. Còn lại là lý do không xóa
++    def ly_do_khong_xoa(f, so, mo)
++      c = chuan_path(f)
++      return 'không xác định được đường dẫn' if c.empty?
++      return 'nằm ngoài thư mục tạm của phiên' unless trong_tam?(f)
++      return 'không có trong sổ tệp của công cụ' unless so.include?(c)
++      return 'không đọc được model đang mở' unless mo
++      return 'đang được mở' if mo.include?(c)
++      return 'được yêu cầu giữ lại' if giu_tep?(f)
++      nil
++    rescue StandardError
++      'không xác định được đường dẫn'
++    end
++
++    def con_tep?(f)
++      File.exist?(f)
++    rescue StandardError
++      true # không kiểm được thì không được coi là đã hết
++    end
++
++    def ten_tep(f)
++      f.to_s.dup.force_encoding('UTF-8').scrub('?').tr('\\', '/').split('/').last.to_s # không gọi File: đường dẫn có thể không hợp lệ
++    end
++
+     # Trả về các tệp còn lại. Tệp ngoài sổ, ngoài thư mục tạm, hoặc của model tạm còn mở thì không động tới.
+-    # Thử lại vì Windows có thể nhả tệp chậm
+-    def xoa_tam(files)
+-      mo = (@model_tam || []).select(&:con_mo?).flat_map { |t| [chuan_path(t.path), chuan_path(skb(t.path))] }
++    # Thử lại vì Windows có thể nhả tệp chậm. Mỗi lần gọi được ghi một mục vào sổ dọn dẹp. luc: đang dọn ở bước nào
++    def xoa_tam(files, luc = 'khác')
++      ds = files.compact.uniq { |f| begin; chuan_path(f); rescue StandardError; f; end }.select { |f| con_tep?(f) }
++      return [] if ds.empty?
+       dang = tep_dang_mo
+-      return files.compact.uniq.select { |f| File.exist?(f) } unless dang # không biết tệp nào đang mở thì không xóa gì
+-      mo += dang
++      mo = dang && (dang + (@model_tam || []).select(&:con_mo?).flat_map { |t| [chuan_path(t.path), chuan_path(skb(t.path))] })
+       so = so_tep.map { |f| chuan_path(f) }
+-      giu, con = files.compact.uniq.select { |f| File.exist?(f) }
+-                      .partition { |f| !trong_tam?(f) || !so.include?(chuan_path(f)) || mo.include?(chuan_path(f)) || (@giu_tep || []).include?(f) }
++      ly = ds.map { |f| [f, ly_do_khong_xoa(f, so, mo)] }.to_h.compact
++      giu, con = ds.partition { |f| ly[f] }
++      loi = {}
+       5.times do |i|
+         break if con.empty?
+         sleep(0.1 * i) if i > 0
+@@ -55,13 +88,54 @@
+           begin
+             File.chmod(0o666, f) # tệp thử có thể đang chỉ đọc
+             File.delete(f)
+-          rescue SystemCallError
+-            nil
++          rescue SystemCallError => e
++            loi[f] = e.class.to_s
+           end
+-          File.exist?(f)
++          con_tep?(f)
+         end
+       end
+-      giu + con
++      lai = giu + con
++      ghi_lan_don(luc, ds - lai, lai.map { |f| { 'ten' => ten_tep(f), 'ly_do' => ly[f] || 'không xóa được', 'loi' => loi[f] } })
++      lai
++    end
++
++    # Sổ dọn dẹp của phiên: chỉ tên tệp, không ghi thư mục trên máy
++    def ghi_lan_don(luc, xoa, con)
++      (@so_don ||= []) << { 'lan' => (@so_don || []).size + 1, 'luc' => Time.now.strftime('%F %T.%L'), 'buoc' => luc, 'da_xoa' => xoa.map { |f| ten_tep(f) }, 'con_lai' => con }
++    end
++
++    def dat_lai_so_don
++      @so_don = []
++      @don_cuoi = nil
++    end
++
++    # Bỏ thư mục tạm trên máy khỏi một câu
++    def an_tam(s)
++      t = s.to_s
++      [@tam, @tam_cu].compact.flat_map { |d| [d, d.tr('/', '\\')] }.uniq.each { |d| t = t.gsub(d, '<tạm>') }
++      t
++    end
++
++    DON_SACH = 'SẠCH HOÀN TOÀN'.freeze
++    DON_CON = 'CÒN FILE CHƯA DỌN'.freeze
++    DON_KHONG_RO = 'KHÔNG XÁC ĐỊNH'.freeze
++
++    # Kết quả dọn dẹp cuối cùng của phiên, để ghi DON_DEP.json và báo cho người dùng. sot: các câu mà giai_phong trả về.
++    # Không chứng minh được là sạch thì không đạt
++    def ket_qua_don(sot)
++      c = @don_cuoi || { tt: DON_KHONG_RO, con: [], loi: 'chưa chạy tới bước dọn thư mục tạm' }
++      loi = ([c[:loi]] + sot.reject { |x| x.start_with?('Còn file tạm: ') }).compact.map { |x| an_tam(x) }.uniq
++      tt = c[:tt] == DON_SACH && !loi.empty? ? DON_KHONG_RO : c[:tt]
++      { 'dat' => tt == DON_SACH, 'trang_thai' => tt, 'thoi_diem' => Time.now.strftime('%F %T %z'), 'ket_qua_xoa' => @so_don || [], 'file_con_lai' => c[:con], 'loi' => loi,
++        'nguon' => BaoCao.nhan_nguon, 'ghi_chu' => 'ket_qua_xoa ghi từng lần xóa theo thứ tự. trang_thai, file_con_lai là tình trạng sau lần dọn cuối cùng. Chỉ ghi tên file' }
++    end
++
++    def cau_don(d)
++      case d['trang_thai']
++      when DON_SACH then 'Dọn dẹp: SẠCH HOÀN TOÀN.'
++      when DON_CON then "Dọn dẹp: CÒN #{d['file_con_lai'].size} FILE CHƯA DỌN: #{d['file_con_lai'].map { |x| "#{x['ten']} (#{[x['ly_do'], x['loi']].compact.join(', ')})" }.join('; ')}.#{" #{d['loi'].join('; ')}." unless d['loi'].empty?}"
++      else "Dọn dẹp: KHÔNG XÁC ĐỊNH ĐƯỢC trạng thái. #{d['loi'].join('; ')}."
++      end
+     end
+ 
+     # Tệp của model đang mở thì không ai được xóa, dù không còn là model của công cụ. nil: không đọc được
+@@ -83,23 +157,35 @@
+       tep_trong_tam.reject { |f| so.include?(chuan_path(f)) }
+     end
+ 
+-    # Dọn cả thư mục tạm. Trả về những gì còn lại, không giả định là đã sạch
++    # Dọn cả thư mục tạm. Trả về những gì còn lại, không giả định là đã sạch.
++    # @don_cuoi: tình trạng sau lần dọn này; nil nghĩa là chưa biết
+     def don_tam
+-      return [] unless @tam && File.directory?(@tam)
+-      con = xoa_tam(tep_trong_tam)
++      @don_cuoi = nil
++      unless @tam && File.exist?(@tam)
++        @don_cuoi = { tt: DON_SACH, con: [] }
++        return []
++      end
++      con = xoa_tam(tep_trong_tam, 'cuối phiên')
++      ds = con.empty? ? [] : @so_don.last['con_lai']
+       if con.empty?
+         begin
+           Dir.rmdir(@tam)
+-        rescue SystemCallError
+-          con = [@tam] if File.exist?(@tam)
++        rescue SystemCallError => e
++          if File.exist?(@tam)
++            con = [@tam]
++            ds = [{ 'ten' => '(thư mục tạm)', 'ly_do' => 'không xóa được', 'loi' => e.class.to_s }]
++          end
+         end
+       end
+       if con.empty?
++        @tam_cu = @tam
+         @tam = nil
+         @so_tep = []
+       end
++      @don_cuoi = { tt: con.empty? ? DON_SACH : DON_CON, con: ds }
+       con
+     rescue StandardError, NotImplementedError => e
++      @don_cuoi = { tt: DON_KHONG_RO, con: [], loi: "lỗi khi đang dọn: #{CuaRa.loi(e)}" }
+       ["#{@tam} (#{CuaRa.loi(e)})"]
+     end
+   end
+diff -u -r -N LQD_BASE_1.4.0/ma/thu_moi_truong.rb LQD_BASE_1.4.1/ma/thu_moi_truong.rb
+--- LQD_BASE_1.4.0/ma/thu_moi_truong.rb	2026-12-30 10:53:20.705535359 +0700
++++ LQD_BASE_1.4.1/ma/thu_moi_truong.rb	2026-12-30 19:42:22.063711745 +0700
+@@ -84,9 +84,19 @@
+       @ck[path] = luu[:chu_ky]
+     end
+ 
++    # nil: tệp còn nguyên. Mất, đổi nội dung và không đọc được là ba lỗi khác nhau
++    def loi_tep(f, sha)
++      ten = File.basename(f)
++      return "#{ten} không tồn tại" unless File.exist?(f)
++      Ghi.sha(f) == sha ? nil : "#{ten} còn nhưng SHA256 đã đổi"
++    rescue SystemCallError, IOError => e
++      # mất đúng lúc đang đọc thì vẫn là mất
++      e.is_a?(Errno::ENOENT) ? "#{ten} không tồn tại" : "#{ten} không đọc được để tính SHA256 (#{e.class})"
++    end
++
+     # P, Q, X còn nguyên, không sinh .skb, không có tệp lạ
+     def kiem_tep!
+-      l = @sha.reject { |f, h| File.exist?(f) && Ghi.sha(f) == h }.keys.map { |f| "#{File.basename(f)} mất hoặc đổi SHA256" }
++      l = @sha.map { |f, h| loi_tep(f, h) }.compact
+       la = LqdBase.tep_la
+       l << "tệp lạ trong thư mục tạm: #{la.map { |f| File.basename(f) }.join(', ')}" unless la.empty?
+       raise LoiBangChung, l.join('; ') unless l.empty?
+@@ -185,7 +195,7 @@
+       b.dong_model
+       b.doc_lai(nil, tt)
+       b.giu_tep = []
+-      con = b.xoa_tam(b.tep_trong_tam)
++      con = b.xoa_tam(b.tep_trong_tam, 'CT-9')
+       raise LoiBangChung, "CT-9: chưa dọn sạch thư mục tạm: #{con.map { |f| File.basename(f) }.join(', ')}" unless con.empty?
+       @chu_trinh['dat'] = true
+     ensure
+@@ -219,7 +229,46 @@
+               end.to_h,
+               'chu_trinh_day_du' => @chu_trinh && @chu_trinh['dat'], 'chi_tiet' => @do.values.flatten.map { |r| r.reject { |k, _| k == 'sha256_file_thu' } } }
+       @kq['tom_tat'] = "#{dat}/80 lần thay model, #{am}/36 lần để yên, chu trình đầy đủ #{BaoCao.giai_doan(@kq['chu_trinh_day_du'])}, #{NhatKyApi.so} lệnh API"
+-      ghi_ket_qua
++      @kq
++    end
++
++    # Bằng chứng dọn dẹp, mỗi lần chạy một file. Không ghi được thì không đạt
++    def ghi_don(sot)
++      d = LqdBase.ket_qua_don(sot)
++      Ghi.json(File.join(@dir, 'DON_DEP.json'), d)
++      d.merge('bang_chung' => 'DON_DEP.json')
++    rescue StandardError, NotImplementedError => e
++      (d || { 'trang_thai' => LqdBase::DON_KHONG_RO, 'file_con_lai' => [], 'loi' => [CuaRa.loi(e)] })
++        .merge('dat' => false, 'bang_chung' => nil, 'loi_ghi' => "KHÔNG GHI ĐƯỢC bằng chứng dọn dẹp DON_DEP.json (#{e.class})")
++    end
++
++    def cau_don(d)
++      [LqdBase.cau_don(d), d['loi_ghi']].compact.join("\n")
++    end
++
++    # Sau khi đã dọn dẹp: ghi DON_DEP.json, gộp vào kết luận, rồi mới ghi KET_QUA.json. File, kết luận và hộp thoại
++    # lấy từ cùng một dữ liệu. Không ném lỗi: hộp thoại phải luôn hiện được
++    def ket_thuc(loi, sot)
++      begin
++        ket_luan(loi)
++      rescue StandardError, NotImplementedError => e
++        @kq = { 'dat' => false, 'ly_do' => [loi && "Bị đứt: #{CuaRa.chu_loi(loi)}", "Không lập được kết luận: #{CuaRa.loi(e)}"].compact, 'nguon' => BaoCao.nhan_nguon, 'thu_muc' => File.basename(@dir) }
++      end
++      d = ghi_don(sot)
++      @kq['don_dep'] = d.reject { |k, _| %w[ket_qua_xoa nguon ghi_chu thoi_diem].include?(k) }
++      @kq['cau_don'] = cau_don(d)
++      khong_dat(d['bang_chung'] ? 'Chưa dọn sạch' : 'Thiếu bằng chứng dọn dẹp') unless d['dat']
++      begin
++        ghi_ket_qua
++      rescue StandardError, NotImplementedError => e
++        khong_dat("KHÔNG GHI ĐƯỢC KET_QUA.json (#{e.class})")
++      end
++      @kq
++    end
++
++    def khong_dat(ly)
++      @kq['dat'] = false
++      @kq['ly_do'] << ly
+     end
+ 
+     # Bảng tổng ghi sau cùng, kèm SHA256 của mọi bằng chứng
+@@ -269,41 +318,39 @@
+       NhatKyApi.vao(File.join(dir, 'lenh_1_su_kien.jsonl'))
+       t = ThuMoiTruong.new(dir)
+       @dang_do = true
+-      ghi = lambda do |loi|
++      dat_kq = lambda do
+         @dang_do = false
+         self.giu_tep = []
+-        t.ket_luan(loi)
+         @moi_truong_do = t.kq
+         @moi_truong_pid = Process.pid
+         self.moc_tin = t.kq['dat'] ? Moc::LOAI.keys : nil
+       end
+-      hong = lambda do |loi|
+-        ghi.call(loi)
+-        bao("Kiểm môi trường KHÔNG ĐẠT, chưa chụp gì.\n#{t.tom_tat}\nBằng chứng: #{dir}") if loi.is_a?(StandardError) || loi.is_a?(NotImplementedError)
++      cau_hong = -> { "Kiểm môi trường KHÔNG ĐẠT, chưa chụp gì.\n#{t.tom_tat}\n#{t.kq['cau_don']}\nBằng chứng: #{dir}" }
++      # Được gọi sau khi đã dọn dẹp. sot: những gì chưa dọn được
++      hong = lambda do |loi, sot|
++        t.ket_thuc(loi, sot)
++        t.khong_dat('Lượt đo bị đứt') if t.kq['dat']
++        dat_kq.call
++        bao(cau_hong.call) if loi.is_a?(StandardError) || loi.is_a?(NotImplementedError)
+       end
+       chay_hang(t.viec, nil, ten: 'kiểm môi trường', khi_loi: hong, tu_bao: true, sau: lambda do |bi_dung, sot|
+         @dang_do = false
+         self.giu_tep = []
+         if bi_dung
+           self.moc_tin = nil
+-          next bao('Đã dừng kiểm môi trường, chưa chụp gì.')
+-        end
+-        unless @moi_truong_do['dat'] && sot.empty?
+-          @moi_truong_do['dat'] = false
+-          unless sot.empty?
+-            @moi_truong_do['ly_do'] << "Chưa dọn sạch: #{sot.join('; ')}"
+-            Ghi.json(File.join(dir, 'KHONG_DAT_SAU_KHI_DON.json'), 'dat' => false, 'loi_don_dep' => sot) # KET_QUA.json đã ghi trước khi dọn
+-          end
+-          self.moc_tin = nil
+-          next bao("Kiểm môi trường KHÔNG ĐẠT, chưa chụp gì.\n#{t.tom_tat}")
++          next bao("Đã dừng kiểm môi trường, chưa chụp gì.\n#{t.cau_don(t.ghi_don(sot))}")
+         end
++        t.ket_thuc(nil, sot) # KET_QUA.json chỉ ghi sau khi đã biết kết quả dọn dẹp
++        dat_kq.call
++        next bao(cau_hong.call) unless t.kq['dat']
+         sau.call
+       ensure
+         bo_quyen
+       end) do |bi_dung|
+         unless bi_dung
+-          ghi.call(nil)
+-          chuyen_quyen! if @moi_truong_do['dat'] # phiên chụp nối ngay sau, trên model nghỉ công cụ vừa để lại
++          t.ket_luan(nil)
++          dat_kq.call
++          chuyen_quyen! if t.kq['dat'] # phiên chụp nối ngay sau, trên model nghỉ công cụ vừa để lại
+         end
+       end
+     rescue LoiCongCu, SystemCallError => e
+diff -u -r -N LQD_BASE_1.4.0/ma/vong_doi.rb LQD_BASE_1.4.1/ma/vong_doi.rb
+--- LQD_BASE_1.4.0/ma/vong_doi.rb	2026-12-30 10:56:03.740366547 +0700
++++ LQD_BASE_1.4.1/ma/vong_doi.rb	2026-12-30 19:27:50.767526999 +0700
+@@ -97,6 +97,7 @@
+       @phien = "#{Process.pid}-#{rand(16**8).to_s(16)}"
+       @model_tam = []
+       @su_co = []
++      dat_lai_so_don
+       @ban_chep = []
+       @quan_sat = QuanSat.new
+       Sketchup.add_observer(@quan_sat)
+@@ -434,7 +435,10 @@
+       kiem_that_trong!
+       raise LoiSoHuu, 'Model mới có từ điển thuộc tính khác model trống đầu phiên' unless @tu_dien_dau.nil? || ChupTrangThai.tu_dien(m) == @tu_dien_dau
+       sang(:trong)
+-      xoa_tam([duong, skb(duong)] - (@giu_tep || [])) if trong_tam?(duong)
++      # Tệp phải giữ thì không đưa vào danh sách xóa. Chưa xóa được thì đã có trong sổ dọn dẹp (tên, lý do, loại lỗi);
++      # lần dọn cuối phiên thử lại, và kết luận theo tình trạng lúc đó
++      con = trong_tam?(duong) ? xoa_tam([duong, skb(duong)].reject { |f| giu_tep?(f) }, 'sau khi đóng model') : []
++      CuaRa.console("Chưa xóa được sau khi đóng model: #{con.map { |f| ten_tep(f) }.join(', ')}") unless con.empty?
+       m
+     end
+ 
+@@ -568,7 +572,7 @@
+     rescue StandardError => e
+       ghi_su_co("Không đóng được model tạm #{so.path}: #{CuaRa.loi(e)}")
+     ensure
+-      con = xoa_tam([so.path])
++      con = xoa_tam([so.path], 'thu hồi model mở lỗi')
+       ghi_su_co("Còn file tạm: #{con.join(', ')}") unless con.empty?
+     end
+ 
