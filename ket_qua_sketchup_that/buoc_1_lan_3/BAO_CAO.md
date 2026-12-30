@@ -19,7 +19,7 @@ SketchUp 2022 từ chối `Model#save_copy` trên model chưa từng được l�
 
 ## Model trước và sau
 
-`buoc1_lan3_truoc.json` và `buoc1_lan3_sau.json`: cùng tiến trình, cùng `object_id`, đường dẫn rỗng, `modified?` là false, 0 đối tượng, từ điển và nhóm tùy chọn giống nhau. **Không model nào bị công cụ đóng.** Sau đó Claude tự thoát SketchUp để khôi phục cấu hình; model trống đó mất theo, không có dữ liệu gì.
+`buoc1_lan3_truoc_da_che.json` và `buoc1_lan3_sau_da_che.json`: cùng tiến trình, cùng `object_id`, đường dẫn rỗng, `modified?` là false, 0 đối tượng, từ điển và nhóm tùy chọn giống nhau. **Không model nào bị công cụ đóng.** Sau đó Claude tự thoát SketchUp để khôi phục cấu hình; model trống đó mất theo, không có dữ liệu gì.
 
 17 file công cụ trên máy khớp `SHA256SUMS.txt` của repo, cả trước và sau.
 

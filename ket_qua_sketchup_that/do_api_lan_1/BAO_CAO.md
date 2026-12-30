@@ -2,7 +2,7 @@
 
 Ngày 29/12/2026, 16:38:13 đến 16:38:21. SketchUp 22.0.316, Ruby 2.7.2, Windows 10. `Encoding.default_internal` là nil, `default_external` là UTF-8.
 
-`do_api.rb` đã chạy: SHA256 `71b7574265f5dcc344accf4a701824fa0355830ec51e6916d29f2a94da52e1b2`, đúng bản được duyệt ở commit `91a92cf`. SHA256 của 5 file BASE có trong dòng đầu `nhat_ky.jsonl`, khớp repo.
+`do_api.rb` đã chạy: SHA256 `71b7574265f5dcc344accf4a701824fa0355830ec51e6916d29f2a94da52e1b2`, đúng bản được duyệt ở commit `91a92cf`. SHA256 của 5 file BASE có trong dòng đầu `nhat_ky_cong_khai.jsonl`, khớp repo.
 
 ## Kết luận
 
@@ -48,7 +48,7 @@ Không có sự kiện AppObserver nào trong 4 bước. Giữa hai bước khô
 ## Xác nhận của chủ dự án
 
 - Chủ dự án phê duyệt trực tiếp một lần chạy trong cuộc trò chuyện.
-- Claude chuẩn bị máy, mở script tới hộp cảnh báo (`anh1_canh_bao.jpg`), gửi ảnh và bảng giá trị để so, rồi dừng.
+- Claude chuẩn bị máy, mở script tới hộp cảnh báo (`anh1_canh_bao_da_che.jpg`), gửi ảnh và bảng giá trị để so, rồi dừng.
 - Chủ dự án tự bấm OK và tự gõ `DONG`. Claude không thao tác bước này.
 - Chủ dự án xác nhận nhãn "Gõ DONG: KHÔNG LƯU" **hiện đủ chữ**. Không có ảnh chụp ô gõ.
 
@@ -60,6 +60,9 @@ Không có sự kiện AppObserver nào trong 4 bước. Giữa hai bước khô
 
 ## File
 
-- `nhat_ky.jsonl`, `bao_cao.json`: nguyên văn từ máy. Đã rà: không có tên người dùng, tên máy hay mã tài khoản.
-- `SHA256SUMS_tren_may.txt`: do script ghi trên máy, gồm cả file SKP.
-- File SKP không đưa lên. Cỡ và SHA256 có trong `bao_cao.json`. File vẫn nằm trên máy chủ dự án.
+Đây là bản công khai đã khử dữ liệu. Bản đầy đủ chỉ nằm trên máy chủ dự án.
+
+- `nhat_ky_cong_khai.jsonl`, `bao_cao_cong_khai.json`: đủ 22 sự kiện, đúng thứ tự.
+- `BANG_KE_FILE.md`: file thử đã tạo và có khớp hay không.
+- `DA_LOAI_BO.md`: những gì đã bỏ.
+- `anh1_canh_bao_da_che.jpg`, `anh2_ket_qua_da_che.jpg`: ảnh hộp thoại, đã che tọa độ và đường dẫn.

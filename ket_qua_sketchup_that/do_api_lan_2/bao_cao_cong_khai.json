@@ -1,0 +1,66 @@
+{
+  "gioi_han": "Một lần đo có giới hạn, mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. Không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1.",
+  "ket_qua": "XONG",
+  "loi": null,
+  "noi_loi": null,
+  "buoc_cuoi": "17_kiem_cuoi",
+  "giai_doan": "truoc",
+  "buoc_da_xong": [
+    "01_save_model_trong",
+    "02_save_copy_ngay_sau_save",
+    "03_ve_group",
+    "04_save_copy_khi_dang_sua",
+    "05_ve_them_group",
+    "06_save_copy_lan_hai",
+    "07_chep_c2_thanh_c3",
+    "08_dong_khi_dang_sua",
+    "09_mo_c1_tu_model_trong",
+    "10_mo_c2_khi_c1_dang_mo",
+    "11_dong_c2",
+    "12_mo_lai_dung_file_c2",
+    "13_mo_ban_sao_cung_noi_dung",
+    "14_dong_c3",
+    "15_save_model_moi_sau_khi_dong",
+    "16_dong_p2",
+    "17_kiem_cuoi"
+  ],
+  "so_buoc": 17,
+  "thu_muc": "<thư mục chạy>",
+  "model_dang_mo": {
+    "path": "",
+    "la_file_cua_script": false,
+    "modified": false,
+    "so_doi_tuong": 0
+  },
+  "file_da_tao": {
+    "p1.skp": {
+      "luc_tao": {},
+      "hien_tai": "khớp"
+    },
+    "c0.skp": {
+      "luc_tao": {},
+      "hien_tai": "khớp"
+    },
+    "c1.skp": {
+      "luc_tao": {},
+      "hien_tai": "khớp"
+    },
+    "c2.skp": {
+      "luc_tao": {},
+      "hien_tai": "khớp"
+    },
+    "c3.skp": {
+      "luc_tao": {},
+      "hien_tai": "khớp"
+    },
+    "p2.skp": {
+      "luc_tao": {},
+      "hien_tai": "khớp"
+    }
+  },
+  "file_khac_trong_thu_muc": [
+    "nhat_ky.jsonl",
+    "p1.skb",
+    "p2.skb"
+  ]
+}

@@ -10,7 +10,7 @@ Ngày 29/12/2026. Công cụ: LQD BASE 1.3.1, commit `c8d5b7767425504bf6889e5770
 
 - Phép kiểm model trống: 0 dữ liệu, 0 mục không đọc được.
 - `AttributeDictionary#attribute_dictionaries` chạy được.
-- Hộp cảnh báo hiện đủ. Bảy giá trị GeoReference khớp template gốc (`anh2_canh_bao.jpg`).
+- Hộp cảnh báo hiện đủ. Bảy giá trị GeoReference khớp template gốc (`anh2_canh_bao_da_che.jpg`).
 - Ba mốc layer, style, entities ổn định khi đọc lại: `equal?` là true.
 
 ## Nguyên nhân
@@ -43,6 +43,6 @@ Thông báo là "Model đang mở đã đổi trong lúc hỏi xác nhận" (`an
 
 ## Khôi phục
 
-Template cũ và cả 64 extension đã trở lại, kiểm bằng số liệu sau khi khởi động lại SketchUp. Kích thước và ngày sửa của các file template không đổi. So `anh1_template_truoc.jpg` với `anh4_template_sau_khoi_phuc.jpg`.
+Template cũ và cả 64 extension đã trở lại, kiểm bằng số liệu sau khi khởi động lại SketchUp. Kích thước và ngày sửa của các file template không đổi. So `anh1_template_truoc_da_che.jpg` với `anh4_template_sau_khoi_phuc_da_che.jpg`.
 
 Kết quả đầy đủ có danh sách plugin trên máy, nên không đưa lên repo công khai.

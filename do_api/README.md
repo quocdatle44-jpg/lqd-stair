@@ -1,10 +1,10 @@
 # Dò API SketchUp 2022: save, save_copy, close, open_file
 
-**Trạng thái: CHƯA ĐƯỢC PHÉP CHẠY LẠI.**
+**Trạng thái: ĐÃ CHẠY XONG. CHƯA ĐƯỢC PHÉP CHẠY LẠI.**
 
-- Đã chạy **một lần** được phê duyệt trên SketchUp 2022 thật, ngày 29/12/2026, bằng bản ở commit `91a92cf`. Script dừng ở bước 4 trên 17, xong 3 bước. Lần phê duyệt đó đã dùng hết. Kết quả: `ket_qua_sketchup_that/do_api_lan_1/BAO_CAO.md`.
-- Bản hiện tại đã sửa theo lượt trao đổi 015, 017, 019, 021, 023 và 025, chờ rà soát độc lập. Muốn chạy phải có phê duyệt trực tiếp mới của chủ dự án.
-- Chưa có số liệu thật cho bước 5 đến 17: vẽ thêm rồi `save_copy` lần hai, `close(true)`, `open_file`.
+- Lần 1, 29/12/2026, bản ở commit `91a92cf`: dừng ở bước 4 trên 17. Kết quả: `ket_qua_sketchup_that/do_api_lan_1/BAO_CAO.md`.
+- Lần 2, 30/12/2026, bản hiện tại (commit `f18d926`): **xong 17 trên 17 bước**. Kết quả: `ket_qua_sketchup_that/do_api_lan_2/BAO_CAO.md`.
+- Cả hai lần phê duyệt đã dùng hết. Muốn chạy nữa phải có phê duyệt trực tiếp mới của chủ dự án.
 
 **Đây là một lần đo có giới hạn:** mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. Chạy xong cũng không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1. Hộp cảnh báo, hộp kết thúc, nhật ký và báo cáo đều ghi câu này.
 
@@ -140,7 +140,7 @@ Khi dừng, script không đóng model, không xóa file, không thử cách kh�
 
 1137 bài đạt ở mỗi cấu hình (model mới giống template Plan View đã đo; và template khác mang sẵn cả ba từ điển). 165 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
 
-**Tất cả là giả lập.** Chúng chỉ cho biết script làm đúng trình tự và dừng đúng lúc, không cho biết SketchUp thật chạy thế nào. Hai mã 0 và 1 của `open_file` khớp số đọc được trên máy thật. Giả lập mô phỏng đúng bốn bước đã đo; từ bước 5 trở đi là giả định.
+**Tất cả là giả lập.** Chúng chỉ cho biết script làm đúng trình tự và dừng đúng lúc, không cho biết SketchUp thật chạy thế nào. Hai mã 0 và 1 của `open_file` khớp số đọc được trên máy thật. Từ bước 5 trở đi giả lập được viết theo giả định, trước khi có số liệu của lần 2.
 
 ```
 ruby kiem_thu.rb ../LQD_BASE_1.3.1 <thư mục tạm, SẼ BỊ XÓA>
