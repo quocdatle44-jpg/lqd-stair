@@ -151,6 +151,7 @@ ensure
   rieng ? lop.send(:define_method, ham, cu.unbind) : lop.send(:remove_method, ham)
 end
 chay_ngay = -> { D.chay; chay_het }
+CK = LqdBase::ChuKy.method(:doc); VT = LqdBase::ChuKy.method(:van_tay)
 CHUAN = { 'LastModifiedByKey' => '', 'VersionKey' => 1000 }.freeze
 T1, T2 = 'tenLO1 mot', 'tenLO2 hai'
 
@@ -608,7 +609,6 @@ CAU.each { |ma, c| ok "14 API-12 ly_do_truoc với mã #{ma}: đúng câu, khôn
 # ---- 15. API-13: không mã SHA256 nào tính từ dữ liệu chưa che ra ngoài (023) ----
 # Ghi lại mọi mã mà BASE tính từ dữ liệu gốc trong lúc chạy: tên hình 20 ký tự, và vân tay của cả model
 $ma_goc = []
-CK = LqdBase::ChuKy.method(:doc); VT = LqdBase::ChuKy.method(:van_tay)
 LqdBase::ChuKy::Doc.prepend(Module.new { def hinh(e) super.tap { |x| $ma_goc |= [x] if $ma_goc } end }) # cả hình của definition chưa đặt vào model
 theo_doi = lambda do |&viec|
   $ma_goc = []; kq = nil
@@ -696,4 +696,61 @@ m = don; %i[@ma_che @ma_khoa @ma_hinh @ma_nd].each { |z| D.instance_variable_set
 o.instance_variable_set(:@d, { 'TuDienKhac' => Sketchup::Dict.new('TuDienKhac').tap { |z| z.h['LastModifiedByKey'] = 'taikhoanLO1' } }); c = D.chup[:ck].to_s
 ok '15 API-13 LastModifiedByKey nằm trong từ điển khác ở group: cũng được che', c.include?('TuDienKhac') && c.include?('đã che, giá trị thứ') && !c.include?('LO1')
 ok '15 API-13 Node trỏ tới mã không có trong bảng: báo lỗi, không bỏ qua', (begin; D.nhan_hinh('hinh' => {}, 'doi_tuong' => [{ 'hinh' => 'a' * 20, 'con' => [] }]); false; rescue KeyError; true; end)
+
+# ---- 16. API-14: node trỏ tới hình không có trong bảng thì dừng, và không lộ mã (025) ----
+CAU_HINH = 'chữ ký có node trỏ tới một hình không có trong bảng, hoặc sai cấu trúc; chi tiết đã được ẩn' # chép tay
+MA_THIEU = %w[mot hai ba bon].map { |x| Digest::SHA256.hexdigest("ma thieu #{x}")[0, 20] }.freeze
+MA_CO = Digest::SHA256.hexdigest('hinh khac')[0, 20]
+nut = ->(ma, *con) { { 'loai' => 'Group', 'ten' => 'thu', 'hinh' => ma, 'con' => con } }
+co_hinh = ->(ck) { ck['hinh'].merge(MA_CO => { 'dinh' => [], 'canh' => [], 'mat' => [], 'khac' => [], 'thuoc_tinh_canh_mat' => [] }) }
+THIEU = {
+  'node ngoài, bảng rỗng' => ->(ck, ma) { ck.merge('hinh' => {}, 'doi_tuong' => [nut.(ma)] + ck['doi_tuong']) },
+  'node ngoài, bảng có hình khác' => ->(ck, ma) { ck.merge('hinh' => co_hinh.(ck), 'doi_tuong' => ck['doi_tuong'] + [nut.(MA_CO), nut.(ma)]) },
+  'chỉ node con, bảng có hình khác' => ->(ck, ma) { ck.merge('hinh' => co_hinh.(ck), 'doi_tuong' => ck['doi_tuong'] + [nut.(MA_CO, nut.(MA_CO), nut.(MA_CO, nut.(ma)))]) },
+  'cả node ngoài và node con' => ->(ck, ma) { ck.merge('hinh' => co_hinh.(ck), 'doi_tuong' => ck['doi_tuong'] + [nut.(ma, nut.(ma))]) }
+}.freeze
+khong_lo = ->(ma, chu) { !chu.include?(ma[0, 8]) && !chu.include?(ma[-8, 8]) }
+dem_goi = -> { $goi.map(&:first) }
+# lúc chữ ký bị hỏng: [bước dừng; số bước đã xong; điều kiện để hỏng; chỉ hỏng một lần]
+trong = ->(k, pha) { D.dang_chay && D.instance_variable_get(:@xong)&.size == k && D.instance_variable_get(:@pha) == pha }
+LUC = {
+  'ngay lần chụp đầu' => ['bat_dau', 0, -> { D.dang_chay && D.instance_variable_get(:@cuoi).nil? }, false],
+  'giữa hai bước' => [buoc(4), 3, -> { trong.(3, :truoc) }, false], 'lúc model yên sau khi vẽ' => [buoc(3), 2, -> { trong.(2, :cho) }, false],
+  'chỉ ở lần chụp lúc save_copy, sau đó bình thường' => [buoc(4), 3, -> { $goi.size == 3 && $goi.last[0] == :save_copy }, true], 'sau khi mở file' => [buoc(9), 8, -> { $goi.last && $goi.last[0] == :open }, false]
+}.freeze
+hong_luc = lambda do |sua, khi, mot_lan, &viec|
+  lan = 0; $goi_luc_hong = nil
+  thay.call(LqdBase::ChuKy, :doc, ->(m) { x = CK.call(m); next x unless khi.call && !(mot_lan && lan.positive?); lan += 1; $goi_luc_hong ||= dem_goi.call; sua.(x) }, &viec)
+  lan
+end
+THIEU.each do |t, sua|
+  kq = MA_THIEU.map do |ma|
+    m = don; %i[@ma_che @ma_khoa @ma_hinh @ma_nd].each { |x| D.instance_variable_set(x, {}) }
+    m.entities.add_group.entities.add_face([[0, 0, 0], [4, 0, 0], [4, 3, 0]].map { |p| Geom::Point3d.new(*p) }); goc = CK.call(m)
+    tra = :chua; e = begin; tra = D.nhan_hinh(sua.(goc, ma)); nil; rescue StandardError => x; x; end
+    het = e ? [e.message, e.inspect, e.full_message(highlight: false), D.chu_loi(e), (e.key rescue nil), (e.receiver rescue nil), e.cause.inspect, D.thu { raise e }].map { |y| y.to_s.dup.force_encoding('UTF-8') }.join("\n") : 'không có lỗi'
+    c = nil; thay.call(LqdBase::ChuKy, :doc, ->(x) { sua.(CK.call(x), ma) }) { c = D.chup }
+    d = begin; D.doc_duoc!(c); nil; rescue D::Dung => x; x; end
+    { 'nhan_hinh báo lỗi, không trả về chữ ký nào' => e.is_a?(KeyError) && tra == :chua, 'ngoại lệ chỉ có câu cố định; message, inspect, key, cause, chu_loi, thu đều không có mã' => e && e.message == CAU_HINH && e.cause.nil? && khong_lo.(ma, het),
+      'qua chup: ck là câu lỗi cố định, không phải chữ ký một phần, và doc_duoc! từ chối' => c[:ck] == "LỖI KeyError: #{CAU_HINH}" && d && d.message.include?(CAU_HINH) && khong_lo.(ma, d.message + D.chu_loi(d)) }.map { |k, v| [k, v ? nil : "#{ma}: #{het[0, 200]} #{c[:ck].inspect[0, 200]}"] }.to_h
+  end
+  kq[0].each_key { |k| sai = kq.map { |x| x[k] }.compact; ok "16 API-14 #{t}, #{MA_THIEU.size} mã: #{k}", sai.empty?, sai.first.to_s }
+  LUC.each do |luc, (b, xong, khi, mot_lan)|
+    kq = MA_THIEU.map do |ma|
+      m = don; lan = 0; ra = bat_man_hinh.call { lan = hong_luc.(->(x) { sua.(x, ma) }, khi, mot_lan, &chay_ngay) }
+      x = nk; bc = File.read("#{tm}/bao_cao.json", encoding: 'UTF-8'); log = File.read("#{tm}/nhat_ky.jsonl", encoding: 'UTF-8'); cuoi = x.last
+      { 'dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên' => lan.positive? && cuoi['loai'] == 'ket_thuc' && cuoi['buoc'].include?(b) && cuoi['du_lieu']['ket_qua'] == 'DUNG' && cuoi['du_lieu']['buoc_da_xong'].size == xong && dem_goi.call == $goi_luc_hong && $hop.last.include?('DỪNG') && Sketchup.that.valid? && tu_te,
+        'nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định' => [log, bc, $hop.last].all? { |y| y.include?(CAU_HINH) }, 'nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã' => khong_lo.(ma, ra + dau_ra.call) && ra.empty? }.map { |k, v| [k, v ? nil : "#{ma}: #{$hop.last}"] }.to_h
+    end
+    kq[0].each_key { |k| sai = kq.map { |x| x[k] }.compact; ok "16 API-14 #{t}, #{luc}: #{k}", sai.empty?, sai.first.to_s }
+  end
+end
+# cấu trúc sai kiểu khác: Ruby 2.7 in cả đối tượng vào thông báo của NoMethodError, TypeError
+{ 'node là chuỗi' => ->(ma) { { 'hinh' => {}, 'doi_tuong' => [ma] } }, 'danh sách con là Hash mang mã' => ->(ma) { { 'hinh' => { MA_CO => {} }, 'doi_tuong' => [nut.(MA_CO).merge('con' => { ma => ma })] } }, 'bảng hình là chuỗi' => ->(ma) { { 'hinh' => ma, 'doi_tuong' => [] } },
+  'node không có mục hinh' => ->(ma) { { 'hinh' => { ma => {} }, 'doi_tuong' => [{ 'con' => [] }] } } }.each do |t, f|
+  ma = MA_THIEU[0]; don; D.instance_variable_set(:@ma_hinh, {}); e = begin; D.nhan_hinh(f.(ma)); nil; rescue StandardError => x; x; end
+  ok "16 API-14 Cấu trúc sai, #{t}: báo lỗi bằng câu cố định, không lộ mã", e.is_a?(KeyError) && e.message == CAU_HINH && khong_lo.(ma, e.full_message(highlight: false)), e&.message
+end
+don; $loi_khi_dong = nil; thay.call(LqdBase::ChuKy, :doc, ->(_) { raise 'API đọc hình bị lỗi' }) { D.chay; chay_het }
+ok '16 API-14 Lỗi của chính SketchUp khi đọc hình vẫn giữ nguyên văn để chẩn đoán', nk.last['du_lieu']['loi'].to_s.include?('RuntimeError: API đọc hình bị lỗi') && $goi.empty?, $hop.last
 puts "TỔNG: #{TONG}"

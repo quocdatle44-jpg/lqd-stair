@@ -68,6 +68,8 @@ module LqdDoApi
   # Khuôn riêng của script cho từ điển này, vì save_copy trên máy thật tạo nó với LastModifiedByKey rỗng, VersionKey 1000.
   # VersionKey khác số đã đo thì dừng để xem xét. Khuôn của BASE không đổi, và vẫn được dùng để kiểm model trống
   CAU_LOI_GSU = "nội dung có nhắc từ điển #{GSU} hoặc khóa của nó nên đã được ẩn, xem mục tu_dien trong nhật ký".freeze
+  # Lỗi này không được mang theo mã hình bị thiếu, vì mã đó là SHA256 của dữ liệu chưa che
+  CAU_MA_HINH = 'chữ ký có node trỏ tới một hình không có trong bảng, hoặc sai cấu trúc; chi tiết đã được ẩn'.freeze
   KHUON_GSU = { NGUOI_SUA => ->(v) { v.is_a?(String) }, 'VersionKey' => ->(v) { v.is_a?(Integer) && v == 1000 } }.freeze
   DU_KIEN = {
     'save' => { tt: %w[duong_dan modified], td: [GSU], danh_tinh: true }, # danh tính sau save là điều cần đo
@@ -211,6 +213,7 @@ module LqdDoApi
       raise Dung, "save_copy trả về #{gon(@tra_ve)}" unless @tra_ve == true
       nhan_file!(ten)
       @luc_sao[ten] = chup
+      raise Dung, "Không đọc được chữ ký lúc save_copy: #{@luc_sao[ten][:ck]}" if @luc_sao[ten][:ck].is_a?(String) # dùng để so ở bước mở file
     end
 
     def ve(diem)
@@ -340,12 +343,15 @@ module LqdDoApi
 
     # BASE đặt tên mỗi hình bằng SHA256 của nội dung CHƯA che, gồm cả từ điển ở mặt và cạnh. Thay bằng nhãn trung tính ở
     # bảng hinh và ở mọi node, để không mã nào như vậy ra ngoài (023, API-13). Nhãn theo nội dung đã che và giữ suốt lần
-    # chạy: hình giống nhau thì cùng nhãn, khác bất cứ thứ gì thì khác nhãn. Node trỏ tới mã không có trong bảng thì báo lỗi
+    # chạy: hình giống nhau thì cùng nhãn, khác bất cứ thứ gì thì khác nhãn. Node trỏ tới mã không có trong bảng, hay cấu trúc sai, thì báo lỗi
+    # bằng câu cố định: ngoại lệ gốc mang nguyên mã trong message và key nên bị bỏ hẳn, kể cả ở cause (025, API-14)
     def nhan_hinh(ck)
       @ma_hinh ||= {}
       nhan = ck['hinh'].map { |ma, h| [ma, "hình_#{@ma_hinh[h] ||= @ma_hinh.size + 1}"] }.to_h
       doi = ->(n) { n.merge('hinh' => nhan.fetch(n['hinh']), 'con' => n['con'].map(&doi)) }
       ck.merge('hinh' => ck['hinh'].map { |ma, h| [nhan.fetch(ma), h] }.to_h, 'doi_tuong' => ck['doi_tuong'].map(&doi))
+    rescue StandardError
+      raise KeyError, CAU_MA_HINH, cause: nil
     end
 
     # Trạng thái của BASE cũng mang hai mã SHA256 tính từ dữ liệu chưa che: hình của từng definition, và nội dung cả model.

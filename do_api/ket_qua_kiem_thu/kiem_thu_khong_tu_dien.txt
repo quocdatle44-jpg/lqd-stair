@@ -1060,4 +1060,81 @@ GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Model mới 
 ĐẠT  15 API-13 Definition chưa dùng, giá trị ở mặt bị đổi: vẫn phát hiện, không có mã cũ
 ĐẠT  15 API-13 LastModifiedByKey nằm trong từ điển khác ở group: cũng được che
 ĐẠT  15 API-13 Node trỏ tới mã không có trong bảng: báo lỗi, không bỏ qua
-TỔNG: {"ĐẠT"=>1060}
+ĐẠT  16 API-14 node ngoài, bảng rỗng, 4 mã: nhan_hinh báo lỗi, không trả về chữ ký nào
+ĐẠT  16 API-14 node ngoài, bảng rỗng, 4 mã: ngoại lệ chỉ có câu cố định; message, inspect, key, cause, chu_loi, thu đều không có mã
+ĐẠT  16 API-14 node ngoài, bảng rỗng, 4 mã: qua chup: ck là câu lỗi cố định, không phải chữ ký một phần, và doc_duoc! từ chối
+ĐẠT  16 API-14 node ngoài, bảng rỗng, ngay lần chụp đầu: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 node ngoài, bảng rỗng, ngay lần chụp đầu: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 node ngoài, bảng rỗng, ngay lần chụp đầu: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 node ngoài, bảng rỗng, giữa hai bước: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 node ngoài, bảng rỗng, giữa hai bước: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 node ngoài, bảng rỗng, giữa hai bước: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 node ngoài, bảng rỗng, lúc model yên sau khi vẽ: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 node ngoài, bảng rỗng, lúc model yên sau khi vẽ: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 node ngoài, bảng rỗng, lúc model yên sau khi vẽ: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 node ngoài, bảng rỗng, chỉ ở lần chụp lúc save_copy, sau đó bình thường: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 node ngoài, bảng rỗng, chỉ ở lần chụp lúc save_copy, sau đó bình thường: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 node ngoài, bảng rỗng, chỉ ở lần chụp lúc save_copy, sau đó bình thường: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 node ngoài, bảng rỗng, sau khi mở file: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 node ngoài, bảng rỗng, sau khi mở file: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 node ngoài, bảng rỗng, sau khi mở file: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, 4 mã: nhan_hinh báo lỗi, không trả về chữ ký nào
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, 4 mã: ngoại lệ chỉ có câu cố định; message, inspect, key, cause, chu_loi, thu đều không có mã
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, 4 mã: qua chup: ck là câu lỗi cố định, không phải chữ ký một phần, và doc_duoc! từ chối
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, ngay lần chụp đầu: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, ngay lần chụp đầu: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, ngay lần chụp đầu: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, giữa hai bước: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, giữa hai bước: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, giữa hai bước: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, lúc model yên sau khi vẽ: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, lúc model yên sau khi vẽ: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, lúc model yên sau khi vẽ: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, chỉ ở lần chụp lúc save_copy, sau đó bình thường: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, chỉ ở lần chụp lúc save_copy, sau đó bình thường: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, chỉ ở lần chụp lúc save_copy, sau đó bình thường: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, sau khi mở file: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, sau khi mở file: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 node ngoài, bảng có hình khác, sau khi mở file: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, 4 mã: nhan_hinh báo lỗi, không trả về chữ ký nào
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, 4 mã: ngoại lệ chỉ có câu cố định; message, inspect, key, cause, chu_loi, thu đều không có mã
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, 4 mã: qua chup: ck là câu lỗi cố định, không phải chữ ký một phần, và doc_duoc! từ chối
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, ngay lần chụp đầu: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, ngay lần chụp đầu: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, ngay lần chụp đầu: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, giữa hai bước: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, giữa hai bước: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, giữa hai bước: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, lúc model yên sau khi vẽ: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, lúc model yên sau khi vẽ: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, lúc model yên sau khi vẽ: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, chỉ ở lần chụp lúc save_copy, sau đó bình thường: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, chỉ ở lần chụp lúc save_copy, sau đó bình thường: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, chỉ ở lần chụp lúc save_copy, sau đó bình thường: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, sau khi mở file: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, sau khi mở file: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 chỉ node con, bảng có hình khác, sau khi mở file: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 cả node ngoài và node con, 4 mã: nhan_hinh báo lỗi, không trả về chữ ký nào
+ĐẠT  16 API-14 cả node ngoài và node con, 4 mã: ngoại lệ chỉ có câu cố định; message, inspect, key, cause, chu_loi, thu đều không có mã
+ĐẠT  16 API-14 cả node ngoài và node con, 4 mã: qua chup: ck là câu lỗi cố định, không phải chữ ký một phần, và doc_duoc! từ chối
+ĐẠT  16 API-14 cả node ngoài và node con, ngay lần chụp đầu: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 cả node ngoài và node con, ngay lần chụp đầu: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 cả node ngoài và node con, ngay lần chụp đầu: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 cả node ngoài và node con, giữa hai bước: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 cả node ngoài và node con, giữa hai bước: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 cả node ngoài và node con, giữa hai bước: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 cả node ngoài và node con, lúc model yên sau khi vẽ: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 cả node ngoài và node con, lúc model yên sau khi vẽ: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 cả node ngoài và node con, lúc model yên sau khi vẽ: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 cả node ngoài và node con, chỉ ở lần chụp lúc save_copy, sau đó bình thường: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 cả node ngoài và node con, chỉ ở lần chụp lúc save_copy, sau đó bình thường: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 cả node ngoài và node con, chỉ ở lần chụp lúc save_copy, sau đó bình thường: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 cả node ngoài và node con, sau khi mở file: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
+ĐẠT  16 API-14 cả node ngoài và node con, sau khi mở file: nhật ký, báo cáo, hộp kết thúc đều nêu câu cố định
+ĐẠT  16 API-14 cả node ngoài và node con, sau khi mở file: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+ĐẠT  16 API-14 Cấu trúc sai, node là chuỗi: báo lỗi bằng câu cố định, không lộ mã
+ĐẠT  16 API-14 Cấu trúc sai, danh sách con là Hash mang mã: báo lỗi bằng câu cố định, không lộ mã
+ĐẠT  16 API-14 Cấu trúc sai, bảng hình là chuỗi: báo lỗi bằng câu cố định, không lộ mã
+ĐẠT  16 API-14 Cấu trúc sai, node không có mục hinh: báo lỗi bằng câu cố định, không lộ mã
+ĐẠT  16 API-14 Lỗi của chính SketchUp khi đọc hình vẫn giữ nguyên văn để chẩn đoán
+TỔNG: {"ĐẠT"=>1137}

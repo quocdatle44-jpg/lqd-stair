@@ -5,6 +5,7 @@ RB,TMP=sys.argv[1:3]
 import subprocess,os
 s=open('do_api.rb',encoding='utf8').read()
 MA='phien_ban ma_mo_file file_base extension base_dang_chay khong_thu_muc khong_ghi_duoc trung_thu_muc khong_model khong_trong khong_doc'.split()
+DOI_LOI='    rescue StandardError\n      raise KeyError, CAU_MA_HINH, cause: nil\n'
 HINH='"hình_#{@ma_hinh[h] ||= @ma_hinh.size + 1}"'
 # Mặt và cạnh nằm chung một danh sách trong chữ ký, nên muốn bỏ che đúng một loại thì phải hỏi model
 CO='(m.entities.to_a + m.definitions.flat_map { |d| d.entities.to_a }).any? { |e| e.is_a?(Sketchup::LOAI) && e.attribute_dictionaries }'
@@ -123,6 +124,21 @@ B=[
 ('API-13 Trạng thái giữ mã SHA256 của cả model',"k == 'noi_dung' && v.is_a?(String) ? so.(v) : v","v"),
 ('API-13 Mã trong trạng thái chung một nhãn',"nội_dung_#{(@ma_nd ||= {})[ma] ||= @ma_nd.size + 1}","nội_dung_1"),
 ('API-13 LastModifiedByKey trong từ điển khác không được che',"k == NGUOI_SUA ? che(nil, k, v) : che_ck(v)","che_ck(v)"),
+# API-14 (025)
+('API-14 Bỏ bước chuyển KeyError thành lỗi an toàn',DOI_LOI,""),
+('API-14 Cho KeyError.message đi qua chu_loi',DOI_LOI,"    rescue StandardError => e\n      raise KeyError, e.message, cause: nil\n"),
+('API-14 Ghi KeyError.key ra nhật ký',DOI_LOI,"    rescue KeyError => e\n      ghi('ma_hinh', e.key) if @dir\n      raise KeyError, CAU_MA_HINH, cause: nil\n    rescue StandardError\n      raise KeyError, CAU_MA_HINH, cause: nil\n"),
+('API-14 Ghi KeyError.inspect ra báo cáo',DOI_LOI,"    rescue StandardError => e\n      @loi_hinh = e.inspect\n      raise KeyError, CAU_MA_HINH, cause: nil\n","'ket_qua' => loi ? 'DUNG' : 'XONG', ","'ket_qua' => loi ? 'DUNG' : 'XONG', 'loi_hinh' => @loi_hinh, "),
+('API-14 In lỗi gốc ra Console',DOI_LOI,"    rescue StandardError => e\n      puts e.message\n      raise KeyError, CAU_MA_HINH, cause: nil\n"),
+('API-14 Giữ lỗi gốc ở cause',"raise KeyError, CAU_MA_HINH, cause: nil","raise KeyError, CAU_MA_HINH"),
+('API-14 Bắt lỗi nhưng bỏ qua node không hợp lệ',"'doi_tuong' => ck['doi_tuong'].map(&doi))","'doi_tuong' => ck['doi_tuong'].map { |n| doi.(n) rescue nil }.compact)"),
+('API-14 Gán nhãn mặc định cho node không có mã',"nhan.fetch(n['hinh'])","nhan.fetch(n['hinh'], 'hình_0')"),
+('API-14 Chỉ che ở hộp thoại, không che nhật ký',DOI_LOI,"","      UI.messagebox(t)\n","      UI.messagebox(t.gsub(/\\h{20}/, CAU_MA_HINH))\n","        moi(\"#{@dir}/bao_cao.json\", JSON.pretty_generate(bc))","        moi(\"#{@dir}/bao_cao.json\", JSON.pretty_generate(bc).gsub(/(?<!\\h)\\h{20}(?!\\h)/, CAU_MA_HINH))"),
+('API-14 Chỉ che ở nhật ký, không che báo cáo',DOI_LOI,"","      UI.messagebox(t)\n","      UI.messagebox(t.gsub(/\\h{20}/, CAU_MA_HINH))\n","'loai' => loai, 'du_lieu' => data)\n","'loai' => loai, 'du_lieu' => data).gsub(/(?<!\\h)\\h{20}(?!\\h)/, CAU_MA_HINH)\n"),
+('API-14 nhan_hinh đúng nhưng chu_ky bỏ qua lỗi của nó',"'thuoc_tinh_model' }))\n","'thuoc_tinh_model' }))\n    rescue KeyError\n      che_ck(LqdBase::ChuKy.doc(m).reject { |k, _| k == 'thuoc_tinh_model' })\n"),
+('API-14 chup coi chữ ký lỗi là chữ ký rỗng',"ck: thu { chu_ky(m) }","ck: (chu_ky(m) rescue {})"),
+('API-14 doc_duoc! không xét chữ ký lỗi',"[c[:td], c[:ck], c[:vl]","[c[:td], c[:vl]"),
+('API-14 Không kiểm chữ ký lúc save_copy',"if @luc_sao[ten][:ck].is_a?(String)","if false"),
 # Chung
 ('Không kiểm quyền trước khi đóng',"      raise Dung, 'Model đang mở không phải file tạm của script, không đóng' unless cua_script?(m)\n","","      raise Dung, 'Đang mở một file không phải của script' if c[:ngoai]\n","      return if c[:ngoai]\n"),
 ('Bỏ kiểm giá trị trả về của save',"unless @tra_ve == true\n      nhan_file!(ten)\n    end\n\n    def sao","unless true\n      nhan_file!(ten)\n    end\n\n    def sao"),
@@ -173,7 +189,7 @@ P=re.split(r'(?m)^(?=# ---- \d+\. )',open('kiem_thu.rb',encoding='utf8').read())
 so=lambda p: int(re.match(r'# ---- (\d+)',p)[1])
 truoc={l.split(' | ')[1]: int(l.split(' | ')[2].split()[0]) for l in open('ket_qua_kiem_thu/kiem_nguoc.txt',encoding='utf8') if l.startswith('BẮT ĐƯỢC')}
 def xep(t):
-    n=next((v for k,v in {'API-10':12,'API-11':13,'API-12':14,'API-13':15}.items() if t.startswith(k)),truoc.get(t,1))
+    n=next((v for k,v in {'API-10':12,'API-11':13,'API-12':14,'API-13':15,'API-14':16}.items() if t.startswith(k)),truoc.get(t,1))
     q=sorted(P[2:],key=lambda p:(so(p)!=n,so(p)==4,so(p))); return ''.join(P[:2]+q)+tong
 assert so(P[1])==0
 from concurrent.futures import ThreadPoolExecutor

@@ -3,7 +3,7 @@
 **Trạng thái: CHƯA ĐƯỢC PHÉP CHẠY LẠI.**
 
 - Đã chạy **một lần** được phê duyệt trên SketchUp 2022 thật, ngày 29/12/2026, bằng bản ở commit `91a92cf`. Script dừng ở bước 4 trên 17, xong 3 bước. Lần phê duyệt đó đã dùng hết. Kết quả: `ket_qua_sketchup_that/do_api_lan_1/BAO_CAO.md`.
-- Bản hiện tại đã sửa theo lượt trao đổi 015, 017, 019, 021 và 023, chờ rà soát độc lập. Muốn chạy phải có phê duyệt trực tiếp mới của chủ dự án.
+- Bản hiện tại đã sửa theo lượt trao đổi 015, 017, 019, 021, 023 và 025, chờ rà soát độc lập. Muốn chạy phải có phê duyệt trực tiếp mới của chủ dự án.
 - Chưa có số liệu thật cho bước 5 đến 17: vẽ thêm rồi `save_copy` lần hai, `close(true)`, `open_file`.
 
 **Đây là một lần đo có giới hạn:** mỗi bước làm một lần. Không phải 80 lần đo của lệnh 1. Chạy xong cũng không cấp quyền chạy lệnh nào của BASE, không nghiệm thu GĐ1. Hộp cảnh báo, hộp kết thúc, nhật ký và báo cáo đều ghi câu này.
@@ -83,7 +83,8 @@ Trên máy thật, `save_copy` khi model đang sửa thêm từ điển này và
 - Trong từ điển này, giá trị của khóa thừa và của `VersionKey` sai kiểu cũng bị che. Chỉ `VersionKey` là số nguyên mới được ghi số.
 - **Lỗi trong lúc chạy** (API-10): thông báo lỗi của API được giữ nguyên văn để chẩn đoán, **trừ khi** có nhắc `GSU_ContributorsInfo` hoặc `LastModifiedByKey`. Khi đó toàn bộ nội dung được thay bằng một câu cố định, chỉ giữ loại ngoại lệ, ở mọi nơi: nhật ký, báo cáo, hộp kết thúc. Quy tắc này áp dụng cả cho lỗi do chính script báo. Lý do cụ thể khi đó xem trong `nhat_ky.jsonl`: mục `tu_dien`, `tu_dien_doi` và `xet_model_trong`.
 - **Tên khóa thừa** (API-11) có thể mang thông tin cá nhân, nên được thay bằng `khóa_thừa_1`, `khóa_thừa_2`... Trong một lần chạy, mỗi tên có một số riêng, nên thêm, xóa hay đổi tên khóa vẫn bị phát hiện. Hai khóa chuẩn vẫn ghi đúng tên. Từ điển này nằm ở group, mặt hay definition cũng được che như vậy.
-- **Mã SHA256 của hình** (API-13): BASE đặt tên mỗi hình bằng SHA256 của nội dung chưa che, gồm cả từ điển ở mặt và cạnh. Script thay các mã này bằng nhãn `hình_1`, `hình_2`..., đồng bộ ở bảng `hinh` và ở mọi node, kể cả group con. Nhãn được cấp theo nội dung **đã che** và giữ suốt lần chạy: giống nhau thì cùng nhãn, khác nhau thì khác nhãn, nên phép so vẫn phát hiện đủ. Node trỏ tới mã không có trong bảng thì báo lỗi.
+- **Mã SHA256 của hình** (API-13): BASE đặt tên mỗi hình bằng SHA256 của nội dung chưa che, gồm cả từ điển ở mặt và cạnh. Script thay các mã này bằng nhãn `hình_1`, `hình_2`..., đồng bộ ở bảng `hinh` và ở mọi node, kể cả group con. Nhãn được cấp theo nội dung **đã che** và giữ suốt lần chạy: giống nhau thì cùng nhãn, khác nhau thì khác nhãn, nên phép so vẫn phát hiện đủ.
+- **Node trỏ tới hình không có trong bảng** (API-14), hoặc chữ ký sai cấu trúc: lần chụp đó không được dùng và script dừng, kể cả khi chỉ xảy ra ở lần chụp lúc `save_copy`. Không bỏ qua node, không tự đặt nhãn. Lỗi gốc của Ruby mang nguyên mã bị thiếu nên bị bỏ hẳn, thay bằng câu cố định "chữ ký có node trỏ tới một hình không có trong bảng, hoặc sai cấu trúc; chi tiết đã được ẩn". Lỗi của chính SketchUp khi đọc hình vẫn giữ nguyên văn.
 - Trạng thái của BASE cũng có hai mã như vậy, ở mục `definition` và `noi_dung`. Chúng được thay bằng `nội_dung_1`, `nội_dung_2`...
 - Vì vậy không mã nào mà BASE tính từ dữ liệu gốc của model ra nhật ký, báo cáo, Console hay hộp thoại. SHA256 của **file** `.skp` vẫn được ghi, vì đó là phép kiểm file thử (API-02).
 - Che không làm mất việc dừng: số lý do từ chối giữ nguyên.
@@ -137,7 +138,7 @@ Khi dừng, script không đóng model, không xóa file, không thử cách kh�
 
 ## Bài thử
 
-1060 bài đạt ở mỗi cấu hình (model mới giống template Plan View đã đo; và template khác mang sẵn cả ba từ điển). 151 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
+1137 bài đạt ở mỗi cấu hình (model mới giống template Plan View đã đo; và template khác mang sẵn cả ba từ điển). 165 lớp bảo vệ được gỡ lần lượt, lớp nào cũng có bài báo hỏng.
 
 **Tất cả là giả lập.** Chúng chỉ cho biết script làm đúng trình tự và dừng đúng lúc, không cho biết SketchUp thật chạy thế nào. Hai mã 0 và 1 của `open_file` khớp số đọc được trên máy thật. Giả lập mô phỏng đúng bốn bước đã đo; từ bước 5 trở đi là giả định.
 

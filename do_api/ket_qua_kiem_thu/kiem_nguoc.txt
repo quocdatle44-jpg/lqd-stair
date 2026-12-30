@@ -1,5 +1,5 @@
 GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy bài thử tới bài hỏng đầu tiên. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn.
-Cả 151 lớp chạy trong một lượt, cùng một do_api.rb, cấu hình không có từ điển. Nhóm bài liên quan chạy trước để nhanh hơn, vẫn đủ mọi bài.
+Cả 165 lớp chạy trong một lượt, cùng một do_api.rb, cấu hình không có từ điển. Nhóm bài liên quan chạy trước để nhanh hơn, vẫn đủ mọi bài.
 
 BẮT ĐƯỢC | Bỏ kiểm phiên bản | 2 SketchUp 2023: không chạy, không tạo gì
 BẮT ĐƯỢC | Bỏ kiểm SHA file BASE | 2 File BASE khác bản đã rà soát: không chạy, không tạo gì
@@ -113,6 +113,20 @@ BẮT ĐƯỢC | API-13 Trạng thái giữ mã SHA256 của definition | 15 API
 BẮT ĐƯỢC | API-13 Trạng thái giữ mã SHA256 của cả model | 15 API-13 Definition chưa dùng, dữ liệu giống nhau: không báo khác, không có mã cũ trong trạng thái
 BẮT ĐƯỢC | API-13 Mã trong trạng thái chung một nhãn | 15 API-13 Definition chưa dùng, giá trị ở mặt bị đổi: vẫn phát hiện, không có mã cũ
 BẮT ĐƯỢC | API-13 LastModifiedByKey trong từ điển khác không được che | 15 API-13 LastModifiedByKey nằm trong từ điển khác ở group: cũng được che
+BẮT ĐƯỢC | API-14 Bỏ bước chuyển KeyError thành lỗi an toàn | 16 API-14 node ngoài, bảng rỗng, 4 mã: ngoại lệ chỉ có câu cố định; message, inspect, key, cause, chu_loi, thu đều không có mã
+BẮT ĐƯỢC | API-14 Cho KeyError.message đi qua chu_loi | 16 API-14 node ngoài, bảng rỗng, 4 mã: ngoại lệ chỉ có câu cố định; message, inspect, key, cause, chu_loi, thu đều không có mã
+BẮT ĐƯỢC | API-14 Ghi KeyError.key ra nhật ký | 16 API-14 node ngoài, bảng rỗng, ngay lần chụp đầu: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+BẮT ĐƯỢC | API-14 Ghi KeyError.inspect ra báo cáo | 16 API-14 node ngoài, bảng rỗng, ngay lần chụp đầu: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+BẮT ĐƯỢC | API-14 In lỗi gốc ra Console | 16 API-14 node ngoài, bảng rỗng, ngay lần chụp đầu: nhật ký, báo cáo, hộp kết thúc, Console không có mã hay đoạn nào của mã
+BẮT ĐƯỢC | API-14 Giữ lỗi gốc ở cause | 16 API-14 node ngoài, bảng rỗng, 4 mã: ngoại lệ chỉ có câu cố định; message, inspect, key, cause, chu_loi, thu đều không có mã
+BẮT ĐƯỢC | API-14 Bắt lỗi nhưng bỏ qua node không hợp lệ | 16 API-14 node ngoài, bảng rỗng, 4 mã: nhan_hinh báo lỗi, không trả về chữ ký nào
+BẮT ĐƯỢC | API-14 Gán nhãn mặc định cho node không có mã | 16 API-14 node ngoài, bảng rỗng, 4 mã: nhan_hinh báo lỗi, không trả về chữ ký nào
+BẮT ĐƯỢC | API-14 Chỉ che ở hộp thoại, không che nhật ký | 16 API-14 node ngoài, bảng rỗng, 4 mã: ngoại lệ chỉ có câu cố định; message, inspect, key, cause, chu_loi, thu đều không có mã
+BẮT ĐƯỢC | API-14 Chỉ che ở nhật ký, không che báo cáo | 16 API-14 node ngoài, bảng rỗng, 4 mã: ngoại lệ chỉ có câu cố định; message, inspect, key, cause, chu_loi, thu đều không có mã
+BẮT ĐƯỢC | API-14 nhan_hinh đúng nhưng chu_ky bỏ qua lỗi của nó | 16 API-14 node ngoài, bảng rỗng, 4 mã: qua chup: ck là câu lỗi cố định, không phải chữ ký một phần, và doc_duoc! từ chối
+BẮT ĐƯỢC | API-14 chup coi chữ ký lỗi là chữ ký rỗng | 16 API-14 node ngoài, bảng rỗng, 4 mã: qua chup: ck là câu lỗi cố định, không phải chữ ký một phần, và doc_duoc! từ chối
+BẮT ĐƯỢC | API-14 doc_duoc! không xét chữ ký lỗi | 16 API-14 node ngoài, bảng rỗng, 4 mã: qua chup: ck là câu lỗi cố định, không phải chữ ký một phần, và doc_duoc! từ chối
+BẮT ĐƯỢC | API-14 Không kiểm chữ ký lúc save_copy | 16 API-14 node ngoài, bảng rỗng, chỉ ở lần chụp lúc save_copy, sau đó bình thường: dừng đúng bước, không gọi thêm API nào, không tính bước đó là xong, model để nguyên
 BẮT ĐƯỢC | Không kiểm quyền trước khi đóng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
 BẮT ĐƯỢC | Bỏ kiểm giá trị trả về của save | 3 save trả về false: dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | Ghi nội dung bản vẽ của người dùng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
@@ -152,4 +166,4 @@ BẮT ĐƯỢC | Lỗi vẫn làm bước sau | 3 save báo lỗi: dừng ở 01
 BẮT ĐƯỢC | Bỏ chặn timer gọi lại | 5 SketchUp gọi lại cùng một timer: bỏ qua
 BẮT ĐƯỢC | Không ghi trước khi làm | 1 Mỗi bước có dòng bat_dau ghi TRƯỚC khi làm
 BẮT ĐƯỢC | Không gỡ quan sát | 1 Chỉ đụng file trong thư mục riêng, gỡ quan sát, file có sẵn còn nguyên
-151 / 151
+165 / 165
