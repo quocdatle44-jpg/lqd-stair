@@ -109,6 +109,8 @@ module LqdDoApi
       @cho_path = nil
       @ma_che = {}
       @ma_khoa = {}
+      @ma_hinh = {}
+      @ma_nd = {}
       @quan_sat = QuanSat.new
       Sketchup.add_observer(@quan_sat)
       @cuoi = chup
@@ -329,18 +331,37 @@ module LqdDoApi
       m = Sketchup.active_model
       return { model: nil } unless m
       return { model: m, ngoai: true } if file_ngoai?(m.path.to_s)
-      { model: m, model_path: thu { m.path.to_s }, moc: thu { LqdBase::Moc.new(m) }, tt: che_loi_doc(LqdBase::TrangThai.doc(m, true)), td: thu { tu_dien(m) }, ck: thu { chu_ky(m) }, vl: thu { m.materials.map { |x| x.name.to_s }.sort }, la: thu { tu_dien_la(m) } }
+      { model: m, model_path: thu { m.path.to_s }, moc: thu { LqdBase::Moc.new(m) }, tt: nhan_trang_thai(che_loi_doc(LqdBase::TrangThai.doc(m, true))), td: thu { tu_dien(m) }, ck: thu { chu_ky(m) }, vl: thu { m.materials.map { |x| x.name.to_s }.sort }, la: thu { tu_dien_la(m) } }
     end
 
     def chu_ky(m)
-      che_ck(LqdBase::ChuKy.doc(m).reject { |k, _| k == 'thuoc_tinh_model' })
+      nhan_hinh(che_ck(LqdBase::ChuKy.doc(m).reject { |k, _| k == 'thuoc_tinh_model' }))
+    end
+
+    # BASE đặt tên mỗi hình bằng SHA256 của nội dung CHƯA che, gồm cả từ điển ở mặt và cạnh. Thay bằng nhãn trung tính ở
+    # bảng hinh và ở mọi node, để không mã nào như vậy ra ngoài (023, API-13). Nhãn theo nội dung đã che và giữ suốt lần
+    # chạy: hình giống nhau thì cùng nhãn, khác bất cứ thứ gì thì khác nhãn. Node trỏ tới mã không có trong bảng thì báo lỗi
+    def nhan_hinh(ck)
+      @ma_hinh ||= {}
+      nhan = ck['hinh'].map { |ma, h| [ma, "hình_#{@ma_hinh[h] ||= @ma_hinh.size + 1}"] }.to_h
+      doi = ->(n) { n.merge('hinh' => nhan.fetch(n['hinh']), 'con' => n['con'].map(&doi)) }
+      ck.merge('hinh' => ck['hinh'].map { |ma, h| [nhan.fetch(ma), h] }.to_h, 'doi_tuong' => ck['doi_tuong'].map(&doi))
+    end
+
+    # Trạng thái của BASE cũng mang hai mã SHA256 tính từ dữ liệu chưa che: hình của từng definition, và nội dung cả model.
+    # Mỗi mã một số riêng trong cả lần chạy, nên vẫn so được
+    def nhan_trang_thai(tt)
+      so = ->(ma) { "nội_dung_#{(@ma_nd ||= {})[ma] ||= @ma_nd.size + 1}" }
+      tt.map do |k, v|
+        [k, k == 'definition' && v.is_a?(Array) ? v.map { |ten, mo_ta, ma| [ten, mo_ta, so.(ma)] } : k == 'noi_dung' && v.is_a?(String) ? so.(v) : v]
+      end.to_h
     end
 
     # Từ điển này nếu nằm ở group, mặt hay definition thì cũng che như ở model
     def che_ck(x)
       case x
       when Array then x.map { |y| che_ck(y) }
-      when Hash then x.map { |k, v| [k, k == GSU && v.is_a?(Hash) ? v.map { |a, b| [nhan_khoa(k, a), che(k, a, b)] }.to_h : che_ck(v)] }.to_h
+      when Hash then x.map { |k, v| [k, k == GSU && v.is_a?(Hash) ? v.map { |a, b| [nhan_khoa(k, a), che(k, a, b)] }.to_h : k == NGUOI_SUA ? che(nil, k, v) : che_ck(v)] }.to_h
       else x
       end
     end
@@ -690,7 +711,7 @@ module LqdDoApi
       bao("#{loi ? "DÒ API DỪNG ở bước #{@buoc}, xong #{@xong.size}/#{viec.size}.\n#{loi}\n\nModel đang mở được để nguyên." : "DÒ API xong #{@xong.size}/#{viec.size} bước."}\n" \
           "Kết quả: #{@dir}\n\n#{GIOI_HAN}")
     ensure
-      @cuoi = @ngay = @luc_sao = @ma_che = @ma_khoa = @td_dau = nil
+      @cuoi = @ngay = @luc_sao = @ma_che = @ma_khoa = @ma_hinh = @ma_nd = @td_dau = nil
     end
 
     # 'wbx' chứ không phải File::BINARY: cờ số không đổi bảng mã, nên nếu Encoding.default_internal là UTF-8 thì ghi chữ

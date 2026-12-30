@@ -151,6 +151,8 @@ ensure
   rieng ? lop.send(:define_method, ham, cu.unbind) : lop.send(:remove_method, ham)
 end
 chay_ngay = -> { D.chay; chay_het }
+CHUAN = { 'LastModifiedByKey' => '', 'VersionKey' => 1000 }.freeze
+T1, T2 = 'tenLO1 mot', 'tenLO2 hai'
 
 # ---- 1. Chạy trọn ----
 m0 = don; D.chay; chay_het; l = nk
@@ -522,7 +524,6 @@ end
 # ---- 13. API-11: tên khóa thừa của GSU_ContributorsInfo không ra ngoài, nhưng vẫn bị phát hiện (021) ----
 KHOA_LA = { 'giống thông tin cá nhân' => 'nguyenLO1.vanLO2@congtyLO3.vn', 'Unicode' => 'NguyễnLỗ ThịLọt☃', 'có dấu chấm phẩy' => 'dauLO1; duoiLO2', 'có dấu ngoặc' => 'dauLO1)giuaLO3(duoiLO2]', 'có ngoặc kép và gạch chéo' => "dauLO1\"giuaLO3\\duoiLO2/cuoiLO4",
             'nhiều dòng' => "dauLO1\nduoiLO2\r\ncuoiLO4", 'giả dạng câu báo' => 'dauLO1, VersionKey: duoiLO2; LastModifiedByKey: cuoiLO4' }.freeze
-CHUAN = { 'LastModifiedByKey' => '', 'VersionKey' => 1000 }.freeze
 KHOA_LA.each do |t, k|
   h = CHUAN.merge(k => 'gtriLO7')
   { 'lúc save' => [1, 0, -> { $sau_save = ->(m) { m.gsu(h) } }], 'lúc save_copy' => [4, 0, -> { $sau_sao = ->(m, _) { m.gsu(h) if m.modified? } }],
@@ -550,7 +551,6 @@ hai = lambda do |a, b| # hai lần chụp trong cùng một lần chạy, chỉ 
   m = don; D.instance_variable_set(:@ma_che, {}); D.instance_variable_set(:@ma_khoa, {})
   m.gsu(a); x = D.chup; m.gsu(b); y = D.chup; [D.so(x, y)['tu_dien_doi'], D.ngoai_du_kien(D.so(x, y), D::DU_KIEN['xem']), x, y]
 end
-T1, T2 = 'tenLO1 mot', 'tenLO2 hai'
 { 'thêm khóa thừa' => [CHUAN, CHUAN.merge(T1 => 1)], 'xóa khóa thừa' => [CHUAN.merge(T1 => 1), CHUAN], 'đổi tên khóa thừa, giữ giá trị' => [CHUAN.merge(T1 => 1), CHUAN.merge(T2 => 1)], 'thêm khóa thừa thứ hai' => [CHUAN.merge(T1 => 1), CHUAN.merge(T1 => 1, T2 => 1)],
   'xóa một trong hai khóa thừa' => [CHUAN.merge(T1 => 1, T2 => 1), CHUAN.merge(T2 => 1)], 'đổi giá trị khóa thừa' => [CHUAN.merge(T1 => 1), CHUAN.merge(T1 => 2)], 'đổi tên thành đúng chữ khóa_thừa_1' => [CHUAN.merge(T1 => 1), CHUAN.merge('khóa_thừa_1' => 1)],
   'xóa khóa chuẩn' => [CHUAN, { 'VersionKey' => 1000 }], 'đổi VersionKey' => [CHUAN, CHUAN.merge('VersionKey' => 1001)], 'đổi LastModifiedByKey' => [CHUAN, CHUAN.merge('LastModifiedByKey' => 'x')] }.each do |t, (a, b)|
@@ -604,4 +604,96 @@ end
   'NotImplementedError' => NotImplementedError.new('riengLO1') }.each { |t, e| ok "14 API-12 #{t}: đúng câu LY_DO_KHAC", D.ly_do_truoc(e) == CAU_KHAC, D.ly_do_truoc(e) }
 CAU.each { |ma, c| ok "14 API-12 ly_do_truoc với mã #{ma}: đúng câu, không phụ thuộc nội dung ngoại lệ", D.ly_do_truoc(D::Dung.new('riengLO1', ma)) == c }
 [LqdBase::LoiSoHuu, LqdBase::LoiDongModel].each { |x| ok "14 API-12 #{x}: đúng câu của da_doi", D.ly_do_truoc(x.new('riengLO1')) == CAU[:da_doi] }
+
+# ---- 15. API-13: không mã SHA256 nào tính từ dữ liệu chưa che ra ngoài (023) ----
+# Ghi lại mọi mã mà BASE tính từ dữ liệu gốc trong lúc chạy: tên hình 20 ký tự, và vân tay của cả model
+$ma_goc = []
+CK = LqdBase::ChuKy.method(:doc); VT = LqdBase::ChuKy.method(:van_tay)
+LqdBase::ChuKy::Doc.prepend(Module.new { def hinh(e) super.tap { |x| $ma_goc |= [x] if $ma_goc } end }) # cả hình của definition chưa đặt vào model
+theo_doi = lambda do |&viec|
+  $ma_goc = []; kq = nil
+  thay.call(LqdBase::ChuKy, :doc, ->(m) { CK.call(m).tap { |x| $ma_goc |= x['hinh'].keys } }) { thay.call(LqdBase::ChuKy, :van_tay, ->(m) { VT.call(m).tap { |x| $ma_goc |= [x] } }) { kq = viec.call } }
+  kq
+end
+khong_ma = ->(chu) { !$ma_goc.empty? && $ma_goc.none? { |x| chu.include?(x[0, 12]) } }
+nut_het = ->(ns) { ns.flat_map { |n| [n] + nut_het.(n['con']) } }
+khop_nhan = ->(ck) { nut_het.(ck['doi_tuong']).map { |n| n['hinh'] }.uniq.sort == ck['hinh'].keys.sort && ck['hinh'].keys.all? { |x| x =~ /\Ahình_\d+\z/ } }
+# Một đối tượng có mặt, cạnh, và một group con cũng có mặt. Loại nào cũng nằm trong đó
+dung_hinh = lambda do |m, component|
+  if component
+    d = Sketchup::Definition.new(m, 'CK'); m.definitions.instance_variable_get(:@l) << d; o = m.entities.add_instance(d, Geom::Transformation.new)
+  else
+    o = m.entities.add_group
+  end
+  o.definition.entities.add_face([[0, 0, 0], [40, 0, 0], [40, 30, 0], [0, 30, 0]].map { |p| Geom::Point3d.new(*p) }); o
+end
+NOI = { 'Group' => [false, ->(o) { o }], 'ComponentInstance' => [true, ->(o) { o }], 'ComponentDefinition' => [true, ->(o) { o.definition }],
+        'Face' => [false, ->(o) { o.definition.entities.grep(Sketchup::Face).first }], 'Edge' => [false, ->(o) { o.definition.entities.grep(Sketchup::Edge).first }] }.freeze
+gan = ->(e, h) { e.instance_variable_set(:@d, h && { GSU => Sketchup::Dict.new(GSU).tap { |x| x.h.merge!(h) } }) }
+CHUOI = DOI_KHANG.select { |_, v| v.is_a?(String) }.freeze
+goc_co = ->(m, v) { ck = CK.call(m); ck.delete('thuoc_tinh_model'); manh.(v).any? { |x| ck.to_s.include?(x) } } # dữ liệu thử thật sự nằm trong chữ ký gốc
+NOI.each do |noi, (component, lay)|
+  # a) so hai lần chụp, qua cả hai đường dùng trong script: chu_ky_doi của so, và chu_ky của so_luc_sao
+  cap = lambda do |a, b, them_con = false|
+    m = don; %i[@ma_che @ma_khoa @ma_hinh].each { |x| D.instance_variable_set(x, {}) }
+    o = dung_hinh.(m, component); (c = o.definition.entities.add_group; c.entities.add_face([[1, 1, 5], [2, 1, 5], [2, 2, 5]].map { |p| Geom::Point3d.new(*p) }); gan.(lay.(o).is_a?(Sketchup::Face) ? c.entities.grep(Sketchup::Face).first : c, a)) if them_con
+    theo_doi.call do
+      gan.(lay.(o), a); x = D.chup; gan.(lay.(o), b); y = D.chup
+      D.instance_variable_set(:@luc_sao, { 'c1.skp' => x }); D.instance_variable_set(:@cho_path, 'c1.skp')
+      [D.so(x, y)['chu_ky_doi'], D.so_luc_sao(y)['chu_ky'], x[:ck], y[:ck], D.ngoai_du_kien(D.so(x, y), D::DU_KIEN['xem'])]
+    end
+  end
+  goc = CHUAN.merge(T1 => 'gtriLO7')
+  kq = cap.(goc, goc)
+  ok "15 API-13 #{noi}: hai lần chụp giống nhau thì không báo khác", kq[0] == [] && kq[1] == [] && kq[2] == kq[3], kq[0].inspect[0, 300]
+  ok "15 API-13 #{noi}: khóa thừa đổi thứ tự thì không báo khác", cap.(goc.merge(T2 => 1), { T2 => 1 }.merge(goc)).first(2) == [[], []]
+  ok "15 API-13 #{noi}: nội dung được che, hai khóa chuẩn vẫn đúng tên, VersionKey vẫn là số", kq[2].to_s.include?(GSU) && kq[2].to_s !~ /LO\d/ && kq[2].to_s.include?('"VersionKey"=>1000') && kq[2].to_s.include?('"LastModifiedByKey"=>"(đã che, rỗng)"') && kq[2].to_s.include?('khóa_thừa_1')
+  ok "15 API-13 #{noi}: bảng hình và mọi node, kể cả group con, dùng cùng một bộ nhãn, không còn mã cũ", (z = cap.(goc, goc, true); [kq, z].all? { |w| khop_nhan.(w[2]) && khop_nhan.(w[3]) && khong_ma.(w.to_s) } && z[2]['hinh'].size == 2), kq[2].inspect[0, 300]
+  { 'thêm khóa thừa' => [CHUAN, goc], 'xóa khóa thừa' => [goc, CHUAN], 'đổi tên khóa thừa, giữ giá trị' => [goc, CHUAN.merge(T2 => 'gtriLO7')], 'đổi giá trị khóa thừa' => [goc, goc.merge(T1 => 'gtriLO8')],
+    'đổi LastModifiedByKey' => [goc.merge('LastModifiedByKey' => 'taikhoanLO1'), goc.merge('LastModifiedByKey' => 'taikhoanLO2')], 'LastModifiedByKey từ rỗng thành có' => [goc, goc.merge('LastModifiedByKey' => 'taikhoanLO2')],
+    'đổi VersionKey' => [goc, goc.merge('VersionKey' => 1001)], 'thêm cả từ điển' => [nil, goc], 'xóa cả từ điển' => [goc, nil] }.each do |t, (a, b)|
+    x = cap.(a, b)
+    ok "15 API-13 #{noi}, #{t}: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ", !x[0].empty? && !x[1].empty? && x.to_s !~ /LO\d/ && khong_ma.(x.to_s) && khop_nhan.(x[2]) && khop_nhan.(x[3]), x[0].inspect[0, 300]
+    # mặt và cạnh: khác biệt phải thấy cả ở nhãn hình, vì đó là chỗ mã cũ từng nằm
+    ok "15 API-13 #{noi}, #{t}: nhãn hình trong node cũng đổi", x[2]['doi_tuong'][0]['hinh'] != x[3]['doi_tuong'][0]['hinh'] if %w[Face Edge].include?(noi)
+  end
+  # b) chạy thật cả script: đối tượng ở bước 3 mang từ điển này, rồi giá trị bị đổi. Xem đủ bốn kênh
+  chay_co = lambda do |h, &pha|
+    ve_cu = D.method(:ve); lan = 0; don; pha&.call; ra = ''
+    co = ->(m) { lay.(m.entities.to_a.find { |e| e.is_a?(component ? Sketchup::ComponentInstance : Sketchup::Group) }) }
+    $co = co; $goc_co = false
+    theo_doi.call { thay.call(D, :ve, ->(d) { (lan += 1) == 1 ? (m = Sketchup.that; gan.(lay.(dung_hinh.(m, component)), h); D.instance_variable_set(:@tra_ve, true)) : ve_cu.call(d) }) { ra = bat_man_hinh.call { D.chay; block = $chen; chay_het { block&.call } } } }
+    ra + dau_ra.call
+  end
+  CHUOI.each do |t, v|
+    h = CHUAN.merge('LastModifiedByKey' => "ma#{v}", v => 'gtriLO7'); h2 = CHUAN.merge('LastModifiedByKey' => "ma#{v}", v => 'gtriLO8')
+    kin_het = ->(tat) { kin.(v, tat) && tat !~ /LO[78]/ && khong_ma.(tat) }
+    $chen = nil; co_goc = false
+    # BASE chỉ nhận từ điển lạ ở model trống; ở bản vẽ tạm của script thì không cản, nên script chạy tiếp
+    tat = chay_co.(h) { $sau_sao = ->(m, _) { co_goc ||= goc_co.(m, v) } }
+    mo_file = nk.select { |x| x['loai'] == 'da_yen' && x['du_lieu']['so_voi_luc_save_copy'].is_a?(Hash) }
+    ok "15 API-13 #{noi}, #{t}, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả", co_goc && kin_het.(tat) && $hop.last.include?('17/17') && mo_file.size == 4 && mo_file.all? { |x| x['du_lieu']['so_voi_luc_save_copy']['chu_ky'] == [] } && tat.include?('hình_'), $hop.last
+    tat = chay_co.(h) { $sau_mo = ->(m) { gan.($co.(m), h2) } }
+    khac = nk.find { |x| x['loai'] == 'da_yen' && x['buoc'] == buoc(9) }
+    ok "15 API-13 #{noi}, #{t}, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ", khac && !khac['du_lieu']['so_voi_luc_save_copy']['chu_ky'].empty? && kin_het.(tat) && $hop.last.include?('17/17'), $hop.last
+    da = false; $chen = -> { (m = Sketchup.that; gan.($co.(m), h2); da = true) if !da && xong_buoc?(4) }
+    tat = chay_co.(h); $chen = nil
+    g = nk.select { |x| x['loai'] == 'giua_hai_buoc' }.last
+    ok "15 API-13 #{noi}, #{t}, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ", da && nk.last['du_lieu']['buoc_da_xong'].size == 4 && nk.last['du_lieu']['loi'].to_s =~ /ngoài các bước của script.*hình/ && !g['du_lieu']['doi']['chu_ky_doi'].empty? && kin_het.(tat), $hop.last
+  end
+end
+# c) mã nằm trong phần trạng thái: definition chưa đặt vào model thì không có trong bảng hình
+chup_dn = lambda do |a, b|
+  m = don; %i[@ma_che @ma_khoa @ma_hinh @ma_nd].each { |x| D.instance_variable_set(x, {}) }
+  o = dung_hinh.(m, true); m.entities.erase_entities([o]); f = o.definition.entities.grep(Sketchup::Face).first
+  theo_doi.call { gan.(f, a); x = D.chup; gan.(f, b); [x, D.chup] }
+end
+x, y = chup_dn.(CHUAN, CHUAN)
+ok '15 API-13 Definition chưa dùng, dữ liệu giống nhau: không báo khác, không có mã cũ trong trạng thái', D.so(x, y)['trang_thai_doi'] == [] && x[:tt] == y[:tt] && x[:tt]['definition'].size == 1 && khong_ma.(x[:tt].to_s), x[:tt]['definition'].inspect
+x, y = chup_dn.(CHUAN.merge(T1 => 1), CHUAN.merge(T1 => 2)); d = D.so(x, y)
+ok '15 API-13 Definition chưa dùng, giá trị ở mặt bị đổi: vẫn phát hiện, không có mã cũ', d['trang_thai_doi'].any? { |z| z[0].start_with?('/definition') } && D.ngoai_du_kien(d, D::DU_KIEN['xem']).include?('definition') && khong_ma.([d, x[:tt], y[:tt]].to_s), d['trang_thai_doi'].inspect
+m = don; %i[@ma_che @ma_khoa @ma_hinh @ma_nd].each { |z| D.instance_variable_set(z, {}) }; o = dung_hinh.(m, false)
+o.instance_variable_set(:@d, { 'TuDienKhac' => Sketchup::Dict.new('TuDienKhac').tap { |z| z.h['LastModifiedByKey'] = 'taikhoanLO1' } }); c = D.chup[:ck].to_s
+ok '15 API-13 LastModifiedByKey nằm trong từ điển khác ở group: cũng được che', c.include?('TuDienKhac') && c.include?('đã che, giá trị thứ') && !c.include?('LO1')
+ok '15 API-13 Node trỏ tới mã không có trong bảng: báo lỗi, không bỏ qua', (begin; D.nhan_hinh('hinh' => {}, 'doi_tuong' => [{ 'hinh' => 'a' * 20, 'con' => [] }]); false; rescue KeyError; true; end)
 puts "TỔNG: #{TONG}"

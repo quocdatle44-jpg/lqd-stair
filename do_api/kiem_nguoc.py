@@ -5,6 +5,9 @@ RB,TMP=sys.argv[1:3]
 import subprocess,os
 s=open('do_api.rb',encoding='utf8').read()
 MA='phien_ban ma_mo_file file_base extension base_dang_chay khong_thu_muc khong_ghi_duoc trung_thu_muc khong_model khong_trong khong_doc'.split()
+HINH='"hình_#{@ma_hinh[h] ||= @ma_hinh.size + 1}"'
+# Mặt và cạnh nằm chung một danh sách trong chữ ký, nên muốn bỏ che đúng một loại thì phải hỏi model
+CO='(m.entities.to_a + m.definitions.flat_map { |d| d.entities.to_a }).any? { |e| e.is_a?(Sketchup::LOAI) && e.attribute_dictionaries }'
 B=[
 # Bắt đầu
 ('Bỏ kiểm phiên bản',"unless Sketchup.version.to_i == 22","if false"),
@@ -94,7 +97,7 @@ B=[
 ('API-11 Bỏ hẳn khóa thừa khỏi nhật ký',"h.map { |k, v| [nhan_khoa(t, k), [v.class.name, che(t, k, v)]] }","h.select { |k, _| t != GSU || KHUON_GSU.key?(k) }.map { |k, v| [k, [v.class.name, che(t, k, v)]] }"),
 ('API-11 Nhãn là SHA256 của tên khóa',"khóa_thừa_#{@ma_khoa[k] ||= @ma_khoa.size + 1}","khóa_thừa_#{Digest::SHA256.hexdigest(k)[0, 12]}"),
 ('API-11 Hai khóa chuẩn cũng bị thay nhãn',"return k unless t == GSU && !KHUON_GSU.key?(k)","return k unless t == GSU"),
-('API-11 Từ điển nằm ở group ghi nguyên văn',"      che_ck(LqdBase::ChuKy.doc(m)","      (LqdBase::ChuKy.doc(m)"),
+('API-11 Từ điển nằm ở group ghi nguyên văn',"nhan_hinh(che_ck(LqdBase::ChuKy.doc(m)","nhan_hinh((LqdBase::ChuKy.doc(m)"),
 ('API-11 Nhật ký không nói có từ điển con',"      l << 'có từ điển con' unless (d.g(t, :attribute_dictionaries) || []).to_a.empty?\n",""),
 # API-12 (021)
 *[(f'API-12 {a} gắn nhầm mã {b}',f", :{a})",f", :{b})") for a,b in zip(MA,MA[1:]+MA[:1])],
@@ -103,6 +106,23 @@ B=[
 ('API-12 Hai câu trong bảng đổi chỗ cho nhau',"khong_thu_muc: '","tam_doi: '","khong_ghi_duoc: '","khong_thu_muc: '","tam_doi: '","khong_ghi_duoc: '"),
 ('API-12 Sửa chữ một câu trong bảng',"base_dang_chay: 'Công cụ BASE đang chạy.'","base_dang_chay: 'BASE đang chạy.'"),
 ('API-12 Mã lạ dùng câu của mã khác',"LY_DO_TRUOC.fetch(ma, LY_DO_KHAC)","LY_DO_TRUOC.fetch(ma, LY_DO_TRUOC[:khong_doc])"),
+# API-13 (023)
+('API-13 Bỏ bước chuẩn hóa mã hinh',"nhan_hinh(che_ck(","(che_ck("),
+('API-13 Che nội dung nhưng giữ khóa SHA256 cũ',HINH,"ma"),
+('API-13 Chỉ đổi khóa hinh, không đổi tham chiếu trong node',"'doi_tuong' => ck['doi_tuong'].map(&doi))","'doi_tuong' => ck['doi_tuong'])"),
+('API-13 Chỉ đổi tham chiếu, không đổi khóa hinh',"[nhan.fetch(ma), h]","[ma, h]"),
+('API-13 Không đổi tham chiếu của group con',", 'con' => n['con'].map(&doi))",")"),
+('API-13 Bỏ che thuộc tính Face',"nhan_hinh(che_ck(","nhan_hinh((%s ? ->(x) { x } : method(:che_ck)).call("%CO.replace('LOAI','Face')),
+('API-13 Bỏ che thuộc tính Edge',"nhan_hinh(che_ck(","nhan_hinh((%s ? ->(x) { x } : method(:che_ck)).call("%CO.replace('LOAI','Edge')),
+('API-13 Bỏ phát hiện đổi khóa và giá trị thừa sau khi chuẩn hóa',"v.map { |a, b| [nhan_khoa(k, a), che(k, a, b)] }.to_h : k ==","v.map { |a, b| KHUON_GSU.key?(a) ? [a, che(k, a, b)] : ['khóa_thừa_1', '(đã che, giá trị thứ 1)'] }.to_h : k =="),
+('API-13 Bỏ phát hiện đổi LastModifiedByKey sau khi chuẩn hóa',"v.map { |a, b| [nhan_khoa(k, a), che(k, a, b)] }.to_h : k ==","v.map { |a, b| [nhan_khoa(k, a), a == NGUOI_SUA ? '(đã che, rỗng)' : che(k, a, b)] }.to_h : k =="),
+('API-13 Mọi hình chung một nhãn',HINH,'"hình_1"'),
+('API-13 Nhãn mới vẫn mang mã SHA256 cũ',HINH,'"hình_#{ma}"'),
+('API-13 Node trỏ tới mã lạ thì bỏ qua',"nhan.fetch(n['hinh'])","nhan[n['hinh']]"),
+('API-13 Trạng thái giữ mã SHA256 của definition',"[ten, mo_ta, so.(ma)]","[ten, mo_ta, ma]"),
+('API-13 Trạng thái giữ mã SHA256 của cả model',"k == 'noi_dung' && v.is_a?(String) ? so.(v) : v","v"),
+('API-13 Mã trong trạng thái chung một nhãn',"nội_dung_#{(@ma_nd ||= {})[ma] ||= @ma_nd.size + 1}","nội_dung_1"),
+('API-13 LastModifiedByKey trong từ điển khác không được che',"k == NGUOI_SUA ? che(nil, k, v) : che_ck(v)","che_ck(v)"),
 # Chung
 ('Không kiểm quyền trước khi đóng',"      raise Dung, 'Model đang mở không phải file tạm của script, không đóng' unless cua_script?(m)\n","","      raise Dung, 'Đang mở một file không phải của script' if c[:ngoai]\n","      return if c[:ngoai]\n"),
 ('Bỏ kiểm giá trị trả về của save',"unless @tra_ve == true\n      nhan_file!(ten)\n    end\n\n    def sao","unless true\n      nhan_file!(ten)\n    end\n\n    def sao"),
@@ -153,7 +173,7 @@ P=re.split(r'(?m)^(?=# ---- \d+\. )',open('kiem_thu.rb',encoding='utf8').read())
 so=lambda p: int(re.match(r'# ---- (\d+)',p)[1])
 truoc={l.split(' | ')[1]: int(l.split(' | ')[2].split()[0]) for l in open('ket_qua_kiem_thu/kiem_nguoc.txt',encoding='utf8') if l.startswith('BẮT ĐƯỢC')}
 def xep(t):
-    n=next((v for k,v in {'API-10':12,'API-11':13,'API-12':14}.items() if t.startswith(k)),truoc.get(t,1))
+    n=next((v for k,v in {'API-10':12,'API-11':13,'API-12':14,'API-13':15}.items() if t.startswith(k)),truoc.get(t,1))
     q=sorted(P[2:],key=lambda p:(so(p)!=n,so(p)==4,so(p))); return ''.join(P[:2]+q)+tong
 assert so(P[1])==0
 from concurrent.futures import ThreadPoolExecutor

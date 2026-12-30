@@ -883,4 +883,181 @@ GIẢ LẬP. KHÔNG PHẢI SKETCHUP THẬT. Ruby 2.7.2 trên Linux. Model mới 
 ĐẠT  14 API-12 ly_do_truoc với mã da_doi: đúng câu, không phụ thuộc nội dung ngoại lệ
 ĐẠT  14 API-12 LqdBase::LoiSoHuu: đúng câu của da_doi
 ĐẠT  14 API-12 LqdBase::LoiDongModel: đúng câu của da_doi
-TỔNG: {"ĐẠT"=>883}
+ĐẠT  15 API-13 Group: hai lần chụp giống nhau thì không báo khác
+ĐẠT  15 API-13 Group: khóa thừa đổi thứ tự thì không báo khác
+ĐẠT  15 API-13 Group: nội dung được che, hai khóa chuẩn vẫn đúng tên, VersionKey vẫn là số
+ĐẠT  15 API-13 Group: bảng hình và mọi node, kể cả group con, dùng cùng một bộ nhãn, không còn mã cũ
+ĐẠT  15 API-13 Group, thêm khóa thừa: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, xóa khóa thừa: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, đổi tên khóa thừa, giữ giá trị: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, đổi giá trị khóa thừa: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, đổi LastModifiedByKey: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, LastModifiedByKey từ rỗng thành có: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, đổi VersionKey: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, thêm cả từ điển: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, xóa cả từ điển: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, chuỗi có dấu chấm phẩy, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Group, chuỗi có dấu chấm phẩy, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, chuỗi có dấu chấm phẩy, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, chuỗi có ngoặc đóng, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Group, chuỗi có ngoặc đóng, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, chuỗi có ngoặc đóng, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, chuỗi có ngoặc kép và gạch chéo, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Group, chuỗi có ngoặc kép và gạch chéo, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, chuỗi có ngoặc kép và gạch chéo, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, chuỗi Unicode, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Group, chuỗi Unicode, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, chuỗi Unicode, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, chuỗi nhiều dòng, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Group, chuỗi nhiều dòng, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, chuỗi nhiều dòng, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, chuỗi giả dạng câu báo, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Group, chuỗi giả dạng câu báo, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Group, chuỗi giả dạng câu báo, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance: hai lần chụp giống nhau thì không báo khác
+ĐẠT  15 API-13 ComponentInstance: khóa thừa đổi thứ tự thì không báo khác
+ĐẠT  15 API-13 ComponentInstance: nội dung được che, hai khóa chuẩn vẫn đúng tên, VersionKey vẫn là số
+ĐẠT  15 API-13 ComponentInstance: bảng hình và mọi node, kể cả group con, dùng cùng một bộ nhãn, không còn mã cũ
+ĐẠT  15 API-13 ComponentInstance, thêm khóa thừa: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, xóa khóa thừa: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, đổi tên khóa thừa, giữ giá trị: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, đổi giá trị khóa thừa: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, đổi LastModifiedByKey: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, LastModifiedByKey từ rỗng thành có: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, đổi VersionKey: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, thêm cả từ điển: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, xóa cả từ điển: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, chuỗi có dấu chấm phẩy, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 ComponentInstance, chuỗi có dấu chấm phẩy, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, chuỗi có dấu chấm phẩy, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, chuỗi có ngoặc đóng, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 ComponentInstance, chuỗi có ngoặc đóng, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, chuỗi có ngoặc đóng, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, chuỗi có ngoặc kép và gạch chéo, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 ComponentInstance, chuỗi có ngoặc kép và gạch chéo, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, chuỗi có ngoặc kép và gạch chéo, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, chuỗi Unicode, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 ComponentInstance, chuỗi Unicode, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, chuỗi Unicode, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, chuỗi nhiều dòng, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 ComponentInstance, chuỗi nhiều dòng, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, chuỗi nhiều dòng, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, chuỗi giả dạng câu báo, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 ComponentInstance, chuỗi giả dạng câu báo, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentInstance, chuỗi giả dạng câu báo, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition: hai lần chụp giống nhau thì không báo khác
+ĐẠT  15 API-13 ComponentDefinition: khóa thừa đổi thứ tự thì không báo khác
+ĐẠT  15 API-13 ComponentDefinition: nội dung được che, hai khóa chuẩn vẫn đúng tên, VersionKey vẫn là số
+ĐẠT  15 API-13 ComponentDefinition: bảng hình và mọi node, kể cả group con, dùng cùng một bộ nhãn, không còn mã cũ
+ĐẠT  15 API-13 ComponentDefinition, thêm khóa thừa: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, xóa khóa thừa: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, đổi tên khóa thừa, giữ giá trị: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, đổi giá trị khóa thừa: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, đổi LastModifiedByKey: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, LastModifiedByKey từ rỗng thành có: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, đổi VersionKey: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, thêm cả từ điển: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, xóa cả từ điển: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, chuỗi có dấu chấm phẩy, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 ComponentDefinition, chuỗi có dấu chấm phẩy, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, chuỗi có dấu chấm phẩy, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, chuỗi có ngoặc đóng, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 ComponentDefinition, chuỗi có ngoặc đóng, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, chuỗi có ngoặc đóng, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, chuỗi có ngoặc kép và gạch chéo, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 ComponentDefinition, chuỗi có ngoặc kép và gạch chéo, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, chuỗi có ngoặc kép và gạch chéo, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, chuỗi Unicode, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 ComponentDefinition, chuỗi Unicode, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, chuỗi Unicode, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, chuỗi nhiều dòng, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 ComponentDefinition, chuỗi nhiều dòng, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, chuỗi nhiều dòng, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, chuỗi giả dạng câu báo, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 ComponentDefinition, chuỗi giả dạng câu báo, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 ComponentDefinition, chuỗi giả dạng câu báo, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face: hai lần chụp giống nhau thì không báo khác
+ĐẠT  15 API-13 Face: khóa thừa đổi thứ tự thì không báo khác
+ĐẠT  15 API-13 Face: nội dung được che, hai khóa chuẩn vẫn đúng tên, VersionKey vẫn là số
+ĐẠT  15 API-13 Face: bảng hình và mọi node, kể cả group con, dùng cùng một bộ nhãn, không còn mã cũ
+ĐẠT  15 API-13 Face, thêm khóa thừa: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, thêm khóa thừa: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Face, xóa khóa thừa: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, xóa khóa thừa: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Face, đổi tên khóa thừa, giữ giá trị: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, đổi tên khóa thừa, giữ giá trị: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Face, đổi giá trị khóa thừa: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, đổi giá trị khóa thừa: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Face, đổi LastModifiedByKey: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, đổi LastModifiedByKey: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Face, LastModifiedByKey từ rỗng thành có: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, LastModifiedByKey từ rỗng thành có: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Face, đổi VersionKey: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, đổi VersionKey: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Face, thêm cả từ điển: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, thêm cả từ điển: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Face, xóa cả từ điển: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, xóa cả từ điển: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Face, chuỗi có dấu chấm phẩy, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Face, chuỗi có dấu chấm phẩy, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, chuỗi có dấu chấm phẩy, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, chuỗi có ngoặc đóng, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Face, chuỗi có ngoặc đóng, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, chuỗi có ngoặc đóng, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, chuỗi có ngoặc kép và gạch chéo, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Face, chuỗi có ngoặc kép và gạch chéo, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, chuỗi có ngoặc kép và gạch chéo, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, chuỗi Unicode, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Face, chuỗi Unicode, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, chuỗi Unicode, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, chuỗi nhiều dòng, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Face, chuỗi nhiều dòng, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, chuỗi nhiều dòng, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, chuỗi giả dạng câu báo, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Face, chuỗi giả dạng câu báo, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Face, chuỗi giả dạng câu báo, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge: hai lần chụp giống nhau thì không báo khác
+ĐẠT  15 API-13 Edge: khóa thừa đổi thứ tự thì không báo khác
+ĐẠT  15 API-13 Edge: nội dung được che, hai khóa chuẩn vẫn đúng tên, VersionKey vẫn là số
+ĐẠT  15 API-13 Edge: bảng hình và mọi node, kể cả group con, dùng cùng một bộ nhãn, không còn mã cũ
+ĐẠT  15 API-13 Edge, thêm khóa thừa: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, thêm khóa thừa: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Edge, xóa khóa thừa: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, xóa khóa thừa: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Edge, đổi tên khóa thừa, giữ giá trị: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, đổi tên khóa thừa, giữ giá trị: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Edge, đổi giá trị khóa thừa: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, đổi giá trị khóa thừa: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Edge, đổi LastModifiedByKey: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, đổi LastModifiedByKey: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Edge, LastModifiedByKey từ rỗng thành có: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, LastModifiedByKey từ rỗng thành có: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Edge, đổi VersionKey: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, đổi VersionKey: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Edge, thêm cả từ điển: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, thêm cả từ điển: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Edge, xóa cả từ điển: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, xóa cả từ điển: nhãn hình trong node cũng đổi
+ĐẠT  15 API-13 Edge, chuỗi có dấu chấm phẩy, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Edge, chuỗi có dấu chấm phẩy, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, chuỗi có dấu chấm phẩy, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, chuỗi có ngoặc đóng, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Edge, chuỗi có ngoặc đóng, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, chuỗi có ngoặc đóng, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, chuỗi có ngoặc kép và gạch chéo, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Edge, chuỗi có ngoặc kép và gạch chéo, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, chuỗi có ngoặc kép và gạch chéo, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, chuỗi Unicode, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Edge, chuỗi Unicode, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, chuỗi Unicode, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, chuỗi nhiều dòng, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Edge, chuỗi nhiều dòng, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, chuỗi nhiều dòng, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, chuỗi giả dạng câu báo, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+ĐẠT  15 API-13 Edge, chuỗi giả dạng câu báo, file mở lại có giá trị khác: so_luc_sao ghi là khác, không lộ, không có mã cũ
+ĐẠT  15 API-13 Edge, chuỗi giả dạng câu báo, giá trị đổi giữa hai bước: dừng, chu_ky_doi có trong nhật ký, không lộ, không có mã cũ
+ĐẠT  15 API-13 Definition chưa dùng, dữ liệu giống nhau: không báo khác, không có mã cũ trong trạng thái
+ĐẠT  15 API-13 Definition chưa dùng, giá trị ở mặt bị đổi: vẫn phát hiện, không có mã cũ
+ĐẠT  15 API-13 LastModifiedByKey nằm trong từ điển khác ở group: cũng được che
+ĐẠT  15 API-13 Node trỏ tới mã không có trong bảng: báo lỗi, không bỏ qua
+TỔNG: {"ĐẠT"=>1060}

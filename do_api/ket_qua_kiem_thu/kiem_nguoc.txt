@@ -1,7 +1,5 @@
-GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy bài thử tới bài hỏng đầu tiên. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn. 135/135.
-Cùng một do_api.rb cho mọi dòng. Với mỗi lớp, nhóm bài liên quan chạy trước để nhanh hơn, vẫn đủ mọi bài. Mỗi nhóm, trừ nhóm 4 luôn chạy cuối, đã chạy riêng trên mã nguyên vẹn, đều không có bài hỏng, nên đổi thứ tự không tạo ra bài hỏng giả.
-Lượt đầu, các lớp API-11 và phần lớn API-12 dừng giữa chừng vì bài thử thiếu một hàm dùng chung khi đổi thứ tự, không tính là bắt được. Đã chuyển hàm đó lên nhóm 0 rồi chạy lại toàn bộ API-11, API-12.
-Lớp "GSU Lộ giá trị trong thông báo sai khuôn" lượt đầu KHÔNG BỊ BẮT, vì chu_loi nay đã che cả câu. Đã thêm 10 bài kiểm thẳng sai_gsu rồi chạy lại.
+GIẢ LẬP. Mỗi dòng: gỡ một lớp bảo vệ khỏi bản chép của do_api.rb rồi chạy bài thử tới bài hỏng đầu tiên. BẮT ĐƯỢC là có bài hỏng, đúng như mong muốn.
+Cả 151 lớp chạy trong một lượt, cùng một do_api.rb, cấu hình không có từ điển. Nhóm bài liên quan chạy trước để nhanh hơn, vẫn đủ mọi bài.
 
 BẮT ĐƯỢC | Bỏ kiểm phiên bản | 2 SketchUp 2023: không chạy, không tạo gì
 BẮT ĐƯỢC | Bỏ kiểm SHA file BASE | 2 File BASE khác bản đã rà soát: không chạy, không tạo gì
@@ -99,6 +97,22 @@ BẮT ĐƯỢC | API-12 Bỏ ánh xạ LoiSoHuu | 14 API-12 da_doi: hộp thoạ
 BẮT ĐƯỢC | API-12 Hai câu trong bảng đổi chỗ cho nhau | 14 API-12 Bảng có đúng 12 mã, đúng từng câu đã quy định, và có tình huống thử cho từng mã
 BẮT ĐƯỢC | API-12 Sửa chữ một câu trong bảng | 14 API-12 Bảng có đúng 12 mã, đúng từng câu đã quy định, và có tình huống thử cho từng mã
 BẮT ĐƯỢC | API-12 Mã lạ dùng câu của mã khác | 14 API-12 mã không có trong bảng: đúng câu LY_DO_KHAC
+BẮT ĐƯỢC | API-13 Bỏ bước chuẩn hóa mã hinh | 15 API-13 Group: bảng hình và mọi node, kể cả group con, dùng cùng một bộ nhãn, không còn mã cũ
+BẮT ĐƯỢC | API-13 Che nội dung nhưng giữ khóa SHA256 cũ | 15 API-13 Group: bảng hình và mọi node, kể cả group con, dùng cùng một bộ nhãn, không còn mã cũ
+BẮT ĐƯỢC | API-13 Chỉ đổi khóa hinh, không đổi tham chiếu trong node | 15 API-13 Group: bảng hình và mọi node, kể cả group con, dùng cùng một bộ nhãn, không còn mã cũ
+BẮT ĐƯỢC | API-13 Chỉ đổi tham chiếu, không đổi khóa hinh | 15 API-13 Group: bảng hình và mọi node, kể cả group con, dùng cùng một bộ nhãn, không còn mã cũ
+BẮT ĐƯỢC | API-13 Không đổi tham chiếu của group con | 15 API-13 Group: bảng hình và mọi node, kể cả group con, dùng cùng một bộ nhãn, không còn mã cũ
+BẮT ĐƯỢC | API-13 Bỏ che thuộc tính Face | 15 API-13 Face: nội dung được che, hai khóa chuẩn vẫn đúng tên, VersionKey vẫn là số
+BẮT ĐƯỢC | API-13 Bỏ che thuộc tính Edge | 15 API-13 Edge: nội dung được che, hai khóa chuẩn vẫn đúng tên, VersionKey vẫn là số
+BẮT ĐƯỢC | API-13 Bỏ phát hiện đổi khóa và giá trị thừa sau khi chuẩn hóa | 15 API-13 Group, đổi tên khóa thừa, giữ giá trị: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+BẮT ĐƯỢC | API-13 Bỏ phát hiện đổi LastModifiedByKey sau khi chuẩn hóa | 15 API-13 Group, đổi LastModifiedByKey: chu_ky_doi và so_luc_sao đều phát hiện, không lộ, không có mã cũ
+BẮT ĐƯỢC | API-13 Mọi hình chung một nhãn | 15 API-13 Group: bảng hình và mọi node, kể cả group con, dùng cùng một bộ nhãn, không còn mã cũ
+BẮT ĐƯỢC | API-13 Nhãn mới vẫn mang mã SHA256 cũ | 15 API-13 Group: bảng hình và mọi node, kể cả group con, dùng cùng một bộ nhãn, không còn mã cũ
+BẮT ĐƯỢC | API-13 Node trỏ tới mã lạ thì bỏ qua | 15 API-13 Node trỏ tới mã không có trong bảng: báo lỗi, không bỏ qua
+BẮT ĐƯỢC | API-13 Trạng thái giữ mã SHA256 của definition | 15 API-13 Group, chuỗi có dấu chấm phẩy, chạy trọn: hộp thoại, Console, nhật ký, báo cáo không có mảnh nào hay mã cũ; mở lại file không báo khác giả
+BẮT ĐƯỢC | API-13 Trạng thái giữ mã SHA256 của cả model | 15 API-13 Definition chưa dùng, dữ liệu giống nhau: không báo khác, không có mã cũ trong trạng thái
+BẮT ĐƯỢC | API-13 Mã trong trạng thái chung một nhãn | 15 API-13 Definition chưa dùng, giá trị ở mặt bị đổi: vẫn phát hiện, không có mã cũ
+BẮT ĐƯỢC | API-13 LastModifiedByKey trong từ điển khác không được che | 15 API-13 LastModifiedByKey nằm trong từ điển khác ở group: cũng được che
 BẮT ĐƯỢC | Không kiểm quyền trước khi đóng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
 BẮT ĐƯỢC | Bỏ kiểm giá trị trả về của save | 3 save trả về false: dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | Ghi nội dung bản vẽ của người dùng | 4 Mở bản vẽ của người dùng, chen sau mỗi bước 1 đến 16: luôn dừng trước lệnh API kế tiếp, model còn nguyên, nhật ký có trước/sau
@@ -114,7 +128,7 @@ BẮT ĐƯỢC | GSU Bỏ qua khóa thừa | 3 save sinh GSU_ContributorsInfo sa
 BẮT ĐƯỢC | GSU Bỏ qua khóa thiếu | 3 GSU thiếu LastModifiedByKey, ở save: dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | GSU Bỏ qua từ điển con | 3 GSU có từ điển con, ở save: dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | GSU Lộ giá trị trong thông báo sai khuôn | 13 API-11 sai_gsu, chuỗi có dấu chấm phẩy ở VersionKey: chỉ nêu tên khóa chuẩn và kiểu, không nêu giá trị
-BẮT ĐƯỢC | GSU Không che câu báo của BASE | 3 GSU LastModifiedByKey là nil, ở save: dừng ở 01_save_model_trong, để nguyên model
+BẮT ĐƯỢC | GSU Không che câu báo của BASE | 3 save sinh GSU_ContributorsInfo sai khuôn (thừa khóa): dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | Che Quay lại biểu thức cắt chuỗi của bản 9b8e737 | 3 save sinh GSU_ContributorsInfo sai khuôn (thừa khóa): dừng ở 01_save_model_trong, để nguyên model
 BẮT ĐƯỢC | Che Chỉ nhận ra tên từ điển, không nhận ra tên khóa | 9 chuỗi có dấu chấm phẩy, qua ModelDau.ly_do: câu gốc của BASE có giá trị, câu của script thì không, vẫn đủ số lý do và vẫn dừng
 BẮT ĐƯỢC | Che Bỏ luôn dòng bị che, mất việc dừng | 3 GSU tên rỗng trong model mới sau close: khuôn model trống của BASE không nới: dừng ở 08_dong_khi_dang_sua, để nguyên model
@@ -138,3 +152,4 @@ BẮT ĐƯỢC | Lỗi vẫn làm bước sau | 3 save báo lỗi: dừng ở 01
 BẮT ĐƯỢC | Bỏ chặn timer gọi lại | 5 SketchUp gọi lại cùng một timer: bỏ qua
 BẮT ĐƯỢC | Không ghi trước khi làm | 1 Mỗi bước có dòng bat_dau ghi TRƯỚC khi làm
 BẮT ĐƯỢC | Không gỡ quan sát | 1 Chỉ đụng file trong thư mục riêng, gỡ quan sát, file có sẵn còn nguyên
+151 / 151
