@@ -54,16 +54,20 @@ Yêu cầu ở `trao_doi/040` và `trao_doi/042` (thiết kế `../thiet_ke/BASE
 | S-5 đường dẫn Windows | `kiem_thu_gia_lap/gia_lap.rb` | S5-01 đến S5-05, S1-16 | S1-16 |
 | S-6 đối chiếu API | `../thiet_ke/BASE_1.4.1/DOI_CHIEU_API_THAT.md` | S6-01 đến S6-11 | |
 
-Yêu cầu ở `trao_doi/044` câu 2 và `trao_doi/046` câu 2, 3 (thiết kế `../thiet_ke/BASE_1.4.2/`):
+Yêu cầu ở `trao_doi/044` câu 2, `trao_doi/046` và `trao_doi/048` (thiết kế `../thiet_ke/BASE_1.4.2/`):
 
 | Yêu cầu | Module, hàm | Bài thử |
 |---|---|---|
 | Lệnh 2 có kết luận có thẩm quyền | `chot_lenh_2.rb` `chot`, `doc`; `bao_cao.rb` | C1-01, 05 đến 08; C3-10 đến C3-20 |
-| Manifest chứa SHA256 của kết luận, ghi trước kết luận | `ghi_bang` | C1-02 đến C1-04, C2-02 đến C2-04 |
-| Đọc lại xác minh | `lech_bang`, `xac_minh`, `ngoai_bang`, `doi_chieu_ho_so` | C3-01 đến C3-09, C2-15 |
-| Fail-closed khi có lỗi | `ghi_buoc`, `hong_ket_luan`, `ghi_lai`, `chay` | C2, C4 |
-| Không bỏ qua kiểm môi trường | `dieu_phoi.rb` `so_lieu_lenh_2` | C1-01, C1-11, C4-10, C4-11 |
-| Chỉ sửa trong phạm vi được giao | | C5 |
+| Manifest chứa SHA256 của kết luận, ghi trước kết luận | `ghi_bang` | C1-02 đến C1-04, C2-02 đến C2-04, C2-18 |
+| FIX-01: đọc phải kiểm cả thư mục, một quy tắc liệt kê | `danh_sach`, `ngoai_le`, `lech_thu_muc`, `doc` | C6-01 đến C6-17, C6-21, C3-07, C3-08 |
+| FIX-01: lượt đã chốt ĐẠT không bị lệnh khác ghi vào | `dieu_phoi.rb` `chan_lenh_2_da_dat?`, `ket_hang` | C6-18 đến C6-20, C7-17 |
+| FIX-02: điểm chốt rõ ràng, không phải hạ file đã ghi | `mot_dot`, `doi_ten`, `chay` | C7-01 đến C7-05, C7-10 đến C7-18, C7-23, C2-05 đến C2-11 |
+| FIX-02: hộp thoại, công cụ, người đọc độc lập nói cùng một điều | `doc_lai`, `cau` | mọi bài qua `nhat_quan?`; C7-06 đến C7-09, C7-21 |
+| FIX-04: `chay.rb` nạp module | `chay.rb` | C8-00 đến C8-07 |
+| Kiểm môi trường của lệnh 2 | `thu_moi_truong.rb` (không đổi), `dieu_phoi.rb` `so_lieu_lenh_2` | C9-01 đến C9-05, C4-10, C4-11 |
+| Dừng, đứt, bị ngắt | `chay`, `dieu_phoi.rb` `xet_chup_thu`, `ket_lenh_2` | C4, C7-12 đến C7-18 |
+| Chỉ sửa trong phạm vi được giao | | C5, C8-03 |
 
 Yêu cầu riêng ở `trao_doi/034`, mục 3.2:
 

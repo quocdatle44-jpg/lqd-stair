@@ -19,7 +19,7 @@ module LqdBase
 
     def self.o_cong(d)
       return 'CHƯA CHẠY' if d.nil?
-      return 'CHƯA CHỐT' if d == :chua_chot
+      return ChotLenh2::NHAN_TT[d] if d.is_a?(Symbol)
       d && defined?(::LQD_GIA_LAP) ? 'Đạt trong giả lập, không tính' : giai_doan(d)
     end
 

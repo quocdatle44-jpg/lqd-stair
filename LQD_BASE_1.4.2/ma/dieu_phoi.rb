@@ -158,6 +158,7 @@ module LqdBase
     def ket_hang(dir, sau, bi_dung, sot)
       sau.call(bi_dung, sot)
     rescue Exception => e # rubocop:disable Lint/RescueException
+      dir = nil if dir && ChotLenh2.phai_giu_nguyen?(dir) # lệnh 2 đã chốt ĐẠT: ghi thêm DUT sẽ làm kết luận mất hiệu lực
       ket_phien unless @dang_chay
       bao_dut(e, dir, sot, nil, false)
     end
@@ -668,8 +669,16 @@ module LqdBase
       end
     end
 
+    # Lượt lệnh 2 đã chốt ĐẠT thì đóng lại: lệnh 4, 5, 6 ghi thêm file vào đó sẽ làm kết luận mất hiệu lực (048, FIX-01)
+    def chan_lenh_2_da_dat?(dir)
+      return false unless ChotLenh2.phai_giu_nguyen?(dir)
+      bao("Đây là lượt chụp thử của lệnh 2, đã chốt kết luận. Ghi thêm vào thư mục này sẽ làm kết luận mất hiệu lực, nên không làm gì.\nMuốn có bản sao thì chép cả thư mục bằng tay.")
+      true
+    end
+
     # Chạy nốt các trường hợp còn thiếu hoặc bị lỗi của một lượt
     def tiep_tuc(dir)
+      return if chan_lenh_2_da_dat?(dir)
       l = Luot.new(dir)
       return unless san_sang?(l.moi_truong['cho_phep_khac'])
       dam_bao_moi_truong(File.dirname(dir)) do
@@ -728,6 +737,9 @@ module LqdBase
       kl = xet_chup_thu(luot, bi_dung, sot)
       dau = sot.empty? ? (bi_dung ? 'Đã dừng theo yêu cầu.' : 'Xong.') : "Lượt đã kết thúc nhưng CHƯA dọn sạch:\n#{sot.join("\n")}\n"
       bao_an_toan("#{dau} #{kl}\nKết quả: #{luot.dir}")
+    rescue Exception => e # rubocop:disable Lint/RescueException
+      ghi_nhat_ky(luot, "BỊ NGẮT ở bước kết thúc lệnh 2. #{CuaRa.loi(e)}")
+      raise
     end
 
     # Lập và chốt kết luận của lệnh 2 (chot_lenh_2.rb). Thiếu, lỗi, bị dừng hay bị đứt đều là KHÔNG ĐẠT. Trả về câu để báo.
@@ -739,13 +751,13 @@ module LqdBase
         { 'tom_tat' => 'Không lập được số liệu', 'can' => CHUP_THU, 'ly_do' => ["Không lập được kết luận: #{CuaRa.loi(e)}"] }
       end
       c = ChotLenh2.new(luot, so, bi_dung || (loi && LqdBase.loai_loi(loi) == 'L5')).chay(loi.nil?)
-      luot_ghi_ket_luan(luot, c)
+      ghi_nhat_ky(luot, "LỆNH 2 #{c.trang_thai}. #{c.kq['ly_do'].join('; ')}")
       c.cau
     end
 
     # Dòng nhật ký chỉ để tra cứu, không ghi được cũng không làm đổi kết luận đã chốt
-    def luot_ghi_ket_luan(luot, chot)
-      luot.log("LỆNH 2 #{chot.kq['trang_thai']}. #{chot.kq['ly_do'].join('; ')}")
+    def ghi_nhat_ky(luot, text)
+      luot.log(text)
     rescue StandardError, NotImplementedError => e
       CuaRa.console("Không ghi được nhật ký: #{CuaRa.loi(e)}")
     end
@@ -895,6 +907,7 @@ module LqdBase
 
     def sao_luu(dir, noi_hai)
       raise 'Đang có một lượt chạy.' if @dang_chay
+      return if chan_lenh_2_da_dat?(dir)
       khoa = Khoa.giu(dir)
       sao_luu_trong_khoa(dir, noi_hai)
     ensure
@@ -920,6 +933,7 @@ module LqdBase
 
     # ---------- BAK-03 (mục 6.5) ----------
     def bak03(dir, ban_sao)
+      return if chan_lenh_2_da_dat?(dir)
       luot = Luot.new(dir)
       return bao('Hai thư mục không cùng một lượt chụp, hoặc bạn đã chọn trùng một thư mục.') if File.basename(ban_sao) != luot.id || File.expand_path(ban_sao) == File.expand_path(dir)
       raise 'Đang có một lượt chạy.' if @dang_chay

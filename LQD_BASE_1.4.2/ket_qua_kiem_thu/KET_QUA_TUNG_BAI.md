@@ -1219,39 +1219,40 @@ Thường 107/107. META 107/107.
 | S6-11 | S6-11 Phiên bản SketchUp và Ruby của bộ giả lập đúng bản đã đo | ĐẠT | ĐẠT |
 | CUỐI-7 | CUỐI-7 Không lần nào thử xóa file của model đang mở | ĐẠT | ĐẠT |
 
-## kiem8.rb, bài mới C1 đến C5 của 1.4.2
+## kiem8.rb, bài C1 đến C9 của 1.4.2
 
-Thường 65/65. META 65/65.
+Thường 123/123. META 123/123.
 
 | ID | Bài | Thường | META |
 |---|---|---|---|
 | C1-01 | C1-01 Trọn lệnh 2 từ bảng lệnh, phiên chưa đo môi trường: ĐẠT ở file, hộp thoại, cách đọc của công cụ và người đọc độc lập | ĐẠT | ĐẠT |
-| C1-02 | C1-02 Thứ tự ghi: CHUP_THU, ba file báo cáo, bảng SHA256, rồi KET_QUA_LENH_2.json sau cùng | ĐẠT | ĐẠT |
+| C1-02 | C1-02 [048] Thứ tự: CHUP_THU, ba file báo cáo, bảng SHA256, bản nháp, rồi đổi tên thành KET_QUA_LENH_2.json; không còn bản nháp | ĐẠT | ĐẠT |
 | C1-03 | C1-03 Lúc ghi bảng SHA256, trên đĩa chưa có file kết luận; bảng đã có mã của nó và khớp | ĐẠT | ĐẠT |
 | C1-04 | C1-04 Bảng gồm đúng mọi file của lượt, trừ nhật ký chung và chính nó; không trùng dòng, đều khớp | ĐẠT | ĐẠT |
 | C1-05 | C1-05 trang_thai và dat là hai khóa cuối | ĐẠT | ĐẠT |
 | C1-06 | C1-06 CHUP_THU ghi rõ là số đo, không phải kết luận, và chỉ sang file kết luận | ĐẠT | ĐẠT |
 | C1-07 | C1-07 Báo cáo viết trước khi chốt: ghi CHƯA CHỐT, có số đo, chỉ sang file kết luận, không ghi đạt | ĐẠT | ĐẠT |
-| C1-08 | C1-08 Báo cáo viết lại sau khi chốt: lấy kết luận từ file có thẩm quyền; file thêm về sau không làm hỏng kết luận | ĐẠT | ĐẠT |
+| C1-08 | C1-08 [048] Dòng báo cáo lập sau khi chốt lấy từ file có thẩm quyền: đạt | ĐẠT | ĐẠT |
 | C1-09 | C1-09 Tạo được bản công khai: có file kết luận, không có bảng SHA256, không mã SHA256, không đường dẫn máy | ĐẠT | ĐẠT |
 | C1-10 | C1-10 Bản sao nguyên vẹn của lượt ở nơi khác: vẫn đọc là đạt | ĐẠT | ĐẠT |
 | C1-11 | C1-11 Lệnh 2 lần nữa trong cùng phiên: dùng lại kết quả môi trường, thư mục mới, lượt cũ không đổi | ĐẠT | ĐẠT |
 | C1-12 | C1-12 Lượt không phải lệnh 2: không có file kết luận, báo cáo không có dòng lệnh 2, bảng SHA256 vẫn được ghi như trước | ĐẠT | ĐẠT |
 | C2-01 | C2-01 Đối chứng: chốt trên bản chép, không gài lỗi: ĐẠT | ĐẠT | ĐẠT |
-| C2-02 | C2-02 Không ghi được bảng SHA256: KHÔNG ĐẠT, nêu đúng file | ĐẠT | ĐẠT |
-| C2-03 | C2-03 Bảng SHA256 ghi được một phần: để nguyên phần dở, KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| C2-02 | C2-02 Không ghi được bảng SHA256: KHÔNG ĐẠT, nêu đúng file, ghi rõ không có bảng | ĐẠT | ĐẠT |
+| C2-03 | C2-03 Bảng SHA256 lần nào cũng ghi dở: để nguyên phần dở, KHÔNG ĐẠT, không kèm bảng | ĐẠT | ĐẠT |
+| C2-18 | C2-18 [048] Bảng SHA256 chỉ ghi dở lần đầu: vẫn KHÔNG ĐẠT, kèm bảng mới hợp lệ có cả phần dở | ĐẠT | ĐẠT |
 | C2-04 | C2-04 Bảng SHA256 ghi không báo lỗi nhưng sai trên đĩa: đọc lại thấy, KHÔNG ĐẠT | ĐẠT | ĐẠT |
-| C2-05 | C2-05 Không ghi được file kết luận, cả lần ghi lại: không có file, hộp thoại KHÔNG ĐẠT và nói không dùng | ĐẠT | ĐẠT |
-| C2-06 | C2-06 File kết luận ghi dở rồi lỗi: đổi tên phần dở, ghi lại KHÔNG ĐẠT | ĐẠT | ĐẠT |
-| C2-07 | C2-07 File kết luận ghi dở cả hai lần: phần còn trên đĩa không đọc được thành đạt, hộp thoại KHÔNG ĐẠT | ĐẠT | ĐẠT |
-| C2-08 | C2-08 Lệnh ghi báo lỗi nhưng file kết luận đã đủ từng byte: đọc lại đúng, ĐẠT | ĐẠT | ĐẠT |
-| C2-09 | C2-09 Đã có sẵn file kết luận: để nguyên từng byte, không đổi tên, KHÔNG ĐẠT | ĐẠT | ĐẠT |
-| C2-10 | C2-10 File có sẵn tự ghi là ĐẠT: vẫn không đọc thành đạt vì bảng SHA256 không nhận nó | ĐẠT | ĐẠT |
-| C2-11 | C2-11 Đã có file dở dang cũ: không ghi đè, không đọc thành đạt | ĐẠT | ĐẠT |
+| C2-05 | C2-05 [048] Không ghi được bản nháp kết luận, cả ba đợt: không có file kết luận, hộp thoại nói CHƯA CHỐT, không nói là đã ghi KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| C2-06 | C2-06 [048] Bản nháp ghi dở một lần: phần dở để nguyên tên nháp, chốt KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| C2-07 | C2-07 [048] Bản nháp lần nào cũng ghi dở: không có file kết luận, CHƯA CHỐT | ĐẠT | ĐẠT |
+| C2-08 | C2-08 [048] Lệnh đổi tên báo lỗi nhưng file kết luận đã đúng từng byte: hỏi đĩa, ĐẠT, nhật ký không ghi là chốt hỏng | ĐẠT | ĐẠT |
+| C2-09 | C2-09 Đã có sẵn file kết luận: để nguyên từng byte, KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| C2-10 | C2-10 File có sẵn tự ghi là ĐẠT: để nguyên, không đọc thành đạt, có file thu hồi | ĐẠT | ĐẠT |
+| C2-11 | C2-11 [048] Đã có bản nháp cũ: không ghi đè, dùng tên khác, bản cũ nằm trong bảng | ĐẠT | ĐẠT |
 | C2-12 | C2-12 Không ghi được số đo CHUP_THU: KHÔNG ĐẠT, vẫn có kết luận và hộp thoại | ĐẠT | ĐẠT |
 | C2-13 | C2-13 Không ghi được báo cáo: KHÔNG ĐẠT, vẫn có kết luận và hộp thoại | ĐẠT | ĐẠT |
-| C2-14 | C2-14 Đĩa đầy từ đầu, không ghi được file nào: không có file kết luận, hộp thoại nêu từng lỗi | ĐẠT | ĐẠT |
-| C2-15 | C2-15 File kết luận ghi không báo lỗi nhưng nội dung trên đĩa khác: đổi tên, ghi lại KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| C2-14 | C2-14 [048] Đĩa đầy từ đầu: không có file kết luận, hộp thoại CHƯA CHỐT và nêu từng lỗi | ĐẠT | ĐẠT |
+| C2-15 | C2-15 [048] Bản nháp ghi không báo lỗi nhưng sai trên đĩa: không được đổi tên thành kết luận | ĐẠT | ĐẠT |
 | C2-16 | C2-16 Không ghi được dòng nhật ký sau khi chốt: kết luận và hộp thoại không đổi | ĐẠT | ĐẠT |
 | C2-17 | C2-17 Hộp thoại hỏng sau khi chốt: kết luận trên đĩa không đổi, câu kết luận ra Console | ĐẠT | ĐẠT |
 | C3-01 | C3-01 SKP bị đổi sau khi chụp, trước khi chốt: khác hồ sơ, KHÔNG ĐẠT | ĐẠT | ĐẠT |
@@ -1259,9 +1260,9 @@ Thường 65/65. META 65/65.
 | C3-03 | C3-03 Không xác minh được một SKP: KHÔNG ĐẠT, không nói là mất | ĐẠT | ĐẠT |
 | C3-04 | C3-04 Một SKP không đọc được để tính SHA256: KHÔNG ĐẠT | ĐẠT | ĐẠT |
 | C3-05 | C3-05 SKP bị đổi ngay sau khi ghi bảng SHA256: phát hiện trước khi ghi file kết luận | ĐẠT | ĐẠT |
-| C3-06 | C3-06 SKP bị đổi ngay sau khi ghi file kết luận: đọc lại thấy, đổi tên file ĐẠT, ghi lại KHÔNG ĐẠT | ĐẠT | ĐẠT |
-| C3-07 | C3-07 Xuất hiện file lạ ngoài bảng trước khi xác minh xong: KHÔNG ĐẠT, nêu tên file | ĐẠT | ĐẠT |
-| C3-08 | C3-08 Không liệt kê lại được thư mục khi xác minh: KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| C3-06 | C3-06 [048] SKP bị đổi ngay sau điểm chốt: đọc lại thấy, thu hồi, file kết luận không bị sửa | ĐẠT | ĐẠT |
+| C3-07 | C3-07 [048] File lạ xuất hiện ngay sau điểm chốt: thu hồi, nêu tên file; xóa file lạ đi cũng không đọc lại thành đạt | ĐẠT | ĐẠT |
+| C3-08 | C3-08 [048] Không liệt kê được thư mục khi đọc lại sau điểm chốt: thu hồi, KHÔNG ĐẠT | ĐẠT | ĐẠT |
 | C3-09 | C3-09 Hồ sơ một ca không đọc được: không lập được số liệu, vẫn có kết luận KHÔNG ĐẠT | ĐẠT | ĐẠT |
 | C3-10 | C3-10 Đã chốt, rồi SKP bị đổi: không còn đọc là đạt | ĐẠT | ĐẠT |
 | C3-11 | C3-11 Đã chốt, rồi file kết luận bị sửa một chữ: không còn đọc là đạt | ĐẠT | ĐẠT |
@@ -1280,7 +1281,7 @@ Thường 65/65. META 65/65.
 | C4-04 | C4-04 Bị ngắt (Interrupt) khi đang chạy: ghi CHƯA HOÀN THÀNH, KHÔNG ĐẠT, bảng khớp, Interrupt được ném lại, không hiện hộp thoại | ĐẠT | ĐẠT |
 | C4-05 | C4-05 Bị ngắt khi đang viết báo cáo: ghi CHƯA HOÀN THÀNH, ném lại | ĐẠT | ĐẠT |
 | C4-06 | C4-06 Bị ngắt ngay sau khi ghi bảng SHA256, trước file kết luận: không có file ĐẠT, ném lại | ĐẠT | ĐẠT |
-| C4-07 | C4-07 Bị ngắt ngay sau khi ghi file kết luận ĐẠT, trước khi xác minh: đổi tên file ĐẠT, ghi lại CHƯA HOÀN THÀNH, ném lại | ĐẠT | ĐẠT |
+| C4-07 | C4-07 [048] Bị ngắt ngay sau khi đổi tên xong: đã qua điểm chốt nên giữ ĐẠT, không sửa gì, ném lại | ĐẠT | ĐẠT |
 | C4-08 | C4-08 Bị ngắt ở hộp thoại, sau khi đã xác minh xong: kết luận đã chốt không đổi, ném lại | ĐẠT | ĐẠT |
 | C4-09 | C4-09 Dọn dẹp chưa sạch: KHÔNG ĐẠT, nêu ở file và hộp thoại | ĐẠT | ĐẠT |
 | C4-10 | C4-10 Lượt không có kết quả kiểm môi trường đạt: KHÔNG ĐẠT | ĐẠT | ĐẠT |
@@ -1289,4 +1290,61 @@ Thường 65/65. META 65/65.
 | C5-01 | C5-01 So với 1.4.1: chỉ thêm chot_lenh_2.rb, chỉ sửa bao_cao, dieu_phoi, moi_truong; mã lệnh 1 giống hệt từng byte | ĐẠT | ĐẠT |
 | C5-02 | C5-02 moi_truong.rb chỉ đổi số phiên bản | ĐẠT | ĐẠT |
 | C5-03 | C5-03 goc/ giống hệt 1.4.1 | ĐẠT | ĐẠT |
-| C5-04 | C5-04 chot_lenh_2.rb không gọi API của SketchUp, không xóa file nào | ĐẠT | ĐẠT |
+| C5-04 | C5-04 chot_lenh_2.rb không gọi API của SketchUp, không xóa file nào; chỉ đổi tên đúng một chỗ, sang file kết luận | ĐẠT | ĐẠT |
+| C6-01 | C6-01 Lượt vừa chốt: công cụ và người đọc độc lập đều đọc là đạt | ĐẠT | ĐẠT |
+| C6-02 | C6-02 Thêm một file ở gốc sau khi chốt: KHÔNG HỢP LỆ, nêu tên file, người đọc độc lập cũng không nhận; bỏ file đó đi thì thư mục lại đúng bảng nên đọc lại là đạt | ĐẠT | ĐẠT |
+| C6-03 | C6-03 Thêm một file .txt sau khi chốt: KHÔNG HỢP LỆ, nêu tên file, người đọc độc lập cũng không nhận; bỏ file đó đi thì thư mục lại đúng bảng nên đọc lại là đạt | ĐẠT | ĐẠT |
+| C6-04 | C6-04 Thêm một file .json sau khi chốt: KHÔNG HỢP LỆ, nêu tên file, người đọc độc lập cũng không nhận; bỏ file đó đi thì thư mục lại đúng bảng nên đọc lại là đạt | ĐẠT | ĐẠT |
+| C6-05 | C6-05 Thêm một file trong thư mục con sau khi chốt: KHÔNG HỢP LỆ, nêu tên file, người đọc độc lập cũng không nhận; bỏ file đó đi thì thư mục lại đúng bảng nên đọc lại là đạt | ĐẠT | ĐẠT |
+| C6-06 | C6-06 Thêm một file ẩn sau khi chốt: KHÔNG HỢP LỆ, nêu tên file, người đọc độc lập cũng không nhận; bỏ file đó đi thì thư mục lại đúng bảng nên đọc lại là đạt | ĐẠT | ĐẠT |
+| C6-07 | C6-07 Thêm một file ở thư mục con mới, ba cấp sau khi chốt: KHÔNG HỢP LỆ, nêu tên file, người đọc độc lập cũng không nhận; bỏ file đó đi thì thư mục lại đúng bảng nên đọc lại là đạt | ĐẠT | ĐẠT |
+| C6-08 | C6-08 Thêm một bảng SHA256 khác sau khi chốt: KHÔNG HỢP LỆ, nêu tên file, người đọc độc lập cũng không nhận; bỏ file đó đi thì thư mục lại đúng bảng nên đọc lại là đạt | ĐẠT | ĐẠT |
+| C6-09 | C6-09 Thêm nhat_ky.log nhưng ở thư mục con sau khi chốt: KHÔNG HỢP LỆ, nêu tên file, người đọc độc lập cũng không nhận; bỏ file đó đi thì thư mục lại đúng bảng nên đọc lại là đạt | ĐẠT | ĐẠT |
+| C6-10 | C6-10 Thêm một bản nháp kết luận sau khi chốt: KHÔNG HỢP LỆ, nêu tên file, người đọc độc lập cũng không nhận; bỏ file đó đi thì thư mục lại đúng bảng nên đọc lại là đạt | ĐẠT | ĐẠT |
+| C6-11 | C6-11 Có thứ không phải file thường (liên kết): không nhận | ĐẠT | ĐẠT |
+| C6-12 | C6-12 Nhật ký chung được ghi thêm, đúng ngoại lệ đã quy định: vẫn đạt | ĐẠT | ĐẠT |
+| C6-13 | C6-13 Thư mục con rỗng không phải bằng chứng: không làm đổi kết luận, đúng chính sách | ĐẠT | ĐẠT |
+| C6-14 | C6-14 Không liệt kê được một thư mục con: không đạt, nêu loại lỗi | ĐẠT | ĐẠT |
+| C6-15 | C6-15 Không đọc được loại của một file: không đạt | ĐẠT | ĐẠT |
+| C6-16 | C6-16 Lập bảng và đọc dùng cùng một cách liệt kê: danh_sach của thư mục đúng bằng bảng cộng hai ngoại lệ | ĐẠT | ĐẠT |
+| C6-17 | C6-17 Mã nguồn: chot_lenh_2.rb không còn cách liệt kê thứ hai | ĐẠT | ĐẠT |
+| C6-18 | C6-18 Lệnh 4 (chạy tiếp) trên lượt lệnh 2 đã chốt ĐẠT: từ chối, không hỏi model, không file nào đổi, kết luận còn hiệu lực | ĐẠT | ĐẠT |
+| C6-19 | C6-19 Lệnh 5 (BAK-01, BAK-02) trên lượt lệnh 2 đã chốt ĐẠT: từ chối, không hỏi model, không file nào đổi, kết luận còn hiệu lực | ĐẠT | ĐẠT |
+| C6-20 | C6-20 Lệnh 6 (BAK-03) trên lượt lệnh 2 đã chốt ĐẠT: từ chối, không hỏi model, không file nào đổi, kết luận còn hiệu lực | ĐẠT | ĐẠT |
+| C6-21 | C6-21 Báo cáo đọc lượt có file lạ: ghi KHÔNG ĐẠT, nêu file | ĐẠT | ĐẠT |
+| C7-01 | C7-01 Chốt bình thường: đúng một lần đổi tên, từ bản nháp sang file kết luận | ĐẠT | ĐẠT |
+| C7-02 | C7-02 Ngay trước điểm chốt: chưa có file kết luận, mọi phép kiểm thư mục đã xong và khớp | ĐẠT | ĐẠT |
+| C7-03 | C7-03 Đổi tên lỗi nhất thời hai lần, như Windows đang giữ file: thử lại, ĐẠT | ĐẠT | ĐẠT |
+| C7-04 | C7-04 Đổi tên lỗi suốt đợt đầu: trên đĩa chưa có gì phải hạ, chốt KHÔNG ĐẠT ở đợt sau | ĐẠT | ĐẠT |
+| C7-05 | C7-05 Đổi tên lỗi mãi: CHƯA CHỐT ở cả ba nơi, không tuyên bố đã ghi KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| C7-06 | C7-06 ĐẠT đã ghi, SKP bị đổi, từ đó mọi lần đổi tên và ghi file đều hỏng: ba nơi cùng nói không đạt | ĐẠT | ĐẠT |
+| C7-07 | C7-07 Như trên, lỗi là file lạ: ba nơi cùng nói không đạt | ĐẠT | ĐẠT |
+| C7-08 | C7-08 Như trên, lỗi là mất SKP: ba nơi cùng nói không đạt | ĐẠT | ĐẠT |
+| C7-09 | C7-09 ĐẠT đã ghi, sau đó công cụ không đọc lại được và cũng không ghi được gì: hộp thoại nói KHÔNG XÁC MINH ĐƯỢC, không nói ĐẠT, cũng không tuyên bố là KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| C7-10 | C7-10 Đọc lại lỗi nhất thời hai lần: hỏi lại, ĐẠT, không thu hồi | ĐẠT | ĐẠT |
+| C7-11 | C7-11 Không đọc lại được bản nháp: không đổi tên, CHƯA CHỐT | ĐẠT | ĐẠT |
+| C7-12 | C7-12 Bị ngắt TRƯỚC điểm chốt (sau khi ghi bản nháp): chốt CHƯA HOÀN THÀNH, ném lại | ĐẠT | ĐẠT |
+| C7-13 | C7-13 Bị ngắt NGAY TẠI điểm chốt, chưa đổi tên: chốt CHƯA HOÀN THÀNH, ném lại | ĐẠT | ĐẠT |
+| C7-14 | C7-14 Bị ngắt NGAY TẠI điểm chốt, đã đổi tên xong: giữ ĐẠT, ném lại | ĐẠT | ĐẠT |
+| C7-15 | C7-15 Bị ngắt SAU điểm chốt, đang đọc lại: giữ ĐẠT, ném lại | ĐẠT | ĐẠT |
+| C7-16 | C7-16 Bị ngắt trước điểm chốt và không ghi được gì nữa: CHƯA CHỐT, ném lại | ĐẠT | ĐẠT |
+| C7-17 | C7-17 Trọn lệnh 2, bị ngắt ở hộp thoại cuối: không ghi DUT vào lượt đã chốt, chỉ thêm dòng ở nhật ký chung, kết luận vẫn đạt, ném lại | ĐẠT | ĐẠT |
+| C7-18 | C7-18 Trọn lệnh 2, bị ngắt khi đang ghi bảng SHA256: CHƯA HOÀN THÀNH, không đạt, có DUT, ném lại | ĐẠT | ĐẠT |
+| C7-19 | C7-19 File kết luận bị sửa thành false sau khi chốt: đọc là không đạt | ĐẠT | ĐẠT |
+| C7-20 | C7-20 Console bị lỗi trong lượt: ghi loại lỗi và số lần vào kết luận, như lệnh 1 | ĐẠT | ĐẠT |
+| C7-21 | C7-21 Mọi tình huống chốt đã thử trong lần chạy này: không có trường hợp nào người đọc độc lập ra đạt mà công cụ không ra đạt, hoặc ngược lại | ĐẠT | ĐẠT |
+| C7-23 | C7-23 File kết luận lạ xuất hiện sau khi đã xác minh thư mục, ngay trước lúc đổi tên: không đè, không đổi tên, KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| C7-22 | C7-22 File.rename đè được file có sẵn, nên phải kiểm trước khi đổi tên; C7-23 chứng minh có kiểm | ĐẠT | ĐẠT |
+| C8-00 | C8-00 chay.rb nạp được module chot_lenh_2 | ĐẠT | ĐẠT |
+| C8-01 | C8-01 Nạp chay.rb thêm hai lần: mỗi module đúng một lần, không có cảnh báo định nghĩa lại hằng | ĐẠT | ĐẠT |
+| C8-02 | C8-02 Danh sách nạp trong chay.rb đúng bằng các file trong ma/, không trùng; chot_lenh_2 đứng sau bao_cao, trước dieu_phoi | ĐẠT | ĐẠT |
+| C8-03 | C8-03 chay.rb so với 1.4.1: chỉ hai dòng chú thích đổi số phiên bản, và thêm đúng một tên module | ĐẠT | ĐẠT |
+| C8-04 | C8-04 Thiếu file chot_lenh_2.rb: báo LoadError, không có bảng lệnh nào, nên không lệnh nào chạy được khi thiếu module; đặt lại file đúng rồi nạp lại thì đủ, không nạp trùng | ĐẠT | ĐẠT |
+| C8-05 | C8-05 chot_lenh_2.rb hỏng cú pháp: báo SyntaxError, không có bảng lệnh nào, nên không lệnh nào chạy được khi thiếu module; đặt lại file đúng rồi nạp lại thì đủ, không nạp trùng | ĐẠT | ĐẠT |
+| C8-06 | C8-06 chot_lenh_2.rb ném lỗi khi nạp: báo RuntimeError, không có bảng lệnh nào, nên không lệnh nào chạy được khi thiếu module; đặt lại file đúng rồi nạp lại thì đủ, không nạp trùng | ĐẠT | ĐẠT |
+| C8-07 | C8-07 Lệnh 1 không đổi: 80/80, 36/36, 252 lệnh API, thư mục bằng chứng không có file nào của lệnh 2 | ĐẠT | ĐẠT |
+| C9-01 | C9-01 Chưa có kết quả môi trường: lệnh 2 tự đo trước khi chụp, kết luận mang đúng thư mục đo đó | ĐẠT | ĐẠT |
+| C9-02 | C9-02 Cùng tiến trình, kết quả còn hợp lệ: dùng lại, không đo thêm | ĐẠT | ĐẠT |
+| C9-03 | C9-03 Kết quả của tiến trình SketchUp khác: không dùng, đo lại | ĐẠT | ĐẠT |
+| C9-04 | C9-04 Kết quả cũ là không đạt: không dùng, đo lại | ĐẠT | ĐẠT |
+| C9-05 | C9-05 Đo lại mà không đạt: không tạo lượt, không có kết luận lệnh 2 | ĐẠT | ĐẠT |

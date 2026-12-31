@@ -9,7 +9,7 @@ Không thay cho SketchUp thật.
 | `ghep.rb`, `kiem.rb`, `kiem3.rb`, `kiem4.rb`, `kiem5.rb` | Toàn bộ bài của 1.3.1. Chỗ đổi kỳ vọng có dấu `[1.4.0]` và lý do |
 | `kiem6.rb` | Bài N1 đến N14 |
 | `kiem7.rb` | Bài S1 đến S6 của 1.4.1 |
-| `kiem8.rb` | Bài C1 đến C5 của 1.4.2: chốt kết luận lệnh 2. C5 cần có `LQD_BASE_1.4.1` nằm cạnh, hoặc đặt `LQD_GOC_141` |
+| `kiem8.rb` | Bài C1 đến C9 của 1.4.2: chốt và đọc kết luận lệnh 2, `chay.rb`, kiểm môi trường. C5 và C8-03 cần có `LQD_BASE_1.4.1` nằm cạnh, hoặc đặt `LQD_GOC_141` |
 | `kiem_nguoc.py` | Gỡ từng lớp bảo vệ, phải có bài hỏng. Bài bị sập không được tính |
 
 Chạy bằng Ruby 2.7.2. `LQD_META=1` cho mọi model mới mang sẵn ba từ điển như template thật.
