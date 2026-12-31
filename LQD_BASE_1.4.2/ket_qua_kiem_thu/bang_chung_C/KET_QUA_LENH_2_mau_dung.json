@@ -1,0 +1,79 @@
+{
+  "lenh": 2,
+  "luot": "BASE_20261231_135650_b0b331",
+  "nguon": "GIẢ LẬP. Không phải kết quả trong SketchUp thật: CHƯA XÁC MINH",
+  "phien_ban": "1.4.2",
+  "luc": "2026-12-31 13:56:50 +0700",
+  "tom_tat": "1/5 ca, SIG-02 0/9 bài",
+  "can": [
+    "BASE-001",
+    "BASE-064",
+    "BASE-085",
+    "BASE-087",
+    "BASE-082"
+  ],
+  "ly_do": [
+    "bị dừng giữa chừng",
+    "BASE-064: chưa chụp",
+    "BASE-085: chưa chụp",
+    "BASE-087: chưa chụp",
+    "BASE-082: chưa chụp",
+    "SIG-02 chưa chạy",
+    "chưa kiểm lại hoặc plugin không còn nguyên"
+  ],
+  "loai_loi": null,
+  "kiem_moi_truong": {
+    "dat": true,
+    "tom_tat": "80/80 lần thay model, 36/36 lần để yên, chu trình đầy đủ ĐẠT, 252 lệnh API",
+    "thu_muc": "KIEM_MOI_TRUONG_20261231_135650_7df313"
+  },
+  "ca": [
+    {
+      "id": "BASE-001",
+      "trang_thai": "ĐÃ CHỤP",
+      "sig01": true
+    },
+    {
+      "id": "BASE-064",
+      "trang_thai": "CHƯA CHỤP",
+      "sig01": null
+    },
+    {
+      "id": "BASE-085",
+      "trang_thai": "CHƯA CHỤP",
+      "sig01": null
+    },
+    {
+      "id": "BASE-087",
+      "trang_thai": "CHƯA CHỤP",
+      "sig01": null
+    },
+    {
+      "id": "BASE-082",
+      "trang_thai": "CHƯA CHỤP",
+      "sig01": null
+    }
+  ],
+  "sig02": {
+    "model": null,
+    "bai": [
+
+    ]
+  },
+  "plugin_con_nguyen": null,
+  "chua_don": [
+
+  ],
+  "chua_xong": true,
+  "loi_console": null,
+  "manifest": {
+    "ten": "SHA256SUMS_01.txt",
+    "trang_thai": "HỢP LỆ",
+    "khong_gom": [
+      "nhat_ky.log",
+      "các bảng SHA256SUMS"
+    ]
+  },
+  "trang_thai": "CHƯA HOÀN THÀNH",
+  "dat": false
+}

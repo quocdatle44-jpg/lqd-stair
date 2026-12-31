@@ -1,0 +1,110 @@
+ĐẠT  C1-01 Trọn lệnh 2 từ bảng lệnh, phiên chưa đo môi trường: ĐẠT ở file, hộp thoại, cách đọc của công cụ và người đọc độc lập
+ĐẠT  C1-02 Thứ tự ghi: CHUP_THU, ba file báo cáo, bảng SHA256, rồi KET_QUA_LENH_2.json sau cùng
+ĐẠT  C1-03 Lúc ghi bảng SHA256, trên đĩa chưa có file kết luận; bảng đã có mã của nó và khớp
+ĐẠT  C1-04 Bảng gồm đúng mọi file của lượt, trừ nhật ký chung và chính nó; không trùng dòng, đều khớp
+ĐẠT  C1-05 trang_thai và dat là hai khóa cuối
+ĐẠT  C1-06 CHUP_THU ghi rõ là số đo, không phải kết luận, và chỉ sang file kết luận
+ĐẠT  C1-07 Báo cáo viết trước khi chốt: ghi CHƯA CHỐT, có số đo, chỉ sang file kết luận, không ghi đạt
+ĐẠT  C1-08 Báo cáo viết lại sau khi chốt: lấy kết luận từ file có thẩm quyền; file thêm về sau không làm hỏng kết luận
+ĐẠT  C1-09 Tạo được bản công khai: có file kết luận, không có bảng SHA256, không mã SHA256, không đường dẫn máy
+ĐẠT  C1-10 Bản sao nguyên vẹn của lượt ở nơi khác: vẫn đọc là đạt
+ĐẠT  C1-11 Lệnh 2 lần nữa trong cùng phiên: dùng lại kết quả môi trường, thư mục mới, lượt cũ không đổi
+ĐẠT  C1-12 Lượt không phải lệnh 2: không có file kết luận, báo cáo không có dòng lệnh 2, bảng SHA256 vẫn được ghi như trước
+ĐẠT  C2-01 Đối chứng: chốt trên bản chép, không gài lỗi: ĐẠT
+ĐẠT  C2-02 Không ghi được bảng SHA256: KHÔNG ĐẠT, nêu đúng file
+ĐẠT  C2-03 Bảng SHA256 ghi được một phần: để nguyên phần dở, KHÔNG ĐẠT
+ĐẠT  C2-04 Bảng SHA256 ghi không báo lỗi nhưng sai trên đĩa: đọc lại thấy, KHÔNG ĐẠT
+ĐẠT  C2-05 Không ghi được file kết luận, cả lần ghi lại: không có file, hộp thoại KHÔNG ĐẠT và nói không dùng
+ĐẠT  C2-06 File kết luận ghi dở rồi lỗi: đổi tên phần dở, ghi lại KHÔNG ĐẠT
+ĐẠT  C2-07 File kết luận ghi dở cả hai lần: phần còn trên đĩa không đọc được thành đạt, hộp thoại KHÔNG ĐẠT
+ĐẠT  C2-08 Lệnh ghi báo lỗi nhưng file kết luận đã đủ từng byte: đọc lại đúng, ĐẠT
+ĐẠT  C2-09 Đã có sẵn file kết luận: để nguyên từng byte, không đổi tên, KHÔNG ĐẠT
+ĐẠT  C2-10 File có sẵn tự ghi là ĐẠT: vẫn không đọc thành đạt vì bảng SHA256 không nhận nó
+ĐẠT  C2-11 Đã có file dở dang cũ: không ghi đè, không đọc thành đạt
+ĐẠT  C2-12 Không ghi được số đo CHUP_THU: KHÔNG ĐẠT, vẫn có kết luận và hộp thoại
+ĐẠT  C2-13 Không ghi được báo cáo: KHÔNG ĐẠT, vẫn có kết luận và hộp thoại
+ĐẠT  C2-14 Đĩa đầy từ đầu, không ghi được file nào: không có file kết luận, hộp thoại nêu từng lỗi
+ĐẠT  C2-15 File kết luận ghi không báo lỗi nhưng nội dung trên đĩa khác: đổi tên, ghi lại KHÔNG ĐẠT
+Không ghi được nhật ký: Errno::ENOSPC: No space left on device - x
+ĐẠT  C2-16 Không ghi được dòng nhật ký sau khi chốt: kết luận và hộp thoại không đổi
+Không hiện được hộp thoại: RuntimeError: kẹt
+Xong. LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài.
+Đã đọc lại và xác minh KET_QUA_LENH_2.json.
+Kết quả: <máy thử>
+ĐẠT  C2-17 Hộp thoại hỏng sau khi chốt: kết luận trên đĩa không đổi, câu kết luận ra Console
+ĐẠT  C3-01 SKP bị đổi sau khi chụp, trước khi chốt: khác hồ sơ, KHÔNG ĐẠT
+ĐẠT  C3-02 SKP bị mất trước khi chốt: KHÔNG ĐẠT
+ĐẠT  C3-03 Không xác minh được một SKP: KHÔNG ĐẠT, không nói là mất
+ĐẠT  C3-04 Một SKP không đọc được để tính SHA256: KHÔNG ĐẠT
+ĐẠT  C3-05 SKP bị đổi ngay sau khi ghi bảng SHA256: phát hiện trước khi ghi file kết luận
+ĐẠT  C3-06 SKP bị đổi ngay sau khi ghi file kết luận: đọc lại thấy, đổi tên file ĐẠT, ghi lại KHÔNG ĐẠT
+ĐẠT  C3-07 Xuất hiện file lạ ngoài bảng trước khi xác minh xong: KHÔNG ĐẠT, nêu tên file
+ĐẠT  C3-08 Không liệt kê lại được thư mục khi xác minh: KHÔNG ĐẠT
+ĐẠT  C3-09 Hồ sơ một ca không đọc được: không lập được số liệu, vẫn có kết luận KHÔNG ĐẠT
+ĐẠT  C3-10 Đã chốt, rồi SKP bị đổi: không còn đọc là đạt
+ĐẠT  C3-11 Đã chốt, rồi file kết luận bị sửa một chữ: không còn đọc là đạt
+ĐẠT  C3-12 Đã chốt, rồi mất bảng SHA256: không còn đọc là đạt
+ĐẠT  C3-13 Đã chốt, rồi mất file kết luận: không còn đọc là đạt
+ĐẠT  C3-14 Bảng SHA256 không có dòng của file kết luận: không còn đọc là đạt
+ĐẠT  C3-15 Bảng SHA256 có hai dòng của file kết luận: không còn đọc là đạt
+ĐẠT  C3-16 File kết luận của lượt khác, mã đã được làm cho khớp: không còn đọc là đạt
+ĐẠT  C3-17 dat true nhưng trang_thai không phải ĐẠT, mã đã khớp: không còn đọc là đạt
+ĐẠT  C3-18 dat là chuỗi "true", mã đã khớp: không còn đọc là đạt
+ĐẠT  C3-19 Tên bảng SHA256 trỏ ra ngoài lượt: không còn đọc là đạt
+ĐẠT  C3-20 Không xác minh được file kết luận còn hay mất: không đạt, không gọi là chưa chốt
+ĐẠT  C4-01 Người dùng dừng sau ca đầu: CHƯA HOÀN THÀNH, KHÔNG ĐẠT, có số liệu tiến độ, bảng SHA256 khớp
+ĐẠT  C4-02 Chạy nốt lượt đó bằng lệnh 4, đủ năm ca đạt: file kết luận của lệnh 2 giữ nguyên từng byte, vẫn KHÔNG ĐẠT
+LqdBase::LoiBangChung: BASE-087_truoc.skp: S1: có từ điển GSU_ContributorsInfo ở definition, chỉ được phép ở cấp model; S1: GSU rơi vào dòng 7 của bảng delta; S1: 4 khác biệt ngoài dự kiến: chu_ky / thuoc_tinh_model / GSU_ContributorsInfo; tu_dien / model 1 / GSU_ContributorsInfo
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:363:in `luu_ban_sao'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:323:in `luu'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:514:in `luu_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:490:in `block in dung_ca'
+<LQD_BASE_1.4.2>/ma/thuc_hien.rb:196:in `bug03'
+<LQD_BASE_1.4.2>/ma/thuc_hien.rb:23:in `chay'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:496:in `block (2 levels) in dung_ca'
+<LQD_BASE_1.4.2>/ma/giao_dien.rb:75:in `chay'
+ĐẠT  C4-03 Lượt đứt giữa chừng: có file kết luận KHÔNG ĐẠT, có DUT trong bảng SHA256, hộp thoại nêu lỗi
+Interrupt: Interrupt
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:141:in `block (2 levels) in <main>'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:708:in `block in chay_tiep'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+<LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:14:in `lenh2'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:141:in `block (2 levels) in <main>'
+ĐẠT  C4-04 Bị ngắt (Interrupt) khi đang chạy: ghi CHƯA HOÀN THÀNH, KHÔNG ĐẠT, bảng khớp, Interrupt được ném lại, không hiện hộp thoại
+ĐẠT  C4-05 Bị ngắt khi đang viết báo cáo: ghi CHƯA HOÀN THÀNH, ném lại
+ĐẠT  C4-06 Bị ngắt ngay sau khi ghi bảng SHA256, trước file kết luận: không có file ĐẠT, ném lại
+ĐẠT  C4-07 Bị ngắt ngay sau khi ghi file kết luận ĐẠT, trước khi xác minh: đổi tên file ĐẠT, ghi lại CHƯA HOÀN THÀNH, ném lại
+ĐẠT  C4-08 Bị ngắt ở hộp thoại, sau khi đã xác minh xong: kết luận đã chốt không đổi, ném lại
+ĐẠT  C4-09 Dọn dẹp chưa sạch: KHÔNG ĐẠT, nêu ở file và hộp thoại
+ĐẠT  C4-10 Lượt không có kết quả kiểm môi trường đạt: KHÔNG ĐẠT
+LqdBase::LoiMoFile: Không mở được thu_p.skp: open_file trả về 7, không phải mã thành công
+<LQD_BASE_1.4.2>/ma/vong_doi.rb:494:in `mo_tho'
+<LQD_BASE_1.4.2>/ma/thu_moi_truong.rb:114:in `mo'
+<LQD_BASE_1.4.2>/ma/thu_moi_truong.rb:134:in `mot_lan'
+<LQD_BASE_1.4.2>/ma/thu_moi_truong.rb:31:in `block (4 levels) in viec'
+<LQD_BASE_1.4.2>/ma/thu_moi_truong.rb:31:in `times'
+<LQD_BASE_1.4.2>/ma/thu_moi_truong.rb:31:in `block (3 levels) in viec'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+<LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
+Model tạm còn mở: <tạm>
+Còn file tạm: <tạm>
+ĐẠT  C4-11 Kiểm môi trường không đạt: lệnh 2 không tạo lượt, không có kết luận nào
+LqdBase::LoiBangChung: gài
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:155:in `block (2 levels) in <main>'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:708:in `block in chay_tiep'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+<LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:14:in `lenh2'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:155:in `block (3 levels) in <main>'
+Không ghi được nhật ký: Errno::ENOSPC: No space left on device - x
+ĐẠT  C4-12 Lượt đứt mà không ghi được cả DUT: không có file kết luận, đọc là chưa chốt, hộp thoại báo lỗi và chưa hoàn thành
+ĐẠT  C5-01 So với 1.4.1: chỉ thêm chot_lenh_2.rb, chỉ sửa bao_cao, dieu_phoi, moi_truong; mã lệnh 1 giống hệt từng byte
+ĐẠT  C5-02 moi_truong.rb chỉ đổi số phiên bản
+ĐẠT  C5-03 goc/ giống hệt 1.4.1
+ĐẠT  C5-04 chot_lenh_2.rb không gọi API của SketchUp, không xóa file nào
+TỔNG: {"ĐẠT"=>65}

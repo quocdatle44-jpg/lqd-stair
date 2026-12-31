@@ -1,0 +1,571 @@
+{
+  "nguon": "GIẢ LẬP, không phải SketchUp thật",
+  "bang": [
+    {
+      "bai": "C1-01",
+      "tinh_huong": "Trọn lệnh 2 từ bảng lệnh, phiên chưa đo môi trường: ĐẠT ở file, hộp thoại, cách đọc của công cụ và người đọc độc lập",
+      "KET_QUA_LENH_2.json": {
+        "dat": true,
+        "trang_thai": "ĐẠT",
+        "ly_do": [
+
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "dat",
+      "hop_thoai": "Xong. LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài.\nĐã đọc lại và xác minh KET_QUA_LENH_2.json."
+    },
+    {
+      "bai": "C2-01",
+      "tinh_huong": "Đối chứng: chốt trên bản chép, không gài lỗi: ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": true,
+        "trang_thai": "ĐẠT",
+        "ly_do": [
+
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "dat",
+      "hop_thoai": "Xong. LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài.\nĐã đọc lại và xác minh KET_QUA_LENH_2.json."
+    },
+    {
+      "bai": "C2-02",
+      "tinh_huong": "Không ghi được bảng SHA256: KHÔNG ĐẠT, nêu đúng file",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "KHÔNG GHI ĐƯỢC HOẶC KHÔNG XÁC MINH ĐƯỢC SHA256SUMS_01.txt (Errno::ENOSPC: No space left on device - x)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "KHÔNG HỢP LỆ. Nếu có file này thì không dùng",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- KHÔNG GHI ĐƯỢC HOẶC KHÔNG XÁC MINH ĐƯỢC SHA256SUMS_01.txt (Errno::ENOSPC: No space left on device - x)"
+    },
+    {
+      "bai": "C2-03",
+      "tinh_huong": "Bảng SHA256 ghi được một phần: để nguyên phần dở, KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "KHÔNG GHI ĐƯỢC HOẶC KHÔNG XÁC MINH ĐƯỢC SHA256SUMS_01.txt (Errno::ENOSPC: No space left on device - x)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "KHÔNG HỢP LỆ. Nếu có file này thì không dùng",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- KHÔNG GHI ĐƯỢC HOẶC KHÔNG XÁC MINH ĐƯỢC SHA256SUMS_01.txt (Errno::ENOSPC: No space left on device - x)"
+    },
+    {
+      "bai": "C2-04",
+      "tinh_huong": "Bảng SHA256 ghi không báo lỗi nhưng sai trên đĩa: đọc lại thấy, KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "KHÔNG GHI ĐƯỢC HOẶC KHÔNG XÁC MINH ĐƯỢC SHA256SUMS_01.txt (IOError: Đọc lại SHA256SUMS_01.txt khác nội dung đã ghi)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "KHÔNG HỢP LỆ. Nếu có file này thì không dùng",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- KHÔNG GHI ĐƯỢC HOẶC KHÔNG XÁC MINH ĐƯỢC SHA256SUMS_01.txt (IOError: Đọc lại SHA256SUMS_01.txt khác nội dung đã ghi)"
+    },
+    {
+      "bai": "C2-05",
+      "tinh_huong": "Không ghi được file kết luận, cả lần ghi lại: không có file, hộp thoại KHÔNG ĐẠT và nói không dùng",
+      "KET_QUA_LENH_2.json": "không có",
+      "co_file_do_dang": false,
+      "doc_tu_dia": "chua_chot",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- KHÔNG GHI ĐƯỢC KET_QUA_LENH_2.json (Errno::ENOSPC)"
+    },
+    {
+      "bai": "C2-06",
+      "tinh_huong": "File kết luận ghi dở rồi lỗi: đổi tên phần dở, ghi lại KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "KHÔNG GHI ĐƯỢC KET_QUA_LENH_2.json (Errno::ENOSPC)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "KHÔNG KHỚP KET_QUA_LENH_2.json, không dùng",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": true,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- KHÔNG GHI ĐƯỢC KET_QUA_LENH_2.json (Errno::ENOSPC)"
+    },
+    {
+      "bai": "C2-08",
+      "tinh_huong": "Lệnh ghi báo lỗi nhưng file kết luận đã đủ từng byte: đọc lại đúng, ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": true,
+        "trang_thai": "ĐẠT",
+        "ly_do": [
+
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "dat",
+      "hop_thoai": "Xong. LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài.\nĐã đọc lại và xác minh KET_QUA_LENH_2.json."
+    },
+    {
+      "bai": "C2-09",
+      "tinh_huong": "Đã có sẵn file kết luận: để nguyên từng byte, không đổi tên, KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": "không có",
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- KHÔNG GHI ĐƯỢC HOẶC KHÔNG XÁC MINH ĐƯỢC SHA256SUMS_01.txt (LqdBase::LoiBangChung: Đã có KET_QUA_LENH_2.json trước khi chốt)"
+    },
+    {
+      "bai": "C2-12",
+      "tinh_huong": "Không ghi được số đo CHUP_THU: KHÔNG ĐẠT, vẫn có kết luận và hộp thoại",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "KHÔNG GHI ĐƯỢC số đo CHUP_THU (Errno::ENOSPC)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- KHÔNG GHI ĐƯỢC số đo CHUP_THU (Errno::ENOSPC)"
+    },
+    {
+      "bai": "C2-13",
+      "tinh_huong": "Không ghi được báo cáo: KHÔNG ĐẠT, vẫn có kết luận và hộp thoại",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "KHÔNG GHI ĐƯỢC báo cáo (Errno::ENOSPC)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- KHÔNG GHI ĐƯỢC báo cáo (Errno::ENOSPC)"
+    },
+    {
+      "bai": "C2-14",
+      "tinh_huong": "Đĩa đầy từ đầu, không ghi được file nào: không có file kết luận, hộp thoại nêu từng lỗi",
+      "KET_QUA_LENH_2.json": "không có",
+      "co_file_do_dang": false,
+      "doc_tu_dia": "chua_chot",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- KHÔNG GHI ĐƯỢC số đo CHUP_THU (Errno::ENOSPC)"
+    },
+    {
+      "bai": "C2-15",
+      "tinh_huong": "File kết luận ghi không báo lỗi nhưng nội dung trên đĩa khác: đổi tên, ghi lại KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "KHÔNG GHI ĐƯỢC KET_QUA_LENH_2.json (IOError)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "KHÔNG KHỚP KET_QUA_LENH_2.json, không dùng",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": true,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- KHÔNG GHI ĐƯỢC KET_QUA_LENH_2.json (IOError)"
+    },
+    {
+      "bai": "C2-16",
+      "tinh_huong": "Không ghi được dòng nhật ký sau khi chốt: kết luận và hộp thoại không đổi",
+      "KET_QUA_LENH_2.json": {
+        "dat": true,
+        "trang_thai": "ĐẠT",
+        "ly_do": [
+
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "dat",
+      "hop_thoai": "Xong. LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài.\nĐã đọc lại và xác minh KET_QUA_LENH_2.json."
+    },
+    {
+      "bai": "C3-01",
+      "tinh_huong": "SKP bị đổi sau khi chụp, trước khi chốt: khác hồ sơ, KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "khác hồ sơ BASE-001: BASE-001.skp sai SHA256"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- khác hồ sơ BASE-001: BASE-001.skp sai SHA256"
+    },
+    {
+      "bai": "C3-02",
+      "tinh_huong": "SKP bị mất trước khi chốt: KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "khác hồ sơ BASE-001: BASE-001.skp không tồn tại"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- khác hồ sơ BASE-001: BASE-001.skp không tồn tại"
+    },
+    {
+      "bai": "C3-03",
+      "tinh_huong": "Không xác minh được một SKP: KHÔNG ĐẠT, không nói là mất",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "khác hồ sơ BASE-001: BASE-001.skp không xác minh được còn hay mất (Errno::EACCES)",
+          "KHÔNG GHI ĐƯỢC HOẶC KHÔNG XÁC MINH ĐƯỢC SHA256SUMS_01.txt (LqdBase::LoiBangChung: truong_hop/BASE-001/BASE-001.skp không xác minh được còn hay mất (Errno::EACCES))"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "KHÔNG HỢP LỆ. Nếu có file này thì không dùng",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- khác hồ sơ BASE-001: BASE-001.skp không xác minh được còn hay mất (Errno::EACCES)"
+    },
+    {
+      "bai": "C3-04",
+      "tinh_huong": "Một SKP không đọc được để tính SHA256: KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "khác hồ sơ BASE-001: BASE-001.skp không đọc được để tính SHA256 (Errno::EACCES)",
+          "KHÔNG GHI ĐƯỢC HOẶC KHÔNG XÁC MINH ĐƯỢC SHA256SUMS_01.txt (Errno::EACCES: Permission denied - x)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "KHÔNG HỢP LỆ. Nếu có file này thì không dùng",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- khác hồ sơ BASE-001: BASE-001.skp không đọc được để tính SHA256 (Errno::EACCES)"
+    },
+    {
+      "bai": "C3-05",
+      "tinh_huong": "SKP bị đổi ngay sau khi ghi bảng SHA256: phát hiện trước khi ghi file kết luận",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "KHÔNG GHI ĐƯỢC HOẶC KHÔNG XÁC MINH ĐƯỢC SHA256SUMS_01.txt (LqdBase::LoiBangChung: truong_hop/BASE-001/BASE-001.skp sai SHA256)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "KHÔNG HỢP LỆ. Nếu có file này thì không dùng",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- KHÔNG GHI ĐƯỢC HOẶC KHÔNG XÁC MINH ĐƯỢC SHA256SUMS_01.txt (LqdBase::LoiBangChung: truong_hop/BASE-001/BASE-001.skp sai SHA256)"
+    },
+    {
+      "bai": "C3-06",
+      "tinh_huong": "SKP bị đổi ngay sau khi ghi file kết luận: đọc lại thấy, đổi tên file ĐẠT, ghi lại KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "Đọc lại xác minh không đạt: truong_hop/BASE-001/BASE-001.skp sai SHA256"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "KHÔNG KHỚP KET_QUA_LENH_2.json, không dùng",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": true,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- Đọc lại xác minh không đạt: truong_hop/BASE-001/BASE-001.skp sai SHA256"
+    },
+    {
+      "bai": "C3-07",
+      "tinh_huong": "Xuất hiện file lạ ngoài bảng trước khi xác minh xong: KHÔNG ĐẠT, nêu tên file",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "Đọc lại xác minh không đạt: la.txt không có trong SHA256SUMS_01.txt"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "KHÔNG KHỚP KET_QUA_LENH_2.json, không dùng",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": true,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- Đọc lại xác minh không đạt: la.txt không có trong SHA256SUMS_01.txt"
+    },
+    {
+      "bai": "C3-08",
+      "tinh_huong": "Không liệt kê lại được thư mục khi xác minh: KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "Đọc lại xác minh không đạt: không liệt kê lại được thư mục (Errno::EIO)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "KHÔNG KHỚP KET_QUA_LENH_2.json, không dùng",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": true,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- Đọc lại xác minh không đạt: không liệt kê lại được thư mục (Errno::EIO)"
+    },
+    {
+      "bai": "C3-09",
+      "tinh_huong": "Hồ sơ một ca không đọc được: không lập được số liệu, vẫn có kết luận KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "Không lập được kết luận: JSON::ParserError: 783: unexpected token at '{'",
+          "KHÔNG GHI ĐƯỢC báo cáo (JSON::ParserError)",
+          "Không đối chiếu được file với hồ sơ (JSON::ParserError)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. Không lập được số liệu.\n- Không lập được kết luận: JSON::ParserError: 783: unexpected token at '{'"
+    },
+    {
+      "bai": "C4-01",
+      "tinh_huong": "Người dùng dừng sau ca đầu: CHƯA HOÀN THÀNH, KHÔNG ĐẠT, có số liệu tiến độ, bảng SHA256 khớp",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "CHƯA HOÀN THÀNH",
+        "ly_do": [
+          "bị dừng giữa chừng",
+          "BASE-064: chưa chụp",
+          "BASE-085: chưa chụp",
+          "BASE-087: chưa chụp",
+          "BASE-082: chưa chụp",
+          "SIG-02 chưa chạy",
+          "chưa kiểm lại hoặc plugin không còn nguyên"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Đã dừng theo yêu cầu. LỆNH 2: KHÔNG ĐẠT (CHƯA HOÀN THÀNH). 1/5 ca, SIG-02 0/9 bài.\n- bị dừng giữa chừng"
+    },
+    {
+      "bai": "C4-03",
+      "tinh_huong": "Lượt đứt giữa chừng: có file kết luận KHÔNG ĐẠT, có DUT trong bảng SHA256, hộp thoại nêu lỗi",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "lượt bị đứt: BASE-087_truoc.skp: S1: có từ điển GSU_ContributorsInfo ở definition, chỉ được phép ở cấp model; S1: GSU rơi vào dòng 7 của bảng delta; S1: 4 khác biệt ngoài dự kiến: chu_ky / thuoc_tinh_model / GSU_ContributorsInfo; tu_dien / model 1 / GSU_ContributorsInfo",
+          "BASE-087: KHÔNG ĐẠT",
+          "BASE-082: chưa chụp",
+          "SIG-02 chưa chạy",
+          "chưa kiểm lại hoặc plugin không còn nguyên"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "LỆNH 2: KHÔNG ĐẠT. 3/5 ca, SIG-02 0/9 bài.\n- lượt bị đứt: BASE-087_truoc.skp: S1: có từ điển GSU_ContributorsInfo ở definition, chỉ được phép ở cấp model; S1: GSU rơi vào dòng 7 của bảng delta; S1: 4 khác biệt ngoài dự kiến: chu_ky / thuoc_tinh_model / GSU_ContributorsInfo; tu_dien / model 1 / GSU_ContributorsInfo"
+    },
+    {
+      "bai": "C4-09",
+      "tinh_huong": "Dọn dẹp chưa sạch: KHÔNG ĐẠT, nêu ở file và hộp thoại",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "chưa dọn sạch"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Lượt đã kết thúc nhưng CHƯA dọn sạch:\nCòn file tạm: x.skp"
+    },
+    {
+      "bai": "C4-10",
+      "tinh_huong": "Lượt không có kết quả kiểm môi trường đạt: KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "không có kết quả kiểm môi trường đạt"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "khong_gom": [
+            "nhat_ky.log",
+            "các bảng SHA256SUMS"
+          ]
+        }
+      },
+      "co_file_do_dang": false,
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- không có kết quả kiểm môi trường đạt"
+    }
+  ]
+}
