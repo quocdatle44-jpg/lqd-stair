@@ -39,12 +39,16 @@ Bài ghi S là ở `kiem7.rb`, N ở `kiem6.rb`. **Bộ giả lập do Claude vi
 | 24 | Thời gian: `close`, `open_file` 65 đến 87 ms; `save_copy` 7 đến 16 ms | DÒ2, L1 | Gần như tức thì | Tổng thời gian lệnh 1 chưa đo |
 | 25 | Diệt virus hoặc dịch vụ khác giữ tệp vừa đóng | Chưa thấy | Gài được: S3-03, S3-09 | Thử xóa lại 5 lần, và lần cuối phiên. Vẫn còn thì KHÔNG ĐẠT |
 | 26 | Lỗi khi dọn tệp ngoài `Errno::EACCES` | Chưa đo | Gài `EACCES`, xóa im lặng không thành, `IOError` | Mọi `SystemCallError` đều được ghi loại; lỗi khác thành KHÔNG XÁC ĐỊNH |
+| 27 | Windows: `File.exist?`, `File.directory?` trả false khi thiếu quyền; `File.lstat` nêu loại lỗi | Tài liệu Ruby, chưa đo trên máy thật | Gài cả ba hàm cùng lúc: S3-23, 24, 40, 41; S4-11 đến S4-14 | Công cụ chỉ tin `Errno::ENOENT`. Windows trả lỗi khác thì dừng, không kết luận sạch |
+| 28 | Windows có thể báo thiếu quyền trong lúc chờ xóa hẳn một tệp | Tài liệu, chưa đo | Gài: S3-42 | Hỏi lại tối đa 5 lần trong khoảng 1 giây; vẫn không rõ thì KHÔNG XÁC ĐỊNH |
+| 29 | Interrupt trong timer của SketchUp, và hộp thoại ngay sau đó | Chưa đo | Interrupt văng ra khỏi hàng đợi: S3-15, S3-25 | Chưa biết SketchUp thật xử lý Interrupt được ném lại ra sao. Bằng chứng và hộp thoại đã xong trước lúc đó |
 
 ## C. Chưa có số đo thật nào
 
 - 79 lần thay model còn lại, 16 lần để yên, chu trình đầy đủ của lệnh 1.
 - C-1 (gọi liền nhau trong một nhịp) mới có 6 lệnh. C-12 (mở đè trong một nhịp) chưa có. C-2 đến C-11: như `thiet_ke/BASE_1.4.0/`, mục 11.
 - `CuaRa.console` bằng `write` chưa chạy trong SketchUp thật; mới biết `$stdout.respond_to?(:write)` là true.
+- `File.lstat`, `File.rename` và trình tự chốt mới chưa chạy trong SketchUp thật.
 - Mọi hành vi với model lớn, component, vật liệu, plugin LQD_Stair đang dựng thang.
 
 ## D. Đối chứng: bộ giả lập mới có bắt được lỗi cũ không

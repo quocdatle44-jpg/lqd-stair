@@ -146,7 +146,7 @@
         "trang_thai": "CÒN FILE CHƯA DỌN",
         "file_con_lai": [
           {
-            "ten": "ct_cuoi_0b682ab0.skp",
+            "ten": "ct_cuoi_f261776c.skp",
             "ly_do": "không xóa được",
             "loi": "Errno::EACCES"
           }
@@ -161,7 +161,7 @@
         "trang_thai": "CÒN FILE CHƯA DỌN",
         "file_con_lai": [
           {
-            "ten": "ct_cuoi_0b682ab0.skp",
+            "ten": "ct_cuoi_f261776c.skp",
             "ly_do": "không xóa được",
             "loi": "Errno::EACCES"
           }
@@ -171,7 +171,7 @@
         ],
         "bang_chung": "DON_DEP.json"
       },
-      "hop_thoai": "Dọn dẹp: CÒN 1 FILE CHƯA DỌN: ct_cuoi_0b682ab0.skp (không xóa được, Errno::EACCES)."
+      "hop_thoai": "Dọn dẹp: CÒN 1 FILE CHƯA DỌN: ct_cuoi_f261776c.skp (không xóa được, Errno::EACCES)."
     },
     {
       "bai": "S3-08",
@@ -280,6 +280,32 @@
       "hop_thoai": "Dọn dẹp: SẠCH HOÀN TOÀN.\nKHÔNG GHI ĐƯỢC bằng chứng dọn dẹp DON_DEP.json (Errno::ENOSPC)"
     },
     {
+      "bai": "S3-16",
+      "DON_DEP": {
+        "dat": true,
+        "trang_thai": "SẠCH HOÀN TOÀN",
+        "file_con_lai": [
+
+        ],
+        "loi": [
+
+        ]
+      },
+      "KET_QUA.dat": false,
+      "KET_QUA.don_dep": {
+        "dat": true,
+        "trang_thai": "SẠCH HOÀN TOÀN",
+        "file_con_lai": [
+
+        ],
+        "loi": [
+
+        ],
+        "bang_chung": "DON_DEP.json"
+      },
+      "hop_thoai": "Dọn dẹp: SẠCH HOÀN TOÀN."
+    },
+    {
       "bai": "S3-18",
       "DON_DEP": {
         "dat": false,
@@ -314,6 +340,120 @@
         "bang_chung": "DON_DEP.json"
       },
       "hop_thoai": "Dọn dẹp: CÒN 1 FILE CHƯA DỌN: thu_p.skp (đang được mở). Không đóng model đang mở: không chắc quyền sở hữu, để nguyên; Model tạm còn mở: <tạm>/thu_p.skp."
+    },
+    {
+      "bai": "S3-23",
+      "DON_DEP": {
+        "dat": false,
+        "trang_thai": "KHÔNG XÁC ĐỊNH",
+        "file_con_lai": [
+
+        ],
+        "loi": [
+          "lỗi khi đang dọn: LqdBase::LoiBangChung: Không xác minh được thư mục tạm (Errno::EACCES)"
+        ]
+      },
+      "KET_QUA.dat": false,
+      "KET_QUA.don_dep": {
+        "dat": false,
+        "trang_thai": "KHÔNG XÁC ĐỊNH",
+        "file_con_lai": [
+
+        ],
+        "loi": [
+          "lỗi khi đang dọn: LqdBase::LoiBangChung: Không xác minh được thư mục tạm (Errno::EACCES)"
+        ],
+        "bang_chung": "DON_DEP.json"
+      },
+      "hop_thoai": "Dọn dẹp: KHÔNG XÁC ĐỊNH ĐƯỢC trạng thái. lỗi khi đang dọn: LqdBase::LoiBangChung: Không xác minh được thư mục tạm (Errno::EACCES)."
+    },
+    {
+      "bai": "S3-24",
+      "DON_DEP": {
+        "dat": false,
+        "trang_thai": "KHÔNG XÁC ĐỊNH",
+        "file_con_lai": [
+
+        ],
+        "loi": [
+          "lỗi khi đang dọn: LqdBase::LoiBangChung: Không liệt kê được thư mục tạm (Errno::EACCES)"
+        ]
+      },
+      "KET_QUA.dat": false,
+      "KET_QUA.don_dep": {
+        "dat": false,
+        "trang_thai": "KHÔNG XÁC ĐỊNH",
+        "file_con_lai": [
+
+        ],
+        "loi": [
+          "lỗi khi đang dọn: LqdBase::LoiBangChung: Không liệt kê được thư mục tạm (Errno::EACCES)"
+        ],
+        "bang_chung": "DON_DEP.json"
+      },
+      "hop_thoai": "Dọn dẹp: KHÔNG XÁC ĐỊNH ĐƯỢC trạng thái. lỗi khi đang dọn: LqdBase::LoiBangChung: Không liệt kê được thư mục tạm (Errno::EACCES)."
+    },
+    {
+      "bai": "S3-40",
+      "DON_DEP": {
+        "dat": false,
+        "trang_thai": "KHÔNG XÁC ĐỊNH",
+        "file_con_lai": [
+
+        ],
+        "loi": [
+          "lỗi khi đang dọn: LqdBase::LoiBangChung: Không liệt kê được thư mục tạm (Errno::EIO)"
+        ]
+      },
+      "KET_QUA.dat": false,
+      "KET_QUA.don_dep": {
+        "dat": false,
+        "trang_thai": "KHÔNG XÁC ĐỊNH",
+        "file_con_lai": [
+
+        ],
+        "loi": [
+          "lỗi khi đang dọn: LqdBase::LoiBangChung: Không liệt kê được thư mục tạm (Errno::EIO)"
+        ],
+        "bang_chung": "DON_DEP.json"
+      },
+      "hop_thoai": "Dọn dẹp: KHÔNG XÁC ĐỊNH ĐƯỢC trạng thái. lỗi khi đang dọn: LqdBase::LoiBangChung: Không liệt kê được thư mục tạm (Errno::EIO)."
+    },
+    {
+      "bai": "S3-41",
+      "DON_DEP": {
+        "dat": false,
+        "trang_thai": "KHÔNG XÁC ĐỊNH",
+        "file_con_lai": [
+          {
+            "ten": "thu_q.skp",
+            "ly_do": "không xác minh được trạng thái",
+            "loi": "Errno::EACCES",
+            "khong_ro": true
+          }
+        ],
+        "loi": [
+
+        ]
+      },
+      "KET_QUA.dat": false,
+      "KET_QUA.don_dep": {
+        "dat": false,
+        "trang_thai": "KHÔNG XÁC ĐỊNH",
+        "file_con_lai": [
+          {
+            "ten": "thu_q.skp",
+            "ly_do": "không xác minh được trạng thái",
+            "loi": "Errno::EACCES",
+            "khong_ro": true
+          }
+        ],
+        "loi": [
+
+        ],
+        "bang_chung": "DON_DEP.json"
+      },
+      "hop_thoai": "Dọn dẹp: KHÔNG XÁC ĐỊNH ĐƯỢC trạng thái. thu_q.skp (không xác minh được trạng thái, Errno::EACCES)."
     }
   ]
 }

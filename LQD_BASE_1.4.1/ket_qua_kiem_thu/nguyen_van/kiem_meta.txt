@@ -9,23 +9,23 @@
 ĐẠT  Plugin khác chèn hàm vào LQD_Stair trong bộ nhớ: từ chối
 ĐẠT  Plugin không nằm trong thư mục Plugins: từ chối
 LqdBase::LoiLuu: save_copy không tạo được thu_p.skp (trả về false)
-/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:336:in `luu_ban_sao'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:345:in `luu_ban_sao'
 /home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:60:in `chuan_bi'
 /home/claude/thu/ban/LQD_BASE_1.4.1/ma/thu_moi_truong.rb:28:in `block in viec'
 /home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
-/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:139:in `nhip_kin'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/vong_doi.rb:140:in `nhip_kin'
 /home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 /home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem.rb:18:in `chup_'
 /home/claude/thu/ban/LQD_BASE_1.4.1/kiem_thu_gia_lap/kiem.rb:38:in `block in <main>'
 ĐẠT  save_copy hỏng ngay từ đầu: từ chối, không chuyển sang save
 LqdBase::LoiLuu: save_copy không tạo được BASE-003.skp (trả về false)
-/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:336:in `luu_ban_sao'
-/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:314:in `luu'
-/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:505:in `luu_ca'
-/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:492:in `dung_ca'
-/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:432:in `block (2 levels) in viec_ca'
-/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:463:in `an_toan'
-/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:430:in `block in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:345:in `luu_ban_sao'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:323:in `luu'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:514:in `luu_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:501:in `dung_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:441:in `block (2 levels) in viec_ca'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:472:in `an_toan'
+/home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:439:in `block in viec_ca'
 /home/claude/thu/ban/LQD_BASE_1.4.1/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 ĐẠT  save_copy hỏng ở ca 3: dừng cả lượt, model đang mở không gắn file BASE
 ĐẠT  Plugin khác gọi hộp thoại khi đang chụp: tới hàm gốc
@@ -58,4 +58,4 @@ LqdBase::LoiLuu: save_copy không tạo được BASE-003.skp (trả về false)
 ĐẠT  Bộ công cụ và RBZ gốc không đổi
 ĐẠT  File plugin không đổi
 ĐẠT  Hộp thoại thật của plugin được trả lại sau khi chạy
-/home/claude/thu/cuoi/kiemmeta/a/BASE_20261230_200321_b92b0d
+/home/claude/thu/cuoi/kiemmeta/a/BASE_20261231_092612_78f5fa

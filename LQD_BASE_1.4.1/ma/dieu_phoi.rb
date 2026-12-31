@@ -211,21 +211,23 @@ module LqdBase
     # Lỗi gốc và lỗi dọn dẹp ghi riêng. Interrupt và lỗi hệ thống được ném tiếp sau khi đã giải phóng
     def bao_dut(loi, dir, sot, khi_loi, tu_bao)
       ten = CuaRa.loi(loi)
+      # In ra trước khi ghi bằng chứng: Console hỏng thì lỗi đó còn kịp vào bằng chứng
+      CuaRa.console "#{ten}\n#{(loi.backtrace || []).first(8).join("\n")}", sot
       begin
         if dir
           l = Luot.new(dir)
           l.log("LƯỢT BỊ ĐỨT. #{ten} (#{LqdBase.loai_dut(loi)}). Lượt CHƯA HOÀN THÀNH")
           sot.each { |x| l.log("LỖI DỌN DẸP. #{x}") }
-          l.kiem('DUT', 'luot' => 'CHƯA HOÀN THÀNH', 'loai' => LqdBase.loai_dut(loi), 'loi_goc' => ten, 'nguyen_nhan' => loi.cause && CuaRa.loi(loi.cause), 'vet' => (loi.backtrace || []).first(8), 'loi_don_dep' => sot)
+          l.kiem('DUT', 'luot' => 'CHƯA HOÀN THÀNH', 'loai' => LqdBase.loai_dut(loi), 'loi_goc' => ten, 'nguyen_nhan' => loi.cause && CuaRa.loi(loi.cause), 'vet' => (loi.backtrace || []).first(8), 'loi_don_dep' => sot, 'loi_console' => CuaRa.bao_loi_console)
+          l.log("Console không ghi được: #{CuaRa.loi_console}, #{CuaRa.so_loi_console} lần") if CuaRa.loi_console
         end
         them = khi_loi.call(loi, sot) if khi_loi # kèm kết quả dọn dẹp, để nơi báo lỗi không bỏ sót
-      rescue StandardError => e
+      rescue StandardError, NotImplementedError => e
         CuaRa.console("Không ghi được nhật ký: #{CuaRa.loi(e)}")
       end
-      CuaRa.console "#{ten}\n#{(loi.backtrace || []).first(8).join("\n")}", sot
       raise loi unless loi.is_a?(StandardError) || loi.is_a?(NotImplementedError)
       return if tu_bao
-      bao("#{"#{them}\n" if them.is_a?(String)}Dừng vì lỗi: #{CuaRa.chu_loi(loi)}\n#{sot.map { |x| "#{x}\n" }.join}#{dir ? 'Lượt này CHƯA hoàn thành. Các trường hợp đã xong vẫn còn, dùng lệnh 4 để chạy nốt.' : 'Chưa chụp gì.'}")
+      bao_an_toan("#{"#{them}\n" if them.is_a?(String)}Dừng vì lỗi: #{CuaRa.chu_loi(loi)}\n#{sot.map { |x| "#{x}\n" }.join}#{dir ? 'Lượt này CHƯA hoàn thành. Các trường hợp đã xong vẫn còn, dùng lệnh 4 để chạy nốt.' : 'Chưa chụp gì.'}")
     end
 
     # Chỉ có tác dụng giữa hai trường hợp. Trường hợp đang chạy sẽ chạy hết
@@ -235,6 +237,13 @@ module LqdBase
 
     def bao(text)
       CuaRa.hop(text)
+    end
+
+    # Hộp thoại sau một lỗi: hộp thoại hỏng thì ghi ra Console, không được thay chỗ lỗi gốc
+    def bao_an_toan(text)
+      bao(text)
+    rescue StandardError, NotImplementedError => e
+      CuaRa.console("Không hiện được hộp thoại: #{CuaRa.loi(e)}", text)
     end
 
     # ---------- Đọc lại một SKP (S3 đến S8) ----------

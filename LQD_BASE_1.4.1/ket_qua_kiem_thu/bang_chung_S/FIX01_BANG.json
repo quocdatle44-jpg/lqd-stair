@@ -1,0 +1,165 @@
+{
+  "nguon": "GIẢ LẬP, không phải SketchUp thật",
+  "bang": [
+    {
+      "bai": "S3-29",
+      "tinh_huong": "Đối chứng, mọi bước ghi được: ĐẠT ở cả bốn nơi, manifest đủ mọi file và khớp",
+      "KET_QUA.json": {
+        "dat": true,
+        "trang_thai": "ĐẠT",
+        "ly_do": [
+
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS.txt",
+          "trang_thai": "HỢP LỆ"
+        }
+      },
+      "SHA256SUMS.txt": "khớp",
+      "bo_nho_dat": true,
+      "hop_thoai": "ĐẠT  SketchUp 2022  22.0.316\nĐẠT  Ruby 2.7.2  2.7.2",
+      "doc_theo_quy_tac": "dat"
+    },
+    {
+      "bai": "S3-22",
+      "tinh_huong": "Đo đạt, không ghi được SHA256SUMS.txt: KET_QUA.json trên đĩa, bộ nhớ, hộp thoại đều KHÔNG ĐẠT, nêu đúng manifest",
+      "KET_QUA.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "KHÔNG GHI ĐƯỢC SHA256SUMS.txt (Errno::ENOSPC)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS.txt",
+          "trang_thai": "KHÔNG GHI ĐƯỢC. Nếu có file này thì không dùng"
+        }
+      },
+      "SHA256SUMS.txt": "không có",
+      "bo_nho_dat": false,
+      "hop_thoai": "Kiểm môi trường KHÔNG ĐẠT, chưa chụp gì.\nTỪ CHỐI. KHÔNG GHI ĐƯỢC SHA256SUMS.txt (Errno::ENOSPC)",
+      "doc_theo_quy_tac": "khong"
+    },
+    {
+      "bai": "S3-30",
+      "tinh_huong": "Manifest ghi được một phần rồi lỗi: phần dở để nguyên, KET_QUA.json KHÔNG ĐẠT và nói không dùng manifest",
+      "KET_QUA.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "KHÔNG GHI ĐƯỢC SHA256SUMS.txt (Errno::ENOSPC)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS.txt",
+          "trang_thai": "KHÔNG GHI ĐƯỢC. Nếu có file này thì không dùng"
+        }
+      },
+      "SHA256SUMS.txt": "có, không khớp",
+      "bo_nho_dat": false,
+      "hop_thoai": "Kiểm môi trường KHÔNG ĐẠT, chưa chụp gì.\nTỪ CHỐI. KHÔNG GHI ĐƯỢC SHA256SUMS.txt (Errno::ENOSPC)",
+      "doc_theo_quy_tac": "khong"
+    },
+    {
+      "bai": "S3-31",
+      "tinh_huong": "Manifest ghi không báo lỗi nhưng nội dung trên đĩa sai: đọc lại phát hiện, KHÔNG ĐẠT",
+      "KET_QUA.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "KHÔNG GHI ĐƯỢC SHA256SUMS.txt (IOError)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS.txt",
+          "trang_thai": "KHÔNG GHI ĐƯỢC. Nếu có file này thì không dùng"
+        }
+      },
+      "SHA256SUMS.txt": "có, không khớp",
+      "bo_nho_dat": false,
+      "hop_thoai": "Kiểm môi trường KHÔNG ĐẠT, chưa chụp gì.\nTỪ CHỐI. KHÔNG GHI ĐƯỢC SHA256SUMS.txt (IOError)",
+      "doc_theo_quy_tac": "khong"
+    },
+    {
+      "bai": "S3-32",
+      "tinh_huong": "Không ghi được KET_QUA.json ngay từ đầu, cả lần ghi lại: không có file, KHÔNG ĐẠT, nêu đúng KET_QUA",
+      "KET_QUA.json": "không có",
+      "SHA256SUMS.txt": "có, không khớp",
+      "bo_nho_dat": false,
+      "hop_thoai": "Kiểm môi trường KHÔNG ĐẠT, chưa chụp gì.\nTỪ CHỐI. KHÔNG GHI ĐƯỢC KET_QUA.json (Errno::ENOSPC); không dùng KET_QUA.json trong thư mục này, nếu có",
+      "doc_theo_quy_tac": "chua"
+    },
+    {
+      "bai": "S3-33",
+      "tinh_huong": "KET_QUA.json ghi dở rồi lỗi, lần sau ghi được: phần dở đổi tên giữ nguyên, KET_QUA.json mới ghi KHÔNG ĐẠT",
+      "KET_QUA.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "KHÔNG GHI ĐƯỢC KET_QUA.json (Errno::ENOSPC)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS.txt",
+          "trang_thai": "KHÔNG KHỚP KET_QUA.json, vì lần ghi đầu bị lỗi"
+        }
+      },
+      "SHA256SUMS.txt": "có, không khớp",
+      "bo_nho_dat": false,
+      "hop_thoai": "Kiểm môi trường KHÔNG ĐẠT, chưa chụp gì.\nTỪ CHỐI. KHÔNG GHI ĐƯỢC KET_QUA.json (Errno::ENOSPC)",
+      "doc_theo_quy_tac": "khong"
+    },
+    {
+      "bai": "S3-34",
+      "tinh_huong": "KET_QUA.json đã đủ từng byte nhưng lệnh ghi báo lỗi: đọc lại thấy đúng, coi là đã chốt, bốn nơi cùng ĐẠT",
+      "KET_QUA.json": {
+        "dat": true,
+        "trang_thai": "ĐẠT",
+        "ly_do": [
+
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS.txt",
+          "trang_thai": "HỢP LỆ"
+        }
+      },
+      "SHA256SUMS.txt": "khớp",
+      "bo_nho_dat": true,
+      "hop_thoai": "ĐẠT  SketchUp 2022  22.0.316\nĐẠT  Ruby 2.7.2  2.7.2",
+      "doc_theo_quy_tac": "dat"
+    },
+    {
+      "bai": "S3-35",
+      "tinh_huong": "Cả hai file đều không ghi được: hộp thoại nêu riêng từng lỗi",
+      "KET_QUA.json": "không có",
+      "SHA256SUMS.txt": "không có",
+      "bo_nho_dat": false,
+      "hop_thoai": "Kiểm môi trường KHÔNG ĐẠT, chưa chụp gì.\nTỪ CHỐI. KHÔNG GHI ĐƯỢC SHA256SUMS.txt (Errno::ENOSPC); KHÔNG GHI ĐƯỢC KET_QUA.json (Errno::ENOSPC); không dùng KET_QUA.json trong thư mục này, nếu có",
+      "doc_theo_quy_tac": "chua"
+    },
+    {
+      "bai": "S3-36",
+      "tinh_huong": "Đã có sẵn SHA256SUMS.txt: không ghi đè, KHÔNG ĐẠT",
+      "KET_QUA.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "KHÔNG GHI ĐƯỢC SHA256SUMS.txt (Errno::EEXIST)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS.txt",
+          "trang_thai": "KHÔNG GHI ĐƯỢC. Nếu có file này thì không dùng"
+        }
+      },
+      "SHA256SUMS.txt": "có, không khớp",
+      "bo_nho_dat": false,
+      "hop_thoai": "Kiểm môi trường KHÔNG ĐẠT, chưa chụp gì.\nTỪ CHỐI. KHÔNG GHI ĐƯỢC SHA256SUMS.txt (Errno::EEXIST)",
+      "doc_theo_quy_tac": "khong"
+    },
+    {
+      "bai": "S3-37",
+      "tinh_huong": "Đã có sẵn KET_QUA.json: để nguyên, không ghi đè, không đổi tên, KHÔNG ĐẠT, nói không dùng file đó",
+      "KET_QUA.json": "không có",
+      "SHA256SUMS.txt": "không có",
+      "bo_nho_dat": false,
+      "hop_thoai": "Kiểm môi trường KHÔNG ĐẠT, chưa chụp gì.\nTỪ CHỐI. KHÔNG GHI ĐƯỢC SHA256SUMS.txt (LqdBase::LoiBangChung); KHÔNG GHI ĐƯỢC KET_QUA.json (Errno::EEXIST); không dùng KET_QUA.json trong thư mục này, nếu có",
+      "doc_theo_quy_tac": "hong"
+    }
+  ]
+}

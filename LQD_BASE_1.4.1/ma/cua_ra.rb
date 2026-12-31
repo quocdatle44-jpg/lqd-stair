@@ -182,7 +182,12 @@ module LqdBase
       end
 
       def json(path, data)
-        file_moi(path, JSON.pretty_generate(sach(data)) + "\n", da_che: true)
+        file_moi(path, chu_json(data), da_che: true)
+      end
+
+      # Đúng các byte mà json sẽ ghi, để tính SHA256 trước khi ghi
+      def chu_json(data)
+        JSON.pretty_generate(sach(data)) + "\n"
       end
 
       # Chữ ký: che và tính lại mã hình, ghi gọn một dòng
@@ -213,8 +218,19 @@ module LqdBase
         path
       end
 
-      # Lớp lỗi của lần ghi Console hỏng gần nhất, để chẩn đoán
-      attr_accessor :loi_console
+      # Lớp lỗi của lần ghi Console hỏng gần nhất trong phiên, và số lần hỏng. Chỉ loại lỗi, không giữ nội dung
+      attr_accessor :loi_console, :so_loi_console
+
+      # Đầu phiên mới: lỗi của phiên trước không được tính cho phiên này
+      def quen_loi_console
+        @loi_console = nil
+        @so_loi_console = 0
+      end
+
+      # Để ghi vào bằng chứng. nil: Console không hỏng lần nào
+      def bao_loi_console
+        @loi_console && { 'loai' => @loi_console, 'so_lan' => @so_loi_console }
+      end
 
       # Trong SketchUp thật, $stdout là Sketchup::Console: puts là hàm riêng, chỉ write gọi được (đo ở lệnh 1, 30/12/2026).
       # Console hỏng thì ghi nhận rồi đi tiếp, không ném lỗi, để không che lỗi gốc. Dòng này hỏng thì vẫn thử dòng sau
@@ -225,6 +241,7 @@ module LqdBase
             $stdout.write(t.end_with?("\n") ? t : "#{t}\n")
           rescue StandardError, NotImplementedError => e
             @loi_console = e.class.to_s
+            @so_loi_console = @so_loi_console.to_i + 1
           end
         end
         nil

@@ -48,6 +48,7 @@ Bảng lệnh hiện ra. Chạy theo thứ tự, mỗi lần gõ lại dòng tr�
 | 6 | BAK-03 | Chọn thư mục gốc, rồi thư mục cùng tên ở nơi sao lưu |
 
 - Mỗi lần kiểm môi trường tạo một thư mục `KIEM_MOI_TRUONG_...` ở nơi lưu kết quả, kể cả khi không đạt. Trong đó mỗi lần đo có một file riêng, và `DON_DEP.json` ghi kết quả dọn dẹp.
+- `KET_QUA.json` là kết luận cuối cùng, ghi sau cùng. Chỉ là ĐẠT khi có `"dat": true` **và** SHA256 của nó khớp `SHA256SUMS.txt`. Không có file này là chưa đạt. Dừng giữa chừng thì kết luận là CHƯA HOÀN THÀNH.
 - Hộp thoại kết quả luôn có dòng **Dọn dẹp**: sạch hoàn toàn, còn file nào (nêu tên), hoặc không xác định được. Khác "sạch hoàn toàn" là KHÔNG ĐẠT. Đừng tự xóa file được nêu tên trước khi gửi kết quả.
 - Kết quả kiểm môi trường chỉ dùng cho lần mở SketchUp này. Tắt SketchUp rồi mở lại thì công cụ tự đo lại trước khi chụp.
 - **Trước mỗi lệnh 1, 2, 3, 4, 6, công cụ hỏi xin dùng model đang mở.** Đọc cảnh báo, bấm OK, rồi gõ `DONG`. Bấm Cancel, để trống hoặc gõ sai đều là hủy: model giữ nguyên, không có gì được tạo.

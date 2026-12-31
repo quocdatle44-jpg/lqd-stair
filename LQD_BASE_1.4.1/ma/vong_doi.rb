@@ -89,6 +89,7 @@ module LqdBase
 
     def bat_dau_phien!
       ket_phien
+      CuaRa.quen_loi_console
       dung_quyen_model_dau! # người dùng phải đã cho phép dùng đúng model này
       raise LoiMoFile, "SketchUp này không có đủ hai mã thành công của open_file (#{ma_mo.size}/2), không chạy" unless ma_mo.size == 2
       NhatKyApi.bat_dau # chưa chỉ định chỗ ghi nhật ký thì chưa gọi được API nào
@@ -539,7 +540,7 @@ module LqdBase
     def lay_ban_chep
       ds = @ban_chep || []
       @ban_chep = []
-      ds.each { |q| q['da_xoa_ban_chep'] = @tam.nil? || !File.exist?(File.join(@tam, q['ban_chep'])) }
+      ds.each { |q| q['da_xoa_ban_chep'] = @tam.nil? || trang_thai_tep(File.join(@tam, q['ban_chep']))[0] == :khong }
     end
 
     # Ngay sau save hoặc open_file: tệp nào đang được mở thì vào sổ là đang mở, trước mọi phép kiểm.

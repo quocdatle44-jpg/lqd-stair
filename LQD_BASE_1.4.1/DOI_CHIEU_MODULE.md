@@ -38,7 +38,7 @@ Cột "Thiết kế" là mục trong `../thiet_ke/BASE_1.4.0/THIET_KE_LQD_BASE_1
 | 14.2 | Lệnh 2 năm ca, BASE-082 cuối, rồi SIG-02 | `dieu_phoi.rb` `CHUP_THU`, `chay_tiep`, `chay_sig02` | N14-L2, L2a, L2b; N4-C7a, C7b |
 | 14.2 | Kết luận riêng của lệnh 2: thiếu ca hoặc SIG-02 không đủ chín bài thì KHÔNG ĐẠT | `dieu_phoi.rb` `xet_chup_thu`; `bao_cao.rb` | N14-L2c đến L2l; KN-167 đến KN-174 |
 
-Yêu cầu ở `trao_doi/040` (thiết kế `../thiet_ke/BASE_1.4.1/`):
+Yêu cầu ở `trao_doi/040` và `trao_doi/042` (thiết kế `../thiet_ke/BASE_1.4.1/`):
 
 | Yêu cầu | Module, hàm | Bài thử | Kiểm ngược |
 |---|---|---|---|
@@ -46,6 +46,11 @@ Yêu cầu ở `trao_doi/040` (thiết kế `../thiet_ke/BASE_1.4.1/`):
 | S-2 Console | `cua_ra.rb` `console` | S2-01 đến S2-09 | KN-181 đến 184 |
 | S-3 kết quả dọn dẹp | `tep_tam.rb` `ghi_lan_don`, `don_tam`, `ket_qua_don`, `cau_don`; `thu_moi_truong.rb` `ghi_don`, `ket_thuc`; `dieu_phoi.rb` `bao_dut` | S3-01 đến S3-21 | KN-185 đến 195 |
 | S-4 mất, đổi, không đọc được | `thu_moi_truong.rb` `loi_tep`, `kiem_tep!` | S4-01 đến S4-10 | KN-196 đến 198 |
+| FIX-01 trình tự ghi | `thu_moi_truong.rb` `chot` và các hàm đi kèm; `cua_ra.rb` `chu_json` | S3-22, S3-29 đến S3-39 | KN-199 đến 209 |
+| FIX-02 người dùng dừng | `thu_moi_truong.rb` `do_moi_truong`, `ket_luan`, `da_lam` | S3-16, S3-27, S3-28 | KN-210 đến 213, KN-194 |
+| FIX-03 không xác minh được | `tep_tam.rb` `trang_thai_tep`, `xoa_tam`, `tep_trong_tam`, `don_tam`, `dang_ky`; `thu_moi_truong.rb` `loi_tep`, `kiem_tep!` | S3-23, 24, 40 đến 42; S4-11 đến S4-16 | KN-214 đến 224 |
+| FIX-04 Interrupt | `thu_moi_truong.rb` `hong`; `dieu_phoi.rb` `bao_an_toan`, `bao_dut` | S3-15, 25, 26 | KN-225 đến 227 |
+| FIX-05 lỗi Console | `cua_ra.rb` `console`, `bao_loi_console`; `vong_doi.rb` `bat_dau_phien!` | S2-05, 07, 10, 11, 12 | KN-228 đến 230 |
 | S-5 đường dẫn Windows | `kiem_thu_gia_lap/gia_lap.rb` | S5-01 đến S5-05, S1-16 | S1-16 |
 | S-6 đối chiếu API | `../thiet_ke/BASE_1.4.1/DOI_CHIEU_API_THAT.md` | S6-01 đến S6-11 | |
 

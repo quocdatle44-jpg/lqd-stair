@@ -1,0 +1,99 @@
+{
+  "ly_do": [
+    "Người dùng dừng giữa chừng",
+    "Thay model đạt 0/80",
+    "Để yên đạt 4/36",
+    "Chu trình đầy đủ chưa đạt"
+  ],
+  "chua_xong": true,
+  "loai_loi": null,
+  "da_lam": {
+    "thay_model": 0,
+    "de_yen": 4,
+    "lenh_api": 4
+  },
+  "nguon": "GIẢ LẬP. Không phải kết quả trong SketchUp thật: CHƯA XÁC MINH",
+  "luc": "2026-12-31 10:05:56 +0700",
+  "luu_y": "Chỉ phản ánh các lần vừa đo, không chứng minh API luôn đúng. Chỉ có giá trị trong lần mở SketchUp này, với LQD_Stair là extension duy nhất",
+  "thu_muc": "KIEM_MOI_TRUONG_20261231_100556_376ac8",
+  "so_lenh_api": 4,
+  "so_file_rb_roi_o_plugins": 0,
+  "doi_chung_am": {
+    "so_lan_kiem": 4,
+    "bao_sai": 0
+  },
+  "doi_chung_duong": {
+    "tao_moi": {
+      "ten": "Tạo model mới",
+      "so_lan": 0,
+      "dat": 0,
+      "su_kien_dung": 0,
+      "moc_doi_dung": {
+        "layer": 0,
+        "style": 0,
+        "entities": 0
+      },
+      "object_id_doi": 0
+    },
+    "mo_khac": {
+      "ten": "Mở file khác",
+      "so_lan": 0,
+      "dat": 0,
+      "su_kien_dung": 0,
+      "moc_doi_dung": {
+        "layer": 0,
+        "style": 0,
+        "entities": 0
+      },
+      "object_id_doi": 0
+    },
+    "mo_lai": {
+      "ten": "Mở lại đúng file cũ",
+      "so_lan": 0,
+      "dat": 0,
+      "su_kien_dung": 0,
+      "moc_doi_dung": {
+        "layer": 0,
+        "style": 0,
+        "entities": 0
+      },
+      "object_id_doi": 0
+    },
+    "mo_ban_sao": {
+      "ten": "Mở bản sao cùng nội dung",
+      "so_lan": 0,
+      "dat": 0,
+      "su_kien_dung": 0,
+      "moc_doi_dung": {
+        "layer": 0,
+        "style": 0,
+        "entities": 0
+      },
+      "object_id_doi": 0
+    }
+  },
+  "chu_trinh_day_du": null,
+  "chi_tiet": [
+
+  ],
+  "tom_tat": "0/80 lần thay model, 4/36 lần để yên, chu trình đầy đủ KHÔNG ĐẠT, 4 lệnh API",
+  "don_dep": {
+    "dat": true,
+    "trang_thai": "SẠCH HOÀN TOÀN",
+    "file_con_lai": [
+
+    ],
+    "loi": [
+
+    ],
+    "bang_chung": "DON_DEP.json"
+  },
+  "cau_don": "Dọn dẹp: SẠCH HOÀN TOÀN.",
+  "loi_console": null,
+  "manifest": {
+    "ten": "SHA256SUMS.txt",
+    "trang_thai": "HỢP LỆ"
+  },
+  "trang_thai": "CHƯA HOÀN THÀNH",
+  "dat": false
+}

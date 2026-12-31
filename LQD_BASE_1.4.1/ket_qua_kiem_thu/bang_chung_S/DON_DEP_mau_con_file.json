@@ -1,15 +1,15 @@
 {
   "dat": false,
   "trang_thai": "CÒN FILE CHƯA DỌN",
-  "thoi_diem": "2026-12-30 20:44:50 +0700",
+  "thoi_diem": "2026-12-31 10:05:47 +0700",
   "ket_qua_xoa": [
     {
       "lan": 1,
-      "luc": "2026-12-30 20:44:48.101",
+      "luc": "2026-12-31 10:05:45.533",
       "buoc": "sau khi đóng model",
       "da_xoa": [
-        "nhap_28224d83.skp",
-        "nhap_28224d83.skb"
+        "nhap_9d3db744.skp",
+        "nhap_9d3db744.skb"
       ],
       "con_lai": [
 
@@ -17,11 +17,11 @@
     },
     {
       "lan": 2,
-      "luc": "2026-12-30 20:44:48.441",
+      "luc": "2026-12-31 10:05:45.835",
       "buoc": "sau khi đóng model",
       "da_xoa": [
-        "nhap_782b98bb.skp",
-        "nhap_782b98bb.skb"
+        "nhap_90918358.skp",
+        "nhap_90918358.skb"
       ],
       "con_lai": [
 
@@ -29,10 +29,10 @@
     },
     {
       "lan": 3,
-      "luc": "2026-12-30 20:44:48.444",
+      "luc": "2026-12-31 10:05:45.838",
       "buoc": "sau khi đóng model",
       "da_xoa": [
-        "tam_13_ct_truoc_5b1628cd_256e9a57.skp"
+        "tam_13_ct_truoc_08c25744_5d59a05b.skp"
       ],
       "con_lai": [
 
@@ -40,10 +40,10 @@
     },
     {
       "lan": 4,
-      "luc": "2026-12-30 20:44:48.447",
+      "luc": "2026-12-31 10:05:45.841",
       "buoc": "sau khi đóng model",
       "da_xoa": [
-        "tam_14_ct_cuoi_ae3cb261_6e8006ce.skp"
+        "tam_14_ct_cuoi_d493446b_c264a59d.skp"
       ],
       "con_lai": [
 
@@ -51,11 +51,11 @@
     },
     {
       "lan": 5,
-      "luc": "2026-12-30 20:44:49.450",
+      "luc": "2026-12-31 10:05:46.843",
       "buoc": "CT-9",
       "da_xoa": [
-        "ct_cuoi_ae3cb261.skp",
-        "ct_truoc_5b1628cd.skp",
+        "ct_cuoi_d493446b.skp",
+        "ct_truoc_08c25744.skp",
         "thu_khac.skp",
         "thu_q.skp"
       ],
@@ -69,7 +69,7 @@
     },
     {
       "lan": 6,
-      "luc": "2026-12-30 20:44:50.453",
+      "luc": "2026-12-31 10:05:47.847",
       "buoc": "cuối phiên",
       "da_xoa": [
 

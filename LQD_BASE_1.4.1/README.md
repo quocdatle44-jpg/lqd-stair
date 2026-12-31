@@ -2,11 +2,12 @@
 
 Công cụ chụp chuẩn BASE cho LQD_Stair 1.30.1 nguyên gốc. Độc lập, không sửa plugin.
 
-**Trạng thái: mã và bài thử giả lập, chờ rà soát. CHƯA chạy trong SketchUp thật, CHƯA được phép chạy, chưa nghiệm thu GĐ1.** Bản 1.4.0 đã chạy lệnh 1 một lần trên SketchUp thật và KHÔNG ĐẠT; bản này sửa các lỗi lộ ra từ lần đó (`../trao_doi/040_tu_chatgpt.md`).
+**Trạng thái: mã và bài thử giả lập, chờ rà soát. CHƯA chạy trong SketchUp thật, CHƯA được phép chạy, chưa nghiệm thu GĐ1.** Bản 1.4.0 đã chạy lệnh 1 một lần trên SketchUp thật và KHÔNG ĐẠT; bản này sửa các lỗi lộ ra từ lần đó (`../trao_doi/040_tu_chatgpt.md`, `../trao_doi/042_tu_chatgpt.md`).
 
 | File | Nội dung |
 |---|---|
-| **`BAO_CAO_KIEM_THU_1.4.1.md`** | Kết quả thử giả lập, bằng chứng S-1 đến S-6 |
+| **`BAO_CAO_KIEM_THU_1.4.1_LAN_2.md`** | Mới nhất: FIX-01 đến FIX-05 theo 042, kết quả chạy lại toàn bộ |
+| `BAO_CAO_KIEM_THU_1.4.1.md` | Lần 1, giữ nguyên: bằng chứng S-1 đến S-6 |
 | `PHIEN_BAN.txt` | Phiên bản, gốc mã |
 | `DOI_CHIEU_MODULE.md` | Từng yêu cầu ứng với module và bài thử nào |
 | `HUONG_DAN.md` | Cách chạy trên SketchUp 2022, chỉ sau khi được cho phép |

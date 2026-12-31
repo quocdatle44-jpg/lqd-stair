@@ -24,7 +24,9 @@ module LqdBase
     # cap: tệp do save tạo, SketchUp tự tạo thêm .skb cùng tên
     def dang_ky(path, cap: false)
       raise LoiSoHuu, "Từ chối ghi sổ tệp ngoài thư mục tạm: #{File.basename(path)}" unless trong_tam?(path)
-      raise LoiSoHuu, "Tệp tạm đã tồn tại trước khi tạo: #{File.basename(path)}" if File.exist?(path)
+      tt, l = trang_thai_tep(path)
+      raise LoiSoHuu, "Tệp tạm đã tồn tại trước khi tạo: #{File.basename(path)}" if tt == :co
+      raise LoiSoHuu, "Không xác minh được tệp tạm đã có sẵn hay chưa: #{File.basename(path)} (#{l})" unless tt == :khong
       so_tep << path unless so_tep.include?(path)
       so_tep << skb(path) if cap && !so_tep.include?(skb(path))
       path
@@ -60,10 +62,26 @@ module LqdBase
       'không xác định được đường dẫn'
     end
 
-    def con_tep?(f)
-      File.exist?(f)
-    rescue StandardError
-      true # không kiểm được thì không được coi là đã hết
+    # [:co], [:khong] hoặc [:khong_ro, loại lỗi]. Chỉ ENOENT mới chứng minh là không có. File.exist? và File.directory?
+    # trả false cả khi không kiểm được, nên không dùng để kết luận là đã hết
+    def trang_thai_tep(f)
+      File.lstat(f)
+      [:co]
+    rescue Errno::ENOENT
+      [:khong]
+    rescue StandardError => e
+      [:khong_ro, e.class.to_s]
+    end
+
+    # Sau khi xóa: Windows có thể báo lỗi truy cập trong lúc chờ xóa hẳn, nên hỏi lại vài lần
+    def trang_thai_cho(f)
+      tt = nil
+      5.times do |i|
+        sleep(0.1 * i) if i > 0
+        tt = trang_thai_tep(f)
+        break unless tt[0] == :khong_ro
+      end
+      tt
     end
 
     def ten_tep(f)
@@ -71,9 +89,10 @@ module LqdBase
     end
 
     # Trả về các tệp còn lại. Tệp ngoài sổ, ngoài thư mục tạm, hoặc của model tạm còn mở thì không động tới.
-    # Thử lại vì Windows có thể nhả tệp chậm. Mỗi lần gọi được ghi một mục vào sổ dọn dẹp. luc: đang dọn ở bước nào
+    # Không xác minh được trạng thái thì để nguyên tệp và coi là còn. Thử lại vì Windows có thể nhả tệp chậm.
+    # Mỗi lần gọi được ghi một mục vào sổ dọn dẹp. luc: đang dọn ở bước nào
     def xoa_tam(files, luc = 'khác')
-      ds = files.compact.uniq { |f| begin; chuan_path(f); rescue StandardError; f; end }.select { |f| con_tep?(f) }
+      ds = files.compact.uniq { |f| begin; chuan_path(f); rescue StandardError; f; end }.reject { |f| trang_thai_tep(f)[0] == :khong }
       return [] if ds.empty?
       dang = tep_dang_mo
       mo = dang && (dang + (@model_tam || []).select(&:con_mo?).flat_map { |t| [chuan_path(t.path), chuan_path(skb(t.path))] })
@@ -81,21 +100,30 @@ module LqdBase
       ly = ds.map { |f| [f, ly_do_khong_xoa(f, so, mo)] }.to_h.compact
       giu, con = ds.partition { |f| ly[f] }
       loi = {}
+      mu = {} # tệp chưa xác minh được, theo lần hỏi gần nhất
       5.times do |i|
         break if con.empty?
         sleep(0.1 * i) if i > 0
         con = con.select do |f|
-          begin
-            File.chmod(0o666, f) # tệp thử có thể đang chỉ đọc
-            File.delete(f)
-          rescue SystemCallError => e
-            loi[f] = e.class.to_s
+          tt, l = trang_thai_tep(f)
+          if tt == :co
+            begin
+              File.chmod(0o666, f) # tệp thử có thể đang chỉ đọc
+              File.delete(f)
+            rescue SystemCallError => e
+              loi[f] = e.class.to_s
+            end
+            tt, l = trang_thai_tep(f)
           end
-          con_tep?(f)
+          tt == :khong_ro ? mu[f] = l : mu.delete(f)
+          tt != :khong
         end
       end
       lai = giu + con
-      ghi_lan_don(luc, ds - lai, lai.map { |f| { 'ten' => ten_tep(f), 'ly_do' => ly[f] || 'không xóa được', 'loi' => loi[f] } })
+      ghi_lan_don(luc, ds - lai, lai.map do |f|
+        x = { 'ten' => ten_tep(f), 'ly_do' => ly[f] || (mu[f] ? 'không xác minh được trạng thái' : 'không xóa được'), 'loi' => mu[f] || loi[f] }
+        mu[f] ? x.merge('khong_ro' => true) : x
+      end)
       lai
     end
 
@@ -134,7 +162,9 @@ module LqdBase
       case d['trang_thai']
       when DON_SACH then 'Dọn dẹp: SẠCH HOÀN TOÀN.'
       when DON_CON then "Dọn dẹp: CÒN #{d['file_con_lai'].size} FILE CHƯA DỌN: #{d['file_con_lai'].map { |x| "#{x['ten']} (#{[x['ly_do'], x['loi']].compact.join(', ')})" }.join('; ')}.#{" #{d['loi'].join('; ')}." unless d['loi'].empty?}"
-      else "Dọn dẹp: KHÔNG XÁC ĐỊNH ĐƯỢC trạng thái. #{d['loi'].join('; ')}."
+      else
+        con = d['file_con_lai'].map { |x| "#{x['ten']} (#{[x['ly_do'], x['loi']].compact.join(', ')})" }
+        "Dọn dẹp: KHÔNG XÁC ĐỊNH ĐƯỢC trạng thái. #{(con + d['loi']).join('; ')}."
       end
     end
 
@@ -147,8 +177,16 @@ module LqdBase
       nil
     end
 
+    # Danh sách rỗng chỉ khi chưa có thư mục tạm, thư mục đã chắc chắn không còn, hoặc liệt kê được và thấy trống.
+    # Không xác minh hoặc không liệt kê được thì báo lỗi, không trả danh sách rỗng
     def tep_trong_tam
-      @tam && File.directory?(@tam) ? Ghi.liet_ke(@tam).map { |f| File.join(@tam, f) } : []
+      return [] unless @tam
+      tt, l = trang_thai_tep(@tam)
+      return [] if tt == :khong
+      raise LoiBangChung, "Không xác minh được thư mục tạm (#{l})" unless tt == :co
+      Ghi.liet_ke(@tam).map { |f| File.join(@tam, f) }
+    rescue SystemCallError, IOError => e
+      raise LoiBangChung, "Không liệt kê được thư mục tạm (#{e.class})"
     end
 
     # Tệp không do công cụ ghi sổ
@@ -158,31 +196,31 @@ module LqdBase
     end
 
     # Dọn cả thư mục tạm. Trả về những gì còn lại, không giả định là đã sạch.
-    # @don_cuoi: tình trạng sau lần dọn này; nil nghĩa là chưa biết
+    # @don_cuoi: tình trạng sau lần dọn này; nil nghĩa là chưa biết. Chỉ kết luận sạch khi thư mục chắc chắn không còn
     def don_tam
       @don_cuoi = nil
-      unless @tam && File.exist?(@tam)
-        @don_cuoi = { tt: DON_SACH, con: [] }
-        return []
-      end
-      con = xoa_tam(tep_trong_tam, 'cuối phiên')
+      con = @tam ? xoa_tam(tep_trong_tam, 'cuối phiên') : []
       ds = con.empty? ? [] : @so_don.last['con_lai']
-      if con.empty?
+      if con.empty? && @tam
+        loi = nil
         begin
-          Dir.rmdir(@tam)
+          Dir.rmdir(@tam) unless trang_thai_tep(@tam)[0] == :khong
         rescue SystemCallError => e
-          if File.exist?(@tam)
-            con = [@tam]
-            ds = [{ 'ten' => '(thư mục tạm)', 'ly_do' => 'không xóa được', 'loi' => e.class.to_s }]
-          end
+          loi = e.class.to_s
+        end
+        tt, l = trang_thai_cho(@tam)
+        unless tt == :khong
+          con = [@tam]
+          ds = [{ 'ten' => '(thư mục tạm)', 'ly_do' => tt == :co ? 'không xóa được' : 'không xác minh được trạng thái', 'loi' => l || loi }]
+          ds[0]['khong_ro'] = true if tt == :khong_ro
         end
       end
-      if con.empty?
+      if con.empty? && @tam
         @tam_cu = @tam
         @tam = nil
         @so_tep = []
       end
-      @don_cuoi = { tt: con.empty? ? DON_SACH : DON_CON, con: ds }
+      @don_cuoi = { tt: con.empty? ? DON_SACH : ds.any? { |x| x['khong_ro'] } ? DON_KHONG_RO : DON_CON, con: ds }
       con
     rescue StandardError, NotImplementedError => e
       @don_cuoi = { tt: DON_KHONG_RO, con: [], loi: "lỗi khi đang dọn: #{CuaRa.loi(e)}" }

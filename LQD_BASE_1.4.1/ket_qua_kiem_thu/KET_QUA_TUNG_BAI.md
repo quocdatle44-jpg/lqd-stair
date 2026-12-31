@@ -1105,9 +1105,9 @@ Thường 381/381. META 374/374.
 | N5-CK6 | N5-CK6 Còn sót một tọa độ: không tạo bản công khai nào, không nêu giá trị bị sót | - | ĐẠT |
 | N5-CK7 | N5-CK7 GeoReference đã bỏ ở mọi file | - | ĐẠT |
 
-## kiem7.rb, bài mới S1 đến S6 của 1.4.1
+## kiem7.rb, bài S1 đến S6 và FIX-01 đến FIX-05 của 1.4.1
 
-Thường 75/75. META 75/75.
+Thường 107/107. META 107/107.
 
 | ID | Bài | Thường | META |
 |---|---|---|---|
@@ -1136,6 +1136,9 @@ Thường 75/75. META 75/75.
 | S2-05 | S2-05 Console lỗi ở dòng giữa: không ném lỗi, vẫn ghi dòng sau, có ghi nhận loại lỗi | ĐẠT | ĐẠT |
 | S2-06 | S2-06 Vẫn che trước khi ghi | ĐẠT | ĐẠT |
 | S2-07 | S2-07 Lệnh 1 lỗi trong khi Console cũng hỏng: lỗi gốc và kết quả dọn dẹp còn nguyên ở KET_QUA và hộp thoại | ĐẠT | ĐẠT |
+| S2-10 | S2-10 Lỗi Console của lệnh 1 có trong KET_QUA.json: loại lỗi và số lần, không có nội dung | ĐẠT | ĐẠT |
+| S2-11 | S2-11 Phiên sau, Console bình thường: lỗi Console của phiên trước không được tính | ĐẠT | ĐẠT |
+| S2-12 | S2-12 Lượt chụp đứt trong khi Console hỏng: file DUT và nhật ký có lỗi Console, lỗi gốc còn nguyên | ĐẠT | ĐẠT |
 | S2-08 | S2-08 Lệnh 1 lỗi, Console bình thường: in được lỗi gốc và vết, không có NoMethodError | ĐẠT | ĐẠT |
 | S2-09 | S2-09 Quét mã: không còn $stdout.puts, puts, print, warn | ĐẠT | ĐẠT |
 | S3-01 | S3-01 Dọn sạch bình thường: ĐẠT, DON_DEP đủ trường, có từng lần dọn đánh số liên tục, ba nơi khớp nhau | ĐẠT | ĐẠT |
@@ -1152,12 +1155,33 @@ Thường 75/75. META 75/75.
 | S3-12 | S3-12 Không ghi được DON_DEP.json dù đo đạt và dọn sạch: KHÔNG ĐẠT, nêu ở KET_QUA và hộp thoại | ĐẠT | ĐẠT |
 | S3-13 | S3-13 Lệnh 1 đứt và không ghi được DON_DEP.json: hộp thoại có cả lỗi gốc và lỗi ghi | ĐẠT | ĐẠT |
 | S3-14 | S3-14 Không ghi được KET_QUA.json: KHÔNG ĐẠT, có DON_DEP.json, hộp thoại nêu rõ | ĐẠT | ĐẠT |
-| S3-15 | S3-15 Bị ngắt bằng Interrupt: vẫn ghi DON_DEP.json và KET_QUA.json, dọn sạch | ĐẠT | ĐẠT |
-| S3-16 | S3-16 Người dùng dừng giữa chừng: có DON_DEP.json, hộp thoại nêu kết quả dọn dẹp | ĐẠT | ĐẠT |
+| S3-15 | S3-15 Bị ngắt bằng Interrupt: đủ DON_DEP.json, KET_QUA.json, manifest khớp; có hộp thoại sau khi đã ghi bằng chứng; rồi Interrupt gốc được ném tiếp | ĐẠT | ĐẠT |
+| S3-25 | S3-25 Hộp thoại hỏng khi đang báo Interrupt: vẫn ném đúng Interrupt gốc, bằng chứng đủ | ĐẠT | ĐẠT |
+| S3-26 | S3-26 Hộp thoại hỏng khi đang báo lỗi thường: không che lỗi gốc, Console có cả hai | ĐẠT | ĐẠT |
+| S3-16 | S3-16 Người dùng dừng giữa chừng: đủ DON_DEP.json, KET_QUA.json, manifest khớp; CHƯA HOÀN THÀNH, KHÔNG ĐẠT; có lý do dừng và số việc đã làm; không có quyền chụp | ĐẠT | ĐẠT |
+| S3-27 | S3-27 Dừng sau khi đã thay model: số liệu trong file và hộp thoại đúng số thật | ĐẠT | ĐẠT |
+| S3-28 | S3-28 Dừng lệnh 1 khi nó chạy kèm lệnh chụp: không chụp, không tạo lượt | ĐẠT | ĐẠT |
 | S3-17 | S3-17 Lệnh 1 chạy kèm lệnh chụp mà dọn chưa sạch: không chụp, không tạo lượt | ĐẠT | ĐẠT |
 | S3-18 | S3-18 Không đóng được model thử: không thử xóa tệp đang mở, nêu lý do, ba nơi khớp | ĐẠT | ĐẠT |
 | S3-19 | S3-19 Mọi DON_DEP.json và KET_QUA.json: không có thư mục tạm hay thư mục trên máy | ĐẠT | ĐẠT |
 | S3-20 | S3-20 BAK-03 đứt mà còn tệp tạm: nêu ở file và hộp thoại | ĐẠT | ĐẠT |
+| S3-29 | S3-29 Đối chứng, mọi bước ghi được: ĐẠT ở cả bốn nơi, manifest đủ mọi file và khớp | ĐẠT | ĐẠT |
+| S3-22 | S3-22 Đo đạt, không ghi được SHA256SUMS.txt: KET_QUA.json trên đĩa, bộ nhớ, hộp thoại đều KHÔNG ĐẠT, nêu đúng manifest | ĐẠT | ĐẠT |
+| S3-30 | S3-30 Manifest ghi được một phần rồi lỗi: phần dở để nguyên, KET_QUA.json KHÔNG ĐẠT và nói không dùng manifest | ĐẠT | ĐẠT |
+| S3-31 | S3-31 Manifest ghi không báo lỗi nhưng nội dung trên đĩa sai: đọc lại phát hiện, KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| S3-32 | S3-32 Không ghi được KET_QUA.json ngay từ đầu, cả lần ghi lại: không có file, KHÔNG ĐẠT, nêu đúng KET_QUA | ĐẠT | ĐẠT |
+| S3-33 | S3-33 KET_QUA.json ghi dở rồi lỗi, lần sau ghi được: phần dở đổi tên giữ nguyên, KET_QUA.json mới ghi KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| S3-34 | S3-34 KET_QUA.json đã đủ từng byte nhưng lệnh ghi báo lỗi: đọc lại thấy đúng, coi là đã chốt, bốn nơi cùng ĐẠT | ĐẠT | ĐẠT |
+| S3-35 | S3-35 Cả hai file đều không ghi được: hộp thoại nêu riêng từng lỗi | ĐẠT | ĐẠT |
+| S3-36 | S3-36 Đã có sẵn SHA256SUMS.txt: không ghi đè, KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| S3-37 | S3-37 Đã có sẵn KET_QUA.json: để nguyên, không ghi đè, không đổi tên, KHÔNG ĐẠT, nói không dùng file đó | ĐẠT | ĐẠT |
+| S3-38 | S3-38 Chạy thêm hai lần, một đạt một lỗi: không file bằng chứng cũ nào bị đổi | ĐẠT | ĐẠT |
+| S3-39 | S3-39 Lúc đang dọn dẹp, trước khi chốt: chưa được coi là đã đạt | ĐẠT | ĐẠT |
+| S3-23 | S3-23 Không stat được thư mục tạm lúc dọn: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên | ĐẠT | ĐẠT |
+| S3-24 | S3-24 Không liệt kê được thư mục tạm lúc dọn: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên | ĐẠT | ĐẠT |
+| S3-40 | S3-40 Không liệt kê được thư mục tạm từ đầu: dừng ngay ở phép kiểm đầu tiên: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên | ĐẠT | ĐẠT |
+| S3-41 | S3-41 Một tệp tạm không xác minh được: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên | ĐẠT | ĐẠT |
+| S3-42 | S3-42 Chỉ không xác minh được trong chốc lát sau khi xóa: hỏi lại, kết luận theo lần xác minh được | ĐẠT | ĐẠT |
 | S3-21 | S3-21 Chưa từng chạy tới bước dọn thư mục tạm: KHÔNG XÁC ĐỊNH, không đạt | ĐẠT | ĐẠT |
 | S4-01 | S4-01 Mọi tệp đúng SHA256: đạt | ĐẠT | ĐẠT |
 | S4-02 | S4-02 Xóa tệp sau khi ghi SHA256: báo không tồn tại | ĐẠT | ĐẠT |
@@ -1166,6 +1190,14 @@ Thường 75/75. META 75/75.
 | S4-05 | S4-05 Lỗi đọc giữa chừng (IOError): cũng là không đọc được | ĐẠT | ĐẠT |
 | S4-06 | S4-06 Tệp mất đúng lúc đang đọc: báo không tồn tại | ĐẠT | ĐẠT |
 | S4-07 | S4-07 Nhiều tệp, mỗi tệp một tình trạng: nêu riêng từng tệp, không nêu tệp còn tốt | ĐẠT | ĐẠT |
+| S4-11 | S4-11 Không xác minh được tệp còn hay mất do quyền truy cập: báo đúng loại, không nói là mất; không xóa | ĐẠT | ĐẠT |
+| S4-13 | S4-13 Tệp còn, đọc được nội dung nhưng không đọc được metadata: không kết luận là mất, không xóa | ĐẠT | ĐẠT |
+| S4-14 | S4-14 Vừa mất tệp, vừa không xác minh được, vừa không liệt kê được thư mục: nêu đủ cả ba | ĐẠT | ĐẠT |
+| S4-15 | S4-15 Không xác minh được tệp đã có sẵn hay chưa: từ chối ghi sổ, nên về sau không thể xóa nhầm | ĐẠT | ĐẠT |
+| S4-12 | S4-12 (Errno::EACCES) Dir.rmdir thất bại: KHÔNG XÁC ĐỊNH, không coi là đã xóa | ĐẠT | ĐẠT |
+| S4-12 | S4-12 (Errno::EIO) Dir.rmdir thất bại: KHÔNG XÁC ĐỊNH, không coi là đã xóa | ĐẠT | ĐẠT |
+| S4-12 | S4-12 (lstat đọc được) Dir.rmdir thất bại: CÒN FILE CHƯA DỌN, không coi là đã xóa | ĐẠT | ĐẠT |
+| S4-16 | S4-16 Đối chứng: thư mục chắc chắn không còn (ENOENT) thì mới là sạch | ĐẠT | ĐẠT |
 | S4-08 | S4-08 Tệp lạ vẫn bị báo như cũ | ĐẠT | ĐẠT |
 | S4-09 | S4-09 P bị đổi nội dung giữa lệnh 1: dừng, L2, thông báo đúng loại | ĐẠT | ĐẠT |
 | S4-10 | S4-10 P bị mất giữa lệnh 1: dừng, L2, thông báo đúng loại | ĐẠT | ĐẠT |

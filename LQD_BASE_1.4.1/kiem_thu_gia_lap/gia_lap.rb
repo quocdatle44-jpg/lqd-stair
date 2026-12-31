@@ -603,7 +603,7 @@ end
 # Định nghĩa đè thẳng, không prepend, để bài thử vẫn thay được từng hàm
 def gach(p) p.to_s.tr('\\', '/') end # cho bài thử: đọc đường dẫn mà không phụ thuộc kiểu dấu
 class << File
-  %i[exist? file? directory? size size? readable? writable? stat delete unlink chmod open binread read basename dirname].each do |t|
+  %i[lstat exist? file? directory? size size? readable? writable? stat delete unlink chmod open binread read basename dirname].each do |t|
     g = :"goc_#{t.to_s.delete('?')}#{'_h' if t.to_s.end_with?('?')}"
     alias_method g, t
     define_method(t) do |*a, **k, &b|

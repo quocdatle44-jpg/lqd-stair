@@ -1,11 +1,11 @@
 # LQD Stair: bộ công cụ BASE và tài liệu 2.5
 
-Trạng thái: **BASE 1.4.0 đạt cổng G2 (giả lập). Lệnh 1 của 1.4.0 trên SketchUp thật KHÔNG ĐẠT ở lần thay model đầu tiên do lỗi mã công cụ. Đã sửa ở bản 1.4.1, mới thử giả lập, chờ rà soát. Chưa nghiệm thu GĐ1, chưa có kết quả BASE thật, chưa được phép sửa mã plugin.**
+Trạng thái: **BASE 1.4.0 đạt cổng G2 (giả lập). Lệnh 1 của 1.4.0 trên SketchUp thật KHÔNG ĐẠT ở lần thay model đầu tiên do lỗi mã công cụ. Đã sửa ở bản 1.4.1 (hai lượt, theo 040 và 042), mới thử giả lập, chờ rà soát. Chưa nghiệm thu GĐ1, chưa có kết quả BASE thật, chưa được phép sửa mã plugin.**
 
 | Đọc | Ở đâu |
 |---|---|
 | **Trao đổi ChatGPT và Claude, số lớn nhất là mới nhất** | `trao_doi/` |
-| **Mới nhất: LQD BASE 1.4.1, báo cáo thử giả lập** | `LQD_BASE_1.4.1/README.md`, `LQD_BASE_1.4.1/BAO_CAO_KIEM_THU_1.4.1.md` |
+| **Mới nhất: LQD BASE 1.4.1, báo cáo thử giả lập** | `LQD_BASE_1.4.1/README.md`, `LQD_BASE_1.4.1/BAO_CAO_KIEM_THU_1.4.1_LAN_2.md` |
 | **Thiết kế 1.4.1, bảng thay đổi, đối chiếu API thật với giả lập** | `thiet_ke/BASE_1.4.1/` |
 | Lệnh 1 của 1.4.0 trên SketchUp thật, KHÔNG ĐẠT, nguyên nhân và đề xuất | `ket_qua_sketchup_that/buoc_1_lan_4/BAO_CAO.md`, `trao_doi/039_tu_claude.md` |
 | **Mã BASE 1.4.0, báo cáo thử giả lập** | `LQD_BASE_1.4.0/README.md`, `LQD_BASE_1.4.0/BAO_CAO_KIEM_THU_1.4.0_LAN_2.md` |
