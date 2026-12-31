@@ -1,0 +1,34 @@
+{
+ "id": "MT-BS-11",
+ "nguon": "SketchUp thật",
+ "luc": "2026-12-31 12:45:39 +0700",
+ "cach": "Mở bản sao cùng nội dung",
+ "dat": true,
+ "object_id_doi": false,
+ "moc_doi": {
+  "layer": true,
+  "style": true,
+  "entities": true
+ },
+ "path_dung": true,
+ "sau_cung_trong": true,
+ "tra_ve": 0,
+ "lenh_do": "open_file",
+ "moc_cu_con_khop": {
+  "layer": false,
+  "style": false,
+  "entities": false
+ },
+ "su_kien": [
+  {
+   "loai": "mở file",
+   "path": "<tạm>/thu_q.skp"
+  }
+ ],
+ "su_kien_dung": true,
+ "giay": 0.065,
+ "so_nhat_ky": [
+  215,
+  217
+ ]
+}

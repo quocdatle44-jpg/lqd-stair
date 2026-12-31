@@ -1,0 +1,62 @@
+{
+ "dat": true,
+ "trang_thai": "SẠCH HOÀN TOÀN",
+ "thoi_diem": "2026-12-31 12:45:41 +0700",
+ "ket_qua_xoa": [
+  {
+   "lan": 1,
+   "luc": "2026-12-31 12:45:21.207",
+   "buoc": "sau khi đóng model",
+   "da_xoa": [
+    "nhap_80c096c5.skp",
+    "nhap_80c096c5.skb"
+   ],
+   "con_lai": []
+  },
+  {
+   "lan": 2,
+   "luc": "2026-12-31 12:45:41.511",
+   "buoc": "sau khi đóng model",
+   "da_xoa": [
+    "nhap_0687c198.skp",
+    "nhap_0687c198.skb"
+   ],
+   "con_lai": []
+  },
+  {
+   "lan": 3,
+   "luc": "2026-12-31 12:45:41.656",
+   "buoc": "sau khi đóng model",
+   "da_xoa": [
+    "tam_1_ct_truoc_4d610123_2ce527d0.skp"
+   ],
+   "con_lai": []
+  },
+  {
+   "lan": 4,
+   "luc": "2026-12-31 12:45:41.803",
+   "buoc": "sau khi đóng model",
+   "da_xoa": [
+    "tam_2_ct_cuoi_c126f03f_6619cf1f.skp"
+   ],
+   "con_lai": []
+  },
+  {
+   "lan": 5,
+   "luc": "2026-12-31 12:45:41.808",
+   "buoc": "CT-9",
+   "da_xoa": [
+    "ct_cuoi_c126f03f.skp",
+    "ct_truoc_4d610123.skp",
+    "thu_khac.skp",
+    "thu_p.skp",
+    "thu_q.skp"
+   ],
+   "con_lai": []
+  }
+ ],
+ "file_con_lai": [],
+ "loi": [],
+ "nguon": "SketchUp thật",
+ "ghi_chu": "ket_qua_xoa ghi từng lần xóa theo thứ tự. trang_thai, file_con_lai là tình trạng sau lần dọn cuối cùng. Chỉ ghi tên file"
+}

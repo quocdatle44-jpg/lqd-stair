@@ -1,0 +1,2648 @@
+{
+ "ly_do": [],
+ "chua_xong": false,
+ "loai_loi": null,
+ "da_lam": {
+  "thay_model": 80,
+  "de_yen": 36,
+  "lenh_api": 252
+ },
+ "nguon": "SketchUp thật",
+ "luc": "2026-12-31 12:45:41 +0700",
+ "luu_y": "Chỉ phản ánh các lần vừa đo, không chứng minh API luôn đúng. Chỉ có giá trị trong lần mở SketchUp này, với LQD_Stair là extension duy nhất",
+ "thu_muc": "KIEM_MOI_TRUONG_20261231_124520_a66862",
+ "so_lenh_api": 252,
+ "doi_chung_am": {
+  "so_lan_kiem": 36,
+  "bao_sai": 0
+ },
+ "doi_chung_duong": {
+  "tao_moi": {
+   "ten": "Tạo model mới",
+   "so_lan": 20,
+   "dat": 20,
+   "su_kien_dung": 20,
+   "moc_doi_dung": {
+    "layer": 20,
+    "style": 20,
+    "entities": 20
+   },
+   "object_id_doi": 0
+  },
+  "mo_khac": {
+   "ten": "Mở file khác",
+   "so_lan": 20,
+   "dat": 20,
+   "su_kien_dung": 20,
+   "moc_doi_dung": {
+    "layer": 20,
+    "style": 20,
+    "entities": 20
+   },
+   "object_id_doi": 0
+  },
+  "mo_lai": {
+   "ten": "Mở lại đúng file cũ",
+   "so_lan": 20,
+   "dat": 20,
+   "su_kien_dung": 20,
+   "moc_doi_dung": {
+    "layer": 20,
+    "style": 20,
+    "entities": 20
+   },
+   "object_id_doi": 0
+  },
+  "mo_ban_sao": {
+   "ten": "Mở bản sao cùng nội dung",
+   "so_lan": 20,
+   "dat": 20,
+   "su_kien_dung": 20,
+   "moc_doi_dung": {
+    "layer": 20,
+    "style": 20,
+    "entities": 20
+   },
+   "object_id_doi": 0
+  }
+ },
+ "chu_trinh_day_du": true,
+ "chi_tiet": [
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-01",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0674,
+   "so_nhat_ky": [
+    5,
+    6
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-02",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0616,
+   "so_nhat_ky": [
+    7,
+    8
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-03",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0592,
+   "so_nhat_ky": [
+    9,
+    10
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-04",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0774,
+   "so_nhat_ky": [
+    11,
+    12
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-05",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0701,
+   "so_nhat_ky": [
+    13,
+    14
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-06",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0586,
+   "so_nhat_ky": [
+    15,
+    16
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-07",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0642,
+   "so_nhat_ky": [
+    17,
+    18
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-08",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0606,
+   "so_nhat_ky": [
+    19,
+    20
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-09",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0644,
+   "so_nhat_ky": [
+    21,
+    22
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-10",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0583,
+   "so_nhat_ky": [
+    23,
+    24
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-11",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.061,
+   "so_nhat_ky": [
+    25,
+    26
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-12",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0599,
+   "so_nhat_ky": [
+    27,
+    28
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-13",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0596,
+   "so_nhat_ky": [
+    29,
+    30
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-14",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0589,
+   "so_nhat_ky": [
+    31,
+    32
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-15",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0606,
+   "so_nhat_ky": [
+    33,
+    34
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-16",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0738,
+   "so_nhat_ky": [
+    35,
+    36
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-17",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0602,
+   "so_nhat_ky": [
+    37,
+    38
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-18",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0581,
+   "so_nhat_ky": [
+    39,
+    40
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-19",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0609,
+   "so_nhat_ky": [
+    41,
+    42
+   ]
+  },
+  {
+   "cach": "Tạo model mới",
+   "dat": true,
+   "id": "MT-TM-20",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": null,
+   "lenh_do": "close",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "tạo mới",
+     "path": ""
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0627,
+   "so_nhat_ky": [
+    43,
+    44
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-01",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0678,
+   "so_nhat_ky": [
+    45,
+    47
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-02",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0692,
+   "so_nhat_ky": [
+    48,
+    50
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-03",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.068,
+   "so_nhat_ky": [
+    51,
+    53
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-04",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0675,
+   "so_nhat_ky": [
+    54,
+    56
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-05",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0827,
+   "so_nhat_ky": [
+    57,
+    59
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-06",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0671,
+   "so_nhat_ky": [
+    60,
+    62
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-07",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0777,
+   "so_nhat_ky": [
+    63,
+    65
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-08",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0676,
+   "so_nhat_ky": [
+    66,
+    68
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-09",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0668,
+   "so_nhat_ky": [
+    69,
+    71
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-10",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0663,
+   "so_nhat_ky": [
+    72,
+    74
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-11",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0659,
+   "so_nhat_ky": [
+    75,
+    77
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-12",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0685,
+   "so_nhat_ky": [
+    78,
+    80
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-13",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0669,
+   "so_nhat_ky": [
+    81,
+    83
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-14",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0683,
+   "so_nhat_ky": [
+    84,
+    86
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-15",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0662,
+   "so_nhat_ky": [
+    87,
+    89
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-16",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0665,
+   "so_nhat_ky": [
+    90,
+    92
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-17",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0654,
+   "so_nhat_ky": [
+    93,
+    95
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-18",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0737,
+   "so_nhat_ky": [
+    96,
+    98
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-19",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0664,
+   "so_nhat_ky": [
+    99,
+    101
+   ]
+  },
+  {
+   "cach": "Mở file khác",
+   "dat": true,
+   "id": "MT-MK-20",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_khac.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0741,
+   "so_nhat_ky": [
+    102,
+    104
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-01",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0673,
+   "so_nhat_ky": [
+    105,
+    108
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-02",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0656,
+   "so_nhat_ky": [
+    109,
+    112
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-03",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0675,
+   "so_nhat_ky": [
+    113,
+    116
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-04",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0652,
+   "so_nhat_ky": [
+    117,
+    120
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-05",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0682,
+   "so_nhat_ky": [
+    121,
+    124
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-06",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0685,
+   "so_nhat_ky": [
+    125,
+    128
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-07",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0661,
+   "so_nhat_ky": [
+    129,
+    132
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-08",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0675,
+   "so_nhat_ky": [
+    133,
+    136
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-09",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0803,
+   "so_nhat_ky": [
+    137,
+    140
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-10",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0682,
+   "so_nhat_ky": [
+    141,
+    144
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-11",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0682,
+   "so_nhat_ky": [
+    145,
+    148
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-12",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.071,
+   "so_nhat_ky": [
+    149,
+    152
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-13",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0712,
+   "so_nhat_ky": [
+    153,
+    156
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-14",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0689,
+   "so_nhat_ky": [
+    157,
+    160
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-15",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0682,
+   "so_nhat_ky": [
+    161,
+    164
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-16",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0689,
+   "so_nhat_ky": [
+    165,
+    168
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-17",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0674,
+   "so_nhat_ky": [
+    169,
+    172
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-18",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.068,
+   "so_nhat_ky": [
+    173,
+    176
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-19",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.067,
+   "so_nhat_ky": [
+    177,
+    180
+   ]
+  },
+  {
+   "cach": "Mở lại đúng file cũ",
+   "dat": true,
+   "id": "MT-ML-20",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_p.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0677,
+   "so_nhat_ky": [
+    181,
+    184
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-01",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0698,
+   "so_nhat_ky": [
+    185,
+    187
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-02",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0786,
+   "so_nhat_ky": [
+    188,
+    190
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-03",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0665,
+   "so_nhat_ky": [
+    191,
+    193
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-04",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.068,
+   "so_nhat_ky": [
+    194,
+    196
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-05",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0659,
+   "so_nhat_ky": [
+    197,
+    199
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-06",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.067,
+   "so_nhat_ky": [
+    200,
+    202
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-07",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0662,
+   "so_nhat_ky": [
+    203,
+    205
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-08",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0661,
+   "so_nhat_ky": [
+    206,
+    208
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-09",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0646,
+   "so_nhat_ky": [
+    209,
+    211
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-10",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0664,
+   "so_nhat_ky": [
+    212,
+    214
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-11",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.065,
+   "so_nhat_ky": [
+    215,
+    217
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-12",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0672,
+   "so_nhat_ky": [
+    218,
+    220
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-13",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0697,
+   "so_nhat_ky": [
+    221,
+    223
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-14",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0698,
+   "so_nhat_ky": [
+    224,
+    226
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-15",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0651,
+   "so_nhat_ky": [
+    227,
+    229
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-16",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0663,
+   "so_nhat_ky": [
+    230,
+    232
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-17",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0782,
+   "so_nhat_ky": [
+    233,
+    235
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-18",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0659,
+   "so_nhat_ky": [
+    236,
+    238
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-19",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.0675,
+   "so_nhat_ky": [
+    239,
+    241
+   ]
+  },
+  {
+   "cach": "Mở bản sao cùng nội dung",
+   "dat": true,
+   "id": "MT-BS-20",
+   "object_id_doi": false,
+   "moc_doi": {
+    "layer": true,
+    "style": true,
+    "entities": true
+   },
+   "path_dung": true,
+   "sau_cung_trong": true,
+   "tra_ve": 0,
+   "lenh_do": "open_file",
+   "moc_cu_con_khop": {
+    "layer": false,
+    "style": false,
+    "entities": false
+   },
+   "su_kien": [
+    {
+     "loai": "mở file",
+     "path": "<tạm>/thu_q.skp"
+    }
+   ],
+   "su_kien_dung": true,
+   "giay": 0.065,
+   "so_nhat_ky": [
+    242,
+    244
+   ]
+  }
+ ],
+ "tom_tat": "80/80 lần thay model, 36/36 lần để yên, chu trình đầy đủ ĐẠT, 252 lệnh API",
+ "don_dep": {
+  "dat": true,
+  "trang_thai": "SẠCH HOÀN TOÀN",
+  "file_con_lai": [],
+  "loi": [],
+  "bang_chung": "DON_DEP.json"
+ },
+ "cau_don": "Dọn dẹp: SẠCH HOÀN TOÀN.",
+ "loi_console": null,
+ "manifest": {
+  "ten": "SHA256SUMS.txt",
+  "trang_thai": "HỢP LỆ"
+ },
+ "trang_thai": "ĐẠT",
+ "dat": true
+}
