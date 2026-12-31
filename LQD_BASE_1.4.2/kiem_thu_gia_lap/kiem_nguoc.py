@@ -266,7 +266,7 @@ C9=[
 ('L2 Không đọc lại sau khi ghi',CH,"      raise IOError, \"Đọc lại #{ten} khác nội dung đã ghi\" unless dung_tren_dia?(ten, nd)\n","",'C2'),
 ('L2 Bảng không có dòng của file kết luận',CH," << [KQ, Digest::SHA256.hexdigest(nd)]","",'C1'),
 ('L2 Không xác minh thư mục trước khi chốt',CH,"        raise LoiBangChung, l.first(5).map(&:last).join('; ') unless l.empty?\n","",'C3'),
-('L2 Không đối chiếu file với hồ sơ',CH,"      doi_chieu_ho_so\n      @kq","      @kq",'C3'),
+('L2 Không đối chiếu file với hồ sơ',CH,"      doi_chieu_ho_so\n      chot\n","      chot\n",'C3'),
 ('L2 dat không ở cuối file',CH,"@kq.reject { |k, _| %w[trang_thai dat].include?(k) }.merge(","@kq.merge(",'C1'),
 ('L2 Chỉ chốt một đợt, không ghi KHÔNG ĐẠT khi hỏng',CH,"      [true, true, false].each do","      [true].each do",'C2'),
 ('L2 Không có đợt không kèm bảng',CH,"      [true, true, false].each do","      [true, true].each do",'C2'),
@@ -323,6 +323,20 @@ C9=[
 ('L2 Nhật ký hỏng sau khi chốt làm lượt bị ghi là đứt',D,"      CuaRa.console(\"Không ghi được nhật ký: #{CuaRa.loi(e)}\")\n    end\n\n    # Số liệu","      raise\n    end\n\n    # Số liệu",'C2'),
 # chay.rb
 ('L2 chay.rb không nạp chot_lenh_2','../chay.rb'," chot_lenh_2 "," ",'C8'),
+# Lỗi Console (050), thêm vào CUỐI để không đổi ID của các phép trước
+('L2 Lỗi Console chỉ ghi lại, không hạ kết quả, như bản ở 049',CH,"      khong_dat(self.class.cau_console(l))\n","",'C10'),
+('L2 Không ghi thử Console khi lập kết luận',CH,"      CuaRa.console('LQD BASE, lệnh 2: lập kết luận') # ghi","      # ghi",'C10'),
+('L2 Không xét Console ngay trước điểm chốt',CH,"      raise LoiBangChung, self.class.cau_console(CuaRa.bao_loi_console) if @kq['dat'] && CuaRa.bao_loi_console\n","",'C10'),
+('L2 Lý do Console lặp lại mỗi đợt chốt',CH,"      return if l.nil? || @da_xet_console\n","      return if l.nil?\n",'C10'),
+('L2 Không ghi thử Console trước ca đầu',D,"            thu_console!('bắt đầu')\n","",'C10'),
+('L2 Không ghi thử Console sau từng nhịp',D,"          thu_console!(\"xong nhịp #{i + 1}/#{viec.size}\")\n","",'C10'),
+('L2 Console hỏng mà không dừng lượt',D,"      raise LoiBangChung, \"Dừng ở mốc","      nil && \"Dừng ở mốc",'C10'),
+('L2 Bỏ qua lỗi Console lúc tự đo môi trường',D,"        loi_mt = thu && do_moi ? CuaRa.bao_loi_console : nil\n","        loi_mt = nil\n",'C10'),
+('L2 Tính cả lỗi Console của phiên trước',D,"thu && do_moi ? CuaRa","thu ? CuaRa",'C10'),
+('L2 Không quên lỗi Console của phiên trước','vong_doi.rb',"      CuaRa.quen_loi_console\n","",'C10'),
+('L2 Nhật ký hỏng sau điểm chốt mà không báo',D,"      phu << 'không ghi được nhật ký chung' unless ghi_nhat_ky(","      ghi_nhat_ky(",'C10'),
+('L2 Console hỏng sau điểm chốt mà không báo',D,"      phu << \"Console không ghi được (#{CuaRa.loi_console})\" if CuaRa.so_loi_console.to_i > so_loi\n","",'C10'),
+('L2 Hộp thoại hỏng mà không ghi nhật ký',D,"      bao(text)\n      true\n    rescue StandardError, NotImplementedError => e\n      CuaRa.console(\"Không hiện được hộp thoại: #{CuaRa.loi(e)}\", text)\n","      bao(text)\n      true\n    rescue StandardError, NotImplementedError => e\n      CuaRa.console(\"Không hiện được hộp thoại: #{CuaRa.loi(e)}\", text)\n      true\n",'C10'),
 ]
 TAT=[('kiem5.rb',)+x for x in B]+[('kiem6.rb',)+x for x in C6]+[('kiem7.rb',)+x for x in C7]+[('kiem7.rb',)+x for x in C8]+[('kiem8.rb',)+x for x in C9]
 if len(sys.argv)>4: TAT=[x for x in TAT if (sys.argv[4]=='CU' and x[0]=='kiem5.rb') or any(c in x[1] for c in sys.argv[4:])] # "CU": chỉ các lớp có từ 1.3.1

@@ -5,7 +5,7 @@ Trạng thái: **BASE 1.4.0 đạt cổng G2 (giả lập). Lệnh 1 của 1.4.0
 | Đọc | Ở đâu |
 |---|---|
 | **Trao đổi ChatGPT và Claude, số lớn nhất là mới nhất** | `trao_doi/` |
-| **Mới nhất: LQD BASE 1.4.2, chốt kết luận lệnh 2, thử giả lập, chờ rà soát** | `LQD_BASE_1.4.2/README.md`, `LQD_BASE_1.4.2/BAO_CAO_KIEM_THU_1.4.2_LAN_2.md` |
+| **Mới nhất: LQD BASE 1.4.2, chốt kết luận lệnh 2, thử giả lập, chờ rà soát** | `LQD_BASE_1.4.2/README.md`, `LQD_BASE_1.4.2/BAO_CAO_KIEM_THU_1.4.2_LAN_3.md` |
 | **Thiết kế 1.4.2** | `thiet_ke/BASE_1.4.2/` |
 | LQD BASE 1.4.1, bản đã chạy lệnh 1 thật, báo cáo thử giả lập | `LQD_BASE_1.4.1/README.md`, `LQD_BASE_1.4.1/BAO_CAO_KIEM_THU_1.4.1_LAN_2.md` |
 | **Thiết kế 1.4.1, bảng thay đổi, đối chiếu API thật với giả lập** | `thiet_ke/BASE_1.4.1/` |

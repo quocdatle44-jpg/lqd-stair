@@ -971,7 +971,45 @@
     },
     {
       "bai": "C7-20",
-      "tinh_huong": "Console bị lỗi trong lượt: ghi loại lỗi và số lần vào kết luận, như lệnh 1",
+      "tinh_huong": "[050] Console hỏng khi lập kết luận: KHÔNG ĐẠT, có loại lỗi và số lần",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "Console không ghi được trước khi chốt (IOError, 1 lần)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "ngoai_le": [
+            "nhat_ky.log",
+            "SHA256SUMS_01.txt"
+          ]
+        }
+      },
+      "ban_nhap_con_lai": [
+
+      ],
+      "co_file_thu_hoi": false,
+      "cong_cu_doc": "khong_dat",
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- Console không ghi được trước khi chốt (IOError, 1 lần)"
+    },
+    {
+      "bai": "C7-23",
+      "tinh_huong": "File kết luận lạ xuất hiện sau khi đã xác minh thư mục, ngay trước lúc đổi tên: không đè, không đổi tên, KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": "không có",
+      "ban_nhap_con_lai": [
+        "KET_QUA_LENH_2_NHAP_01.txt"
+      ],
+      "co_file_thu_hoi": true,
+      "cong_cu_doc": "khong_dat",
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- KHÔNG CHỐT ĐƯỢC, bước đổi tên bản nháp thành KET_QUA_LENH_2.json (Errno::EEXIST: File exists - KET_QUA_LENH_2.json)"
+    },
+    {
+      "bai": "C10-01",
+      "tinh_huong": "Console bình thường: ghi thử trước ca đầu, sau cả bảy nhịp và khi lập kết luận; ĐẠT, loi_console là null",
       "KET_QUA_LENH_2.json": {
         "dat": true,
         "trang_thai": "ĐẠT",
@@ -996,16 +1034,380 @@
       "hop_thoai": "Xong. LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài.\nĐã đọc lại và xác minh KET_QUA_LENH_2.json."
     },
     {
-      "bai": "C7-23",
-      "tinh_huong": "File kết luận lạ xuất hiện sau khi đã xác minh thư mục, ngay trước lúc đổi tên: không đè, không đổi tên, KHÔNG ĐẠT",
-      "KET_QUA_LENH_2.json": "không có",
+      "bai": "C10-02",
+      "tinh_huong": "Console hỏng TRƯỚC khi chạy năm ca: dừng ngay, không chụp ca nào, KHÔNG ĐẠT, có DUT, model đã nhả",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "lượt bị đứt: Dừng ở mốc \"bắt đầu\": Console không ghi được (IOError, 1 lần)",
+          "BASE-001: chưa chụp",
+          "BASE-064: chưa chụp",
+          "BASE-085: chưa chụp",
+          "BASE-087: chưa chụp",
+          "BASE-082: chưa chụp",
+          "SIG-02 chưa chạy",
+          "chưa kiểm lại hoặc plugin không còn nguyên",
+          "Console không ghi được trước khi chốt (IOError, 3 lần)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "ngoai_le": [
+            "nhat_ky.log",
+            "SHA256SUMS_01.txt"
+          ]
+        }
+      },
+      "ban_nhap_con_lai": [
+
+      ],
+      "co_file_thu_hoi": false,
+      "cong_cu_doc": "khong_dat",
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "LỆNH 2: KHÔNG ĐẠT. 0/5 ca, SIG-02 0/9 bài.\n- lượt bị đứt: Dừng ở mốc \"bắt đầu\": Console không ghi được (IOError, 1 lần)"
+    },
+    {
+      "bai": "C10-03",
+      "tinh_huong": "Console hỏng lúc chính lệnh 2 đang đo môi trường, sau đó ghi lại được: vẫn dừng trước ca đầu, KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "lượt bị đứt: Dừng trước khi chụp: lúc kiểm môi trường, Console không ghi được (IOError, 1 lần)",
+          "BASE-001: chưa chụp",
+          "BASE-064: chưa chụp",
+          "BASE-085: chưa chụp",
+          "BASE-087: chưa chụp",
+          "BASE-082: chưa chụp",
+          "SIG-02 chưa chạy",
+          "chưa kiểm lại hoặc plugin không còn nguyên"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "ngoai_le": [
+            "nhat_ky.log",
+            "SHA256SUMS_01.txt"
+          ]
+        }
+      },
+      "ban_nhap_con_lai": [
+
+      ],
+      "co_file_thu_hoi": false,
+      "cong_cu_doc": "khong_dat",
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "LỆNH 2: KHÔNG ĐẠT. 0/5 ca, SIG-02 0/9 bài.\n- lượt bị đứt: Dừng trước khi chụp: lúc kiểm môi trường, Console không ghi được (IOError, 1 lần)"
+    },
+    {
+      "bai": "C10-04",
+      "tinh_huong": "Lỗi Console còn lại từ một phiên lệnh 1 trước, kết quả môi trường dùng lại: không tính cho lệnh 2, ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": true,
+        "trang_thai": "ĐẠT",
+        "ly_do": [
+
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "ngoai_le": [
+            "nhat_ky.log",
+            "SHA256SUMS_01.txt"
+          ]
+        }
+      },
+      "ban_nhap_con_lai": [
+
+      ],
+      "co_file_thu_hoi": false,
+      "cong_cu_doc": "dat",
+      "doc_tu_dia": "dat",
+      "hop_thoai": "Xong. LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài.\nĐã đọc lại và xác minh KET_QUA_LENH_2.json."
+    },
+    {
+      "bai": "C10-05",
+      "tinh_huong": "Console hỏng một lần TRONG ca thứ hai rồi ghi lại được: dừng sau ca đó, ba ca sau không chụp, KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "lượt bị đứt: Dừng ở mốc \"xong nhịp 2/7\": Console không ghi được (IOError, 1 lần)",
+          "BASE-085: chưa chụp",
+          "BASE-087: chưa chụp",
+          "BASE-082: chưa chụp",
+          "SIG-02 chưa chạy",
+          "chưa kiểm lại hoặc plugin không còn nguyên",
+          "Console không ghi được trước khi chốt (IOError, 1 lần)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "ngoai_le": [
+            "nhat_ky.log",
+            "SHA256SUMS_01.txt"
+          ]
+        }
+      },
+      "ban_nhap_con_lai": [
+
+      ],
+      "co_file_thu_hoi": false,
+      "cong_cu_doc": "khong_dat",
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "LỆNH 2: KHÔNG ĐẠT. 2/5 ca, SIG-02 0/9 bài.\n- lượt bị đứt: Dừng ở mốc \"xong nhịp 2/7\": Console không ghi được (IOError, 1 lần)"
+    },
+    {
+      "bai": "C10-06",
+      "tinh_huong": "Console hỏng ở SIG-02, đủ năm ca đã đạt: KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "lượt bị đứt: Dừng ở mốc \"xong nhịp 6/7\": Console không ghi được (IOError, 1 lần)",
+          "chưa kiểm lại hoặc plugin không còn nguyên",
+          "Console không ghi được trước khi chốt (IOError, 3 lần)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "ngoai_le": [
+            "nhat_ky.log",
+            "SHA256SUMS_01.txt"
+          ]
+        }
+      },
+      "ban_nhap_con_lai": [
+
+      ],
+      "co_file_thu_hoi": false,
+      "cong_cu_doc": "khong_dat",
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- lượt bị đứt: Dừng ở mốc \"xong nhịp 6/7\": Console không ghi được (IOError, 1 lần)"
+    },
+    {
+      "bai": "C10-07",
+      "tinh_huong": "Console hỏng ở nhịp cuối, mọi phép đo đều đạt: KHÔNG ĐẠT chỉ vì Console",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "lượt bị đứt: Dừng ở mốc \"xong nhịp 7/7\": Console không ghi được (IOError, 1 lần)",
+          "Console không ghi được trước khi chốt (IOError, 3 lần)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "ngoai_le": [
+            "nhat_ky.log",
+            "SHA256SUMS_01.txt"
+          ]
+        }
+      },
+      "ban_nhap_con_lai": [
+
+      ],
+      "co_file_thu_hoi": false,
+      "cong_cu_doc": "khong_dat",
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- lượt bị đứt: Dừng ở mốc \"xong nhịp 7/7\": Console không ghi được (IOError, 1 lần)"
+    },
+    {
+      "bai": "C10-08",
+      "tinh_huong": "Console hỏng KHI LẬP KẾT LUẬN: số đo, bảng và file kết luận vẫn được ghi, KHÔNG ĐẠT; CHUP_THU cũng không ghi đạt",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "Console không ghi được trước khi chốt (IOError, 1 lần)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "ngoai_le": [
+            "nhat_ky.log",
+            "SHA256SUMS_01.txt"
+          ]
+        }
+      },
+      "ban_nhap_con_lai": [
+
+      ],
+      "co_file_thu_hoi": false,
+      "cong_cu_doc": "khong_dat",
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- Console không ghi được trước khi chốt (IOError, 1 lần)"
+    },
+    {
+      "bai": "C10-09",
+      "tinh_huong": "Console hỏng NGAY TRƯỚC điểm chốt, sau mọi phép kiểm khác: không đổi tên bản nháp ĐẠT, chốt KHÔNG ĐẠT ở đợt sau",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "KHÔNG CHỐT ĐƯỢC, bước xét Console ngay trước khi chốt (LqdBase::LoiBangChung: Console không ghi được trước khi chốt (IOError, 1 lần))",
+          "Console không ghi được trước khi chốt (IOError, 1 lần)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_02.txt",
+          "trang_thai": "HỢP LỆ",
+          "ngoai_le": [
+            "nhat_ky.log",
+            "SHA256SUMS_02.txt"
+          ]
+        }
+      },
       "ban_nhap_con_lai": [
         "KET_QUA_LENH_2_NHAP_01.txt"
       ],
-      "co_file_thu_hoi": true,
+      "co_file_thu_hoi": false,
       "cong_cu_doc": "khong_dat",
       "doc_tu_dia": "khong_dat",
-      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- KHÔNG CHỐT ĐƯỢC, bước đổi tên bản nháp thành KET_QUA_LENH_2.json (Errno::EEXIST: File exists - KET_QUA_LENH_2.json)"
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- KHÔNG CHỐT ĐƯỢC, bước xét Console ngay trước khi chốt (LqdBase::LoiBangChung: Console không ghi được trước khi chốt (IOError, 1 lần))"
+    },
+    {
+      "bai": "C10-10",
+      "tinh_huong": "Console hỏng và không ghi được bảng SHA256: KHÔNG ĐẠT, nêu cả hai, lý do Console chỉ một lần",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "Console không ghi được trước khi chốt (IOError, 1 lần)",
+          "KHÔNG CHỐT ĐƯỢC, bước ghi SHA256SUMS_01.txt (Errno::ENOSPC: No space left on device - x)",
+          "KHÔNG CHỐT ĐƯỢC, bước ghi SHA256SUMS_01.txt (Errno::ENOSPC: No space left on device - x)"
+        ],
+        "manifest": {
+          "ten": null,
+          "trang_thai": "KHÔNG CÓ, vì không ghi được bảng SHA256"
+        }
+      },
+      "ban_nhap_con_lai": [
+
+      ],
+      "co_file_thu_hoi": false,
+      "cong_cu_doc": "khong_dat",
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "Xong. LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 9/9 bài.\n- Console không ghi được trước khi chốt (IOError, 1 lần)"
+    },
+    {
+      "bai": "C10-11",
+      "tinh_huong": "Console hỏng và không ghi được kết luận nào: CHƯA CHỐT",
+      "KET_QUA_LENH_2.json": "không có",
+      "ban_nhap_con_lai": [
+
+      ],
+      "co_file_thu_hoi": false,
+      "cong_cu_doc": "chua_chot",
+      "doc_tu_dia": "chua_chot",
+      "hop_thoai": "Xong. LỆNH 2: CHƯA CHỐT. 5/5 ca, SIG-02 9/9 bài.\nTrên đĩa KHÔNG có kết luận nào. Không được coi là đạt."
+    },
+    {
+      "bai": "C10-12",
+      "tinh_huong": "Sau điểm chốt, không ghi được nhật ký, Console còn tốt: kết luận không đổi, hộp thoại nói rõ",
+      "KET_QUA_LENH_2.json": {
+        "dat": true,
+        "trang_thai": "ĐẠT",
+        "ly_do": [
+
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "ngoai_le": [
+            "nhat_ky.log",
+            "SHA256SUMS_01.txt"
+          ]
+        }
+      },
+      "ban_nhap_con_lai": [
+
+      ],
+      "co_file_thu_hoi": false,
+      "cong_cu_doc": "dat",
+      "doc_tu_dia": "dat",
+      "hop_thoai": "Xong. LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài.\nĐã đọc lại và xác minh KET_QUA_LENH_2.json."
+    },
+    {
+      "bai": "C10-13",
+      "tinh_huong": "Sau điểm chốt, GHI NHẬT KÝ hỏng và Console cũng hỏng: kết luận không đổi, hộp thoại nêu cả hai",
+      "KET_QUA_LENH_2.json": {
+        "dat": true,
+        "trang_thai": "ĐẠT",
+        "ly_do": [
+
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "ngoai_le": [
+            "nhat_ky.log",
+            "SHA256SUMS_01.txt"
+          ]
+        }
+      },
+      "ban_nhap_con_lai": [
+
+      ],
+      "co_file_thu_hoi": false,
+      "cong_cu_doc": "dat",
+      "doc_tu_dia": "dat",
+      "hop_thoai": "Xong. LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài.\nĐã đọc lại và xác minh KET_QUA_LENH_2.json."
+    },
+    {
+      "bai": "C10-17",
+      "tinh_huong": "Lượt đứt vì lỗi khác trong khi Console cũng hỏng: nêu lỗi gốc trước, lỗi Console sau",
+      "KET_QUA_LENH_2.json": {
+        "dat": false,
+        "trang_thai": "KHÔNG ĐẠT",
+        "ly_do": [
+          "lượt bị đứt: lỗi gốc",
+          "SIG-02 chưa chạy",
+          "chưa kiểm lại hoặc plugin không còn nguyên",
+          "Console không ghi được trước khi chốt (IOError, 2 lần)"
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "ngoai_le": [
+            "nhat_ky.log",
+            "SHA256SUMS_01.txt"
+          ]
+        }
+      },
+      "ban_nhap_con_lai": [
+
+      ],
+      "co_file_thu_hoi": false,
+      "cong_cu_doc": "khong_dat",
+      "doc_tu_dia": "khong_dat",
+      "hop_thoai": "LỆNH 2: KHÔNG ĐẠT. 5/5 ca, SIG-02 0/9 bài.\n- lượt bị đứt: lỗi gốc"
+    },
+    {
+      "bai": "C10-19",
+      "tinh_huong": "Phiên kế tiếp sau một phiên hỏng Console, Console đã bình thường: ĐẠT; lượt hỏng trước vẫn KHÔNG ĐẠT",
+      "KET_QUA_LENH_2.json": {
+        "dat": true,
+        "trang_thai": "ĐẠT",
+        "ly_do": [
+
+        ],
+        "manifest": {
+          "ten": "SHA256SUMS_01.txt",
+          "trang_thai": "HỢP LỆ",
+          "ngoai_le": [
+            "nhat_ky.log",
+            "SHA256SUMS_01.txt"
+          ]
+        }
+      },
+      "ban_nhap_con_lai": [
+
+      ],
+      "co_file_thu_hoi": false,
+      "cong_cu_doc": "dat",
+      "doc_tu_dia": "dat",
+      "hop_thoai": "Xong. LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài.\nĐã đọc lại và xác minh KET_QUA_LENH_2.json."
     }
   ]
 }

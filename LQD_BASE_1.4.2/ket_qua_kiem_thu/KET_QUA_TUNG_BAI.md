@@ -1219,9 +1219,9 @@ Thường 107/107. META 107/107.
 | S6-11 | S6-11 Phiên bản SketchUp và Ruby của bộ giả lập đúng bản đã đo | ĐẠT | ĐẠT |
 | CUỐI-7 | CUỐI-7 Không lần nào thử xóa file của model đang mở | ĐẠT | ĐẠT |
 
-## kiem8.rb, bài C1 đến C9 của 1.4.2
+## kiem8.rb, bài C1 đến C10 của 1.4.2
 
-Thường 123/123. META 123/123.
+Thường 144/144. META 144/144.
 
 | ID | Bài | Thường | META |
 |---|---|---|---|
@@ -1331,7 +1331,7 @@ Thường 123/123. META 123/123.
 | C7-17 | C7-17 Trọn lệnh 2, bị ngắt ở hộp thoại cuối: không ghi DUT vào lượt đã chốt, chỉ thêm dòng ở nhật ký chung, kết luận vẫn đạt, ném lại | ĐẠT | ĐẠT |
 | C7-18 | C7-18 Trọn lệnh 2, bị ngắt khi đang ghi bảng SHA256: CHƯA HOÀN THÀNH, không đạt, có DUT, ném lại | ĐẠT | ĐẠT |
 | C7-19 | C7-19 File kết luận bị sửa thành false sau khi chốt: đọc là không đạt | ĐẠT | ĐẠT |
-| C7-20 | C7-20 Console bị lỗi trong lượt: ghi loại lỗi và số lần vào kết luận, như lệnh 1 | ĐẠT | ĐẠT |
+| C7-20 | C7-20 [050] Console hỏng khi lập kết luận: KHÔNG ĐẠT, có loại lỗi và số lần | ĐẠT | ĐẠT |
 | C7-21 | C7-21 Mọi tình huống chốt đã thử trong lần chạy này: không có trường hợp nào người đọc độc lập ra đạt mà công cụ không ra đạt, hoặc ngược lại | ĐẠT | ĐẠT |
 | C7-23 | C7-23 File kết luận lạ xuất hiện sau khi đã xác minh thư mục, ngay trước lúc đổi tên: không đè, không đổi tên, KHÔNG ĐẠT | ĐẠT | ĐẠT |
 | C7-22 | C7-22 File.rename đè được file có sẵn, nên phải kiểm trước khi đổi tên; C7-23 chứng minh có kiểm | ĐẠT | ĐẠT |
@@ -1348,3 +1348,24 @@ Thường 123/123. META 123/123.
 | C9-03 | C9-03 Kết quả của tiến trình SketchUp khác: không dùng, đo lại | ĐẠT | ĐẠT |
 | C9-04 | C9-04 Kết quả cũ là không đạt: không dùng, đo lại | ĐẠT | ĐẠT |
 | C9-05 | C9-05 Đo lại mà không đạt: không tạo lượt, không có kết luận lệnh 2 | ĐẠT | ĐẠT |
+| C10-01 | C10-01 Console bình thường: ghi thử trước ca đầu, sau cả bảy nhịp và khi lập kết luận; ĐẠT, loi_console là null | ĐẠT | ĐẠT |
+| C10-02 | C10-02 Console hỏng TRƯỚC khi chạy năm ca: dừng ngay, không chụp ca nào, KHÔNG ĐẠT, có DUT, model đã nhả | ĐẠT | ĐẠT |
+| C10-03 | C10-03 Console hỏng lúc chính lệnh 2 đang đo môi trường, sau đó ghi lại được: vẫn dừng trước ca đầu, KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| C10-04 | C10-04 Lỗi Console còn lại từ một phiên lệnh 1 trước, kết quả môi trường dùng lại: không tính cho lệnh 2, ĐẠT | ĐẠT | ĐẠT |
+| C10-05 | C10-05 Console hỏng một lần TRONG ca thứ hai rồi ghi lại được: dừng sau ca đó, ba ca sau không chụp, KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| C10-06 | C10-06 Console hỏng ở SIG-02, đủ năm ca đã đạt: KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| C10-07 | C10-07 Console hỏng ở nhịp cuối, mọi phép đo đều đạt: KHÔNG ĐẠT chỉ vì Console | ĐẠT | ĐẠT |
+| C10-08 | C10-08 Console hỏng KHI LẬP KẾT LUẬN: số đo, bảng và file kết luận vẫn được ghi, KHÔNG ĐẠT; CHUP_THU cũng không ghi đạt | ĐẠT | ĐẠT |
+| C10-09 | C10-09 Console hỏng NGAY TRƯỚC điểm chốt, sau mọi phép kiểm khác: không đổi tên bản nháp ĐẠT, chốt KHÔNG ĐẠT ở đợt sau | ĐẠT | ĐẠT |
+| C10-10 | C10-10 Console hỏng và không ghi được bảng SHA256: KHÔNG ĐẠT, nêu cả hai, lý do Console chỉ một lần | ĐẠT | ĐẠT |
+| C10-11 | C10-11 Console hỏng và không ghi được kết luận nào: CHƯA CHỐT | ĐẠT | ĐẠT |
+| C10-12 | C10-12 Sau điểm chốt, không ghi được nhật ký, Console còn tốt: kết luận không đổi, hộp thoại nói rõ | ĐẠT | ĐẠT |
+| C10-13 | C10-13 Sau điểm chốt, GHI NHẬT KÝ hỏng và Console cũng hỏng: kết luận không đổi, hộp thoại nêu cả hai | ĐẠT | ĐẠT |
+| C10-14 | C10-14 Hộp thoại cuối hỏng, Console còn tốt: câu kết luận ra Console, nhật ký ghi rõ, kết luận không đổi | ĐẠT | ĐẠT |
+| C10-15 | C10-15 XUẤT THÔNG BÁO hỏng và Console cũng hỏng: nhật ký ghi cả hai, kết luận không đổi, không ném lỗi | ĐẠT | ĐẠT |
+| C10-16 | C10-16 Cả nhật ký, hộp thoại và Console đều hỏng sau điểm chốt: không ném lỗi, kết luận trên đĩa không đổi | ĐẠT | ĐẠT |
+| C10-17 | C10-17 Lượt đứt vì lỗi khác trong khi Console cũng hỏng: nêu lỗi gốc trước, lỗi Console sau | ĐẠT | ĐẠT |
+| C10-18 | C10-18 Bị ngắt đúng lúc đang ghi Console trước điểm chốt: CHƯA HOÀN THÀNH, ném lại | ĐẠT | ĐẠT |
+| C10-19 | C10-19 Phiên kế tiếp sau một phiên hỏng Console, Console đã bình thường: ĐẠT; lượt hỏng trước vẫn KHÔNG ĐẠT | ĐẠT | ĐẠT |
+| C10-20 | C10-20 Lượt không phải lệnh 2: không ghi thử Console, chạy như trước | ĐẠT | ĐẠT |
+| C10-21 | C10-21 Danh sách nơi gọi Console đúng như bảng trong thiết kế | ĐẠT | ĐẠT |

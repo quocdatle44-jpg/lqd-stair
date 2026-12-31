@@ -54,7 +54,7 @@ Yêu cầu ở `trao_doi/040` và `trao_doi/042` (thiết kế `../thiet_ke/BASE
 | S-5 đường dẫn Windows | `kiem_thu_gia_lap/gia_lap.rb` | S5-01 đến S5-05, S1-16 | S1-16 |
 | S-6 đối chiếu API | `../thiet_ke/BASE_1.4.1/DOI_CHIEU_API_THAT.md` | S6-01 đến S6-11 | |
 
-Yêu cầu ở `trao_doi/044` câu 2, `trao_doi/046` và `trao_doi/048` (thiết kế `../thiet_ke/BASE_1.4.2/`):
+Yêu cầu ở `trao_doi/044` câu 2, `trao_doi/046`, `trao_doi/048` và `trao_doi/050` (thiết kế `../thiet_ke/BASE_1.4.2/`):
 
 | Yêu cầu | Module, hàm | Bài thử |
 |---|---|---|
@@ -66,6 +66,8 @@ Yêu cầu ở `trao_doi/044` câu 2, `trao_doi/046` và `trao_doi/048` (thiết
 | FIX-02: hộp thoại, công cụ, người đọc độc lập nói cùng một điều | `doc_lai`, `cau` | mọi bài qua `nhat_quan?`; C7-06 đến C7-09, C7-21 |
 | FIX-04: `chay.rb` nạp module | `chay.rb` | C8-00 đến C8-07 |
 | Kiểm môi trường của lệnh 2 | `thu_moi_truong.rb` (không đổi), `dieu_phoi.rb` `so_lieu_lenh_2` | C9-01 đến C9-05, C4-10, C4-11 |
+| Lỗi Console trước điểm chốt là dừng và KHÔNG ĐẠT | `dieu_phoi.rb` `kem_console`, `thu_console!`; `chot_lenh_2.rb` `xet_console`, `mot_dot` | C10-01 đến C10-11, C10-17 đến C10-19, C7-20 |
+| Lỗi ở thao tác phụ sau điểm chốt không đổi kết luận, có báo | `dieu_phoi.rb` `xet_chup_thu`, `ket_lenh_2` | C10-12 đến C10-16 |
 | Dừng, đứt, bị ngắt | `chay`, `dieu_phoi.rb` `xet_chup_thu`, `ket_lenh_2` | C4, C7-12 đến C7-18 |
 | Chỉ sửa trong phạm vi được giao | | C5, C8-03 |
 

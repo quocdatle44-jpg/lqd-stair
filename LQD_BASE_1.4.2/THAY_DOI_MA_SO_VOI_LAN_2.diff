@@ -1,0 +1,159 @@
+diff --git a/LQD_BASE_1.4.2/ma/chot_lenh_2.rb b/LQD_BASE_1.4.2/ma/chot_lenh_2.rb
+index e46e9eb..2f3da0c 100644
+--- a/LQD_BASE_1.4.2/ma/chot_lenh_2.rb
++++ b/LQD_BASE_1.4.2/ma/chot_lenh_2.rb
+@@ -133,10 +133,11 @@ module LqdBase
+     # bao_cao: có viết báo cáo hay không. Không ném StandardError. Interrupt trước điểm chốt: chốt là CHƯA HOÀN THÀNH rồi ném lại.
+     # Interrupt trong hoặc sau điểm chốt: đĩa quyết định; đã đổi tên xong thì kết luận giữ nguyên
+     def chay(bao_cao)
++      CuaRa.console('LQD BASE, lệnh 2: lập kết luận') # ghi thử lần cuối trước điểm chốt
++      xet_console
+       ghi_buoc('số đo CHUP_THU') { @luot.kiem('CHUP_THU', 'vai_tro' => "Số đo trước khi chốt, KHÔNG phải kết luận. Kết luận ở #{KQ}", 'dat' => @kq['dat'], 'tom_tat' => @kq['tom_tat'], 'can' => @kq['can'], 'ly_do' => @kq['ly_do'].dup) }
+       ghi_buoc('báo cáo') { BaoCao.viet(@luot) } if bao_cao
+       doi_chieu_ho_so
+-      @kq['loi_console'] = CuaRa.bao_loi_console
+       chot
+       doc_lai
+       self
+@@ -166,6 +167,20 @@ module LqdBase
+       khong_dat("Không đối chiếu được file với hồ sơ (#{e.class})")
+     end
+ 
++    # Console là điều kiện bắt buộc cho tới điểm chốt (048 điều kiện 30, 050 mục IV): hỏng một lần trong phiên là KHÔNG ĐẠT,
++    # kể cả khi sau đó đã ghi lại được. Gọi được nhiều lần, lý do chỉ ghi một lần
++    def xet_console
++      l = CuaRa.bao_loi_console
++      @kq['loi_console'] = l
++      return if l.nil? || @da_xet_console
++      @da_xet_console = true
++      khong_dat(self.class.cau_console(l))
++    end
++
++    def self.cau_console(l)
++      "Console không ghi được trước khi chốt (#{l['loai']}, #{l['so_lan']} lần)"
++    end
++
+     # ---------- Chốt ----------
+     # Đợt đầu chốt đúng kết quả đo. Hỏng ở đâu trước điểm chốt thì trên đĩa vẫn chưa có kết luận, nên chỉ cần đổi kết quả trong
+     # bộ nhớ thành KHÔNG ĐẠT rồi chốt đợt mới, bảng mới. Bảng vẫn không ghi được thì chốt KHÔNG ĐẠT không kèm bảng.
+@@ -173,6 +188,7 @@ module LqdBase
+     def chot
+       [true, true, false].each do |co_bang|
+         return if self.class.da_co?(@dir) # đã chốt, hoặc có file không do lần này tạo: để nguyên
++        xet_console
+         return if mot_dot(co_bang)
+       end
+     end
+@@ -191,6 +207,8 @@ module LqdBase
+         l = self.class.lech_thu_muc(@dir, bang, nhap: nhap)
+         raise LoiBangChung, l.first(5).map(&:last).join('; ') unless l.empty?
+       end
++      @buoc = 'xét Console ngay trước khi chốt'
++      raise LoiBangChung, self.class.cau_console(CuaRa.bao_loi_console) if @kq['dat'] && CuaRa.bao_loi_console
+       @buoc = "đổi tên bản nháp thành #{KQ}"
+       doi_ten(nhap, nd)
+       true
+diff --git a/LQD_BASE_1.4.2/ma/dieu_phoi.rb b/LQD_BASE_1.4.2/ma/dieu_phoi.rb
+index 7908c95..3d9552a 100644
+--- a/LQD_BASE_1.4.2/ma/dieu_phoi.rb
++++ b/LQD_BASE_1.4.2/ma/dieu_phoi.rb
+@@ -243,6 +243,7 @@ module LqdBase
+     # Hộp thoại sau một lỗi: hộp thoại hỏng thì ghi ra Console, không được thay chỗ lỗi gốc
+     def bao_an_toan(text)
+       bao(text)
++      true
+     rescue StandardError, NotImplementedError => e
+       CuaRa.console("Không hiện được hộp thoại: #{CuaRa.loi(e)}", text)
+     end
+@@ -660,11 +661,15 @@ module LqdBase
+     def chup(cha, chi: nil, khac: false, thu: false)
+       @luot = nil
+       return unless san_sang?(khac)
++      do_moi = !moi_truong_da_dat?
+       dam_bao_moi_truong(cha) do
++        # Lỗi Console lúc lệnh 2 tự đo môi trường thuộc về lượt này; mở phiên chụp sẽ quên nó nên phải lấy trước.
++        # Kết quả dùng lại của một phiên trước thì không
++        loi_mt = thu && do_moi ? CuaRa.bao_loi_console : nil
+         mo_phien do
+           @luot = Luot.tao(cha, khac, moi_truong_do)
+           vao_luot(@luot)
+-          chay_tiep(@luot, chi, thu)
++          chay_tiep(@luot, chi, thu, loi_mt)
+         end
+       end
+     end
+@@ -709,13 +714,14 @@ module LqdBase
+       xin_model_dau!
+     end
+ 
+-    def chay_tiep(luot, chi, thu = false)
++    def chay_tiep(luot, chi, thu = false, loi_mt = nil)
+       xong = luot.ho_so.select { |h| h['trang_thai'] == 'ĐÃ CHỤP' && h['sig01']['dat'] }.map { |h| h['id'] }
+       ds = DanhSach.tat_ca.reject { |c| xong.include?(c[:id]) || (chi && !chi.include?(c[:id])) }
+       ds = ds.sort_by { |c| chi.index(c[:id]) } if chi # đúng thứ tự danh sách được giao
+       viec = ds.map { |c| viec_ca(luot, c) }
+       viec << -> { chay_sig02(luot, thu) }
+       viec << -> { kiem_lai_plugin(luot) }
++      viec = kem_console(viec, loi_mt) if thu
+       xong_het = lambda do |bi_dung, sot|
+         sot.each { |x| luot.log("LỖI DỌN DẸP. #{x}") }
+         next ket_lenh_2(luot, bi_dung, sot) if thu
+@@ -730,13 +736,36 @@ module LqdBase
+       luot
+     end
+ 
++    # Lệnh 2: Console phải ghi được trước ca đầu và sau từng nhịp. Không mốc nào được bỏ qua, vì một lượt bình thường không có gì
++    # khác để ghi ra Console, nên không có lỗi chưa có nghĩa là Console còn tốt
++    def kem_console(viec, loi_mt)
++      viec.each_with_index.map do |v, i|
++        lambda do
++          if i.zero?
++            raise LoiBangChung, "Dừng trước khi chụp: lúc kiểm môi trường, Console không ghi được (#{loi_mt['loai']}, #{loi_mt['so_lan']} lần)" if loi_mt
++            thu_console!('bắt đầu')
++          end
++          v.call
++          thu_console!("xong nhịp #{i + 1}/#{viec.size}")
++        end
++      end
++    end
++
++    # Ghi một dòng. Phiên này đã hỏng Console lần nào, kể cả lần không phải dòng này, thì dừng cả lượt
++    def thu_console!(moc)
++      CuaRa.console("LQD BASE, lệnh 2: #{moc}")
++      l = CuaRa.bao_loi_console
++      raise LoiBangChung, "Dừng ở mốc \"#{moc}\": Console không ghi được (#{l['loai']}, #{l['so_lan']} lần)" if l
++    end
++
+     CHIN_BAI = %w[a b c d e f g h i].freeze
+ 
+     # Hộp thoại cuối của lệnh 2. Kết luận đã nằm trên đĩa, nên từ đây hộp thoại hỏng cũng không làm đổi kết luận
+     def ket_lenh_2(luot, bi_dung, sot)
+       kl = xet_chup_thu(luot, bi_dung, sot)
+       dau = sot.empty? ? (bi_dung ? 'Đã dừng theo yêu cầu.' : 'Xong.') : "Lượt đã kết thúc nhưng CHƯA dọn sạch:\n#{sot.join("\n")}\n"
+-      bao_an_toan("#{dau} #{kl}\nKết quả: #{luot.dir}")
++      bao_an_toan("#{dau} #{kl}\nKết quả: #{luot.dir}") ||
++        ghi_nhat_ky(luot, "Sau khi lập kết luận: không hiện được hộp thoại#{', Console cũng không ghi được' if CuaRa.bao_loi_console}. Kết luận trên đĩa không đổi")
+     rescue Exception => e # rubocop:disable Lint/RescueException
+       ghi_nhat_ky(luot, "BỊ NGẮT ở bước kết thúc lệnh 2. #{CuaRa.loi(e)}")
+       raise
+@@ -751,13 +780,18 @@ module LqdBase
+         { 'tom_tat' => 'Không lập được số liệu', 'can' => CHUP_THU, 'ly_do' => ["Không lập được kết luận: #{CuaRa.loi(e)}"] }
+       end
+       c = ChotLenh2.new(luot, so, bi_dung || (loi && LqdBase.loai_loi(loi) == 'L5')).chay(loi.nil?)
+-      ghi_nhat_ky(luot, "LỆNH 2 #{c.trang_thai}. #{c.kq['ly_do'].join('; ')}")
+-      c.cau
++      # Từ đây là thao tác phụ, sau điểm chốt: hỏng thì nói rõ ở hộp thoại, không đụng vào kết luận trên đĩa
++      so_loi = CuaRa.so_loi_console.to_i
++      phu = []
++      phu << 'không ghi được nhật ký chung' unless ghi_nhat_ky(luot, "LỆNH 2 #{c.trang_thai}. #{c.kq['ly_do'].join('; ')}")
++      phu << "Console không ghi được (#{CuaRa.loi_console})" if CuaRa.so_loi_console.to_i > so_loi
++      phu.empty? ? c.cau : "#{c.cau}\nLƯU Ý, sau khi đã lập kết luận: #{phu.join(', ')}. Kết luận trên đĩa không đổi."
+     end
+ 
+     # Dòng nhật ký chỉ để tra cứu, không ghi được cũng không làm đổi kết luận đã chốt
+     def ghi_nhat_ky(luot, text)
+       luot.log(text)
++      true
+     rescue StandardError, NotImplementedError => e
+       CuaRa.console("Không ghi được nhật ký: #{CuaRa.loi(e)}")
+     end

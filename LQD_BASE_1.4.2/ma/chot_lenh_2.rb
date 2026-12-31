@@ -133,10 +133,11 @@ module LqdBase
     # bao_cao: có viết báo cáo hay không. Không ném StandardError. Interrupt trước điểm chốt: chốt là CHƯA HOÀN THÀNH rồi ném lại.
     # Interrupt trong hoặc sau điểm chốt: đĩa quyết định; đã đổi tên xong thì kết luận giữ nguyên
     def chay(bao_cao)
+      CuaRa.console('LQD BASE, lệnh 2: lập kết luận') # ghi thử lần cuối trước điểm chốt
+      xet_console
       ghi_buoc('số đo CHUP_THU') { @luot.kiem('CHUP_THU', 'vai_tro' => "Số đo trước khi chốt, KHÔNG phải kết luận. Kết luận ở #{KQ}", 'dat' => @kq['dat'], 'tom_tat' => @kq['tom_tat'], 'can' => @kq['can'], 'ly_do' => @kq['ly_do'].dup) }
       ghi_buoc('báo cáo') { BaoCao.viet(@luot) } if bao_cao
       doi_chieu_ho_so
-      @kq['loi_console'] = CuaRa.bao_loi_console
       chot
       doc_lai
       self
@@ -166,6 +167,20 @@ module LqdBase
       khong_dat("Không đối chiếu được file với hồ sơ (#{e.class})")
     end
 
+    # Console là điều kiện bắt buộc cho tới điểm chốt (048 điều kiện 30, 050 mục IV): hỏng một lần trong phiên là KHÔNG ĐẠT,
+    # kể cả khi sau đó đã ghi lại được. Gọi được nhiều lần, lý do chỉ ghi một lần
+    def xet_console
+      l = CuaRa.bao_loi_console
+      @kq['loi_console'] = l
+      return if l.nil? || @da_xet_console
+      @da_xet_console = true
+      khong_dat(self.class.cau_console(l))
+    end
+
+    def self.cau_console(l)
+      "Console không ghi được trước khi chốt (#{l['loai']}, #{l['so_lan']} lần)"
+    end
+
     # ---------- Chốt ----------
     # Đợt đầu chốt đúng kết quả đo. Hỏng ở đâu trước điểm chốt thì trên đĩa vẫn chưa có kết luận, nên chỉ cần đổi kết quả trong
     # bộ nhớ thành KHÔNG ĐẠT rồi chốt đợt mới, bảng mới. Bảng vẫn không ghi được thì chốt KHÔNG ĐẠT không kèm bảng.
@@ -173,6 +188,7 @@ module LqdBase
     def chot
       [true, true, false].each do |co_bang|
         return if self.class.da_co?(@dir) # đã chốt, hoặc có file không do lần này tạo: để nguyên
+        xet_console
         return if mot_dot(co_bang)
       end
     end
@@ -191,6 +207,8 @@ module LqdBase
         l = self.class.lech_thu_muc(@dir, bang, nhap: nhap)
         raise LoiBangChung, l.first(5).map(&:last).join('; ') unless l.empty?
       end
+      @buoc = 'xét Console ngay trước khi chốt'
+      raise LoiBangChung, self.class.cau_console(CuaRa.bao_loi_console) if @kq['dat'] && CuaRa.bao_loi_console
       @buoc = "đổi tên bản nháp thành #{KQ}"
       doi_ten(nhap, nd)
       true

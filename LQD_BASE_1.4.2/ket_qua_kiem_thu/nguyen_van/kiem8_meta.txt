@@ -1,3 +1,12 @@
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
+LQD BASE, lệnh 2: xong nhịp 6/7
+LQD BASE, lệnh 2: xong nhịp 7/7
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C1-01 Trọn lệnh 2 từ bảng lệnh, phiên chưa đo môi trường: ĐẠT ở file, hộp thoại, cách đọc của công cụ và người đọc độc lập
 ĐẠT  C1-02 [048] Thứ tự: CHUP_THU, ba file báo cáo, bảng SHA256, bản nháp, rồi đổi tên thành KET_QUA_LENH_2.json; không còn bản nháp
 ĐẠT  C1-03 Lúc ghi bảng SHA256, trên đĩa chưa có file kết luận; bảng đã có mã của nó và khớp
@@ -8,78 +17,155 @@
 ĐẠT  C1-08 [048] Dòng báo cáo lập sau khi chốt lấy từ file có thẩm quyền: đạt
 ĐẠT  C1-09 Tạo được bản công khai: có file kết luận, không có bảng SHA256, không mã SHA256, không đường dẫn máy
 ĐẠT  C1-10 Bản sao nguyên vẹn của lượt ở nơi khác: vẫn đọc là đạt
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
+LQD BASE, lệnh 2: xong nhịp 6/7
+LQD BASE, lệnh 2: xong nhịp 7/7
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C1-11 Lệnh 2 lần nữa trong cùng phiên: dùng lại kết quả môi trường, thư mục mới, lượt cũ không đổi
 ĐẠT  C1-12 Lượt không phải lệnh 2: không có file kết luận, báo cáo không có dòng lệnh 2, bảng SHA256 vẫn được ghi như trước
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
+LQD BASE, lệnh 2: xong nhịp 6/7
+LQD BASE, lệnh 2: xong nhịp 7/7
+LQD BASE, lệnh 2: lập kết luận
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-01 Đối chứng: chốt trên bản chép, không gài lỗi: ĐẠT
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-02 Không ghi được bảng SHA256: KHÔNG ĐẠT, nêu đúng file, ghi rõ không có bảng
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-03 Bảng SHA256 lần nào cũng ghi dở: để nguyên phần dở, KHÔNG ĐẠT, không kèm bảng
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-18 [048] Bảng SHA256 chỉ ghi dở lần đầu: vẫn KHÔNG ĐẠT, kèm bảng mới hợp lệ có cả phần dở
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-04 Bảng SHA256 ghi không báo lỗi nhưng sai trên đĩa: đọc lại thấy, KHÔNG ĐẠT
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-05 [048] Không ghi được bản nháp kết luận, cả ba đợt: không có file kết luận, hộp thoại nói CHƯA CHỐT, không nói là đã ghi KHÔNG ĐẠT
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-06 [048] Bản nháp ghi dở một lần: phần dở để nguyên tên nháp, chốt KHÔNG ĐẠT
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-07 [048] Bản nháp lần nào cũng ghi dở: không có file kết luận, CHƯA CHỐT
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-08 [048] Lệnh đổi tên báo lỗi nhưng file kết luận đã đúng từng byte: hỏi đĩa, ĐẠT, nhật ký không ghi là chốt hỏng
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-09 Đã có sẵn file kết luận: để nguyên từng byte, KHÔNG ĐẠT
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-10 File có sẵn tự ghi là ĐẠT: để nguyên, không đọc thành đạt, có file thu hồi
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-11 [048] Đã có bản nháp cũ: không ghi đè, dùng tên khác, bản cũ nằm trong bảng
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-12 Không ghi được số đo CHUP_THU: KHÔNG ĐẠT, vẫn có kết luận và hộp thoại
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-13 Không ghi được báo cáo: KHÔNG ĐẠT, vẫn có kết luận và hộp thoại
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-14 [048] Đĩa đầy từ đầu: không có file kết luận, hộp thoại CHƯA CHỐT và nêu từng lỗi
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C2-15 [048] Bản nháp ghi không báo lỗi nhưng sai trên đĩa: không được đổi tên thành kết luận
+LQD BASE, lệnh 2: lập kết luận
 Không ghi được nhật ký: Errno::ENOSPC: No space left on device - x
 ĐẠT  C2-16 Không ghi được dòng nhật ký sau khi chốt: kết luận và hộp thoại không đổi
+LQD BASE, lệnh 2: lập kết luận
 Không hiện được hộp thoại: RuntimeError: kẹt
 Xong. LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài.
 Đã đọc lại và xác minh KET_QUA_LENH_2.json.
 Kết quả: <máy thử>
 ĐẠT  C2-17 Hộp thoại hỏng sau khi chốt: kết luận trên đĩa không đổi, câu kết luận ra Console
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-01 SKP bị đổi sau khi chụp, trước khi chốt: khác hồ sơ, KHÔNG ĐẠT
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-02 SKP bị mất trước khi chốt: KHÔNG ĐẠT
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-03 Không xác minh được một SKP: KHÔNG ĐẠT, không nói là mất
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-04 Một SKP không đọc được để tính SHA256: KHÔNG ĐẠT
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-05 SKP bị đổi ngay sau khi ghi bảng SHA256: phát hiện trước khi ghi file kết luận
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-06 [048] SKP bị đổi ngay sau điểm chốt: đọc lại thấy, thu hồi, file kết luận không bị sửa
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-07 [048] File lạ xuất hiện ngay sau điểm chốt: thu hồi, nêu tên file; xóa file lạ đi cũng không đọc lại thành đạt
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-08 [048] Không liệt kê được thư mục khi đọc lại sau điểm chốt: thu hồi, KHÔNG ĐẠT
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-09 Hồ sơ một ca không đọc được: không lập được số liệu, vẫn có kết luận KHÔNG ĐẠT
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-10 Đã chốt, rồi SKP bị đổi: không còn đọc là đạt
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-11 Đã chốt, rồi file kết luận bị sửa một chữ: không còn đọc là đạt
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-12 Đã chốt, rồi mất bảng SHA256: không còn đọc là đạt
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-13 Đã chốt, rồi mất file kết luận: không còn đọc là đạt
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-14 Bảng SHA256 không có dòng của file kết luận: không còn đọc là đạt
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-15 Bảng SHA256 có hai dòng của file kết luận: không còn đọc là đạt
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-16 File kết luận của lượt khác, mã đã được làm cho khớp: không còn đọc là đạt
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-17 dat true nhưng trang_thai không phải ĐẠT, mã đã khớp: không còn đọc là đạt
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-18 dat là chuỗi "true", mã đã khớp: không còn đọc là đạt
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-19 Tên bảng SHA256 trỏ ra ngoài lượt: không còn đọc là đạt
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C3-20 Không xác minh được file kết luận còn hay mất: không đạt, không gọi là chưa chốt
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C4-01 Người dùng dừng sau ca đầu: CHƯA HOÀN THÀNH, KHÔNG ĐẠT, có số liệu tiến độ, bảng SHA256 khớp
 ĐẠT  C4-02 Chạy nốt lượt đó bằng lệnh 4, đủ năm ca đạt: file kết luận của lệnh 2 giữ nguyên từng byte, vẫn KHÔNG ĐẠT
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
 LqdBase::LoiBangChung: BASE-087_truoc.skp: S1: có từ điển GSU_ContributorsInfo ở definition, chỉ được phép ở cấp model; S1: GSU rơi vào dòng 7 của bảng delta
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:364:in `luu_ban_sao'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:324:in `luu'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:515:in `luu_ca'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:491:in `block in dung_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:365:in `luu_ban_sao'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:325:in `luu'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:516:in `luu_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:492:in `block in dung_ca'
 <LQD_BASE_1.4.2>/ma/thuc_hien.rb:196:in `bug03'
 <LQD_BASE_1.4.2>/ma/thuc_hien.rb:23:in `chay'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:497:in `block (2 levels) in dung_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:498:in `block (2 levels) in dung_ca'
 <LQD_BASE_1.4.2>/ma/giao_dien.rb:75:in `chay'
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C4-03 Lượt đứt giữa chừng: có file kết luận KHÔNG ĐẠT, có DUT trong bảng SHA256, hộp thoại nêu lỗi
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
 Interrupt: Interrupt
-<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:152:in `block (2 levels) in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:717:in `block in chay_tiep'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:153:in `block (2 levels) in <main>'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:722:in `block in chay_tiep'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:748:in `block (2 levels) in kem_console'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
-<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:19:in `lenh2'
-<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:152:in `block (2 levels) in <main>'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:20:in `lenh2'
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C4-04 Bị ngắt (Interrupt) khi đang chạy: ghi CHƯA HOÀN THÀNH, KHÔNG ĐẠT, bảng khớp, Interrupt được ném lại, không hiện hộp thoại
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C4-05 Bị ngắt khi đang viết báo cáo: ghi CHƯA HOÀN THÀNH, ném lại
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C4-06 Bị ngắt ngay sau khi ghi bảng SHA256, trước file kết luận: không có file ĐẠT, ném lại
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C4-07 [048] Bị ngắt ngay sau khi đổi tên xong: đã qua điểm chốt nên giữ ĐẠT, không sửa gì, ném lại
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C4-08 Bị ngắt ở hộp thoại, sau khi đã xác minh xong: kết luận đã chốt không đổi, ném lại
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C4-09 Dọn dẹp chưa sạch: KHÔNG ĐẠT, nêu ở file và hộp thoại
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C4-10 Lượt không có kết quả kiểm môi trường đạt: KHÔNG ĐẠT
 LqdBase::LoiMoFile: Không mở được thu_p.skp: open_file trả về 7, không phải mã thành công
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:494:in `mo_tho'
@@ -93,21 +179,28 @@ LqdBase::LoiMoFile: Không mở được thu_p.skp: open_file trả về 7, khô
 Model tạm còn mở: <tạm>
 Còn file tạm: <tạm>
 ĐẠT  C4-11 Kiểm môi trường không đạt: lệnh 2 không tạo lượt, không có kết luận nào
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
 LqdBase::LoiBangChung: gài
-<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:166:in `block (2 levels) in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:717:in `block in chay_tiep'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:167:in `block (2 levels) in <main>'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:722:in `block in chay_tiep'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:748:in `block (2 levels) in kem_console'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
-<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:19:in `lenh2'
-<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:166:in `block (3 levels) in <main>'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:20:in `lenh2'
 Không ghi được nhật ký: Errno::ENOSPC: No space left on device - x
 ĐẠT  C4-12 Lượt đứt mà không ghi được cả DUT: không có file kết luận, đọc là chưa chốt, hộp thoại báo lỗi và chưa hoàn thành
 ĐẠT  C5-01 So với 1.4.1: chỉ thêm chot_lenh_2.rb, chỉ sửa bao_cao, dieu_phoi, moi_truong; mã lệnh 1 giống hệt từng byte
 ĐẠT  C5-02 moi_truong.rb chỉ đổi số phiên bản
 ĐẠT  C5-03 goc/ giống hệt 1.4.1
 ĐẠT  C5-04 chot_lenh_2.rb không gọi API của SketchUp, không xóa file nào; chỉ đổi tên đúng một chỗ, sang file kết luận
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C6-01 Lượt vừa chốt: công cụ và người đọc độc lập đều đọc là đạt
 ĐẠT  C6-02 Thêm một file ở gốc sau khi chốt: KHÔNG HỢP LỆ, nêu tên file, người đọc độc lập cũng không nhận; bỏ file đó đi thì thư mục lại đúng bảng nên đọc lại là đạt
 ĐẠT  C6-03 Thêm một file .txt sau khi chốt: KHÔNG HỢP LỆ, nêu tên file, người đọc độc lập cũng không nhận; bỏ file đó đi thì thư mục lại đúng bảng nên đọc lại là đạt
@@ -129,45 +222,81 @@ Không ghi được nhật ký: Errno::ENOSPC: No space left on device - x
 ĐẠT  C6-19 Lệnh 5 (BAK-01, BAK-02) trên lượt lệnh 2 đã chốt ĐẠT: từ chối, không hỏi model, không file nào đổi, kết luận còn hiệu lực
 ĐẠT  C6-20 Lệnh 6 (BAK-03) trên lượt lệnh 2 đã chốt ĐẠT: từ chối, không hỏi model, không file nào đổi, kết luận còn hiệu lực
 ĐẠT  C6-21 Báo cáo đọc lượt có file lạ: ghi KHÔNG ĐẠT, nêu file
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-01 Chốt bình thường: đúng một lần đổi tên, từ bản nháp sang file kết luận
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-02 Ngay trước điểm chốt: chưa có file kết luận, mọi phép kiểm thư mục đã xong và khớp
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-03 Đổi tên lỗi nhất thời hai lần, như Windows đang giữ file: thử lại, ĐẠT
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-04 Đổi tên lỗi suốt đợt đầu: trên đĩa chưa có gì phải hạ, chốt KHÔNG ĐẠT ở đợt sau
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-05 Đổi tên lỗi mãi: CHƯA CHỐT ở cả ba nơi, không tuyên bố đã ghi KHÔNG ĐẠT
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-06 ĐẠT đã ghi, SKP bị đổi, từ đó mọi lần đổi tên và ghi file đều hỏng: ba nơi cùng nói không đạt
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-07 Như trên, lỗi là file lạ: ba nơi cùng nói không đạt
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-08 Như trên, lỗi là mất SKP: ba nơi cùng nói không đạt
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-09 ĐẠT đã ghi, sau đó công cụ không đọc lại được và cũng không ghi được gì: hộp thoại nói KHÔNG XÁC MINH ĐƯỢC, không nói ĐẠT, cũng không tuyên bố là KHÔNG ĐẠT
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-10 Đọc lại lỗi nhất thời hai lần: hỏi lại, ĐẠT, không thu hồi
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-11 Không đọc lại được bản nháp: không đổi tên, CHƯA CHỐT
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-12 Bị ngắt TRƯỚC điểm chốt (sau khi ghi bản nháp): chốt CHƯA HOÀN THÀNH, ném lại
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-13 Bị ngắt NGAY TẠI điểm chốt, chưa đổi tên: chốt CHƯA HOÀN THÀNH, ném lại
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-14 Bị ngắt NGAY TẠI điểm chốt, đã đổi tên xong: giữ ĐẠT, ném lại
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-15 Bị ngắt SAU điểm chốt, đang đọc lại: giữ ĐẠT, ném lại
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-16 Bị ngắt trước điểm chốt và không ghi được gì nữa: CHƯA CHỐT, ném lại
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
+LQD BASE, lệnh 2: xong nhịp 6/7
+LQD BASE, lệnh 2: xong nhịp 7/7
+LQD BASE, lệnh 2: lập kết luận
 Interrupt: Interrupt
-<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:232:in `block (2 levels) in <main>'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:233:in `block (2 levels) in <main>'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:240:in `bao'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:245:in `bao_an_toan'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:739:in `ket_lenh_2'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:721:in `block in chay_tiep'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:767:in `ket_lenh_2'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:727:in `block in chay_tiep'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:159:in `ket_hang'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:146:in `block (2 levels) in chay_hang'
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
 ĐẠT  C7-17 Trọn lệnh 2, bị ngắt ở hộp thoại cuối: không ghi DUT vào lượt đã chốt, chỉ thêm dòng ở nhật ký chung, kết luận vẫn đạt, ném lại
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
+LQD BASE, lệnh 2: xong nhịp 6/7
+LQD BASE, lệnh 2: xong nhịp 7/7
+LQD BASE, lệnh 2: lập kết luận
 Interrupt: Interrupt
-<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:234:in `block (2 levels) in <main>'
-<LQD_BASE_1.4.2>/ma/chot_lenh_2.rb:225:in `ghi_dung'
-<LQD_BASE_1.4.2>/ma/chot_lenh_2.rb:240:in `ghi_bang'
-<LQD_BASE_1.4.2>/ma/chot_lenh_2.rb:185:in `mot_dot'
-<LQD_BASE_1.4.2>/ma/chot_lenh_2.rb:176:in `block in chot'
-<LQD_BASE_1.4.2>/ma/chot_lenh_2.rb:174:in `each'
-<LQD_BASE_1.4.2>/ma/chot_lenh_2.rb:174:in `chot'
-<LQD_BASE_1.4.2>/ma/chot_lenh_2.rb:140:in `chay'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:235:in `block (2 levels) in <main>'
+<LQD_BASE_1.4.2>/ma/chot_lenh_2.rb:243:in `ghi_dung'
+<LQD_BASE_1.4.2>/ma/chot_lenh_2.rb:258:in `ghi_bang'
+<LQD_BASE_1.4.2>/ma/chot_lenh_2.rb:201:in `mot_dot'
+<LQD_BASE_1.4.2>/ma/chot_lenh_2.rb:192:in `block in chot'
+<LQD_BASE_1.4.2>/ma/chot_lenh_2.rb:189:in `each'
+<LQD_BASE_1.4.2>/ma/chot_lenh_2.rb:189:in `chot'
+<LQD_BASE_1.4.2>/ma/chot_lenh_2.rb:141:in `chay'
 ĐẠT  C7-18 Trọn lệnh 2, bị ngắt khi đang ghi bảng SHA256: CHƯA HOÀN THÀNH, không đạt, có DUT, ném lại
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-19 File kết luận bị sửa thành false sau khi chốt: đọc là không đạt
-ĐẠT  C7-20 Console bị lỗi trong lượt: ghi loại lỗi và số lần vào kết luận, như lệnh 1
+ĐẠT  C7-20 [050] Console hỏng khi lập kết luận: KHÔNG ĐẠT, có loại lỗi và số lần
 ĐẠT  C7-21 Mọi tình huống chốt đã thử trong lần chạy này: không có trường hợp nào người đọc độc lập ra đạt mà công cụ không ra đạt, hoặc ngược lại
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C7-23 File kết luận lạ xuất hiện sau khi đã xác minh thư mục, ngay trước lúc đổi tên: không đè, không đổi tên, KHÔNG ĐẠT
 ĐẠT  C7-22 File.rename đè được file có sẵn, nên phải kiểm trước khi đổi tên; C7-23 chứng minh có kiểm
 ĐẠT  C8-00 chay.rb nạp được module chot_lenh_2
@@ -178,9 +307,45 @@ Interrupt: Interrupt
 ĐẠT  C8-05 chot_lenh_2.rb hỏng cú pháp: báo SyntaxError, không có bảng lệnh nào, nên không lệnh nào chạy được khi thiếu module; đặt lại file đúng rồi nạp lại thì đủ, không nạp trùng
 ĐẠT  C8-06 chot_lenh_2.rb ném lỗi khi nạp: báo RuntimeError, không có bảng lệnh nào, nên không lệnh nào chạy được khi thiếu module; đặt lại file đúng rồi nạp lại thì đủ, không nạp trùng
 ĐẠT  C8-07 Lệnh 1 không đổi: 80/80, 36/36, 252 lệnh API, thư mục bằng chứng không có file nào của lệnh 2
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
+LQD BASE, lệnh 2: xong nhịp 6/7
+LQD BASE, lệnh 2: xong nhịp 7/7
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C9-01 Chưa có kết quả môi trường: lệnh 2 tự đo trước khi chụp, kết luận mang đúng thư mục đo đó
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
+LQD BASE, lệnh 2: xong nhịp 6/7
+LQD BASE, lệnh 2: xong nhịp 7/7
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C9-02 Cùng tiến trình, kết quả còn hợp lệ: dùng lại, không đo thêm
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
+LQD BASE, lệnh 2: xong nhịp 6/7
+LQD BASE, lệnh 2: xong nhịp 7/7
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C9-03 Kết quả của tiến trình SketchUp khác: không dùng, đo lại
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
+LQD BASE, lệnh 2: xong nhịp 6/7
+LQD BASE, lệnh 2: xong nhịp 7/7
+LQD BASE, lệnh 2: lập kết luận
 ĐẠT  C9-04 Kết quả cũ là không đạt: không dùng, đo lại
 LqdBase::LoiMoFile: Không mở được thu_p.skp: open_file trả về 7, không phải mã thành công
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:494:in `mo_tho'
@@ -194,4 +359,106 @@ LqdBase::LoiMoFile: Không mở được thu_p.skp: open_file trả về 7, khô
 Model tạm còn mở: <tạm>
 Còn file tạm: <tạm>
 ĐẠT  C9-05 Đo lại mà không đạt: không tạo lượt, không có kết luận lệnh 2
-TỔNG: {"ĐẠT"=>123}
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
+LQD BASE, lệnh 2: xong nhịp 6/7
+LQD BASE, lệnh 2: xong nhịp 7/7
+LQD BASE, lệnh 2: lập kết luận
+ĐẠT  C10-01 Console bình thường: ghi thử trước ca đầu, sau cả bảy nhịp và khi lập kết luận; ĐẠT, loi_console là null
+ĐẠT  C10-02 Console hỏng TRƯỚC khi chạy năm ca: dừng ngay, không chụp ca nào, KHÔNG ĐẠT, có DUT, model đã nhả
+LqdBase::LoiBangChung: Dừng trước khi chụp: lúc kiểm môi trường, Console không ghi được (IOError, 1 lần)
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:745:in `block (2 levels) in kem_console'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+<LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:20:in `lenh2'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:297:in `block (2 levels) in <main>'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/khung.rb:38:in `thay'
+LQD BASE, lệnh 2: lập kết luận
+ĐẠT  C10-03 Console hỏng lúc chính lệnh 2 đang đo môi trường, sau đó ghi lại được: vẫn dừng trước ca đầu, KHÔNG ĐẠT
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
+LQD BASE, lệnh 2: xong nhịp 6/7
+LQD BASE, lệnh 2: xong nhịp 7/7
+LQD BASE, lệnh 2: lập kết luận
+ĐẠT  C10-04 Lỗi Console còn lại từ một phiên lệnh 1 trước, kết quả môi trường dùng lại: không tính cho lệnh 2, ĐẠT
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LqdBase::LoiBangChung: Dừng ở mốc "xong nhịp 2/7": Console không ghi được (IOError, 1 lần)
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:758:in `thu_console!'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:749:in `block (2 levels) in kem_console'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
+<LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/gia_lap.rb:568:in `chay_het'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:20:in `lenh2'
+<LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem8.rb:301:in `block (2 levels) in <main>'
+LQD BASE, lệnh 2: lập kết luận
+ĐẠT  C10-05 Console hỏng một lần TRONG ca thứ hai rồi ghi lại được: dừng sau ca đó, ba ca sau không chụp, KHÔNG ĐẠT
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
+ĐẠT  C10-06 Console hỏng ở SIG-02, đủ năm ca đã đạt: KHÔNG ĐẠT
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
+LQD BASE, lệnh 2: xong nhịp 6/7
+ĐẠT  C10-07 Console hỏng ở nhịp cuối, mọi phép đo đều đạt: KHÔNG ĐẠT chỉ vì Console
+ĐẠT  C10-08 Console hỏng KHI LẬP KẾT LUẬN: số đo, bảng và file kết luận vẫn được ghi, KHÔNG ĐẠT; CHUP_THU cũng không ghi đạt
+LQD BASE, lệnh 2: lập kết luận
+ĐẠT  C10-09 Console hỏng NGAY TRƯỚC điểm chốt, sau mọi phép kiểm khác: không đổi tên bản nháp ĐẠT, chốt KHÔNG ĐẠT ở đợt sau
+ĐẠT  C10-10 Console hỏng và không ghi được bảng SHA256: KHÔNG ĐẠT, nêu cả hai, lý do Console chỉ một lần
+ĐẠT  C10-11 Console hỏng và không ghi được kết luận nào: CHƯA CHỐT
+LQD BASE, lệnh 2: lập kết luận
+Không ghi được nhật ký: Errno::ENOSPC: No space left on device - x
+ĐẠT  C10-12 Sau điểm chốt, không ghi được nhật ký, Console còn tốt: kết luận không đổi, hộp thoại nói rõ
+LQD BASE, lệnh 2: lập kết luận
+ĐẠT  C10-13 Sau điểm chốt, GHI NHẬT KÝ hỏng và Console cũng hỏng: kết luận không đổi, hộp thoại nêu cả hai
+LQD BASE, lệnh 2: lập kết luận
+Không hiện được hộp thoại: IOError: hộp kẹt
+Xong. LỆNH 2: ĐẠT. 5/5 ca, SIG-02 9/9 bài.
+Đã đọc lại và xác minh KET_QUA_LENH_2.json.
+Kết quả: <máy thử>
+ĐẠT  C10-14 Hộp thoại cuối hỏng, Console còn tốt: câu kết luận ra Console, nhật ký ghi rõ, kết luận không đổi
+LQD BASE, lệnh 2: lập kết luận
+ĐẠT  C10-15 XUẤT THÔNG BÁO hỏng và Console cũng hỏng: nhật ký ghi cả hai, kết luận không đổi, không ném lỗi
+LQD BASE, lệnh 2: lập kết luận
+Không ghi được nhật ký: Errno::ENOSPC: No space left on device - x
+ĐẠT  C10-16 Cả nhật ký, hộp thoại và Console đều hỏng sau điểm chốt: không ném lỗi, kết luận trên đĩa không đổi
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
+ĐẠT  C10-17 Lượt đứt vì lỗi khác trong khi Console cũng hỏng: nêu lỗi gốc trước, lỗi Console sau
+ĐẠT  C10-18 Bị ngắt đúng lúc đang ghi Console trước điểm chốt: CHƯA HOÀN THÀNH, ném lại
+LQD BASE, lệnh 2: bắt đầu
+LQD BASE, lệnh 2: xong nhịp 1/7
+LQD BASE, lệnh 2: xong nhịp 2/7
+LQD BASE, lệnh 2: xong nhịp 3/7
+LQD BASE, lệnh 2: xong nhịp 4/7
+LQD BASE, lệnh 2: xong nhịp 5/7
+LQD BASE, lệnh 2: xong nhịp 6/7
+LQD BASE, lệnh 2: xong nhịp 7/7
+LQD BASE, lệnh 2: lập kết luận
+ĐẠT  C10-19 Phiên kế tiếp sau một phiên hỏng Console, Console đã bình thường: ĐẠT; lượt hỏng trước vẫn KHÔNG ĐẠT
+ĐẠT  C10-20 Lượt không phải lệnh 2: không ghi thử Console, chạy như trước
+ĐẠT  C10-21 Danh sách nơi gọi Console đúng như bảng trong thiết kế
+TỔNG: {"ĐẠT"=>144}

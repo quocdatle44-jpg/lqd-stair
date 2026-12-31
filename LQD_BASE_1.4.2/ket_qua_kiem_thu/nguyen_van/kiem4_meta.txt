@@ -2,62 +2,62 @@
 ĐẠT  0 BAK-01, BAK-02 đạt khi đủ
 ĐẠT  0 BAK-03 đạt khi đủ, đọc 112 SKP
 LqdBase::LoiBangChung: Thiếu file bắt buộc: skp_truoc
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:537:in `block in doc_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `reverse_each'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:538:in `block in doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `reverse_each'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `doc_lai'
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:55:in `block in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:526:in `doc_lai_ca'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:527:in `doc_lai_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:448:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 ĐẠT  A Thiếu _truoc.skp: KHÔNG ĐẠT, SIG-01 không đạt
 LqdBase::LoiBangChung: Thiếu chữ ký bắt buộc của skp_truoc
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:538:in `block in doc_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `reverse_each'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:539:in `block in doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `reverse_each'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `doc_lai'
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:58:in `block in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:526:in `doc_lai_ca'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:527:in `doc_lai_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:448:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 ĐẠT  A Thiếu _truoc_chu_ky.json: KHÔNG ĐẠT
-LqdBase::LoiMoFile: Không mở lại được BASE-082_truoc.skp. Không mở được tam_344_BASE-082_truoc_f2a7cb24.skp: TypeError: incompatible marshal file format (can't be read)
+LqdBase::LoiMoFile: Không mở lại được BASE-082_truoc.skp. Không mở được tam_344_BASE-082_truoc_366f0b71.skp: TypeError: incompatible marshal file format (can't be read)
 	format version 4.8 required; 114.97 given
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:529:in `rescue in mo_ban_sao'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:528:in `mo_ban_sao'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:255:in `kiem_mo_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:539:in `block in doc_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `reverse_each'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `doc_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:526:in `doc_lai_ca'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:256:in `kiem_mo_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:540:in `block in doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `reverse_each'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:527:in `doc_lai_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:448:in `block in viec_ca'
 ĐẠT  A _truoc.skp không mở được: KHÔNG ĐẠT, không sót file tạm
 LqdBase::LoiBangChung: SIG-01 của skp_truoc không đạt: S6: sai chữ ký (1 khác biệt so với file chữ ký)
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:543:in `block in doc_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `reverse_each'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:544:in `block in doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `reverse_each'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `doc_lai'
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:62:in `block in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:526:in `doc_lai_ca'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:527:in `doc_lai_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:448:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 ĐẠT  A _truoc.skp mở được nhưng sai chữ ký: SIG-01 không đạt, nêu lý do
 LqdBase::LoiBangChung: SIG-01 của skp_truoc không đạt: S3: phép đọc làm model bị đánh dấu sửa
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:543:in `block in doc_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `reverse_each'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `doc_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:526:in `doc_lai_ca'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:544:in `block in doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `reverse_each'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:527:in `doc_lai_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:448:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 ĐẠT  A modified? bật sau khi đọc: SIG-01 không đạt
 LqdBase::LoiBangChung: SIG-01 của skp không đạt: S3: model đã bị đánh dấu sửa ngay khi mở, không chứng minh được phép đọc vô hại
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:543:in `block in doc_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `reverse_each'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `doc_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:526:in `doc_lai_ca'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:544:in `block in doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `reverse_each'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:527:in `doc_lai_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:448:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
@@ -329,13 +329,13 @@ LqdBase::LoiSoHuu: Model nghỉ đã bị thay đổi từ bên ngoài (đã b�
 ĐẠT  C Mở lại đúng file tạm, cùng nội dung (đối tượng model mới, không có sự kiện): không nhận lại, không đóng
 ĐẠT  C Mở lại đúng file tạm, cùng nội dung (dùng lại đối tượng model, có sự kiện): không nhận lại, không đóng
 ĐẠT  C Mở lại đúng file tạm, cùng nội dung (dùng lại đối tượng model, không có sự kiện): không nhận lại, không đóng
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_0e56fd4a.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_1c0cd1a1.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:357:in `bao_mat_so_huu'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:345:in `kiem_so_huu!'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:410:in `dong_tho'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:425:in `dong_model'
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:159:in `block (2 levels) in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:446:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
@@ -343,13 +343,13 @@ Model tạm còn mở: <tạm>
 Còn file tạm: <tạm>
 Còn file tạm: <tạm>
 ĐẠT  C Người dùng dời đỉnh trong group: dừng, không đóng, giữ nguyên phần đã sửa
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_a9d8637b.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_6d64dbe0.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:357:in `bao_mat_so_huu'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:345:in `kiem_so_huu!'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:410:in `dong_tho'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:425:in `dong_model'
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:159:in `block (2 levels) in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:446:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
@@ -357,13 +357,13 @@ Model tạm còn mở: <tạm>
 Còn file tạm: <tạm>
 Còn file tạm: <tạm>
 ĐẠT  C Người dùng xóa đối tượng trong group: dừng, không đóng, giữ nguyên phần đã sửa
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_59edd5a8.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ; đã đổi: tag. Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_8359f0b8.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ; đã đổi: tag. Công cụ đã dừng, để nguyên model này
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:357:in `bao_mat_so_huu'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:345:in `kiem_so_huu!'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:410:in `dong_tho'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:425:in `dong_model'
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:159:in `block (2 levels) in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:446:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
@@ -371,13 +371,13 @@ Model tạm còn mở: <tạm>
 Còn file tạm: <tạm>
 Còn file tạm: <tạm>
 ĐẠT  C Người dùng đổi tag trong group: dừng, không đóng, giữ nguyên phần đã sửa
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_07fe4507.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_5bb009b3.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:357:in `bao_mat_so_huu'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:345:in `kiem_so_huu!'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:410:in `dong_tho'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:425:in `dong_model'
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:159:in `block (2 levels) in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:446:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
@@ -385,13 +385,13 @@ Model tạm còn mở: <tạm>
 Còn file tạm: <tạm>
 Còn file tạm: <tạm>
 ĐẠT  C Người dùng ghi thuộc tính trong group: dừng, không đóng, giữ nguyên phần đã sửa
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_a7c6cd12.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_cb6bc593.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:357:in `bao_mat_so_huu'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:345:in `kiem_so_huu!'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:410:in `dong_tho'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:425:in `dong_model'
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:159:in `block (2 levels) in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:446:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
@@ -399,13 +399,13 @@ Model tạm còn mở: <tạm>
 Còn file tạm: <tạm>
 Còn file tạm: <tạm>
 ĐẠT  C Người dùng thêm đối tượng ngoài cùng: dừng, không đóng, giữ nguyên phần đã sửa
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_e6afcba4.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_6842a028.skp) là của công cụ: nội dung model đã bị sửa ngoài công cụ. Công cụ đã dừng, để nguyên model này
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:357:in `bao_mat_so_huu'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:345:in `kiem_so_huu!'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:410:in `dong_tho'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:425:in `dong_model'
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:159:in `block (2 levels) in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:446:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
@@ -413,13 +413,13 @@ Model tạm còn mở: <tạm>
 Còn file tạm: <tạm>
 Còn file tạm: <tạm>
 ĐẠT  C Người dùng xóa đối tượng ngoài cùng: dừng, không đóng, giữ nguyên phần đã sửa
-LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_85f1835b.skp) là của công cụ: đã đổi: group đang mở để sửa. Công cụ đã dừng, để nguyên model này
+LqdBase::LoiSoHuu: Không chắc model đang mở (nhap_79db3cbf.skp) là của công cụ: đã đổi: group đang mở để sửa. Công cụ đã dừng, để nguyên model này
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:357:in `bao_mat_so_huu'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:345:in `kiem_so_huu!'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:410:in `dong_tho'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:425:in `dong_model'
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:159:in `block (2 levels) in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:446:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
@@ -429,7 +429,7 @@ Còn file tạm: <tạm>
 ĐẠT  C Người dùng đang mở group để sửa: dừng, không đóng, giữ nguyên phần đã sửa
 Interrupt: Ctrl+C
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:169:in `block (2 levels) in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:439:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:440:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
@@ -439,9 +439,9 @@ Interrupt: Ctrl+C
 ĐẠT  C Interrupt ở việc nhan_tu_trong!: ném tiếp, nhả khóa, bỏ @dang_chay, không báo xong
 Interrupt: Ctrl+C
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:169:in `block (2 levels) in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:442:in `block (2 levels) in viec_ca'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:473:in `an_toan'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:440:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:443:in `block (2 levels) in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:474:in `an_toan'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:441:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
@@ -449,8 +449,8 @@ Interrupt: Ctrl+C
 ĐẠT  C Interrupt ở việc dung_ca: ném tiếp, nhả khóa, bỏ @dang_chay, không báo xong
 Interrupt: Ctrl+C
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:169:in `block (2 levels) in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:526:in `doc_lai_ca'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:527:in `doc_lai_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:448:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
@@ -459,7 +459,7 @@ Interrupt: Ctrl+C
 ĐẠT  C Interrupt ở việc doc_lai: ném tiếp, nhả khóa, bỏ @dang_chay, không báo xong
 Interrupt: Ctrl+C
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:169:in `block (2 levels) in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:450:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:451:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
@@ -474,8 +474,8 @@ Interrupt: Ctrl+C
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:365:in `trong_luc_sua'
 <LQD_BASE_1.4.2>/ma/sig02.rb:102:in `mot_bai'
 <LQD_BASE_1.4.2>/ma/sig02.rb:79:in `qua_dia'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:825:in `chay_sig02'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:717:in `block in chay_tiep'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:859:in `chay_sig02'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:722:in `block in chay_tiep'
 ĐẠT  C Interrupt từ SIG-02h qua chay_sig02 lên chay_hang: ghi không đạt, dọn sạch, nhả hết
 ĐẠT  C Chạy tiếp được sau Interrupt
 LqdBase::LoiSoHuu: Không chắc model đang mở (khach.skp) là của công cụ: đã bị đóng hoặc thay bằng model khác; có thao tác mở model ngoài công cụ (mở file: khach.skp). Công cụ đã dừng, để nguyên model này
@@ -486,12 +486,12 @@ LqdBase::LoiSoHuu: Không chắc model đang mở (khach.skp) là của công c�
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:505:in `mo_ban_sao'
 <LQD_BASE_1.4.2>/ma/sig02.rb:108:in `mot_bai'
 <LQD_BASE_1.4.2>/ma/sig02.rb:79:in `qua_dia'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:825:in `chay_sig02'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:859:in `chay_sig02'
 Không đóng model đang mở: không chắc quyền sở hữu, để nguyên
 ĐẠT  C Người dùng chuyển model lúc SIG-02h chạy trong hàng đợi: dừng, model còn nguyên, SIG-02 không đạt
 Interrupt: Interrupt
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:180:in `block in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:979:in `block (2 levels) in chay_bak03'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:1013:in `block (2 levels) in chay_bak03'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
@@ -500,9 +500,9 @@ Interrupt: Interrupt
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem4.rb:36:in `thay'
 ĐẠT  C Interrupt giữa BAK-03: ghi KHÔNG ĐẠT, không giữ kết quả đạt cũ
 ĐẠT  C Không tạo được timer: nhả khóa, bỏ @dang_chay
-Chưa xóa được sau khi đóng model: tam_520_BASE-001_2c72f91f.skp
-LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: còn tệp tạm chưa xóa: tam_520_BASE-001_2c72f91f.skp
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:459:in `block in viec_ca'
+Chưa xóa được sau khi đóng model: tam_520_BASE-001_790cb239.skp
+LqdBase::LoiBangChung: Sau BASE-001 chưa đủ điều kiện để qua ca sau: còn tệp tạm chưa xóa: tam_520_BASE-001_790cb239.skp
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:460:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'

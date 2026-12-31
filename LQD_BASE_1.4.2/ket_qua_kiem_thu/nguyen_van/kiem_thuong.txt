@@ -9,7 +9,7 @@
 ĐẠT  Plugin khác chèn hàm vào LQD_Stair trong bộ nhớ: từ chối
 ĐẠT  Plugin không nằm trong thư mục Plugins: từ chối
 LqdBase::LoiLuu: save_copy không tạo được thu_p.skp (trả về false)
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:346:in `luu_ban_sao'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:347:in `luu_ban_sao'
 <LQD_BASE_1.4.2>/ma/thu_moi_truong.rb:60:in `chuan_bi'
 <LQD_BASE_1.4.2>/ma/thu_moi_truong.rb:28:in `block in viec'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
@@ -19,13 +19,13 @@ LqdBase::LoiLuu: save_copy không tạo được thu_p.skp (trả về false)
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem.rb:38:in `block in <main>'
 ĐẠT  save_copy hỏng ngay từ đầu: từ chối, không chuyển sang save
 LqdBase::LoiLuu: save_copy không tạo được BASE-003.skp (trả về false)
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:346:in `luu_ban_sao'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:324:in `luu'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:515:in `luu_ca'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:502:in `dung_ca'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:442:in `block (2 levels) in viec_ca'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:473:in `an_toan'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:440:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:347:in `luu_ban_sao'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:325:in `luu'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:516:in `luu_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:503:in `dung_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:443:in `block (2 levels) in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:474:in `an_toan'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:441:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 ĐẠT  save_copy hỏng ở ca 3: dừng cả lượt, model đang mở không gắn file BASE
 ĐẠT  Plugin khác gọi hộp thoại khi đang chụp: tới hàm gốc

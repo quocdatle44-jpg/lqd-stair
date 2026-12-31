@@ -52,6 +52,8 @@ Bảng lệnh hiện ra. Chạy theo thứ tự, mỗi lần gõ lại dòng tr�
 - `KET_QUA_LENH_2.json` là kết luận của lệnh 2, ghi sau cùng. Không có file này là chưa chốt. `"dat": true` chỉ là điều kiện cần: chỉ là ĐẠT khi bảng SHA256 mà nó nêu tên khớp **mọi file đang có** trong thư mục, không thiếu, không thừa, trừ `nhat_ky.log` ở gốc và chính bảng đó.
 - **Lượt lệnh 2 đã ĐẠT là thư mục đóng.** Đừng thêm, sửa, đổi tên hay xóa gì trong đó, kể cả ghi chú. Thêm một file là kết luận mất hiệu lực. Muốn mở SKP để xem thì chép ra chỗ khác rồi mở bản chép. Muốn sao lưu thì chép cả thư mục; lệnh 4, 5, 6 từ chối ghi vào đó.
 - Hộp thoại lệnh 2 có thể nói: ĐẠT; KHÔNG ĐẠT; KHÔNG ĐẠT, KẾT LUẬN KHÔNG HỢP LỆ; KHÔNG XÁC MINH ĐƯỢC; CHƯA CHỐT. Chỉ "ĐẠT" là đạt. Có file `KET_QUA_LENH_2_THU_HOI.json` là kết luận đã bị thu hồi.
+- **Ruby Console hỏng là lệnh 2 dừng và KHÔNG ĐẠT.** Khi chạy bình thường, Console có các dòng "LQD BASE, lệnh 2: ..." ở từng mốc.
+- Hộp thoại có dòng "LƯU Ý, sau khi đã lập kết luận" nghĩa là nhật ký hoặc Console hỏng sau khi đã chốt; kết luận trên đĩa không đổi.
 - Chạy nốt bằng lệnh 4 một lượt lệnh 2 không đạt thì kết luận của lệnh 2 không đổi. Muốn đạt phải chạy lượt mới.
 - Hộp thoại kết quả lệnh 1 luôn có dòng **Dọn dẹp**: sạch hoàn toàn, còn file nào (nêu tên), hoặc không xác định được. Khác "sạch hoàn toàn" là KHÔNG ĐẠT. Đừng tự xóa file được nêu tên trước khi gửi kết quả.
 - Kết quả kiểm môi trường chỉ dùng cho lần mở SketchUp này. Tắt SketchUp rồi mở lại thì công cụ tự đo lại trước khi chụp.

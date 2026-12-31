@@ -1,5 +1,6 @@
-GIẢ LẬP. Kiểm ngược trên mã LQD BASE 1.4.2, lượt sửa theo trao_doi/048. KN-001 đến KN-230: phép cũ. KN-231 đến KN-287: phép "L2" của lệnh 2.
-"BẮT ĐƯỢC": gỡ lớp bảo vệ thì có bài báo hỏng. Bài làm sập chương trình thử không được tính. "CHƯA CHẠY": không có bằng chứng, không tính là đạt.
+GIẢ LẬP. Kiểm ngược trên mã LQD BASE 1.4.2, lượt sửa theo trao_doi/050. KN-001 đến KN-287: giữ ID, tên, kỳ vọng của 049. KN-288 đến KN-300: phép mới về lỗi Console.
+"BẮT ĐƯỢC": gỡ lớp bảo vệ thì có ít nhất một bài báo HỎNG đúng nghĩa. Nhóm sập không bao giờ được tính là bắt được.
+(*) trong nhóm có thêm một chỗ sập sau khi đã có bài báo HỎNG đúng nghĩa. (+) phép ở META còn CHƯA CHẠY tại 049.
 
 == THƯỜNG ==
 KN-001 | BẮT ĐƯỢC | Không kiểm model nghỉ ở đầu nhịp | vong_doi.rb | kiem5.rb nhóm S1,S5 | 20 bài hỏng, 11 bài đạt | ví dụ: S1 xoay camera, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên
@@ -10,14 +11,14 @@ KN-005 | BẮT ĐƯỢC | Không kiểm mốc cũ sau khi đóng | vong_doi.rb |
 KN-006 | BẮT ĐƯỢC | Dùng == thay equal? cho dấu mốc | vong_doi.rb | kiem5.rb nhóm T3,T10 | 6 bài hỏng, 4 bài đạt | ví dụ: T3 Layer cũ còn valid?, == trả true, equal? trả false: vẫn phát hiện model đã thay
 KN-007 | BẮT ĐƯỢC | Bỏ lớp sự kiện khi nhận dạng | vong_doi.rb | kiem5.rb nhóm T5 | 3 bài hỏng, 3 bài đạt | ví dụ: T5 Giữa lượt, khoảng 0: mọi mốc báo vẫn là model cũ, chỉ sự kiện cho biết có model mới: dấu hiệu mâu thuẫn, dừng, không đóng
 KN-008 | BẮT ĐƯỢC | Không loại mốc không ổn định | vong_doi.rb | kiem5.rb nhóm T7 | 1 bài hỏng, 3 bài đạt | ví dụ: T7 Một loại mốc mỗi lần đọc ra đối tượng khác: từ chối ngay từ đầu
-KN-009 | BẮT ĐƯỢC | Bỏ xác nhận cuối nhịp | vong_doi.rb | kiem5.rb nhóm E3,S10 | 10 bài hỏng, 1 bài đạt | ví dụ: S10 Model bị thay ngay trong nhịp, trước và sau bước dọn template, cả ba chế độ: không đóng, dừng
+KN-009 | BẮT ĐƯỢC | Bỏ xác nhận cuối nhịp | vong_doi.rb | kiem5.rb nhóm E3,S10 | 10 bài hỏng, 1 bài đạt | ví dụ: S10 Model bị thay ngay trong nhịp, trước và sau bước dọn template, cả ba chế độ: không đóng, dừng (*)
 KN-010 | BẮT ĐƯỢC | Cho chạy nhịp lồng nhau | vong_doi.rb | kiem5.rb nhóm E3 | 1 bài hỏng, 5 bài đạt | ví dụ: E Gọi chụp, chạy tiếp, nhịp lồng nhau từ trong một nhịp: đều bị từ chối, nhịp ngoài không hỏng
 KN-011 | BẮT ĐƯỢC | Bỏ chặn timer gọi lại | dieu_phoi.rb | kiem5.rb nhóm E3 | 2 bài hỏng, 4 bài đạt | ví dụ: E Timer gọi lại chính nhịp đang chạy (hộp thoại mở): không chạy lồng
 KN-012 | BẮT ĐƯỢC | Không kiểm danh tính khi đang dựng | vong_doi.rb | kiem5.rb nhóm S10 | 2 bài hỏng, 9 bài đạt | ví dụ: S10 Model bị thay ngay trong nhịp, trước và sau bước chụp ảnh, cả ba chế độ: không đóng, dừng
 KN-013 | BẮT ĐƯỢC | Bỏ lần kiểm cuối ngay trước khi mở file | vong_doi.rb | kiem5.rb nhóm S10 | 1 bài hỏng, 10 bài đạt | ví dụ: S10 Model bị thay ngay trong nhịp, trước và sau bước chép xong, sắp mở, cả ba chế độ: không đóng, dừng
 KN-014 | BẮT ĐƯỢC | Lỗi dọn dẹp không được ghi | dieu_phoi.rb | kiem5.rb nhóm E2 | 1 bài hỏng, 14 bài đạt | ví dụ: E Không đóng được model tạm: dừng cả lượt, không sang ca sau, lỗi gốc và lỗi dọn ghi riêng
 KN-015 | BẮT ĐƯỢC | Chỉ bắt StandardError trong nhịp | dieu_phoi.rb | kiem5.rb nhóm E1 | 36 bài hỏng, 36 bài đạt | ví dụ: S11 Interrupt trước khi kiểm model nghỉ: nhả hết, giữ lỗi gốc, không báo xong giả
-KN-016 | BẮT ĐƯỢC | Lỗi viết báo cáo cuối bị bỏ qua | dieu_phoi.rb | kiem5.rb nhóm E2 | 1 bài hỏng, 12 bài đạt | ví dụ: E Lỗi khi viết báo cáo cuối: báo lỗi, không báo xong
+KN-016 | BẮT ĐƯỢC | Lỗi viết báo cáo cuối bị bỏ qua | dieu_phoi.rb | kiem5.rb nhóm E2 | 1 bài hỏng, 12 bài đạt | ví dụ: E Lỗi khi viết báo cáo cuối: báo lỗi, không báo xong (*)
 KN-017 | BẮT ĐƯỢC | Xóa cả file của model còn mở | tep_tam.rb | kiem5.rb nhóm S10,E2 | 2 bài hỏng, 24 bài đạt | ví dụ: S10 Không lần nào xóa file đang mở
 KN-018 | BẮT ĐƯỢC | Để ngỏ cửa sổ nhận sự kiện sau khi đóng model | vong_doi.rb | kiem5.rb nhóm T5,C | 2 bài hỏng, 4 bài đạt | ví dụ: T5 Giữa lượt, khoảng 1: mọi mốc báo vẫn là model cũ, chỉ sự kiện cho biết có model mới: dấu hiệu mâu thuẫn, dừng, không đóng
 KN-019 | BẮT ĐƯỢC | Dùng lại kết quả đo của lần chạy khác | thu_moi_truong.rb | kiem5.rb nhóm D | 1 bài hỏng, 11 bài đạt | ví dụ: D Kết quả của lần chạy SketchUp khác không được dùng lại
@@ -27,9 +28,9 @@ KN-022 | BẮT ĐƯỢC | Không xét definition | model_dau.rb | kiem5.rb nhóm
 KN-023 | BẮT ĐƯỢC | Không xét vật liệu | model_dau.rb | kiem5.rb nhóm M7 | 1 bài hỏng, 22 bài đạt | ví dụ: M7 vật liệu, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
 KN-024 | BẮT ĐƯỢC | Không xét scene | model_dau.rb | kiem5.rb nhóm M7 | 1 bài hỏng, 22 bài đạt | ví dụ: M7 scene, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
 KN-025 | BẮT ĐƯỢC | Không xét thuộc tính | model_dau.rb | kiem5.rb nhóm M6 | 4 bài hỏng, 0 bài đạt | ví dụ: M6 thuộc tính ở model, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào
-KN-026 | BẮT ĐƯỢC | Mục không đọc được coi như trống | model_dau.rb | kiem5.rb nhóm M7k | 1 bài hỏng, 1 bài đạt | ví dụ: M7 Không đọc được thực thể (RuntimeError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối
-KN-027 | BẮT ĐƯỢC | Không hỏi người dùng | model_dau.rb | kiem5.rb nhóm M9 | 1 bài hỏng, 0 bài đạt | ví dụ: M9 Model bị vẽ thêm trong lúc hộp hỏi đang mở, vẫn gõ DONG, Kiểm môi trường (lệnh 1): từ chối, nét vẽ còn
-KN-028 | BẮT ĐƯỢC | Bỏ bước gõ chữ, chỉ còn nút OK | model_dau.rb | kiem5.rb nhóm M8 | 20 bài hỏng, 10 bài đạt | ví dụ: M8 Người dùng bấm Cancel ở ô gõ, Kiểm môi trường (lệnh 1): không thay đổi gì
+KN-026 | BẮT ĐƯỢC | Mục không đọc được coi như trống | model_dau.rb | kiem5.rb nhóm M7k | 1 bài hỏng, 1 bài đạt | ví dụ: M7 Không đọc được thực thể (RuntimeError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối (*)
+KN-027 | BẮT ĐƯỢC | Không hỏi người dùng | model_dau.rb | kiem5.rb nhóm M9 | 1 bài hỏng, 0 bài đạt | ví dụ: M9 Model bị vẽ thêm trong lúc hộp hỏi đang mở, vẫn gõ DONG, Kiểm môi trường (lệnh 1): từ chối, nét vẽ còn (*)
+KN-028 | BẮT ĐƯỢC | Bỏ bước gõ chữ, chỉ còn nút OK | model_dau.rb | kiem5.rb nhóm M8 | 14 bài hỏng, 10 bài đạt | ví dụ: M8 Người dùng bấm Cancel ở ô gõ, Kiểm môi trường (lệnh 1): không thay đổi gì
 KN-029 | BẮT ĐƯỢC | Không kiểm lại model sau khi hỏi | model_dau.rb | kiem5.rb nhóm M9 | 4 bài hỏng, 4 bài đạt | ví dụ: M9 Model bị vẽ thêm trong lúc hộp hỏi đang mở, vẫn gõ DONG, Kiểm môi trường (lệnh 1): từ chối, nét vẽ còn
 KN-030 | BẮT ĐƯỢC | Phiên bắt đầu không cần quyền | vong_doi.rb | kiem5.rb nhóm M9 | 2 bài hỏng, 6 bài đạt | ví dụ: M9 Bắt đầu phiên mà không qua bước xác nhận: bị chặn trong mã
 KN-031 | BẮT ĐƯỢC | Quyền dùng lại được nhiều lần | model_dau.rb | kiem5.rb nhóm M9 | 1 bài hỏng, 7 bài đạt | ví dụ: M9 Một lần xác nhận chỉ dùng được một lần
@@ -50,15 +51,15 @@ KN-045 | BẮT ĐƯỢC | Bỏ qua từ điển con | model_dau.rb | kiem5.rb nh
 KN-046 | BẮT ĐƯỢC | Bỏ cảnh báo GeoReference | model_dau.rb | kiem5.rb nhóm M12A | 3 bài hỏng, 2 bài đạt | ví dụ: M12.2 Model chỉ có GeoReference đúng khuôn: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết
 KN-047 | BẮT ĐƯỢC | Hiện tọa độ mẫu thay vì tọa độ thật | model_dau.rb | kiem5.rb nhóm M12A | 1 bài hỏng, 4 bài đạt | ví dụ: M12.5 GeoReference có tọa độ khác giá trị mẫu (TP.HCM), một giá trị là số nguyên: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết
 KN-048 | BẮT ĐƯỢC | Đếm VRayInfo là từ điển đặt sẵn | model_dau.rb | kiem5.rb nhóm M12B | 1 bài hỏng, 66 bài đạt | ví dụ: M12.19 VRayInfo, kèm ba từ điển hợp lệ: từ chối, nêu lý do
-KN-049 | BẮT ĐƯỢC | Mọi nhóm rỗng đều được nhận | trang_thai.rb | kiem5.rb nhóm M13 | 6 bài hỏng, 55 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
-KN-050 | BẮT ĐƯỢC | NamedOptions rỗng vẫn bị từ chối như cũ | trang_thai.rb | kiem5.rb nhóm S2 | 11 bài hỏng, 0 bài đạt | ví dụ: S2 xóa scene: phép đọc trạng thái thấy, modified? vẫn false
-KN-051 | BẮT ĐƯỢC | Không so size với số mục đã duyệt | trang_thai.rb | kiem5.rb nhóm M13 | 3 bài hỏng, 58 bài đạt | ví dụ: M13 NamedOptions có size = 1 nhưng duyệt được 0 mục: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
-KN-052 | BẮT ĐƯỢC | Không kiểm kiểu của size | trang_thai.rb | kiem5.rb nhóm M13 | 4 bài hỏng, 57 bài đạt | ví dụ: M13 NamedOptions có size trả về nil: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+KN-049 | BẮT ĐƯỢC | Mọi nhóm rỗng đều được nhận | trang_thai.rb | kiem5.rb nhóm M13 | 2 bài hỏng, 8 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+KN-050 | BẮT ĐƯỢC | NamedOptions rỗng vẫn bị từ chối như cũ | trang_thai.rb | kiem5.rb nhóm S2 | 11 bài hỏng, 0 bài đạt | ví dụ: S2 xóa scene: phép đọc trạng thái thấy, modified? vẫn false (*)
+KN-051 | BẮT ĐƯỢC | Không so size với số mục đã duyệt | trang_thai.rb | kiem5.rb nhóm M13 | 2 bài hỏng, 12 bài đạt | ví dụ: M13 NamedOptions có size = 1 nhưng duyệt được 0 mục: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+KN-052 | BẮT ĐƯỢC | Không kiểm kiểu của size | trang_thai.rb | kiem5.rb nhóm M13 | 2 bài hỏng, 15 bài đạt | ví dụ: M13 NamedOptions có size trả về nil: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
 KN-053 | BẮT ĐƯỢC | Lỗi khi duyệt NamedOptions thành danh sách rỗng | trang_thai.rb | kiem5.rb nhóm M13 | 2 bài hỏng, 59 bài đạt | ví dụ: M13 NamedOptions: each_pair báo lỗi RuntimeError: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
 KN-054 | BẮT ĐƯỢC | Bỏ NamedOptions rỗng khỏi ảnh chụp | trang_thai.rb | kiem5.rb nhóm M13 | 5 bài hỏng, 56 bài đạt | ví dụ: M13 NamedOptions rỗng: đọc được, vẫn ghi tên nhóm kèm danh sách rỗng
-KN-055 | BẮT ĐƯỢC | RenderingOptions và ShadowInfo rỗng cũng được nhận | trang_thai.rb | kiem5.rb nhóm M13 | 3 bài hỏng, 8 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
+KN-055 | BẮT ĐƯỢC | RenderingOptions và ShadowInfo rỗng cũng được nhận | trang_thai.rb | kiem5.rb nhóm M13 | 2 bài hỏng, 8 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
 KN-056 | BẮT ĐƯỢC | Có mục không đọc được vẫn cho đi tiếp | model_dau.rb | kiem5.rb nhóm M13 | 29 bài hỏng, 32 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
-KN-057 | BẮT ĐƯỢC | Có mục đã đổi vẫn cho đi tiếp | model_dau.rb | kiem5.rb nhóm M13 | 3 bài hỏng, 35 bài đạt | ví dụ: M13 Đổi một giá trị trong UnitsOptions lúc đang hỏi, modified? vẫn false, cả hai lối vào: phát hiện, báo ĐÃ THAY ĐỔI và nêu đơn vị
+KN-057 | BẮT ĐƯỢC | Có mục đã đổi vẫn cho đi tiếp | model_dau.rb | kiem5.rb nhóm M13 | 3 bài hỏng, 34 bài đạt | ví dụ: M13 Đổi một giá trị trong UnitsOptions lúc đang hỏi, modified? vẫn false, cả hai lối vào: phát hiện, báo ĐÃ THAY ĐỔI và nêu đơn vị
 KN-058 | BẮT ĐƯỢC | Gộp không đọc được vào đã thay đổi | model_dau.rb | kiem5.rb nhóm M13 | 30 bài hỏng, 31 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng
 KN-059 | BẮT ĐƯỢC | Bỏ so từ điển thuộc tính khi kiểm lại | model_dau.rb | kiem5.rb nhóm M12,M13 | 1 bài hỏng, 159 bài đạt | ví dụ: M13 Đổi thuộc tính DuAn lúc đang hỏi: báo ĐÃ THAY ĐỔI, nêu đúng tên, không nói không đọc được
 KN-060 | BẮT ĐƯỢC | Nhãn ô gõ quay lại bản dài | model_dau.rb | kiem5.rb nhóm M13 | 1 bài hỏng, 60 bài đạt | ví dụ: M13 Nhãn ô gõ: ngắn hơn phần SketchUp thật hiện được (43 ký tự), có DONG, ĐÓNG và KHÔNG LƯU
@@ -118,7 +119,7 @@ KN-113 | BẮT ĐƯỢC | N5 Không che từ điển GSU | cua_ra.rb | kiem6.rb 
 KN-114 | BẮT ĐƯỢC | N5 Che kèm độ dài | cua_ra.rb | kiem6.rb nhóm N5 | 18 bài hỏng, 10 bài đạt | ví dụ: N5-1a Lượt đạt, giá trị có ký tự đặc biệt: không có ở file, Console, hộp thoại, dưới mọi dạng viết và mã băm
 KN-115 | BẮT ĐƯỢC | N5 Không ẩn thông báo lỗi có nhắc GSU, không thay giá trị | cua_ra.rb | kiem6.rb nhóm N5 | 1 bài hỏng, 27 bài đạt | ví dụ: N5-S4 Lỗi lạ có nhắc GSU với giá trị CHƯA TỪNG đọc: ẩn cả câu, giữ loại lỗi
 KN-116 | BẮT ĐƯỢC | N5 Ghi chữ ký chưa che | cua_ra.rb | kiem6.rb nhóm N5 | 17 bài hỏng, 11 bài đạt | ví dụ: N5-1a Lượt đạt, giá trị có ký tự đặc biệt: không có ở file, Console, hộp thoại, dưới mọi dạng viết và mã băm
-KN-117 | BẮT ĐƯỢC | N5 Che trên chuỗi JSON thay vì trên dữ liệu | cua_ra.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 7 bài đạt | ví dụ: N4-J0 Giá trị mật trùng cú pháp JSON: file vẫn đọc được, chữ trong giá trị được che, true vẫn là true
+KN-117 | BẮT ĐƯỢC | N5 Che trên chuỗi JSON thay vì trên dữ liệu | cua_ra.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 7 bài đạt | ví dụ: N4-J0 Giá trị mật trùng cú pháp JSON: file vẫn đọc được, chữ trong giá trị được che, true vẫn là true (*)
 KN-118 | BẮT ĐƯỢC | N5 Có đường ghi tắt ra Console | dieu_phoi.rb | kiem6.rb nhóm N5 | 1 bài hỏng, 27 bài đạt | ví dụ: N5-6 Mã nguồn: ngoài cua_ra.rb không nơi nào ghi Console, hộp thoại, thanh trạng thái
 KN-119 | BẮT ĐƯỢC | N6 Mã hình tính trên nội dung chưa che | cua_ra.rb | kiem6.rb nhóm N6 | 1 bài hỏng, 5 bài đạt | ví dụ: N6-3 Hình chỉ khác nhau ở giá trị bí mật: mã trong file giống nhau, tức là mã không mang dấu vết giá trị
 KN-120 | BẮT ĐƯỢC | N6 Mã hình là số thứ tự | cua_ra.rb | kiem6.rb nhóm N6 | 2 bài hỏng, 4 bài đạt | ví dụ: N6-1 Hai file có hình khác nhau nhưng cùng mã cũ: sau khi che mã khác nhau, bộ so thấy khác
@@ -150,8 +151,8 @@ KN-145 | BẮT ĐƯỢC | N12 Không xét phần tử của @@last | bien_plugin
 KN-146 | BẮT ĐƯỢC | N12 Không xét cửa sổ của plugin | bien_plugin.rb | kiem6.rb nhóm N12 | 3 bài hỏng, 14 bài đạt | ví dụ: N12-8 bảng @rail_dialog của plugin đang mở: từ chối chạy, yêu cầu khởi động lại, không gọi API, không tự sửa biến
 KN-147 | BẮT ĐƯỢC | N12 Tin rằng đã gán là xong, không đọc lại | bien_plugin.rb | kiem6.rb nhóm N9,N12 | 1 bài hỏng, 27 bài đạt | ví dụ: N12-15 Gán xong nhưng đọc lại không khớp, ở ca cuối cùng: thấy ngay ở ca đó
 KN-148 | BẮT ĐƯỢC | N12 So giá trị mà không so kiểu | bien_plugin.rb | kiem6.rb nhóm N12 | 2 bài hỏng, 15 bài đạt | ví dụ: N12-13 Giá trị trả lại trông giống nhưng khác kiểu (Length thành số thực): không được coi là đã khôi phục, dừng
-KN-149 | BẮT ĐƯỢC | N12 Không trả biến khi bị ngắt | dieu_phoi.rb | kiem6.rb nhóm N12 | 1 bài hỏng, 13 bài đạt | ví dụ: N12-12 Interrupt giữa BUG-02: biến vẫn được trả lại khi giải phóng
-KN-150 | BẮT ĐƯỢC | N13 Mở file khi hồ sơ còn thiếu | dieu_phoi.rb | kiem6.rb nhóm N13 | 2 bài hỏng, 3 bài đạt | ví dụ: N13-2 file gốc sai SHA256: không mở file nào, nêu đúng file
+KN-149 | BẮT ĐƯỢC | N12 Không trả biến khi bị ngắt | dieu_phoi.rb | kiem6.rb nhóm N12 | 1 bài hỏng, 13 bài đạt | ví dụ: N12-12 Interrupt giữa BUG-02: biến vẫn được trả lại khi giải phóng (*)
+KN-150 | BẮT ĐƯỢC | N13 Mở file khi hồ sơ còn thiếu | dieu_phoi.rb | kiem6.rb nhóm N13 | 2 bài hỏng, 3 bài đạt | ví dụ: N13-2 file gốc sai SHA256: không mở file nào, nêu đúng file (*)
 KN-151 | BẮT ĐƯỢC | N13 Không so SHA256 trước khi mở cặp | dieu_phoi.rb | kiem6.rb nhóm N13 | 2 bài hỏng, 27 bài đạt | ví dụ: N13-5 bước 1: SHA256 file gốc lệch ngay trước khi mở: dừng, không mở thêm file, 0 cặp ghi CHƯA KIỂM
 KN-152 | BẮT ĐƯỢC | N13 Không kiểm SHA256 bản chép | vong_doi.rb | kiem6.rb nhóm N13 | 2 bài hỏng, 27 bài đạt | ví dụ: N13-7 bước 5: bản chép của file gốc sai SHA256: dừng, không mở thêm file, 0 cặp ghi CHƯA KIỂM
 KN-153 | BẮT ĐƯỢC | N13 Lỗi một cặp vẫn mở cặp sau | dieu_phoi.rb | kiem6.rb nhóm N13 | 4 bài hỏng, 25 bài đạt | ví dụ: N13-10 bước 7: chữ ký file gốc khác file chữ ký: dừng, không mở thêm file, 0 cặp ghi CHƯA KIỂM
@@ -162,7 +163,7 @@ KN-157 | BẮT ĐƯỢC | N13 Bản công khai không quét lại | cong_khai.rb
 KN-158 | BẮT ĐƯỢC | N14 Sai một lần vẫn đo tiếp | thu_moi_truong.rb | kiem6.rb nhóm N14 | 34 bài hỏng, 30 bài đạt | ví dụ: N14-TM-01 giá trị trả về sai ở lần 19 của "Tạo model mới": từ chối, dừng tại đó, có bằng chứng của lần sai
 KN-159 | BẮT ĐƯỢC | N14 Không kiểm ba mốc trong bảng 80 lần | thu_moi_truong.rb | kiem6.rb nhóm N14 | 3 bài hỏng, 61 bài đạt | ví dụ: N14-3a Riêng mốc layer của lần mở P thứ nhất vẫn khớp ở lần mở thứ hai, mọi phép kiểm khác đều đúng: từ chối
 KN-160 | BẮT ĐƯỢC | N14 Không kiểm nội dung file thử | thu_moi_truong.rb | kiem6.rb nhóm N14 | 4 bài hỏng, 60 bài đạt | ví dụ: N14-TM-09 nội dung file mở khác sai ở lần 1 của "Tạo model mới": từ chối, dừng tại đó, có bằng chứng của lần sai
-KN-161 | BẮT ĐƯỢC | N14 Bỏ chu trình đầy đủ | thu_moi_truong.rb | kiem6.rb nhóm N14 | 5 bài hỏng, 46 bài đạt | ví dụ: N14-1 Đủ mọi ID của bảng 80 lần và 18 nhịp để yên, mỗi ID một file bằng chứng, kèm MT-CB, MT-CT, KET_QUA, SHA256SUMS
+KN-161 | BẮT ĐƯỢC | N14 Bỏ chu trình đầy đủ | thu_moi_truong.rb | kiem6.rb nhóm N14 | 5 bài hỏng, 46 bài đạt | ví dụ: N14-1 Đủ mọi ID của bảng 80 lần và 18 nhịp để yên, mỗi ID một file bằng chứng, kèm MT-CB, MT-CT, KET_QUA, SHA256SUMS (*)
 KN-162 | BẮT ĐƯỢC | N14 Không đòi đủ 252 lệnh | thu_moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-4 Mọi lần đều đạt nhưng tổng số lệnh API không phải 252: từ chối
 KN-163 | BẮT ĐƯỢC | N14 Extension khác vẫn chạy | moi_truong.rb | kiem6.rb nhóm N14 | 2 bài hỏng, 62 bài đạt | ví dụ: N14-EX1 Có extension khác đang nạp: từ chối trước khi hỏi model, chỉ nêu số lượng, không nêu tên
 KN-164 | BẮT ĐƯỢC | N14 Nêu tên extension | moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-EX1 Có extension khác đang nạp: từ chối trước khi hỏi model, chỉ nêu số lượng, không nêu tên
@@ -170,7 +171,7 @@ KN-165 | BẮT ĐƯỢC | N14 Kết quả dùng được ở lần mở khác | 
 KN-166 | BẮT ĐƯỢC | N14 Tệp thử lạ không bị thấy | thu_moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-CB2 Xuất hiện tệp .skb lạ cạnh file thử: từ chối chụp
 KN-167 | BẮT ĐƯỢC | N14 Lệnh 2 thiếu BASE-082 | dieu_phoi.rb | kiem6.rb nhóm N14 | 4 bài hỏng, 60 bài đạt | ví dụ: N14-L2 Lệnh 2 đúng năm ca đã chốt, đúng thứ tự, không trùng, đều thuộc 96 ca, BASE-082 cuối cùng
 KN-168 | BẮT ĐƯỢC | N14 BASE-082 không đứng cuối | dieu_phoi.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-L2a Lệnh 2 từ bảng lệnh: chạy đúng năm ca theo thứ tự, SIG-02 được gọi đúng một lần, sau khi BASE-082 xong
-KN-169 | BẮT ĐƯỢC | N14 Lệnh 2 không gọi SIG-02 | dieu_phoi.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 51 bài đạt | ví dụ: N14-L2a Lệnh 2 từ bảng lệnh: chạy đúng năm ca theo thứ tự, SIG-02 được gọi đúng một lần, sau khi BASE-082 xong
+KN-169 | BẮT ĐƯỢC | N14 Lệnh 2 không gọi SIG-02 | dieu_phoi.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 51 bài đạt | ví dụ: N14-L2a Lệnh 2 từ bảng lệnh: chạy đúng năm ca theo thứ tự, SIG-02 được gọi đúng một lần, sau khi BASE-082 xong (*)
 KN-170 | BẮT ĐƯỢC | N14 Không có model BASE-082 thì chỉ ghi nhật ký | dieu_phoi.rb | kiem6.rb nhóm N14 | 3 bài hỏng, 61 bài đạt | ví dụ: N14-L2d BASE-082 lỗi khi dựng (L1): lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
 KN-171 | BẮT ĐƯỢC | N14 Không đòi đủ chín bài | dieu_phoi.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-L2h SIG-02 chỉ ghi tám bài, bài nào cũng đạt: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
 KN-172 | BẮT ĐƯỢC | N14 Lệnh 2 bỏ qua kết quả SIG-02 | dieu_phoi.rb | kiem6.rb nhóm N14 | 5 bài hỏng, 59 bài đạt | ví dụ: N14-L2d BASE-082 lỗi khi dựng (L1): lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua
@@ -183,7 +184,7 @@ KN-178 | BẮT ĐƯỢC | S1 giu_tep? chỉ so tên tệp | tep_tam.rb | kiem7.r
 KN-179 | BẮT ĐƯỢC | S1 giu_tep? lỗi thì coi là không phải giữ | tep_tam.rb | kiem7.rb nhóm S1 | 1 bài hỏng, 18 bài đạt | ví dụ: S1-09 Danh sách giữ có đường dẫn không chuẩn hóa được: coi như phải giữ, không xóa
 KN-180 | BẮT ĐƯỢC | S1 Xóa cả tệp ngoài thư mục tạm | tep_tam.rb | kiem7.rb nhóm S1 | 1 bài hỏng, 18 bài đạt | ví dụ: S1-08 Tệp lạ trong thư mục tạm và tệp ngoài thư mục tạm: không xóa, nêu đúng lý do
 KN-181 | BẮT ĐƯỢC | S2 Ghi Console bằng puts như 1.4.0 | cua_ra.rb | kiem7.rb nhóm S2 | 10 bài hỏng, 3 bài đạt | ví dụ: S2-02 Một dòng
-KN-182 | BẮT ĐƯỢC | S2 Lỗi Console được ném ra ngoài | cua_ra.rb | kiem7.rb nhóm S2 | 1 bài hỏng, 6 bài đạt | ví dụ: S2-05 Console lỗi ở dòng giữa: không ném lỗi, vẫn ghi dòng sau, có ghi nhận loại lỗi
+KN-182 | BẮT ĐƯỢC | S2 Lỗi Console được ném ra ngoài | cua_ra.rb | kiem7.rb nhóm S2 | 1 bài hỏng, 6 bài đạt | ví dụ: S2-05 Console lỗi ở dòng giữa: không ném lỗi, vẫn ghi dòng sau, có ghi nhận loại lỗi (*)
 KN-183 | BẮT ĐƯỢC | S2 Không che trước khi ghi Console | cua_ra.rb | kiem7.rb nhóm S2 | 1 bài hỏng, 12 bài đạt | ví dụ: S2-06 Vẫn che trước khi ghi
 KN-184 | BẮT ĐƯỢC | S2 Không xuống dòng | cua_ra.rb | kiem7.rb nhóm S2 | 1 bài hỏng, 7 bài đạt | ví dụ: S2-03 Nhiều dòng, nhiều tham số, mảng: đủ và đúng thứ tự, mỗi thông báo xuống dòng đúng một lần
 KN-185 | BẮT ĐƯỢC | S3 Không ghi sổ từng lần dọn | tep_tam.rb | kiem7.rb nhóm S1,S3 | 2 bài hỏng, 59 bài đạt | ví dụ: S1-17 Tệp nháp không trong danh sách giữ: được dọn ngay sau khi đóng model, cả .skp và .skb
@@ -200,7 +201,7 @@ KN-195 | BẮT ĐƯỢC | S3 BAK-03 đứt không nêu tệp chưa dọn | dieu_
 KN-196 | BẮT ĐƯỢC | S4 Không xét SHA256 | thu_moi_truong.rb | kiem7.rb nhóm S4 | 3 bài hỏng, 16 bài đạt | ví dụ: S4-03 Đổi nội dung, giữ tên: báo SHA256 đã đổi
 KN-197 | BẮT ĐƯỢC | S4 Mất lúc đang đọc bị gọi là không đọc được | thu_moi_truong.rb | kiem7.rb nhóm S4 | 1 bài hỏng, 18 bài đạt | ví dụ: S4-06 Tệp mất đúng lúc đang đọc: báo không tồn tại
 KN-198 | BẮT ĐƯỢC | S4 Không đọc được bị gọi là đã đổi | thu_moi_truong.rb | kiem7.rb nhóm S4 | 3 bài hỏng, 16 bài đạt | ví dụ: S4-04 Tệp còn nhưng không đọc được: báo đúng, kèm loại lỗi, không nói là mất hay đổi
-KN-199 | BẮT ĐƯỢC | F1 Ghi KET_QUA.json trước manifest, như trước 042 | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 1 bài đạt | ví dụ: S3-01 Dọn sạch bình thường: ĐẠT, DON_DEP đủ trường, có từng lần dọn đánh số liên tục, ba nơi khớp nhau
+KN-199 | BẮT ĐƯỢC | F1 Ghi KET_QUA.json trước manifest, như trước 042 | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 1 bài đạt | ví dụ: S3-01 Dọn sạch bình thường: ĐẠT, DON_DEP đủ trường, có từng lần dọn đánh số liên tục, ba nơi khớp nhau (*)
 KN-200 | BẮT ĐƯỢC | F1 Manifest lỗi mà vẫn dùng nội dung ĐẠT đã tạo | thu_moi_truong.rb | kiem7.rb nhóm S3 | 4 bài hỏng, 39 bài đạt | ví dụ: S3-22 Đo đạt, không ghi được SHA256SUMS.txt: KET_QUA.json trên đĩa, bộ nhớ, hộp thoại đều KHÔNG ĐẠT, nêu đúng manifest
 KN-201 | BẮT ĐƯỢC | F1 Manifest lỗi mà không báo | thu_moi_truong.rb | kiem7.rb nhóm S3 | 5 bài hỏng, 38 bài đạt | ví dụ: S3-22 Đo đạt, không ghi được SHA256SUMS.txt: KET_QUA.json trên đĩa, bộ nhớ, hộp thoại đều KHÔNG ĐẠT, nêu đúng manifest
 KN-202 | BẮT ĐƯỢC | F1 Một câu chung cho hai loại lỗi | thu_moi_truong.rb | kiem7.rb nhóm S3 | 5 bài hỏng, 38 bài đạt | ví dụ: S3-22 Đo đạt, không ghi được SHA256SUMS.txt: KET_QUA.json trên đĩa, bộ nhớ, hộp thoại đều KHÔNG ĐẠT, nêu đúng manifest
@@ -211,13 +212,13 @@ KN-206 | BẮT ĐƯỢC | F1 File ghi dở để nguyên tên KET_QUA.json | thu
 KN-207 | BẮT ĐƯỢC | F1 Đổi tên cả file có sẵn không do mình tạo | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 42 bài đạt | ví dụ: S3-37 Đã có sẵn KET_QUA.json: để nguyên, không ghi đè, không đổi tên, KHÔNG ĐẠT, nói không dùng file đó
 KN-208 | BẮT ĐƯỢC | F1 Đã ghi đủ mà vẫn báo lỗi | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 42 bài đạt | ví dụ: S3-34 KET_QUA.json đã đủ từng byte nhưng lệnh ghi báo lỗi: đọc lại thấy đúng, coi là đã chốt, bốn nơi cùng ĐẠT
 KN-209 | BẮT ĐƯỢC | F1 Coi là đã đạt trước khi chốt | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 42 bài đạt | ví dụ: S3-39 Lúc đang dọn dẹp, trước khi chốt: chưa được coi là đã đạt
-KN-210 | BẮT ĐƯỢC | F2 Người dùng dừng: không ghi KET_QUA và manifest | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 18 bài đạt | ví dụ: S3-16 Người dùng dừng giữa chừng: đủ DON_DEP.json, KET_QUA.json, manifest khớp; CHƯA HOÀN THÀNH, KHÔNG ĐẠT; có lý do dừng và số việc đã làm; không có quyền chụp
+KN-210 | BẮT ĐƯỢC | F2 Người dùng dừng: không ghi KET_QUA và manifest | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 18 bài đạt | ví dụ: S3-16 Người dùng dừng giữa chừng: đủ DON_DEP.json, KET_QUA.json, manifest khớp; CHƯA HOÀN THÀNH, KHÔNG ĐẠT; có lý do dừng và số việc đã làm; không có quyền chụp (*)
 KN-211 | BẮT ĐƯỢC | F2 Người dùng dừng: không ghi lý do | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 42 bài đạt | ví dụ: S3-16 Người dùng dừng giữa chừng: đủ DON_DEP.json, KET_QUA.json, manifest khớp; CHƯA HOÀN THÀNH, KHÔNG ĐẠT; có lý do dừng và số việc đã làm; không có quyền chụp
 KN-212 | BẮT ĐƯỢC | F2 Không ghi là chưa hoàn thành | thu_moi_truong.rb | kiem7.rb nhóm S3 | 4 bài hỏng, 39 bài đạt | ví dụ: S3-15 Bị ngắt bằng Interrupt: đủ DON_DEP.json, KET_QUA.json, manifest khớp; có hộp thoại sau khi đã ghi bằng chứng; rồi Interrupt gốc được ném tiếp
 KN-213 | BẮT ĐƯỢC | F2 Hộp thoại không nêu số việc đã làm | thu_moi_truong.rb | kiem7.rb nhóm S3 | 2 bài hỏng, 41 bài đạt | ví dụ: S3-16 Người dùng dừng giữa chừng: đủ DON_DEP.json, KET_QUA.json, manifest khớp; CHƯA HOÀN THÀNH, KHÔNG ĐẠT; có lý do dừng và số việc đã làm; không có quyền chụp
-KN-214 | BẮT ĐƯỢC | F3 trang_thai_tep coi mọi lỗi là không có | tep_tam.rb | kiem7.rb nhóm S3,S4 | 2 bài hỏng, 48 bài đạt | ví dụ: S3-23 Không stat được thư mục tạm lúc dọn: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên
-KN-215 | BẮT ĐƯỢC | F3 trang_thai_tep dùng lại File.exist? | tep_tam.rb | kiem7.rb nhóm S3,S4 | 2 bài hỏng, 48 bài đạt | ví dụ: S3-23 Không stat được thư mục tạm lúc dọn: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên
-KN-216 | BẮT ĐƯỢC | F3 Vẫn thử xóa tệp không xác minh được | tep_tam.rb | kiem7.rb nhóm S3,S4 | 1 bài hỏng, 49 bài đạt | ví dụ: S3-41 Một tệp tạm không xác minh được: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên
+KN-214 | BẮT ĐƯỢC | F3 trang_thai_tep coi mọi lỗi là không có | tep_tam.rb | kiem7.rb nhóm S3,S4 | 2 bài hỏng, 48 bài đạt | ví dụ: S3-23 Không stat được thư mục tạm lúc dọn: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên (*)
+KN-215 | BẮT ĐƯỢC | F3 trang_thai_tep dùng lại File.exist? | tep_tam.rb | kiem7.rb nhóm S3,S4 | 2 bài hỏng, 48 bài đạt | ví dụ: S3-23 Không stat được thư mục tạm lúc dọn: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên (*)
+KN-216 | BẮT ĐƯỢC | F3 Vẫn thử xóa tệp không xác minh được | tep_tam.rb | kiem7.rb nhóm S3,S4 | 1 bài hỏng, 49 bài đạt | ví dụ: S3-41 Một tệp tạm không xác minh được: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên (*)
 KN-217 | BẮT ĐƯỢC | F3 Không xác minh được mà chỉ báo là còn file | tep_tam.rb | kiem7.rb nhóm S3,S4 | 3 bài hỏng, 58 bài đạt | ví dụ: S3-41 Một tệp tạm không xác minh được: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên
 KN-218 | BẮT ĐƯỢC | F3 Thư mục tạm không xác minh được thì coi là trống | tep_tam.rb | kiem7.rb nhóm S3,S4 | 1 bài hỏng, 60 bài đạt | ví dụ: S3-23 Không stat được thư mục tạm lúc dọn: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên
 KN-219 | BẮT ĐƯỢC | F3 Không liệt kê được thì coi là trống | tep_tam.rb | kiem7.rb nhóm S3,S4 | 3 bài hỏng, 58 bài đạt | ví dụ: S3-24 Không liệt kê được thư mục tạm lúc dọn: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên
@@ -245,7 +246,7 @@ KN-240 | BẮT ĐƯỢC | L2 Bước số đo hoặc báo cáo lỗi mà không 
 KN-241 | BẮT ĐƯỢC | L2 Không kiểm file có sẵn ngay trước khi đổi tên | chot_lenh_2.rb | kiem8.rb nhóm C7 | 1 bài hỏng, 22 bài đạt | ví dụ: C7-23 File kết luận lạ xuất hiện sau khi đã xác minh thư mục, ngay trước lúc đổi tên: không đè, không đổi tên, KHÔNG ĐẠT
 KN-242 | BẮT ĐƯỢC | L2 Đổi tên lỗi nhất thời thì không thử lại | chot_lenh_2.rb | kiem8.rb nhóm C7 | 2 bài hỏng, 21 bài đạt | ví dụ: C7-03 Đổi tên lỗi nhất thời hai lần, như Windows đang giữ file: thử lại, ĐẠT
 KN-243 | BẮT ĐƯỢC | L2 Đã đổi tên xong mà vẫn coi là hỏng | chot_lenh_2.rb | kiem8.rb nhóm C2 | 1 bài hỏng, 17 bài đạt | ví dụ: C2-08 [048] Lệnh đổi tên báo lỗi nhưng file kết luận đã đúng từng byte: hỏi đĩa, ĐẠT, nhật ký không ghi là chốt hỏng
-KN-244 | BẮT ĐƯỢC | L2 Ghi thẳng file kết luận thay cho đổi tên | chot_lenh_2.rb | kiem8.rb nhóm C1,C7 | 22 bài hỏng, 13 bài đạt | ví dụ: C1-01 Trọn lệnh 2 từ bảng lệnh, phiên chưa đo môi trường: ĐẠT ở file, hộp thoại, cách đọc của công cụ và người đọc độc lập
+KN-244 | BẮT ĐƯỢC | L2 Ghi thẳng file kết luận thay cho đổi tên | chot_lenh_2.rb | kiem8.rb nhóm C1,C7 | 21 bài hỏng, 14 bài đạt | ví dụ: C1-01 Trọn lệnh 2 từ bảng lệnh, phiên chưa đo môi trường: ĐẠT ở file, hộp thoại, cách đọc của công cụ và người đọc độc lập
 KN-245 | BẮT ĐƯỢC | L2 Ngắt trước điểm chốt không ghi chưa hoàn thành | chot_lenh_2.rb | kiem8.rb nhóm C4,C7 | 5 bài hỏng, 30 bài đạt | ví dụ: C4-05 Bị ngắt khi đang viết báo cáo: ghi CHƯA HOÀN THÀNH, ném lại
 KN-246 | BẮT ĐƯỢC | L2 Nuốt Interrupt khi đang chốt | chot_lenh_2.rb | kiem8.rb nhóm C4 | 3 bài hỏng, 9 bài đạt | ví dụ: C4-05 Bị ngắt khi đang viết báo cáo: ghi CHƯA HOÀN THÀNH, ném lại
 KN-247 | BẮT ĐƯỢC | L2 Không ghi là chưa hoàn thành | chot_lenh_2.rb | kiem8.rb nhóm C4 | 2 bài hỏng, 10 bài đạt | ví dụ: C4-01 Người dùng dừng sau ca đầu: CHƯA HOÀN THÀNH, KHÔNG ĐẠT, có số liệu tiến độ, bảng SHA256 khớp
@@ -289,182 +290,195 @@ KN-284 | BẮT ĐƯỢC | L2 Hộp thoại luôn báo Xong dù chưa dọn sạc
 KN-285 | BẮT ĐƯỢC | L2 Hộp thoại hỏng sau khi chốt làm lượt bị ghi là đứt | dieu_phoi.rb | kiem8.rb nhóm C2 | 1 bài hỏng, 17 bài đạt | ví dụ: C2-17 Hộp thoại hỏng sau khi chốt: kết luận trên đĩa không đổi, câu kết luận ra Console
 KN-286 | BẮT ĐƯỢC | L2 Nhật ký hỏng sau khi chốt làm lượt bị ghi là đứt | dieu_phoi.rb | kiem8.rb nhóm C2 | 1 bài hỏng, 17 bài đạt | ví dụ: C2-16 Không ghi được dòng nhật ký sau khi chốt: kết luận và hộp thoại không đổi
 KN-287 | BẮT ĐƯỢC | L2 chay.rb không nạp chot_lenh_2 | ../chay.rb | kiem8.rb nhóm C8 | 1 bài hỏng, 0 bài đạt | ví dụ: C8-00 chay.rb nạp được module chot_lenh_2
+KN-288 | BẮT ĐƯỢC | L2 Lỗi Console chỉ ghi lại, không hạ kết quả, như bản ở 049 | chot_lenh_2.rb | kiem8.rb nhóm C10 | 5 bài hỏng, 16 bài đạt | ví dụ: C10-05 Console hỏng một lần TRONG ca thứ hai rồi ghi lại được: dừng sau ca đó, ba ca sau không chụp, KHÔNG ĐẠT
+KN-289 | BẮT ĐƯỢC | L2 Không ghi thử Console khi lập kết luận | chot_lenh_2.rb | kiem8.rb nhóm C10 | 6 bài hỏng, 15 bài đạt | ví dụ: C10-01 Console bình thường: ghi thử trước ca đầu, sau cả bảy nhịp và khi lập kết luận; ĐẠT, loi_console là null
+KN-290 | BẮT ĐƯỢC | L2 Không xét Console ngay trước điểm chốt | chot_lenh_2.rb | kiem8.rb nhóm C10 | 1 bài hỏng, 20 bài đạt | ví dụ: C10-09 Console hỏng NGAY TRƯỚC điểm chốt, sau mọi phép kiểm khác: không đổi tên bản nháp ĐẠT, chốt KHÔNG ĐẠT ở đợt sau
+KN-291 | BẮT ĐƯỢC | L2 Lý do Console lặp lại mỗi đợt chốt | chot_lenh_2.rb | kiem8.rb nhóm C10 | 2 bài hỏng, 19 bài đạt | ví dụ: C10-08 Console hỏng KHI LẬP KẾT LUẬN: số đo, bảng và file kết luận vẫn được ghi, KHÔNG ĐẠT; CHUP_THU cũng không ghi đạt
+KN-292 | BẮT ĐƯỢC | L2 Không ghi thử Console trước ca đầu | dieu_phoi.rb | kiem8.rb nhóm C10 | 2 bài hỏng, 19 bài đạt | ví dụ: C10-01 Console bình thường: ghi thử trước ca đầu, sau cả bảy nhịp và khi lập kết luận; ĐẠT, loi_console là null
+KN-293 | BẮT ĐƯỢC | L2 Không ghi thử Console sau từng nhịp | dieu_phoi.rb | kiem8.rb nhóm C10 | 3 bài hỏng, 18 bài đạt | ví dụ: C10-01 Console bình thường: ghi thử trước ca đầu, sau cả bảy nhịp và khi lập kết luận; ĐẠT, loi_console là null
+KN-294 | BẮT ĐƯỢC | L2 Console hỏng mà không dừng lượt | dieu_phoi.rb | kiem8.rb nhóm C10 | 3 bài hỏng, 18 bài đạt | ví dụ: C10-02 Console hỏng TRƯỚC khi chạy năm ca: dừng ngay, không chụp ca nào, KHÔNG ĐẠT, có DUT, model đã nhả
+KN-295 | BẮT ĐƯỢC | L2 Bỏ qua lỗi Console lúc tự đo môi trường | dieu_phoi.rb | kiem8.rb nhóm C10 | 1 bài hỏng, 20 bài đạt | ví dụ: C10-03 Console hỏng lúc chính lệnh 2 đang đo môi trường, sau đó ghi lại được: vẫn dừng trước ca đầu, KHÔNG ĐẠT
+KN-296 | BẮT ĐƯỢC | L2 Tính cả lỗi Console của phiên trước | dieu_phoi.rb | kiem8.rb nhóm C10 | 2 bài hỏng, 5 bài đạt | ví dụ: C10-04 Lỗi Console còn lại từ một phiên lệnh 1 trước, kết quả môi trường dùng lại: không tính cho lệnh 2, ĐẠT (*)
+KN-297 | BẮT ĐƯỢC | L2 Không quên lỗi Console của phiên trước | vong_doi.rb | kiem8.rb nhóm C10 | 4 bài hỏng, 3 bài đạt | ví dụ: C10-04 Lỗi Console còn lại từ một phiên lệnh 1 trước, kết quả môi trường dùng lại: không tính cho lệnh 2, ĐẠT (*)
+KN-298 | BẮT ĐƯỢC | L2 Nhật ký hỏng sau điểm chốt mà không báo | dieu_phoi.rb | kiem8.rb nhóm C10 | 2 bài hỏng, 19 bài đạt | ví dụ: C10-12 Sau điểm chốt, không ghi được nhật ký, Console còn tốt: kết luận không đổi, hộp thoại nói rõ
+KN-299 | BẮT ĐƯỢC | L2 Console hỏng sau điểm chốt mà không báo | dieu_phoi.rb | kiem8.rb nhóm C10 | 1 bài hỏng, 20 bài đạt | ví dụ: C10-13 Sau điểm chốt, GHI NHẬT KÝ hỏng và Console cũng hỏng: kết luận không đổi, hộp thoại nêu cả hai
+KN-300 | BẮT ĐƯỢC | L2 Hộp thoại hỏng mà không ghi nhật ký | dieu_phoi.rb | kiem8.rb nhóm C10 | 2 bài hỏng, 19 bài đạt | ví dụ: C10-14 Hộp thoại cuối hỏng, Console còn tốt: câu kết luận ra Console, nhật ký ghi rõ, kết luận không đổi
 
 == META ==
-KN-001 META | CHƯA CHẠY | Không kiểm model nghỉ ở đầu nhịp | vong_doi.rb
-KN-002 META | CHƯA CHẠY | Bỏ so trạng thái, chỉ so danh tính model nghỉ | vong_doi.rb
-KN-003 META | CHƯA CHẠY | Không chặn khi chưa đọc được từ đầu | vong_doi.rb
-KN-004 META | CHƯA CHẠY | Không kiểm quyền sở hữu trước khi đóng | vong_doi.rb
-KN-005 META | CHƯA CHẠY | Không kiểm mốc cũ sau khi đóng | vong_doi.rb
-KN-006 META | CHƯA CHẠY | Dùng == thay equal? cho dấu mốc | vong_doi.rb
-KN-007 META | CHƯA CHẠY | Bỏ lớp sự kiện khi nhận dạng | vong_doi.rb
-KN-008 META | CHƯA CHẠY | Không loại mốc không ổn định | vong_doi.rb
-KN-009 META | CHƯA CHẠY | Bỏ xác nhận cuối nhịp | vong_doi.rb
-KN-010 META | CHƯA CHẠY | Cho chạy nhịp lồng nhau | vong_doi.rb
-KN-011 META | CHƯA CHẠY | Bỏ chặn timer gọi lại | dieu_phoi.rb
-KN-012 META | CHƯA CHẠY | Không kiểm danh tính khi đang dựng | vong_doi.rb
-KN-013 META | CHƯA CHẠY | Bỏ lần kiểm cuối ngay trước khi mở file | vong_doi.rb
-KN-014 META | CHƯA CHẠY | Lỗi dọn dẹp không được ghi | dieu_phoi.rb
-KN-015 META | CHƯA CHẠY | Chỉ bắt StandardError trong nhịp | dieu_phoi.rb
-KN-016 META | CHƯA CHẠY | Lỗi viết báo cáo cuối bị bỏ qua | dieu_phoi.rb
-KN-017 META | CHƯA CHẠY | Xóa cả file của model còn mở | tep_tam.rb
-KN-018 META | CHƯA CHẠY | Để ngỏ cửa sổ nhận sự kiện sau khi đóng model | vong_doi.rb
-KN-019 META | CHƯA CHẠY | Dùng lại kết quả đo của lần chạy khác | thu_moi_truong.rb
-KN-020 META | CHƯA CHẠY | Có dữ liệu vẫn đi tiếp tới bước hỏi | model_dau.rb
-KN-021 META | CHƯA CHẠY | Không xét đối tượng ngoài cùng | model_dau.rb
-KN-022 META | CHƯA CHẠY | Không xét definition | model_dau.rb
-KN-023 META | CHƯA CHẠY | Không xét vật liệu | model_dau.rb
-KN-024 META | CHƯA CHẠY | Không xét scene | model_dau.rb
-KN-025 META | CHƯA CHẠY | Không xét thuộc tính | model_dau.rb
-KN-026 META | CHƯA CHẠY | Mục không đọc được coi như trống | model_dau.rb
-KN-027 META | CHƯA CHẠY | Không hỏi người dùng | model_dau.rb
-KN-028 META | CHƯA CHẠY | Bỏ bước gõ chữ, chỉ còn nút OK | model_dau.rb
-KN-029 META | CHƯA CHẠY | Không kiểm lại model sau khi hỏi | model_dau.rb
-KN-030 META | CHƯA CHẠY | Phiên bắt đầu không cần quyền | vong_doi.rb
-KN-031 META | CHƯA CHẠY | Quyền dùng lại được nhiều lần | model_dau.rb
-KN-032 META | CHƯA CHẠY | Chuyển quyền mà không kiểm model nghỉ | model_dau.rb
-KN-033 META | CHƯA CHẠY | Template có dữ liệu vẫn dùng | model_dau.rb
-KN-034 META | CHƯA CHẠY | Bỏ cảnh báo hệ phân loại | model_dau.rb
-KN-035 META | CHƯA CHẠY | Bỏ cảnh báo watermark | model_dau.rb
-KN-036 META | CHƯA CHẠY | Chấp nhận theo tên, không xem nội dung | model_dau.rb
-KN-037 META | CHƯA CHẠY | Chấp nhận cả khi không nằm ở model | model_dau.rb
-KN-038 META | CHƯA CHẠY | So tên gần đúng thay vì đúng hẳn | model_dau.rb
-KN-039 META | CHƯA CHẠY | Bỏ qua khóa thừa | model_dau.rb
-KN-040 META | CHƯA CHẠY | Bỏ qua khóa thiếu | model_dau.rb
-KN-041 META | CHƯA CHẠY | Không kiểm georeferenced? | model_dau.rb
-KN-042 META | CHƯA CHẠY | Không kiểm UsesGeoReferencing | model_dau.rb
-KN-043 META | CHƯA CHẠY | Nhận NaN và Infinity | model_dau.rb
-KN-044 META | CHƯA CHẠY | Nhận temp khác 0 | model_dau.rb
-KN-045 META | CHƯA CHẠY | Bỏ qua từ điển con | model_dau.rb
-KN-046 META | CHƯA CHẠY | Bỏ cảnh báo GeoReference | model_dau.rb
-KN-047 META | CHƯA CHẠY | Hiện tọa độ mẫu thay vì tọa độ thật | model_dau.rb
-KN-048 META | CHƯA CHẠY | Đếm VRayInfo là từ điển đặt sẵn | model_dau.rb
-KN-049 META | CHƯA CHẠY | Mọi nhóm rỗng đều được nhận | trang_thai.rb
-KN-050 META | CHƯA CHẠY | NamedOptions rỗng vẫn bị từ chối như cũ | trang_thai.rb
-KN-051 META | CHƯA CHẠY | Không so size với số mục đã duyệt | trang_thai.rb
-KN-052 META | CHƯA CHẠY | Không kiểm kiểu của size | trang_thai.rb
-KN-053 META | CHƯA CHẠY | Lỗi khi duyệt NamedOptions thành danh sách rỗng | trang_thai.rb
-KN-054 META | CHƯA CHẠY | Bỏ NamedOptions rỗng khỏi ảnh chụp | trang_thai.rb
-KN-055 META | CHƯA CHẠY | RenderingOptions và ShadowInfo rỗng cũng được nhận | trang_thai.rb
-KN-056 META | CHƯA CHẠY | Có mục không đọc được vẫn cho đi tiếp | model_dau.rb
-KN-057 META | CHƯA CHẠY | Có mục đã đổi vẫn cho đi tiếp | model_dau.rb
-KN-058 META | CHƯA CHẠY | Gộp không đọc được vào đã thay đổi | model_dau.rb
-KN-059 META | CHƯA CHẠY | Bỏ so từ điển thuộc tính khi kiểm lại | model_dau.rb
-KN-060 META | CHƯA CHẠY | Nhãn ô gõ quay lại bản dài | model_dau.rb
-KN-061 META | CHƯA CHẠY | Coi không đọc được là không đổi | trang_thai.rb
+KN-001 META | BẮT ĐƯỢC | Không kiểm model nghỉ ở đầu nhịp | vong_doi.rb | kiem5.rb nhóm S1,S5 | 20 bài hỏng, 11 bài đạt | ví dụ: S1 xoay camera, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên (+)
+KN-002 META | BẮT ĐƯỢC | Bỏ so trạng thái, chỉ so danh tính model nghỉ | vong_doi.rb | kiem5.rb nhóm S1,S4 | 32 bài hỏng, 11 bài đạt | ví dụ: S1 xoay camera, ở cả 4 khoảng giữa nhịp: dừng, không đóng, thay đổi còn nguyên (+)
+KN-003 META | BẮT ĐƯỢC | Không chặn khi chưa đọc được từ đầu | vong_doi.rb | kiem5.rb nhóm M7k | 1 bài hỏng, 14 bài đạt | ví dụ: M7 Ghi dấu model nghỉ mà có mục không đọc được: từ chối ngay tại bước đó (+)
+KN-004 META | BẮT ĐƯỢC | Không kiểm quyền sở hữu trước khi đóng | vong_doi.rb | kiem5.rb nhóm S10,T10 | 14 bài hỏng, 5 bài đạt | ví dụ: T10 Mở lại cùng đường dẫn, nội dung và ID (đối tượng model mới, có sự kiện, layer cũ còn valid?): không nhận lại, không đóng (+)
+KN-005 META | BẮT ĐƯỢC | Không kiểm mốc cũ sau khi đóng | vong_doi.rb | kiem5.rb nhóm T9 | 3 bài hỏng, 0 bài đạt | ví dụ: T9 Mốc cũ vẫn hiệu lực sau lần đóng thứ 1 giữa lượt: dừng, không chuyển ca, không báo xong (+)
+KN-006 META | BẮT ĐƯỢC | Dùng == thay equal? cho dấu mốc | vong_doi.rb | kiem5.rb nhóm T3,T10 | 6 bài hỏng, 4 bài đạt | ví dụ: T3 Layer cũ còn valid?, == trả true, equal? trả false: vẫn phát hiện model đã thay (+)
+KN-007 META | BẮT ĐƯỢC | Bỏ lớp sự kiện khi nhận dạng | vong_doi.rb | kiem5.rb nhóm T5 | 3 bài hỏng, 3 bài đạt | ví dụ: T5 Giữa lượt, khoảng 0: mọi mốc báo vẫn là model cũ, chỉ sự kiện cho biết có model mới: dấu hiệu mâu thuẫn, dừng, không đóng (+)
+KN-008 META | BẮT ĐƯỢC | Không loại mốc không ổn định | vong_doi.rb | kiem5.rb nhóm T7 | 1 bài hỏng, 3 bài đạt | ví dụ: T7 Một loại mốc mỗi lần đọc ra đối tượng khác: từ chối ngay từ đầu (+)
+KN-009 META | BẮT ĐƯỢC | Bỏ xác nhận cuối nhịp | vong_doi.rb | kiem5.rb nhóm E3,S10 | 10 bài hỏng, 1 bài đạt | ví dụ: S10 Model bị thay ngay trong nhịp, trước và sau bước dọn template, cả ba chế độ: không đóng, dừng (*) (+)
+KN-010 META | BẮT ĐƯỢC | Cho chạy nhịp lồng nhau | vong_doi.rb | kiem5.rb nhóm E3 | 1 bài hỏng, 5 bài đạt | ví dụ: E Gọi chụp, chạy tiếp, nhịp lồng nhau từ trong một nhịp: đều bị từ chối, nhịp ngoài không hỏng (+)
+KN-011 META | BẮT ĐƯỢC | Bỏ chặn timer gọi lại | dieu_phoi.rb | kiem5.rb nhóm E3 | 2 bài hỏng, 4 bài đạt | ví dụ: E Timer gọi lại chính nhịp đang chạy (hộp thoại mở): không chạy lồng (+)
+KN-012 META | BẮT ĐƯỢC | Không kiểm danh tính khi đang dựng | vong_doi.rb | kiem5.rb nhóm S10 | 1 bài hỏng, 10 bài đạt | ví dụ: S10 Model bị thay ngay trong nhịp, trước và sau bước chụp ảnh, cả ba chế độ: không đóng, dừng (+)
+KN-013 META | BẮT ĐƯỢC | Bỏ lần kiểm cuối ngay trước khi mở file | vong_doi.rb | kiem5.rb nhóm S10 | 1 bài hỏng, 10 bài đạt | ví dụ: S10 Model bị thay ngay trong nhịp, trước và sau bước chép xong, sắp mở, cả ba chế độ: không đóng, dừng (+)
+KN-014 META | BẮT ĐƯỢC | Lỗi dọn dẹp không được ghi | dieu_phoi.rb | kiem5.rb nhóm E2 | 1 bài hỏng, 14 bài đạt | ví dụ: E Không đóng được model tạm: dừng cả lượt, không sang ca sau, lỗi gốc và lỗi dọn ghi riêng (+)
+KN-015 META | BẮT ĐƯỢC | Chỉ bắt StandardError trong nhịp | dieu_phoi.rb | kiem5.rb nhóm E1 | 36 bài hỏng, 36 bài đạt | ví dụ: S11 Interrupt trước khi kiểm model nghỉ: nhả hết, giữ lỗi gốc, không báo xong giả (+)
+KN-016 META | BẮT ĐƯỢC | Lỗi viết báo cáo cuối bị bỏ qua | dieu_phoi.rb | kiem5.rb nhóm E2 | 1 bài hỏng, 12 bài đạt | ví dụ: E Lỗi khi viết báo cáo cuối: báo lỗi, không báo xong (*) (+)
+KN-017 META | BẮT ĐƯỢC | Xóa cả file của model còn mở | tep_tam.rb | kiem5.rb nhóm S10,E2 | 2 bài hỏng, 24 bài đạt | ví dụ: S10 Không lần nào xóa file đang mở (+)
+KN-018 META | BẮT ĐƯỢC | Để ngỏ cửa sổ nhận sự kiện sau khi đóng model | vong_doi.rb | kiem5.rb nhóm T5,C | 2 bài hỏng, 4 bài đạt | ví dụ: T5 Giữa lượt, khoảng 1: mọi mốc báo vẫn là model cũ, chỉ sự kiện cho biết có model mới: dấu hiệu mâu thuẫn, dừng, không đóng (+)
+KN-019 META | BẮT ĐƯỢC | Dùng lại kết quả đo của lần chạy khác | thu_moi_truong.rb | kiem5.rb nhóm D | 1 bài hỏng, 11 bài đạt | ví dụ: D Kết quả của lần chạy SketchUp khác không được dùng lại (+)
+KN-020 META | BẮT ĐƯỢC | Có dữ liệu vẫn đi tiếp tới bước hỏi | model_dau.rb | kiem5.rb nhóm M3 | 2 bài hỏng, 0 bài đạt | ví dụ: M3 một cạnh, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào (+)
+KN-021 META | BẮT ĐƯỢC | Không xét đối tượng ngoài cùng | model_dau.rb | kiem5.rb nhóm M3 | 2 bài hỏng, 0 bài đạt | ví dụ: M3 một cạnh, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào (+)
+KN-022 META | BẮT ĐƯỢC | Không xét definition | model_dau.rb | kiem5.rb nhóm M4 | 2 bài hỏng, 1 bài đạt | ví dụ: M4 definition chưa đặt vào model, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào (+)
+KN-023 META | BẮT ĐƯỢC | Không xét vật liệu | model_dau.rb | kiem5.rb nhóm M7 | 1 bài hỏng, 22 bài đạt | ví dụ: M7 vật liệu, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào (+)
+KN-024 META | BẮT ĐƯỢC | Không xét scene | model_dau.rb | kiem5.rb nhóm M7 | 1 bài hỏng, 22 bài đạt | ví dụ: M7 scene, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào (+)
+KN-025 META | BẮT ĐƯỢC | Không xét thuộc tính | model_dau.rb | kiem5.rb nhóm M6 | 4 bài hỏng, 0 bài đạt | ví dụ: M6 thuộc tính ở model, modified? vẫn false, 5 lối vào: từ chối, nêu tên dữ liệu, không hỏi, model nguyên từng byte, không có lệnh sửa hay đóng nào (+)
+KN-026 META | BẮT ĐƯỢC | Mục không đọc được coi như trống | model_dau.rb | kiem5.rb nhóm M7k | 1 bài hỏng, 1 bài đạt | ví dụ: M7 Không đọc được thực thể (RuntimeError), cả Kiểm môi trường và ca BASE đầu tiên: từ chối (*) (+)
+KN-027 META | BẮT ĐƯỢC | Không hỏi người dùng | model_dau.rb | kiem5.rb nhóm M9 | 1 bài hỏng, 0 bài đạt | ví dụ: M9 Model bị vẽ thêm trong lúc hộp hỏi đang mở, vẫn gõ DONG, Kiểm môi trường (lệnh 1): từ chối, nét vẽ còn (*) (+)
+KN-028 META | BẮT ĐƯỢC | Bỏ bước gõ chữ, chỉ còn nút OK | model_dau.rb | kiem5.rb nhóm M8 | 11 bài hỏng, 10 bài đạt | ví dụ: M8 Người dùng bấm Cancel ở ô gõ, Kiểm môi trường (lệnh 1): không thay đổi gì (+)
+KN-029 META | BẮT ĐƯỢC | Không kiểm lại model sau khi hỏi | model_dau.rb | kiem5.rb nhóm M9 | 4 bài hỏng, 4 bài đạt | ví dụ: M9 Model bị vẽ thêm trong lúc hộp hỏi đang mở, vẫn gõ DONG, Kiểm môi trường (lệnh 1): từ chối, nét vẽ còn (+)
+KN-030 META | BẮT ĐƯỢC | Phiên bắt đầu không cần quyền | vong_doi.rb | kiem5.rb nhóm M9 | 2 bài hỏng, 6 bài đạt | ví dụ: M9 Bắt đầu phiên mà không qua bước xác nhận: bị chặn trong mã (+)
+KN-031 META | BẮT ĐƯỢC | Quyền dùng lại được nhiều lần | model_dau.rb | kiem5.rb nhóm M9 | 1 bài hỏng, 7 bài đạt | ví dụ: M9 Một lần xác nhận chỉ dùng được một lần (+)
+KN-032 META | BẮT ĐƯỢC | Chuyển quyền mà không kiểm model nghỉ | model_dau.rb | kiem5.rb nhóm M9 | 1 bài hỏng, 7 bài đạt | ví dụ: M9 Model bị thay ngay giữa kiểm môi trường và ca BASE đầu tiên: không chụp, không đóng (+)
+KN-033 META | BẮT ĐƯỢC | Template có dữ liệu vẫn dùng | model_dau.rb | kiem5.rb nhóm M10 | 8 bài hỏng, 1 bài đạt | ví dụ: M10 Model đang mở trống nhưng template mặc định có group, Kiểm môi trường (lệnh 1): dừng ở model mới đầu tiên, không xóa dữ liệu của template (+)
+KN-034 META | BẮT ĐƯỢC | Bỏ cảnh báo hệ phân loại | model_dau.rb | kiem5.rb nhóm M11 | 6 bài hỏng, 0 bài đạt | ví dụ: M11 Cảnh báo hệ phân loại và watermark, Kiểm môi trường (lệnh 1): hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy (+)
+KN-035 META | BẮT ĐƯỢC | Bỏ cảnh báo watermark | model_dau.rb | kiem5.rb nhóm M11 | 6 bài hỏng, 0 bài đạt | ví dụ: M11 Cảnh báo hệ phân loại và watermark, Kiểm môi trường (lệnh 1): hiện đủ trong hộp đầu tiên, trước ô gõ DONG, model chưa bị đụng tới; không gõ thì hủy (+)
+KN-036 META | BẮT ĐƯỢC | Chấp nhận theo tên, không xem nội dung | model_dau.rb | kiem5.rb nhóm M12B | 47 bài hỏng, 20 bài đạt | ví dụ: M12.6 temp có thêm khóa: từ chối, nêu lý do (+)
+KN-037 META | BẮT ĐƯỢC | Chấp nhận cả khi không nằm ở model | model_dau.rb | kiem5.rb nhóm M12B | 5 bài hỏng, 62 bài đạt | ví dụ: M12.17 GSU_ContributorsInfo đúng khuôn nhưng nằm ở definition: từ chối, nêu lý do (+)
+KN-038 META | BẮT ĐƯỢC | So tên gần đúng thay vì đúng hẳn | model_dau.rb | kiem5.rb nhóm M12B | 4 bài hỏng, 63 bài đạt | ví dụ: M12.21 (Temp) Từ điển lạ tên "Temp": từ chối, nêu lý do (+)
+KN-039 META | BẮT ĐƯỢC | Bỏ qua khóa thừa | model_dau.rb | kiem5.rb nhóm M12B | 3 bài hỏng, 64 bài đạt | ví dụ: M12.6 temp có thêm khóa: từ chối, nêu lý do (+)
+KN-040 META | BẮT ĐƯỢC | Bỏ qua khóa thiếu | model_dau.rb | kiem5.rb nhóm M12B | 9 bài hỏng, 58 bài đạt | ví dụ: M12.10 (GeoReferenceNorthAngle) GeoReference thiếu khóa GeoReferenceNorthAngle: từ chối, nêu lý do (+)
+KN-041 META | BẮT ĐƯỢC | Không kiểm georeferenced? | model_dau.rb | kiem5.rb nhóm M12B | 2 bài hỏng, 65 bài đạt | ví dụ: M12.12 georeferenced? = true, từ điển vẫn ghi false: từ chối, nêu lý do (+)
+KN-042 META | BẮT ĐƯỢC | Không kiểm UsesGeoReferencing | model_dau.rb | kiem5.rb nhóm M12B | 4 bài hỏng, 63 bài đạt | ví dụ: M12.11 (true) UsesGeoReferencing = true: từ chối, nêu lý do (+)
+KN-043 META | BẮT ĐƯỢC | Nhận NaN và Infinity | model_dau.rb | kiem5.rb nhóm M12B | 15 bài hỏng, 52 bài đạt | ví dụ: M12.14 (Latitude, NaN) Latitude = NaN: từ chối, nêu lý do (+)
+KN-044 META | BẮT ĐƯỢC | Nhận temp khác 0 | model_dau.rb | kiem5.rb nhóm M12B | 2 bài hỏng, 65 bài đạt | ví dụ: M12.7 (1) temp = 1: từ chối, nêu lý do (+)
+KN-045 META | BẮT ĐƯỢC | Bỏ qua từ điển con | model_dau.rb | kiem5.rb nhóm M12B | 1 bài hỏng, 66 bài đạt | ví dụ: M12.21 (từ điển con) temp đúng khuôn nhưng chứa từ điển con: từ chối, nêu lý do (+)
+KN-046 META | BẮT ĐƯỢC | Bỏ cảnh báo GeoReference | model_dau.rb | kiem5.rb nhóm M12A | 3 bài hỏng, 2 bài đạt | ví dụ: M12.2 Model chỉ có GeoReference đúng khuôn: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết (+)
+KN-047 META | BẮT ĐƯỢC | Hiện tọa độ mẫu thay vì tọa độ thật | model_dau.rb | kiem5.rb nhóm M12A | 1 bài hỏng, 4 bài đạt | ví dụ: M12.5 GeoReference có tọa độ khác giá trị mẫu (TP.HCM), một giá trị là số nguyên: bỏ qua từ điển này, hỏi xác nhận, rồi chạy hết (+)
+KN-048 META | BẮT ĐƯỢC | Đếm VRayInfo là từ điển đặt sẵn | model_dau.rb | kiem5.rb nhóm M12B | 1 bài hỏng, 66 bài đạt | ví dụ: M12.19 VRayInfo, kèm ba từ điển hợp lệ: từ chối, nêu lý do (+)
+KN-049 META | BẮT ĐƯỢC | Mọi nhóm rỗng đều được nhận | trang_thai.rb | kiem5.rb nhóm M13 | 2 bài hỏng, 8 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng (+)
+KN-050 META | BẮT ĐƯỢC | NamedOptions rỗng vẫn bị từ chối như cũ | trang_thai.rb | kiem5.rb nhóm S2 | 11 bài hỏng, 0 bài đạt | ví dụ: S2 xóa scene: phép đọc trạng thái thấy, modified? vẫn false (*) (+)
+KN-051 META | BẮT ĐƯỢC | Không so size với số mục đã duyệt | trang_thai.rb | kiem5.rb nhóm M13 | 2 bài hỏng, 12 bài đạt | ví dụ: M13 NamedOptions có size = 1 nhưng duyệt được 0 mục: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng (+)
+KN-052 META | BẮT ĐƯỢC | Không kiểm kiểu của size | trang_thai.rb | kiem5.rb nhóm M13 | 2 bài hỏng, 15 bài đạt | ví dụ: M13 NamedOptions có size trả về nil: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng (+)
+KN-053 META | BẮT ĐƯỢC | Lỗi khi duyệt NamedOptions thành danh sách rỗng | trang_thai.rb | kiem5.rb nhóm M13 | 2 bài hỏng, 59 bài đạt | ví dụ: M13 NamedOptions: each_pair báo lỗi RuntimeError: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng (+)
+KN-054 META | BẮT ĐƯỢC | Bỏ NamedOptions rỗng khỏi ảnh chụp | trang_thai.rb | kiem5.rb nhóm M13 | 5 bài hỏng, 56 bài đạt | ví dụ: M13 NamedOptions rỗng: đọc được, vẫn ghi tên nhóm kèm danh sách rỗng (+)
+KN-055 META | BẮT ĐƯỢC | RenderingOptions và ShadowInfo rỗng cũng được nhận | trang_thai.rb | kiem5.rb nhóm M13 | 2 bài hỏng, 8 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng (+)
+KN-056 META | BẮT ĐƯỢC | Có mục không đọc được vẫn cho đi tiếp | model_dau.rb | kiem5.rb nhóm M13 | 29 bài hỏng, 32 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng (+)
+KN-057 META | BẮT ĐƯỢC | Có mục đã đổi vẫn cho đi tiếp | model_dau.rb | kiem5.rb nhóm M13 | 2 bài hỏng, 34 bài đạt | ví dụ: M13 Đổi một giá trị trong UnitsOptions lúc đang hỏi, modified? vẫn false, cả hai lối vào: phát hiện, báo ĐÃ THAY ĐỔI và nêu đơn vị (+)
+KN-058 META | BẮT ĐƯỢC | Gộp không đọc được vào đã thay đổi | model_dau.rb | kiem5.rb nhóm M13 | 30 bài hỏng, 31 bài đạt | ví dụ: M13 UnitsOptions rỗng: không đọc được, dừng, nêu đúng mục và nguyên nhân, không đóng (+)
+KN-059 META | BẮT ĐƯỢC | Bỏ so từ điển thuộc tính khi kiểm lại | model_dau.rb | kiem5.rb nhóm M12,M13 | 1 bài hỏng, 159 bài đạt | ví dụ: M13 Đổi thuộc tính DuAn lúc đang hỏi: báo ĐÃ THAY ĐỔI, nêu đúng tên, không nói không đọc được (+)
+KN-060 META | BẮT ĐƯỢC | Nhãn ô gõ quay lại bản dài | model_dau.rb | kiem5.rb nhóm M13 | 1 bài hỏng, 60 bài đạt | ví dụ: M13 Nhãn ô gõ: ngắn hơn phần SketchUp thật hiện được (43 ký tự), có DONG, ĐÓNG và KHÔNG LƯU (+)
+KN-061 META | BẮT ĐƯỢC | Coi không đọc được là không đổi | trang_thai.rb | kiem6.rb nhóm N1 | 1 bài hỏng, 67 bài đạt | ví dụ: N1-DOC-7 Đầu nhịp, model nghỉ có mục không đọc được: dừng ngay, chưa gọi API nào, không đóng (+)
 KN-062 META | BẮT ĐƯỢC | Luôn báo Xong dù còn file tạm | dieu_phoi.rb | kiem6.rb nhóm N9 | 1 bài hỏng, 11 bài đạt | ví dụ: N9-11 Tệp lạ xuất hiện ở bước cuối lượt: báo CHƯA dọn sạch, không báo Xong, tệp lạ còn nguyên
-KN-063 META | CHƯA CHẠY | Môi trường không đạt vẫn chụp | thu_moi_truong.rb
-KN-064 META | CHƯA CHẠY | N1 Không kiểm save trả về true | vong_doi.rb
-KN-065 META | CHƯA CHẠY | N1 Không kiểm tệp nháp có thật | vong_doi.rb
-KN-066 META | CHƯA CHẠY | N1 Không kiểm save chỉ đổi đường dẫn | vong_doi.rb
-KN-067 META | CHƯA CHẠY | N1 Không kiểm mốc sau save | vong_doi.rb
-KN-068 META | CHƯA CHẠY | N1 Không kiểm sự kiện sau save | vong_doi.rb
-KN-069 META | CHƯA CHẠY | N1 Nhận save_copy trả về khác true | dieu_phoi.rb
-KN-070 META | CHƯA CHẠY | N1 Không kiểm file của save_copy | dieu_phoi.rb
-KN-071 META | CHƯA CHẠY | N1 Không kiểm sự kiện của save_copy | dieu_phoi.rb
-KN-072 META | CHƯA CHẠY | N1 Không kiểm close trả về nil | vong_doi.rb
-KN-073 META | CHƯA CHẠY | N1 Không kiểm sự kiện sau close | vong_doi.rb
-KN-074 META | CHƯA CHẠY | N1 Không so từ điển với model trống đầu phiên | vong_doi.rb
-KN-075 META | CHƯA CHẠY | N1 Nhận mọi giá trị trả về của open_file | vong_doi.rb
-KN-076 META | CHƯA CHẠY | N1 Không đòi open_file trả về Integer | vong_doi.rb
-KN-077 META | CHƯA CHẠY | N1 Không kiểm mốc cũ sau open_file | vong_doi.rb
-KN-078 META | CHƯA CHẠY | N1 Không kiểm sự kiện sau open_file | vong_doi.rb
-KN-079 META | CHƯA CHẠY | N1 Đọc lại lần ba khi hai lần đọc khác nhau | chup_trang_thai.rb
-KN-080 META | CHƯA CHẠY | N1 Không ổn định vẫn đóng model | dieu_phoi.rb
-KN-081 META | CHƯA CHẠY | N1 Không so model với B trước thao tác sửa | dieu_phoi.rb
-KN-082 META | CHƯA CHẠY | N1 Không kiểm GSU sau thao tác sửa | dieu_phoi.rb
-KN-083 META | CHƯA CHẠY | N1 Không kiểm trục, đơn vị, scene sau thao tác sửa | dieu_phoi.rb
-KN-084 META | CHƯA CHẠY | N1 Không kiểm thân thang ở ca DOILC | dieu_phoi.rb
-KN-085 META | CHƯA CHẠY | N1 Bỏ phép so trong bộ nhớ S4 | dieu_phoi.rb
-KN-086 META | CHƯA CHẠY | N1 Bỏ dữ liệu bổ sung S7 | dieu_phoi.rb
-KN-087 META | CHƯA CHẠY | N1 Không đòi đủ hai mã thành công | vong_doi.rb
-KN-088 META | CHƯA CHẠY | N1 Cho chuyển trạng thái tùy ý | vong_doi.rb
-KN-089 META | CHƯA CHẠY | N2 Chỉ cần một mốc khớp | vong_doi.rb
-KN-090 META | CHƯA CHẠY | N2 Không cần đúng đường dẫn | vong_doi.rb
-KN-091 META | CHƯA CHẠY | N2 Mốc lẫn lộn vẫn kết luận | vong_doi.rb
-KN-092 META | CHƯA CHẠY | N2 Dùng valid? của model | vong_doi.rb
-KN-093 META | CHƯA CHẠY | N3 Không xét khác biệt ngoài GSU | chup_trang_thai.rb
-KN-094 META | CHƯA CHẠY | N3 Coi mọi khác biệt có chữ GSU là được phép | chup_trang_thai.rb
-KN-095 META | CHƯA CHẠY | N3 Bỏ camera, bóng khỏi bản chụp | chup_trang_thai.rb
-KN-096 META | CHƯA CHẠY | N3 Bỏ qua persistent_id | chup_trang_thai.rb
-KN-097 META | CHƯA CHẠY | N3 Bỏ qua từ điển ngoài chữ ký | chup_trang_thai.rb
-KN-098 META | CHƯA CHẠY | N3 Bỏ qua definition chưa đặt | chup_trang_thai.rb
-KN-099 META | CHƯA CHẠY | N3 Mục không đọc được vẫn đạt | chup_trang_thai.rb
-KN-100 META | CHƯA CHẠY | N4 Chỉ xét GSU ở cấp model | gsu.rb
-KN-101 META | CHƯA CHẠY | N4 GSU có sẵn trong A thì tha | gsu.rb
-KN-102 META | CHƯA CHẠY | N4 Không quét definition | gsu.rb
-KN-103 META | CHƯA CHẠY | N4 Không quét cạnh, mặt, group, component | gsu.rb
-KN-104 META | CHƯA CHẠY | N4 Chỉ tin danh sách definition của model | trang_thai.rb
-KN-105 META | CHƯA CHẠY | N4 Nhận VersionKey bất kỳ | gsu.rb
-KN-106 META | CHƯA CHẠY | N4 Nhận LastModifiedByKey không phải chuỗi | gsu.rb
-KN-107 META | CHƯA CHẠY | N4 Bỏ qua khóa thừa của GSU | gsu.rb
-KN-108 META | CHƯA CHẠY | N4 Bỏ qua khóa thiếu của GSU | gsu.rb
-KN-109 META | CHƯA CHẠY | N4 Bỏ qua từ điển con của GSU | gsu.rb
-KN-110 META | CHƯA CHẠY | N4 Không so GSU khi mở lại | dieu_phoi.rb
-KN-111 META | CHƯA CHẠY | N4 Nới khuôn model trống cho GSU rỗng | model_dau.rb
-KN-112 META | CHƯA CHẠY | N5 Không che giá trị trong khác biệt | cua_ra.rb
-KN-113 META | CHƯA CHẠY | N5 Không che từ điển GSU | cua_ra.rb
-KN-114 META | CHƯA CHẠY | N5 Che kèm độ dài | cua_ra.rb
-KN-115 META | CHƯA CHẠY | N5 Không ẩn thông báo lỗi có nhắc GSU, không thay giá trị | cua_ra.rb
-KN-116 META | CHƯA CHẠY | N5 Ghi chữ ký chưa che | cua_ra.rb
-KN-117 META | CHƯA CHẠY | N5 Che trên chuỗi JSON thay vì trên dữ liệu | cua_ra.rb
-KN-118 META | CHƯA CHẠY | N5 Có đường ghi tắt ra Console | dieu_phoi.rb
-KN-119 META | CHƯA CHẠY | N6 Mã hình tính trên nội dung chưa che | cua_ra.rb
-KN-120 META | CHƯA CHẠY | N6 Mã hình là số thứ tự | cua_ra.rb
-KN-121 META | CHƯA CHẠY | N7 Không ghi và đọc lại bằng chứng L1 | dieu_phoi.rb
-KN-122 META | CHƯA CHẠY | N7 Không kiểm chín điều kiện sau L1 | dieu_phoi.rb
-KN-123 META | CHƯA CHẠY | N7 L2 không dừng lượt | dieu_phoi.rb
-KN-124 META | CHƯA CHẠY | N7 L2 được ghi là đã chụp | dieu_phoi.rb
-KN-125 META | CHƯA CHẠY | N7 Lỗi không rõ loại vẫn coi là L1 | cua_ra.rb
-KN-126 META | CHƯA CHẠY | N7 Không chụp lại model nghỉ hai lần | vong_doi.rb
-KN-127 META | CHƯA CHẠY | N8 Cắt danh sách khác biệt ở 50 | dieu_phoi.rb
-KN-128 META | CHƯA CHẠY | N8 Cắt danh sách delta ở 500 | chup_trang_thai.rb
-KN-129 META | CHƯA CHẠY | N9 Không kiểm tệp lạ | tep_tam.rb
-KN-130 META | CHƯA CHẠY | N9 Xóa cả tệp không có trong sổ | tep_tam.rb
-KN-131 META | CHƯA CHẠY | N9 Không kiểm công cụ Ruby | dieu_phoi.rb
-KN-132 META | CHƯA CHẠY | N9 Không kiểm hộp thoại đã trả | dieu_phoi.rb
-KN-133 META | CHƯA CHẠY | N9 Không kiểm vùng chọn | dieu_phoi.rb
-KN-134 META | CHƯA CHẠY | N9 Hai ca dùng chung thư viện mẫu | dieu_phoi.rb
-KN-135 META | CHƯA CHẠY | N9 Không kiểm extension trước mỗi ca | dieu_phoi.rb
-KN-136 META | CHƯA CHẠY | N11 Vẫn gọi API khi dòng trước không ghi được | api_model.rb
-KN-137 META | CHƯA CHẠY | N11 Bỏ qua lỗi ghi dòng sau | api_model.rb
-KN-138 META | CHƯA CHẠY | N11 Nhật ký hỏng vẫn gọi tiếp API | api_model.rb
-KN-139 META | CHƯA CHẠY | N11 Không kiểm cỡ file tăng đúng | cua_ra.rb
-KN-140 META | CHƯA CHẠY | N11 Không đòi có chỗ ghi | api_model.rb
-KN-141 META | CHƯA CHẠY | N11 Không kiểm số thứ tự liên tục | api_model.rb
-KN-142 META | CHƯA CHẠY | N11 Không kiểm cặp dòng | api_model.rb
-KN-143 META | CHƯA CHẠY | N12 Để lại @@last là nil khi trước đó chưa có | bien_plugin.rb
-KN-144 META | CHƯA CHẠY | N12 Gán lại tham chiếu @rail_stair như cũ, không từ chối | bien_plugin.rb
-KN-145 META | CHƯA CHẠY | N12 Không xét phần tử của @@last | bien_plugin.rb
-KN-146 META | CHƯA CHẠY | N12 Không xét cửa sổ của plugin | bien_plugin.rb
-KN-147 META | CHƯA CHẠY | N12 Tin rằng đã gán là xong, không đọc lại | bien_plugin.rb
-KN-148 META | CHƯA CHẠY | N12 So giá trị mà không so kiểu | bien_plugin.rb
-KN-149 META | CHƯA CHẠY | N12 Không trả biến khi bị ngắt | dieu_phoi.rb
-KN-150 META | CHƯA CHẠY | N13 Mở file khi hồ sơ còn thiếu | dieu_phoi.rb
-KN-151 META | CHƯA CHẠY | N13 Không so SHA256 trước khi mở cặp | dieu_phoi.rb
-KN-152 META | CHƯA CHẠY | N13 Không kiểm SHA256 bản chép | vong_doi.rb
-KN-153 META | CHƯA CHẠY | N13 Lỗi một cặp vẫn mở cặp sau | dieu_phoi.rb
-KN-154 META | CHƯA CHẠY | N13 Không mở bản gốc, chỉ mở bản sao lưu | dieu_phoi.rb
-KN-155 META | CHƯA CHẠY | N13 BAK-01 tin số lượng trong hồ sơ | dieu_phoi.rb
-KN-156 META | CHƯA CHẠY | N13 BAK-01 không xem nhật ký API | dieu_phoi.rb
-KN-157 META | CHƯA CHẠY | N13 Bản công khai không quét lại | cong_khai.rb
-KN-158 META | CHƯA CHẠY | N14 Sai một lần vẫn đo tiếp | thu_moi_truong.rb
-KN-159 META | CHƯA CHẠY | N14 Không kiểm ba mốc trong bảng 80 lần | thu_moi_truong.rb
-KN-160 META | CHƯA CHẠY | N14 Không kiểm nội dung file thử | thu_moi_truong.rb
-KN-161 META | CHƯA CHẠY | N14 Bỏ chu trình đầy đủ | thu_moi_truong.rb
-KN-162 META | CHƯA CHẠY | N14 Không đòi đủ 252 lệnh | thu_moi_truong.rb
-KN-163 META | CHƯA CHẠY | N14 Extension khác vẫn chạy | moi_truong.rb
-KN-164 META | CHƯA CHẠY | N14 Nêu tên extension | moi_truong.rb
-KN-165 META | CHƯA CHẠY | N14 Kết quả dùng được ở lần mở khác | thu_moi_truong.rb
-KN-166 META | CHƯA CHẠY | N14 Tệp thử lạ không bị thấy | thu_moi_truong.rb
-KN-167 META | CHƯA CHẠY | N14 Lệnh 2 thiếu BASE-082 | dieu_phoi.rb
-KN-168 META | CHƯA CHẠY | N14 BASE-082 không đứng cuối | dieu_phoi.rb
-KN-169 META | CHƯA CHẠY | N14 Lệnh 2 không gọi SIG-02 | dieu_phoi.rb
-KN-170 META | CHƯA CHẠY | N14 Không có model BASE-082 thì chỉ ghi nhật ký | dieu_phoi.rb
-KN-171 META | CHƯA CHẠY | N14 Không đòi đủ chín bài | dieu_phoi.rb
-KN-172 META | CHƯA CHẠY | N14 Lệnh 2 bỏ qua kết quả SIG-02 | dieu_phoi.rb
-KN-173 META | CHƯA CHẠY | N14 Lượt đứt không có kết luận lệnh 2 | dieu_phoi.rb
-KN-174 META | CHƯA CHẠY | N14 Bị dừng vẫn không nêu | dieu_phoi.rb
+KN-063 META | BẮT ĐƯỢC | Môi trường không đạt vẫn chụp | thu_moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-4 Mọi lần đều đạt nhưng tổng số lệnh API không phải 252: từ chối (+)
+KN-064 META | BẮT ĐƯỢC | N1 Không kiểm save trả về true | vong_doi.rb | kiem6.rb nhóm N1 | 4 bài hỏng, 64 bài đạt | ví dụ: N1-SAVE-1 save trả về false: dừng, L4, không gọi thêm API (+)
+KN-065 META | BẮT ĐƯỢC | N1 Không kiểm tệp nháp có thật | vong_doi.rb | kiem6.rb nhóm N1 | 1 bài hỏng, 67 bài đạt | ví dụ: N1-SAVE-5 save trả về true nhưng không tạo tệp: dừng, L4, không gọi thêm API (+)
+KN-066 META | BẮT ĐƯỢC | N1 Không kiểm save chỉ đổi đường dẫn | vong_doi.rb | kiem6.rb nhóm N1 | 2 bài hỏng, 66 bài đạt | ví dụ: N1-SAVE-7 save làm đổi tên model: dừng, L4, không gọi thêm API (+)
+KN-067 META | BẮT ĐƯỢC | N1 Không kiểm mốc sau save | vong_doi.rb | kiem6.rb nhóm N1 | 1 bài hỏng, 67 bài đạt | ví dụ: N1-SAVE-10 model bị thay ngay trong lúc save: dừng, L4, không gọi thêm API (+)
+KN-068 META | BẮT ĐƯỢC | N1 Không kiểm sự kiện sau save | vong_doi.rb | kiem6.rb nhóm N1 | 1 bài hỏng, 67 bài đạt | ví dụ: N1-SAVE-9 save sinh sự kiện mở file: dừng, L4, không gọi thêm API (+)
+KN-069 META | BẮT ĐƯỢC | N1 Nhận save_copy trả về khác true | dieu_phoi.rb | kiem6.rb nhóm N1 | 3 bài hỏng, 65 bài đạt | ví dụ: N1-SC-1 save_copy trả về false dù đã tạo file: dừng, L4, không gọi thêm API ngoài 1 lần đóng (+)
+KN-070 META | BẮT ĐƯỢC | N1 Không kiểm file của save_copy | dieu_phoi.rb | kiem6.rb nhóm N1 | 1 bài hỏng, 67 bài đạt | ví dụ: N1-SC-4 save_copy trả về true nhưng không có file: dừng, L4, không gọi thêm API ngoài 1 lần đóng (+)
+KN-071 META | BẮT ĐƯỢC | N1 Không kiểm sự kiện của save_copy | dieu_phoi.rb | kiem6.rb nhóm N1 | 1 bài hỏng, 67 bài đạt | ví dụ: N1-SC-6 save_copy sinh sự kiện tạo model: dừng, L3, không gọi thêm API (+)
+KN-072 META | BẮT ĐƯỢC | N1 Không kiểm close trả về nil | vong_doi.rb | kiem6.rb nhóm N1 | 3 bài hỏng, 65 bài đạt | ví dụ: N1-CLOSE-1 close trả về true: dừng, L3, không gọi thêm API (+)
+KN-073 META | BẮT ĐƯỢC | N1 Không kiểm sự kiện sau close | vong_doi.rb | kiem6.rb nhóm N1 | 2 bài hỏng, 66 bài đạt | ví dụ: N1-CLOSE-4 close không sinh sự kiện: dừng, L3, không gọi thêm API (+)
+KN-074 META | BẮT ĐƯỢC | N1 Không so từ điển với model trống đầu phiên | vong_doi.rb | kiem6.rb nhóm N1 | 1 bài hỏng, 67 bài đạt | ví dụ: N1-CLOSE-10 model mới sau close có từ điển khác model trống đầu phiên: dừng, L3, không gọi thêm API (+)
+KN-075 META | BẮT ĐƯỢC | N1 Nhận mọi giá trị trả về của open_file | vong_doi.rb | kiem6.rb nhóm N1 | 6 bài hỏng, 62 bài đạt | ví dụ: N1-OPEN-1 open_file trả về true: dừng, L4, không gọi thêm API ngoài 1 lần đóng (+)
+KN-076 META | BẮT ĐƯỢC | N1 Không đòi open_file trả về Integer | vong_doi.rb | kiem6.rb nhóm N1 | 1 bài hỏng, 67 bài đạt | ví dụ: N1-OPEN-4 open_file trả về 0.0: dừng, L4, không gọi thêm API ngoài 1 lần đóng (+)
+KN-077 META | BẮT ĐƯỢC | N1 Không kiểm mốc cũ sau open_file | vong_doi.rb | kiem6.rb nhóm N1 | 3 bài hỏng, 65 bài đạt | ví dụ: N1-OPEN-11 sau open_file, riêng mốc layer của model trống vẫn khớp: dừng, L3, không gọi thêm API ngoài 1 lần đóng (+)
+KN-078 META | BẮT ĐƯỢC | N1 Không kiểm sự kiện sau open_file | vong_doi.rb | kiem6.rb nhóm N1 | 2 bài hỏng, 66 bài đạt | ví dụ: N1-OPEN-8 open_file không sinh sự kiện: dừng, L3, không gọi thêm API ngoài 1 lần đóng (+)
+KN-079 META | BẮT ĐƯỢC | N1 Đọc lại lần ba khi hai lần đọc khác nhau | chup_trang_thai.rb | kiem6.rb nhóm N1 | 5 bài hỏng, 63 bài đạt | ví dụ: N1-DOC-1 Hai lần đọc trước khi lưu nháp khác nhau: dừng, L3, không đọc lần ba, không đóng, không gọi API, ghi KHÔNG ỔN ĐỊNH (+)
+KN-080 META | BẮT ĐƯỢC | N1 Không ổn định vẫn đóng model | dieu_phoi.rb | kiem6.rb nhóm N1 | 5 bài hỏng, 63 bài đạt | ví dụ: N1-SC-6 save_copy sinh sự kiện tạo model: dừng, L3, không gọi thêm API (+)
+KN-081 META | BẮT ĐƯỢC | N1 Không so model với B trước thao tác sửa | dieu_phoi.rb | kiem6.rb nhóm N1 | 2 bài hỏng, 66 bài đạt | ví dụ: N1-VE-1 nội dung đổi sau khi lưu _truoc, trước thao tác sửa: dừng, L2, không gọi thêm API ngoài 1 lần đóng (+)
+KN-082 META | BẮT ĐƯỢC | N1 Không kiểm GSU sau thao tác sửa | dieu_phoi.rb | kiem6.rb nhóm N1 | 2 bài hỏng, 66 bài đạt | ví dụ: N1-VE-5 GSU đổi trong lúc sửa: dừng, L2, không gọi thêm API ngoài 1 lần đóng (+)
+KN-083 META | BẮT ĐƯỢC | N1 Không kiểm trục, đơn vị, scene sau thao tác sửa | dieu_phoi.rb | kiem6.rb nhóm N1 | 5 bài hỏng, 63 bài đạt | ví dụ: N1-VE-7 trục bị dời trong lúc sửa: dừng, L2, không gọi thêm API ngoài 1 lần đóng (+)
+KN-084 META | BẮT ĐƯỢC | N1 Không kiểm thân thang ở ca DOILC | dieu_phoi.rb | kiem6.rb nhóm N1 | 1 bài hỏng, 67 bài đạt | ví dụ: N1-VE-12 thân thang đổi ở ca DOILC: dừng, L2, không gọi thêm API ngoài 1 lần đóng (+)
+KN-085 META | BẮT ĐƯỢC | N1 Bỏ phép so trong bộ nhớ S4 | dieu_phoi.rb | kiem6.rb nhóm N1,N13 | 2 bài hỏng, 96 bài đạt | ví dụ: N1-OPEN-14 nội dung file mở lại khác lúc lưu: dừng, L2, không gọi thêm API ngoài 1 lần đóng (+)
+KN-086 META | BẮT ĐƯỢC | N1 Bỏ dữ liệu bổ sung S7 | dieu_phoi.rb | kiem6.rb nhóm N1 | 2 bài hỏng, 66 bài đạt | ví dụ: N1-OPEN-15 model mở lại khác tên model: chữ ký BASE không thấy, dữ liệu bổ sung phải thấy: dừng, L2, không gọi thêm API ngoài 1 lần đóng (+)
+KN-087 META | BẮT ĐƯỢC | N1 Không đòi đủ hai mã thành công | vong_doi.rb | kiem6.rb nhóm N1 | 1 bài hỏng, 67 bài đạt | ví dụ: N1-VD-2 Thiếu một mã thành công của open_file: không chạy (+)
+KN-088 META | BẮT ĐƯỢC | N1 Cho chuyển trạng thái tùy ý | vong_doi.rb | kiem6.rb nhóm N1 | 1 bài hỏng, 67 bài đạt | ví dụ: N1-VD-1 Chuyển sai sơ đồ đều bị chặn (+)
+KN-089 META | BẮT ĐƯỢC | N2 Chỉ cần một mốc khớp | vong_doi.rb | kiem6.rb nhóm N2 | 3 bài hỏng, 10 bài đạt | ví dụ: N2-5a Riêng mốc layer trái với hai mốc kia, cả khi model còn nguyên lẫn khi đã bị thay: không rõ (+)
+KN-090 META | BẮT ĐƯỢC | N2 Không cần đúng đường dẫn | vong_doi.rb | kiem6.rb nhóm N2 | 1 bài hỏng, 12 bài đạt | ví dụ: N2-6 Ba mốc khớp nhưng sai đường dẫn: không rõ (+)
+KN-091 META | BẮT ĐƯỢC | N2 Mốc lẫn lộn vẫn kết luận | vong_doi.rb | kiem6.rb nhóm N2 | 3 bài hỏng, 10 bài đạt | ví dụ: N2-5a Riêng mốc layer trái với hai mốc kia, cả khi model còn nguyên lẫn khi đã bị thay: không rõ (+)
+KN-092 META | BẮT ĐƯỢC | N2 Dùng valid? của model | vong_doi.rb | kiem6.rb nhóm N2 | 1 bài hỏng, 12 bài đạt | ví dụ: N2-9 Mã không dùng equal?, valid?, object_id của model để quyết định; object_id chỉ ở một chỗ chẩn đoán của lệnh 1 (+)
+KN-093 META | BẮT ĐƯỢC | N3 Không xét khác biệt ngoài GSU | chup_trang_thai.rb | kiem6.rb nhóm N3 | 25 bài hỏng, 5 bài đạt | ví dụ: N3-01 save_copy làm đổi tên model: L2, dừng, nêu trong _delta.json (+)
+KN-094 META | BẮT ĐƯỢC | N3 Coi mọi khác biệt có chữ GSU là được phép | chup_trang_thai.rb | kiem6.rb nhóm N3 | 1 bài hỏng, 29 bài đạt | ví dụ: N3-D11 Chỉ tha đúng hai chỗ của GSU ở cấp model, khớp nguyên đường dẫn, và chỉ khi A không có (+)
+KN-095 META | BẮT ĐƯỢC | N3 Bỏ camera, bóng khỏi bản chụp | chup_trang_thai.rb | kiem6.rb nhóm N3 | 2 bài hỏng, 28 bài đạt | ví dụ: N3-02 save_copy làm đổi camera: L2, dừng, nêu trong _delta.json (+)
+KN-096 META | BẮT ĐƯỢC | N3 Bỏ qua persistent_id | chup_trang_thai.rb | kiem6.rb nhóm N3 | 1 bài hỏng, 29 bài đạt | ví dụ: N3-21 save_copy làm đổi persistent_id của một group: L2, dừng, nêu trong _delta.json (+)
+KN-097 META | BẮT ĐƯỢC | N3 Bỏ qua từ điển ngoài chữ ký | chup_trang_thai.rb | kiem6.rb nhóm N3 | 4 bài hỏng, 26 bài đạt | ví dụ: N3-16 save_copy làm đổi từ điển ở tag: L2, dừng, nêu trong _delta.json (+)
+KN-098 META | BẮT ĐƯỢC | N3 Bỏ qua definition chưa đặt | chup_trang_thai.rb | kiem6.rb nhóm N3 | 2 bài hỏng, 28 bài đạt | ví dụ: N3-11 save_copy làm đổi thêm definition chưa đặt: L2, dừng, nêu trong _delta.json (+)
+KN-099 META | BẮT ĐƯỢC | N3 Mục không đọc được vẫn đạt | chup_trang_thai.rb | kiem6.rb nhóm N3 | 1 bài hỏng, 29 bài đạt | ví dụ: N3-D12 Một mục không đọc được ở CẢ A và B, giống hệt nhau: vẫn không đạt (+)
+KN-100 META | BẮT ĐƯỢC | N4 Chỉ xét GSU ở cấp model | gsu.rb | kiem6.rb nhóm N4 | 27 bài hỏng, 34 bài đạt | ví dụ: N4-A1 GSU đúng khuôn ở definition, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng (+)
+KN-101 META | BẮT ĐƯỢC | N4 GSU có sẵn trong A thì tha | gsu.rb | kiem6.rb nhóm N4,N3 | 8 bài hỏng, 82 bài đạt | ví dụ: N4-A1 GSU đúng khuôn ở definition, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng (+)
+KN-102 META | BẮT ĐƯỢC | N4 Không quét definition | gsu.rb | kiem6.rb nhóm N4 | 4 bài hỏng, 57 bài đạt | ví dụ: N4-A1 GSU đúng khuôn ở definition, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng (+)
+KN-103 META | BẮT ĐƯỢC | N4 Không quét cạnh, mặt, group, component | gsu.rb | kiem6.rb nhóm N4 | 13 bài hỏng, 48 bài đạt | ví dụ: N4-A2 GSU đúng khuôn ở group, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng (+)
+KN-104 META | BẮT ĐƯỢC | N4 Chỉ tin danh sách definition của model | trang_thai.rb | kiem6.rb nhóm N4 | 12 bài hỏng, 49 bài đạt | ví dụ: N4-A1 GSU đúng khuôn ở definition, CÓ SẴN trong A: vẫn không đạt, dòng 7, dừng (+)
+KN-105 META | BẮT ĐƯỢC | N4 Nhận VersionKey bất kỳ | gsu.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 60 bài đạt | ví dụ: N4-S5 GSU sai khuôn (VersionKey = 1001) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn (+)
+KN-106 META | BẮT ĐƯỢC | N4 Nhận LastModifiedByKey không phải chuỗi | gsu.rb | kiem6.rb nhóm N4 | 2 bài hỏng, 59 bài đạt | ví dụ: N4-S1 GSU sai khuôn (NguoiSua là số) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn (+)
+KN-107 META | BẮT ĐƯỢC | N4 Bỏ qua khóa thừa của GSU | gsu.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 60 bài đạt | ví dụ: N4-S8 GSU sai khuôn (thừa một khóa) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn (+)
+KN-108 META | BẮT ĐƯỢC | N4 Bỏ qua khóa thiếu của GSU | gsu.rb | kiem6.rb nhóm N4 | 3 bài hỏng, 58 bài đạt | ví dụ: N4-S3 GSU sai khuôn (thiếu LastModifiedByKey) có sẵn trong A: dòng 6, dừng, nêu đúng lý do về khuôn (+)
+KN-109 META | BẮT ĐƯỢC | N4 Bỏ qua từ điển con của GSU | gsu.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 60 bài đạt | ví dụ: N4-K10 GSU có từ điển con: L2, dừng (+)
+KN-110 META | BẮT ĐƯỢC | N4 Không so GSU khi mở lại | dieu_phoi.rb | kiem6.rb nhóm N13 | 1 bài hỏng, 30 bài đạt | ví dụ: N13-14 bước 13: GSU bản sao lưu khác bản gốc, chỉ thấy được trong bộ nhớ: dừng, không mở thêm file, 109 cặp ghi CHƯA KIỂM (+)
+KN-111 META | BẮT ĐƯỢC | N4 Nới khuôn model trống cho GSU rỗng | model_dau.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 60 bài đạt | ví dụ: N4-T1 GSU có LastModifiedByKey rỗng ở model TRỐNG: vẫn bị coi là không trống, khuôn cũ không đổi (+)
+KN-112 META | BẮT ĐƯỢC | N5 Không che giá trị trong khác biệt | cua_ra.rb | kiem6.rb nhóm N5,N4 | 2 bài hỏng, 86 bài đạt | ví dụ: N5-S2 Che theo cấu trúc: giá trị trong danh sách khác biệt, mọi kiểu khóa (+)
+KN-113 META | BẮT ĐƯỢC | N5 Không che từ điển GSU | cua_ra.rb | kiem6.rb nhóm N4,N5 | 1 bài hỏng, 87 bài đạt | ví dụ: N5-S1 Che theo cấu trúc: giá trị 2 ký tự, số, mảng trong từ điển GSU và khóa thừa (+)
+KN-114 META | BẮT ĐƯỢC | N5 Che kèm độ dài | cua_ra.rb | kiem6.rb nhóm N5 | 10 bài hỏng, 18 bài đạt | ví dụ: N5-2a1 Lượt hỏng (dong_5): không lộ trong bằng chứng, chẩn đoán, thông báo (+)
+KN-115 META | BẮT ĐƯỢC | N5 Không ẩn thông báo lỗi có nhắc GSU, không thay giá trị | cua_ra.rb | kiem6.rb nhóm N5 | 5 bài hỏng, 23 bài đạt | ví dụ: N5-2a3 Lượt hỏng (loi_doc): không lộ trong bằng chứng, chẩn đoán, thông báo (+)
+KN-116 META | BẮT ĐƯỢC | N5 Ghi chữ ký chưa che | cua_ra.rb | kiem6.rb nhóm N5 | 1 bài hỏng, 27 bài đạt | ví dụ: N5-3 Khóa LastModifiedByKey nằm trong một từ điển khác: vẫn bị che ở chữ ký và mọi file (+)
+KN-117 META | BẮT ĐƯỢC | N5 Che trên chuỗi JSON thay vì trên dữ liệu | cua_ra.rb | kiem6.rb nhóm N4 | 1 bài hỏng, 7 bài đạt | ví dụ: N4-J0 Giá trị mật trùng cú pháp JSON: file vẫn đọc được, chữ trong giá trị được che, true vẫn là true (*) (+)
+KN-118 META | BẮT ĐƯỢC | N5 Có đường ghi tắt ra Console | dieu_phoi.rb | kiem6.rb nhóm N5 | 1 bài hỏng, 27 bài đạt | ví dụ: N5-6 Mã nguồn: ngoài cua_ra.rb không nơi nào ghi Console, hộp thoại, thanh trạng thái (+)
+KN-119 META | BẮT ĐƯỢC | N6 Mã hình tính trên nội dung chưa che | cua_ra.rb | kiem6.rb nhóm N6 | 1 bài hỏng, 5 bài đạt | ví dụ: N6-3 Hình chỉ khác nhau ở giá trị bí mật: mã trong file giống nhau, tức là mã không mang dấu vết giá trị (+)
+KN-120 META | BẮT ĐƯỢC | N6 Mã hình là số thứ tự | cua_ra.rb | kiem6.rb nhóm N6 | 2 bài hỏng, 4 bài đạt | ví dụ: N6-1 Hai file có hình khác nhau nhưng cùng mã cũ: sau khi che mã khác nhau, bộ so thấy khác (+)
+KN-121 META | BẮT ĐƯỢC | N7 Không ghi và đọc lại bằng chứng L1 | dieu_phoi.rb | kiem6.rb nhóm N7 | 1 bài hỏng, 16 bài đạt | ví dụ: N7-2 L1 nhưng (1) bằng chứng của ca lỗi không ghi đủ: dừng cả lượt, không sang ca sau (+)
+KN-122 META | BẮT ĐƯỢC | N7 Không kiểm chín điều kiện sau L1 | dieu_phoi.rb | kiem6.rb nhóm N7,N9 | 11 bài hỏng, 17 bài đạt | ví dụ: N7-2 L1 nhưng (1) bằng chứng của ca lỗi không ghi đủ: dừng cả lượt, không sang ca sau (+)
+KN-123 META | BẮT ĐƯỢC | N7 L2 không dừng lượt | dieu_phoi.rb | kiem6.rb nhóm N3 | 25 bài hỏng, 5 bài đạt | ví dụ: N3-01 save_copy làm đổi tên model: L2, dừng, nêu trong _delta.json (+)
+KN-124 META | BẮT ĐƯỢC | N7 L2 được ghi là đã chụp | dieu_phoi.rb | kiem6.rb nhóm N3 | 25 bài hỏng, 5 bài đạt | ví dụ: N3-01 save_copy làm đổi tên model: L2, dừng, nêu trong _delta.json (+)
+KN-125 META | BẮT ĐƯỢC | N7 Lỗi không rõ loại vẫn coi là L1 | cua_ra.rb | kiem6.rb nhóm N7 | 1 bài hỏng, 16 bài đạt | ví dụ: N7-15 Lỗi thường ở bước ghi hồ sơ, không có loại riêng: coi là L3, dừng, không có hồ sơ (+)
+KN-126 META | BẮT ĐƯỢC | N7 Không chụp lại model nghỉ hai lần | vong_doi.rb | kiem6.rb nhóm N7 | 1 bài hỏng, 16 bài đạt | ví dụ: N7-11 L1 nhưng (9) hai lần chụp lại model nghỉ khác nhau: dừng cả lượt, không sang ca sau (+)
+KN-127 META | BẮT ĐƯỢC | N8 Cắt danh sách khác biệt ở 50 | dieu_phoi.rb | kiem6.rb nhóm N8 | 2 bài hỏng, 2 bài đạt | ví dụ: N8-1 5000 khác biệt khi mở lại: _mo_lai.json ghi đủ 5000 ở cả hai phép so, hồ sơ ghi đúng số (+)
+KN-128 META | BẮT ĐƯỢC | N8 Cắt danh sách delta ở 500 | chup_trang_thai.rb | kiem6.rb nhóm N8 | 2 bài hỏng, 2 bài đạt | ví dụ: N8-2 5000 khóa đổi trong lúc save_copy: _delta.json ghi đủ, tính lại độc lập vẫn không đạt (+)
+KN-129 META | BẮT ĐƯỢC | N9 Không kiểm tệp lạ | tep_tam.rb | kiem6.rb nhóm N9,N7 | 2 bài hỏng, 26 bài đạt | ví dụ: N7-6 L1 nhưng (5) có tệp lạ trong thư mục tạm: dừng cả lượt, không sang ca sau (+)
+KN-130 META | BẮT ĐƯỢC | N9 Xóa cả tệp không có trong sổ | tep_tam.rb | kiem6.rb nhóm N7 | 1 bài hỏng, 16 bài đạt | ví dụ: N7-6b Tệp lạ được để nguyên, không bị xóa (+)
+KN-131 META | BẮT ĐƯỢC | N9 Không kiểm công cụ Ruby | dieu_phoi.rb | kiem6.rb nhóm N9 | 1 bài hỏng, 11 bài đạt | ví dụ: N9-4 Ca trước để lại công cụ Ruby đang bật: phát hiện, dừng, không sang ca sau (+)
+KN-132 META | BẮT ĐƯỢC | N9 Không kiểm hộp thoại đã trả | dieu_phoi.rb | kiem6.rb nhóm N9 | 1 bài hỏng, 11 bài đạt | ví dụ: N9-8 Ca trước để lại hàm hộp thoại bị thay: phát hiện, dừng, không sang ca sau (+)
+KN-133 META | BẮT ĐƯỢC | N9 Không kiểm vùng chọn | dieu_phoi.rb | kiem6.rb nhóm N9 | 1 bài hỏng, 11 bài đạt | ví dụ: N9-3 Ca trước để lại vùng chọn: phát hiện, dừng, không sang ca sau (+)
+KN-134 META | BẮT ĐƯỢC | N9 Hai ca dùng chung thư viện mẫu | dieu_phoi.rb | kiem6.rb nhóm N9 | 1 bài hỏng, 11 bài đạt | ví dụ: N9-9 Hai ca dùng mẫu cùng tên "Song A": mỗi ca một thư viện riêng theo ID, cả hai đạt và tái hiện đúng (+)
+KN-135 META | BẮT ĐƯỢC | N9 Không kiểm extension trước mỗi ca | dieu_phoi.rb | kiem6.rb nhóm N9 | 1 bài hỏng, 11 bài đạt | ví dụ: N9-10 Extension khác được bật giữa lượt: dừng trước khi chụp ca sau (+)
+KN-136 META | BẮT ĐƯỢC | N11 Vẫn gọi API khi dòng trước không ghi được | api_model.rb | kiem6.rb nhóm N11 | 14 bài hỏng, 21 bài đạt | ví dụ: N11-T1a Không ghi được dòng "trước" của save (đĩa đầy): KHÔNG gọi save, không gọi API nào nữa, dừng L2 (+)
+KN-137 META | BẮT ĐƯỢC | N11 Bỏ qua lỗi ghi dòng sau | api_model.rb | kiem6.rb nhóm N11 | 12 bài hỏng, 23 bài đạt | ví dụ: N11-S1a Không ghi được dòng "sau" của save (đĩa đầy): dừng ngay, THIẾU BẰNG CHỨNG, không gọi close (+)
+KN-138 META | BẮT ĐƯỢC | N11 Nhật ký hỏng vẫn gọi tiếp API | api_model.rb | kiem6.rb nhóm N11 | 1 bài hỏng, 34 bài đạt | ví dụ: N11-G4 Nhật ký đã hỏng một lần: mọi lệnh sau đều bị từ chối, dù file nay ghi được (+)
+KN-139 META | BẮT ĐƯỢC | N11 Không kiểm cỡ file tăng đúng | cua_ra.rb | kiem6.rb nhóm N11 | 1 bài hỏng, 34 bài đạt | ví dụ: N11-G1 Cỡ file nhật ký không tăng đủ: coi là không ghi được, dừng (+)
+KN-140 META | BẮT ĐƯỢC | N11 Không đòi có chỗ ghi | api_model.rb | kiem6.rb nhóm N11 | 1 bài hỏng, 34 bài đạt | ví dụ: N11-G3 Chưa chỉ định chỗ ghi nhật ký: từ chối gọi API (+)
+KN-141 META | BẮT ĐƯỢC | N11 Không kiểm số thứ tự liên tục | api_model.rb | kiem6.rb nhóm N11 | 1 bài hỏng, 34 bài đạt | ví dụ: N11-K3 Nhật ký mất cả cặp ở giữa: phép kiểm phát hiện (+)
+KN-142 META | BẮT ĐƯỢC | N11 Không kiểm cặp dòng | api_model.rb | kiem6.rb nhóm N11 | 3 bài hỏng, 32 bài đạt | ví dụ: N11-K2 Nhật ký mất một dòng sau: phép kiểm phát hiện (+)
+KN-143 META | BẮT ĐƯỢC | N12 Để lại @@last là nil khi trước đó chưa có | bien_plugin.rb | kiem6.rb nhóm N12 | 3 bài hỏng, 14 bài đạt | ví dụ: N12-1 Trước phiên chưa có biến nào: sau lượt (gồm BUG-02) biến biến mất hẳn, không để lại nil (+)
+KN-144 META | BẮT ĐƯỢC | N12 Gán lại tham chiếu @rail_stair như cũ, không từ chối | bien_plugin.rb | kiem6.rb nhóm N12 | 3 bài hỏng, 14 bài đạt | ví dụ: N12-4 @rail_stair giữ group còn sống: từ chối chạy, yêu cầu khởi động lại, không gọi API, không tự sửa biến (+)
+KN-145 META | BẮT ĐƯỢC | N12 Không xét phần tử của @@last | bien_plugin.rb | kiem6.rb nhóm N12 | 2 bài hỏng, 15 bài đạt | ví dụ: N12-6 @@last chứa entity của model cũ đã đóng: từ chối chạy, yêu cầu khởi động lại, không gọi API, không tự sửa biến (+)
+KN-146 META | BẮT ĐƯỢC | N12 Không xét cửa sổ của plugin | bien_plugin.rb | kiem6.rb nhóm N12 | 3 bài hỏng, 14 bài đạt | ví dụ: N12-8 bảng @rail_dialog của plugin đang mở: từ chối chạy, yêu cầu khởi động lại, không gọi API, không tự sửa biến (+)
+KN-147 META | BẮT ĐƯỢC | N12 Tin rằng đã gán là xong, không đọc lại | bien_plugin.rb | kiem6.rb nhóm N9,N12 | 1 bài hỏng, 27 bài đạt | ví dụ: N12-15 Gán xong nhưng đọc lại không khớp, ở ca cuối cùng: thấy ngay ở ca đó (+)
+KN-148 META | BẮT ĐƯỢC | N12 So giá trị mà không so kiểu | bien_plugin.rb | kiem6.rb nhóm N12 | 2 bài hỏng, 15 bài đạt | ví dụ: N12-13 Giá trị trả lại trông giống nhưng khác kiểu (Length thành số thực): không được coi là đã khôi phục, dừng (+)
+KN-149 META | BẮT ĐƯỢC | N12 Không trả biến khi bị ngắt | dieu_phoi.rb | kiem6.rb nhóm N12 | 1 bài hỏng, 13 bài đạt | ví dụ: N12-12 Interrupt giữa BUG-02: biến vẫn được trả lại khi giải phóng (*) (+)
+KN-150 META | BẮT ĐƯỢC | N13 Mở file khi hồ sơ còn thiếu | dieu_phoi.rb | kiem6.rb nhóm N13 | 2 bài hỏng, 3 bài đạt | ví dụ: N13-2 file gốc sai SHA256: không mở file nào, nêu đúng file (*) (+)
+KN-151 META | BẮT ĐƯỢC | N13 Không so SHA256 trước khi mở cặp | dieu_phoi.rb | kiem6.rb nhóm N13 | 2 bài hỏng, 29 bài đạt | ví dụ: N13-5 bước 1: SHA256 file gốc lệch ngay trước khi mở: dừng, không mở thêm file, 0 cặp ghi CHƯA KIỂM (+)
+KN-152 META | BẮT ĐƯỢC | N13 Không kiểm SHA256 bản chép | vong_doi.rb | kiem6.rb nhóm N13 | 2 bài hỏng, 29 bài đạt | ví dụ: N13-7 bước 5: bản chép của file gốc sai SHA256: dừng, không mở thêm file, 0 cặp ghi CHƯA KIỂM (+)
+KN-153 META | BẮT ĐƯỢC | N13 Lỗi một cặp vẫn mở cặp sau | dieu_phoi.rb | kiem6.rb nhóm N13 | 4 bài hỏng, 27 bài đạt | ví dụ: N13-10 bước 7: chữ ký file gốc khác file chữ ký: dừng, không mở thêm file, 0 cặp ghi CHƯA KIỂM (+)
+KN-154 META | BẮT ĐƯỢC | N13 Không mở bản gốc, chỉ mở bản sao lưu | dieu_phoi.rb | kiem6.rb nhóm N13 | 13 bài hỏng, 18 bài đạt | ví dụ: N13-1 Đủ 112 cặp, mỗi cặp mở bản gốc rồi bản sao lưu: 224 lần mở, 224 lần đóng, luôn xen kẽ nên mỗi lúc chỉ một model (+)
+KN-155 META | BẮT ĐƯỢC | N13 BAK-01 tin số lượng trong hồ sơ | dieu_phoi.rb | kiem6.rb nhóm N13 | 1 bài hỏng, 30 bài đạt | ví dụ: N13-19 BAK-01: _delta.json có khác biệt lạ dù cờ "dat" vẫn true và SHA256 đã sửa theo: không đạt (+)
+KN-156 META | BẮT ĐƯỢC | N13 BAK-01 không xem nhật ký API | dieu_phoi.rb | kiem6.rb nhóm N13 | 1 bài hỏng, 30 bài đạt | ví dụ: N13-22 BAK-01: nhật ký API thiếu một dòng: không đạt (+)
+KN-157 META | BẮT ĐƯỢC | N13 Bản công khai không quét lại | cong_khai.rb | kiem6.rb nhóm N13 | 3 bài hỏng, 28 bài đạt | ví dụ: N5-CK4 Còn sót một địa chỉ email: không tạo bản công khai nào, không nêu giá trị bị sót (+)
+KN-158 META | BẮT ĐƯỢC | N14 Sai một lần vẫn đo tiếp | thu_moi_truong.rb | kiem6.rb nhóm N14 | 34 bài hỏng, 30 bài đạt | ví dụ: N14-TM-01 giá trị trả về sai ở lần 19 của "Tạo model mới": từ chối, dừng tại đó, có bằng chứng của lần sai (+)
+KN-159 META | BẮT ĐƯỢC | N14 Không kiểm ba mốc trong bảng 80 lần | thu_moi_truong.rb | kiem6.rb nhóm N14 | 3 bài hỏng, 61 bài đạt | ví dụ: N14-3a Riêng mốc layer của lần mở P thứ nhất vẫn khớp ở lần mở thứ hai, mọi phép kiểm khác đều đúng: từ chối (+)
+KN-160 META | BẮT ĐƯỢC | N14 Không kiểm nội dung file thử | thu_moi_truong.rb | kiem6.rb nhóm N14 | 4 bài hỏng, 60 bài đạt | ví dụ: N14-TM-09 nội dung file mở khác sai ở lần 1 của "Tạo model mới": từ chối, dừng tại đó, có bằng chứng của lần sai (+)
+KN-161 META | BẮT ĐƯỢC | N14 Bỏ chu trình đầy đủ | thu_moi_truong.rb | kiem6.rb nhóm N14 | 5 bài hỏng, 46 bài đạt | ví dụ: N14-1 Đủ mọi ID của bảng 80 lần và 18 nhịp để yên, mỗi ID một file bằng chứng, kèm MT-CB, MT-CT, KET_QUA, SHA256SUMS (*) (+)
+KN-162 META | BẮT ĐƯỢC | N14 Không đòi đủ 252 lệnh | thu_moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-4 Mọi lần đều đạt nhưng tổng số lệnh API không phải 252: từ chối (+)
+KN-163 META | BẮT ĐƯỢC | N14 Extension khác vẫn chạy | moi_truong.rb | kiem6.rb nhóm N14 | 2 bài hỏng, 62 bài đạt | ví dụ: N14-EX1 Có extension khác đang nạp: từ chối trước khi hỏi model, chỉ nêu số lượng, không nêu tên (+)
+KN-164 META | BẮT ĐƯỢC | N14 Nêu tên extension | moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-EX1 Có extension khác đang nạp: từ chối trước khi hỏi model, chỉ nêu số lượng, không nêu tên (+)
+KN-165 META | BẮT ĐƯỢC | N14 Kết quả dùng được ở lần mở khác | thu_moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-P1 Kết quả lệnh 1 không dùng được ở lần mở SketchUp khác (+)
+KN-166 META | BẮT ĐƯỢC | N14 Tệp thử lạ không bị thấy | thu_moi_truong.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-CB2 Xuất hiện tệp .skb lạ cạnh file thử: từ chối chụp (+)
+KN-167 META | BẮT ĐƯỢC | N14 Lệnh 2 thiếu BASE-082 | dieu_phoi.rb | kiem6.rb nhóm N14 | 4 bài hỏng, 60 bài đạt | ví dụ: N14-L2 Lệnh 2 đúng năm ca đã chốt, đúng thứ tự, không trùng, đều thuộc 96 ca, BASE-082 cuối cùng (+)
+KN-168 META | BẮT ĐƯỢC | N14 BASE-082 không đứng cuối | dieu_phoi.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-L2a Lệnh 2 từ bảng lệnh: chạy đúng năm ca theo thứ tự, SIG-02 được gọi đúng một lần, sau khi BASE-082 xong (+)
+KN-169 META | BẮT ĐƯỢC | N14 Lệnh 2 không gọi SIG-02 | dieu_phoi.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 51 bài đạt | ví dụ: N14-L2a Lệnh 2 từ bảng lệnh: chạy đúng năm ca theo thứ tự, SIG-02 được gọi đúng một lần, sau khi BASE-082 xong (*) (+)
+KN-170 META | BẮT ĐƯỢC | N14 Không có model BASE-082 thì chỉ ghi nhật ký | dieu_phoi.rb | kiem6.rb nhóm N14 | 3 bài hỏng, 61 bài đạt | ví dụ: N14-L2d BASE-082 lỗi khi dựng (L1): lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua (+)
+KN-171 META | BẮT ĐƯỢC | N14 Không đòi đủ chín bài | dieu_phoi.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-L2h SIG-02 chỉ ghi tám bài, bài nào cũng đạt: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua (+)
+KN-172 META | BẮT ĐƯỢC | N14 Lệnh 2 bỏ qua kết quả SIG-02 | dieu_phoi.rb | kiem6.rb nhóm N14 | 5 bài hỏng, 59 bài đạt | ví dụ: N14-L2d BASE-082 lỗi khi dựng (L1): lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua (+)
+KN-173 META | BẮT ĐƯỢC | N14 Lượt đứt không có kết luận lệnh 2 | dieu_phoi.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-L2j BASE-087 có GSU sai cấp, lượt đứt trước BASE-082: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua (+)
+KN-174 META | BẮT ĐƯỢC | N14 Bị dừng vẫn không nêu | dieu_phoi.rb | kiem6.rb nhóm N14 | 1 bài hỏng, 63 bài đạt | ví dụ: N14-L2k Người dùng dừng sau ca đầu: lệnh 2 KHÔNG ĐẠT, SIG-02 không được ghi là đạt hay bỏ qua (+)
 KN-175 META | BẮT ĐƯỢC | S1 Trừ danh sách giữ bằng chuỗi nguyên văn khi đóng model | vong_doi.rb | kiem7.rb nhóm S1 | 4 bài hỏng, 15 bài đạt | ví dụ: S1-12 Trọn lệnh 1, danh sách giữ viết bằng dấu /: 80/80, P, Q, X còn nguyên sau mọi lần đóng model
 KN-176 META | BẮT ĐƯỢC | S1 xoa_tam không xét danh sách giữ | tep_tam.rb | kiem7.rb nhóm S1 | 7 bài hỏng, 12 bài đạt | ví dụ: S1-01 Giữ bằng /, hỏi bằng \: nhận ra là cùng một tệp, không xóa
 KN-177 META | BẮT ĐƯỢC | S1 giu_tep? so nguyên văn như 1.4.0 | tep_tam.rb | kiem7.rb nhóm S1 | 9 bài hỏng, 10 bài đạt | ví dụ: S1-01 Giữ bằng /, hỏi bằng \: nhận ra là cùng một tệp, không xóa
@@ -472,7 +486,7 @@ KN-178 META | BẮT ĐƯỢC | S1 giu_tep? chỉ so tên tệp | tep_tam.rb | ki
 KN-179 META | BẮT ĐƯỢC | S1 giu_tep? lỗi thì coi là không phải giữ | tep_tam.rb | kiem7.rb nhóm S1 | 1 bài hỏng, 18 bài đạt | ví dụ: S1-09 Danh sách giữ có đường dẫn không chuẩn hóa được: coi như phải giữ, không xóa
 KN-180 META | BẮT ĐƯỢC | S1 Xóa cả tệp ngoài thư mục tạm | tep_tam.rb | kiem7.rb nhóm S1 | 1 bài hỏng, 18 bài đạt | ví dụ: S1-08 Tệp lạ trong thư mục tạm và tệp ngoài thư mục tạm: không xóa, nêu đúng lý do
 KN-181 META | BẮT ĐƯỢC | S2 Ghi Console bằng puts như 1.4.0 | cua_ra.rb | kiem7.rb nhóm S2 | 10 bài hỏng, 3 bài đạt | ví dụ: S2-02 Một dòng
-KN-182 META | BẮT ĐƯỢC | S2 Lỗi Console được ném ra ngoài | cua_ra.rb | kiem7.rb nhóm S2 | 1 bài hỏng, 6 bài đạt | ví dụ: S2-05 Console lỗi ở dòng giữa: không ném lỗi, vẫn ghi dòng sau, có ghi nhận loại lỗi
+KN-182 META | BẮT ĐƯỢC | S2 Lỗi Console được ném ra ngoài | cua_ra.rb | kiem7.rb nhóm S2 | 1 bài hỏng, 6 bài đạt | ví dụ: S2-05 Console lỗi ở dòng giữa: không ném lỗi, vẫn ghi dòng sau, có ghi nhận loại lỗi (*)
 KN-183 META | BẮT ĐƯỢC | S2 Không che trước khi ghi Console | cua_ra.rb | kiem7.rb nhóm S2 | 1 bài hỏng, 12 bài đạt | ví dụ: S2-06 Vẫn che trước khi ghi
 KN-184 META | BẮT ĐƯỢC | S2 Không xuống dòng | cua_ra.rb | kiem7.rb nhóm S2 | 1 bài hỏng, 7 bài đạt | ví dụ: S2-03 Nhiều dòng, nhiều tham số, mảng: đủ và đúng thứ tự, mỗi thông báo xuống dòng đúng một lần
 KN-185 META | BẮT ĐƯỢC | S3 Không ghi sổ từng lần dọn | tep_tam.rb | kiem7.rb nhóm S1,S3 | 2 bài hỏng, 59 bài đạt | ví dụ: S1-17 Tệp nháp không trong danh sách giữ: được dọn ngay sau khi đóng model, cả .skp và .skb
@@ -489,7 +503,7 @@ KN-195 META | BẮT ĐƯỢC | S3 BAK-03 đứt không nêu tệp chưa dọn | 
 KN-196 META | BẮT ĐƯỢC | S4 Không xét SHA256 | thu_moi_truong.rb | kiem7.rb nhóm S4 | 3 bài hỏng, 16 bài đạt | ví dụ: S4-03 Đổi nội dung, giữ tên: báo SHA256 đã đổi
 KN-197 META | BẮT ĐƯỢC | S4 Mất lúc đang đọc bị gọi là không đọc được | thu_moi_truong.rb | kiem7.rb nhóm S4 | 1 bài hỏng, 18 bài đạt | ví dụ: S4-06 Tệp mất đúng lúc đang đọc: báo không tồn tại
 KN-198 META | BẮT ĐƯỢC | S4 Không đọc được bị gọi là đã đổi | thu_moi_truong.rb | kiem7.rb nhóm S4 | 3 bài hỏng, 16 bài đạt | ví dụ: S4-04 Tệp còn nhưng không đọc được: báo đúng, kèm loại lỗi, không nói là mất hay đổi
-KN-199 META | BẮT ĐƯỢC | F1 Ghi KET_QUA.json trước manifest, như trước 042 | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 1 bài đạt | ví dụ: S3-01 Dọn sạch bình thường: ĐẠT, DON_DEP đủ trường, có từng lần dọn đánh số liên tục, ba nơi khớp nhau
+KN-199 META | BẮT ĐƯỢC | F1 Ghi KET_QUA.json trước manifest, như trước 042 | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 1 bài đạt | ví dụ: S3-01 Dọn sạch bình thường: ĐẠT, DON_DEP đủ trường, có từng lần dọn đánh số liên tục, ba nơi khớp nhau (*)
 KN-200 META | BẮT ĐƯỢC | F1 Manifest lỗi mà vẫn dùng nội dung ĐẠT đã tạo | thu_moi_truong.rb | kiem7.rb nhóm S3 | 4 bài hỏng, 39 bài đạt | ví dụ: S3-22 Đo đạt, không ghi được SHA256SUMS.txt: KET_QUA.json trên đĩa, bộ nhớ, hộp thoại đều KHÔNG ĐẠT, nêu đúng manifest
 KN-201 META | BẮT ĐƯỢC | F1 Manifest lỗi mà không báo | thu_moi_truong.rb | kiem7.rb nhóm S3 | 5 bài hỏng, 38 bài đạt | ví dụ: S3-22 Đo đạt, không ghi được SHA256SUMS.txt: KET_QUA.json trên đĩa, bộ nhớ, hộp thoại đều KHÔNG ĐẠT, nêu đúng manifest
 KN-202 META | BẮT ĐƯỢC | F1 Một câu chung cho hai loại lỗi | thu_moi_truong.rb | kiem7.rb nhóm S3 | 5 bài hỏng, 38 bài đạt | ví dụ: S3-22 Đo đạt, không ghi được SHA256SUMS.txt: KET_QUA.json trên đĩa, bộ nhớ, hộp thoại đều KHÔNG ĐẠT, nêu đúng manifest
@@ -500,13 +514,13 @@ KN-206 META | BẮT ĐƯỢC | F1 File ghi dở để nguyên tên KET_QUA.json 
 KN-207 META | BẮT ĐƯỢC | F1 Đổi tên cả file có sẵn không do mình tạo | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 42 bài đạt | ví dụ: S3-37 Đã có sẵn KET_QUA.json: để nguyên, không ghi đè, không đổi tên, KHÔNG ĐẠT, nói không dùng file đó
 KN-208 META | BẮT ĐƯỢC | F1 Đã ghi đủ mà vẫn báo lỗi | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 42 bài đạt | ví dụ: S3-34 KET_QUA.json đã đủ từng byte nhưng lệnh ghi báo lỗi: đọc lại thấy đúng, coi là đã chốt, bốn nơi cùng ĐẠT
 KN-209 META | BẮT ĐƯỢC | F1 Coi là đã đạt trước khi chốt | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 42 bài đạt | ví dụ: S3-39 Lúc đang dọn dẹp, trước khi chốt: chưa được coi là đã đạt
-KN-210 META | BẮT ĐƯỢC | F2 Người dùng dừng: không ghi KET_QUA và manifest | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 18 bài đạt | ví dụ: S3-16 Người dùng dừng giữa chừng: đủ DON_DEP.json, KET_QUA.json, manifest khớp; CHƯA HOÀN THÀNH, KHÔNG ĐẠT; có lý do dừng và số việc đã làm; không có quyền chụp
+KN-210 META | BẮT ĐƯỢC | F2 Người dùng dừng: không ghi KET_QUA và manifest | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 18 bài đạt | ví dụ: S3-16 Người dùng dừng giữa chừng: đủ DON_DEP.json, KET_QUA.json, manifest khớp; CHƯA HOÀN THÀNH, KHÔNG ĐẠT; có lý do dừng và số việc đã làm; không có quyền chụp (*)
 KN-211 META | BẮT ĐƯỢC | F2 Người dùng dừng: không ghi lý do | thu_moi_truong.rb | kiem7.rb nhóm S3 | 1 bài hỏng, 42 bài đạt | ví dụ: S3-16 Người dùng dừng giữa chừng: đủ DON_DEP.json, KET_QUA.json, manifest khớp; CHƯA HOÀN THÀNH, KHÔNG ĐẠT; có lý do dừng và số việc đã làm; không có quyền chụp
 KN-212 META | BẮT ĐƯỢC | F2 Không ghi là chưa hoàn thành | thu_moi_truong.rb | kiem7.rb nhóm S3 | 4 bài hỏng, 39 bài đạt | ví dụ: S3-15 Bị ngắt bằng Interrupt: đủ DON_DEP.json, KET_QUA.json, manifest khớp; có hộp thoại sau khi đã ghi bằng chứng; rồi Interrupt gốc được ném tiếp
 KN-213 META | BẮT ĐƯỢC | F2 Hộp thoại không nêu số việc đã làm | thu_moi_truong.rb | kiem7.rb nhóm S3 | 2 bài hỏng, 41 bài đạt | ví dụ: S3-16 Người dùng dừng giữa chừng: đủ DON_DEP.json, KET_QUA.json, manifest khớp; CHƯA HOÀN THÀNH, KHÔNG ĐẠT; có lý do dừng và số việc đã làm; không có quyền chụp
-KN-214 META | BẮT ĐƯỢC | F3 trang_thai_tep coi mọi lỗi là không có | tep_tam.rb | kiem7.rb nhóm S3,S4 | 2 bài hỏng, 48 bài đạt | ví dụ: S3-23 Không stat được thư mục tạm lúc dọn: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên
-KN-215 META | BẮT ĐƯỢC | F3 trang_thai_tep dùng lại File.exist? | tep_tam.rb | kiem7.rb nhóm S3,S4 | 2 bài hỏng, 48 bài đạt | ví dụ: S3-23 Không stat được thư mục tạm lúc dọn: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên
-KN-216 META | BẮT ĐƯỢC | F3 Vẫn thử xóa tệp không xác minh được | tep_tam.rb | kiem7.rb nhóm S3,S4 | 1 bài hỏng, 49 bài đạt | ví dụ: S3-41 Một tệp tạm không xác minh được: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên
+KN-214 META | BẮT ĐƯỢC | F3 trang_thai_tep coi mọi lỗi là không có | tep_tam.rb | kiem7.rb nhóm S3,S4 | 2 bài hỏng, 48 bài đạt | ví dụ: S3-23 Không stat được thư mục tạm lúc dọn: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên (*)
+KN-215 META | BẮT ĐƯỢC | F3 trang_thai_tep dùng lại File.exist? | tep_tam.rb | kiem7.rb nhóm S3,S4 | 2 bài hỏng, 48 bài đạt | ví dụ: S3-23 Không stat được thư mục tạm lúc dọn: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên (*)
+KN-216 META | BẮT ĐƯỢC | F3 Vẫn thử xóa tệp không xác minh được | tep_tam.rb | kiem7.rb nhóm S3,S4 | 1 bài hỏng, 49 bài đạt | ví dụ: S3-41 Một tệp tạm không xác minh được: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên (*)
 KN-217 META | BẮT ĐƯỢC | F3 Không xác minh được mà chỉ báo là còn file | tep_tam.rb | kiem7.rb nhóm S3,S4 | 3 bài hỏng, 58 bài đạt | ví dụ: S3-41 Một tệp tạm không xác minh được: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên
 KN-218 META | BẮT ĐƯỢC | F3 Thư mục tạm không xác minh được thì coi là trống | tep_tam.rb | kiem7.rb nhóm S3,S4 | 1 bài hỏng, 60 bài đạt | ví dụ: S3-23 Không stat được thư mục tạm lúc dọn: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên
 KN-219 META | BẮT ĐƯỢC | F3 Không liệt kê được thì coi là trống | tep_tam.rb | kiem7.rb nhóm S3,S4 | 3 bài hỏng, 58 bài đạt | ví dụ: S3-24 Không liệt kê được thư mục tạm lúc dọn: KHÔNG XÁC ĐỊNH, KHÔNG ĐẠT, không coi là sạch, để nguyên
@@ -534,7 +548,7 @@ KN-240 META | BẮT ĐƯỢC | L2 Bước số đo hoặc báo cáo lỗi mà kh
 KN-241 META | BẮT ĐƯỢC | L2 Không kiểm file có sẵn ngay trước khi đổi tên | chot_lenh_2.rb | kiem8.rb nhóm C7 | 1 bài hỏng, 22 bài đạt | ví dụ: C7-23 File kết luận lạ xuất hiện sau khi đã xác minh thư mục, ngay trước lúc đổi tên: không đè, không đổi tên, KHÔNG ĐẠT
 KN-242 META | BẮT ĐƯỢC | L2 Đổi tên lỗi nhất thời thì không thử lại | chot_lenh_2.rb | kiem8.rb nhóm C7 | 2 bài hỏng, 21 bài đạt | ví dụ: C7-03 Đổi tên lỗi nhất thời hai lần, như Windows đang giữ file: thử lại, ĐẠT
 KN-243 META | BẮT ĐƯỢC | L2 Đã đổi tên xong mà vẫn coi là hỏng | chot_lenh_2.rb | kiem8.rb nhóm C2 | 1 bài hỏng, 17 bài đạt | ví dụ: C2-08 [048] Lệnh đổi tên báo lỗi nhưng file kết luận đã đúng từng byte: hỏi đĩa, ĐẠT, nhật ký không ghi là chốt hỏng
-KN-244 META | BẮT ĐƯỢC | L2 Ghi thẳng file kết luận thay cho đổi tên | chot_lenh_2.rb | kiem8.rb nhóm C1,C7 | 22 bài hỏng, 13 bài đạt | ví dụ: C1-01 Trọn lệnh 2 từ bảng lệnh, phiên chưa đo môi trường: ĐẠT ở file, hộp thoại, cách đọc của công cụ và người đọc độc lập
+KN-244 META | BẮT ĐƯỢC | L2 Ghi thẳng file kết luận thay cho đổi tên | chot_lenh_2.rb | kiem8.rb nhóm C1,C7 | 21 bài hỏng, 14 bài đạt | ví dụ: C1-01 Trọn lệnh 2 từ bảng lệnh, phiên chưa đo môi trường: ĐẠT ở file, hộp thoại, cách đọc của công cụ và người đọc độc lập
 KN-245 META | BẮT ĐƯỢC | L2 Ngắt trước điểm chốt không ghi chưa hoàn thành | chot_lenh_2.rb | kiem8.rb nhóm C4,C7 | 5 bài hỏng, 30 bài đạt | ví dụ: C4-05 Bị ngắt khi đang viết báo cáo: ghi CHƯA HOÀN THÀNH, ném lại
 KN-246 META | BẮT ĐƯỢC | L2 Nuốt Interrupt khi đang chốt | chot_lenh_2.rb | kiem8.rb nhóm C4 | 3 bài hỏng, 9 bài đạt | ví dụ: C4-05 Bị ngắt khi đang viết báo cáo: ghi CHƯA HOÀN THÀNH, ném lại
 KN-247 META | BẮT ĐƯỢC | L2 Không ghi là chưa hoàn thành | chot_lenh_2.rb | kiem8.rb nhóm C4 | 2 bài hỏng, 10 bài đạt | ví dụ: C4-01 Người dùng dừng sau ca đầu: CHƯA HOÀN THÀNH, KHÔNG ĐẠT, có số liệu tiến độ, bảng SHA256 khớp
@@ -578,6 +592,19 @@ KN-284 META | BẮT ĐƯỢC | L2 Hộp thoại luôn báo Xong dù chưa dọn 
 KN-285 META | BẮT ĐƯỢC | L2 Hộp thoại hỏng sau khi chốt làm lượt bị ghi là đứt | dieu_phoi.rb | kiem8.rb nhóm C2 | 1 bài hỏng, 17 bài đạt | ví dụ: C2-17 Hộp thoại hỏng sau khi chốt: kết luận trên đĩa không đổi, câu kết luận ra Console
 KN-286 META | BẮT ĐƯỢC | L2 Nhật ký hỏng sau khi chốt làm lượt bị ghi là đứt | dieu_phoi.rb | kiem8.rb nhóm C2 | 1 bài hỏng, 17 bài đạt | ví dụ: C2-16 Không ghi được dòng nhật ký sau khi chốt: kết luận và hộp thoại không đổi
 KN-287 META | BẮT ĐƯỢC | L2 chay.rb không nạp chot_lenh_2 | ../chay.rb | kiem8.rb nhóm C8 | 1 bài hỏng, 0 bài đạt | ví dụ: C8-00 chay.rb nạp được module chot_lenh_2
+KN-288 META | BẮT ĐƯỢC | L2 Lỗi Console chỉ ghi lại, không hạ kết quả, như bản ở 049 | chot_lenh_2.rb | kiem8.rb nhóm C10 | 5 bài hỏng, 16 bài đạt | ví dụ: C10-05 Console hỏng một lần TRONG ca thứ hai rồi ghi lại được: dừng sau ca đó, ba ca sau không chụp, KHÔNG ĐẠT
+KN-289 META | BẮT ĐƯỢC | L2 Không ghi thử Console khi lập kết luận | chot_lenh_2.rb | kiem8.rb nhóm C10 | 6 bài hỏng, 15 bài đạt | ví dụ: C10-01 Console bình thường: ghi thử trước ca đầu, sau cả bảy nhịp và khi lập kết luận; ĐẠT, loi_console là null
+KN-290 META | BẮT ĐƯỢC | L2 Không xét Console ngay trước điểm chốt | chot_lenh_2.rb | kiem8.rb nhóm C10 | 1 bài hỏng, 20 bài đạt | ví dụ: C10-09 Console hỏng NGAY TRƯỚC điểm chốt, sau mọi phép kiểm khác: không đổi tên bản nháp ĐẠT, chốt KHÔNG ĐẠT ở đợt sau
+KN-291 META | BẮT ĐƯỢC | L2 Lý do Console lặp lại mỗi đợt chốt | chot_lenh_2.rb | kiem8.rb nhóm C10 | 2 bài hỏng, 19 bài đạt | ví dụ: C10-08 Console hỏng KHI LẬP KẾT LUẬN: số đo, bảng và file kết luận vẫn được ghi, KHÔNG ĐẠT; CHUP_THU cũng không ghi đạt
+KN-292 META | BẮT ĐƯỢC | L2 Không ghi thử Console trước ca đầu | dieu_phoi.rb | kiem8.rb nhóm C10 | 2 bài hỏng, 19 bài đạt | ví dụ: C10-01 Console bình thường: ghi thử trước ca đầu, sau cả bảy nhịp và khi lập kết luận; ĐẠT, loi_console là null
+KN-293 META | BẮT ĐƯỢC | L2 Không ghi thử Console sau từng nhịp | dieu_phoi.rb | kiem8.rb nhóm C10 | 3 bài hỏng, 18 bài đạt | ví dụ: C10-01 Console bình thường: ghi thử trước ca đầu, sau cả bảy nhịp và khi lập kết luận; ĐẠT, loi_console là null
+KN-294 META | BẮT ĐƯỢC | L2 Console hỏng mà không dừng lượt | dieu_phoi.rb | kiem8.rb nhóm C10 | 3 bài hỏng, 18 bài đạt | ví dụ: C10-02 Console hỏng TRƯỚC khi chạy năm ca: dừng ngay, không chụp ca nào, KHÔNG ĐẠT, có DUT, model đã nhả
+KN-295 META | BẮT ĐƯỢC | L2 Bỏ qua lỗi Console lúc tự đo môi trường | dieu_phoi.rb | kiem8.rb nhóm C10 | 1 bài hỏng, 20 bài đạt | ví dụ: C10-03 Console hỏng lúc chính lệnh 2 đang đo môi trường, sau đó ghi lại được: vẫn dừng trước ca đầu, KHÔNG ĐẠT
+KN-296 META | BẮT ĐƯỢC | L2 Tính cả lỗi Console của phiên trước | dieu_phoi.rb | kiem8.rb nhóm C10 | 2 bài hỏng, 5 bài đạt | ví dụ: C10-04 Lỗi Console còn lại từ một phiên lệnh 1 trước, kết quả môi trường dùng lại: không tính cho lệnh 2, ĐẠT (*)
+KN-297 META | BẮT ĐƯỢC | L2 Không quên lỗi Console của phiên trước | vong_doi.rb | kiem8.rb nhóm C10 | 4 bài hỏng, 3 bài đạt | ví dụ: C10-04 Lỗi Console còn lại từ một phiên lệnh 1 trước, kết quả môi trường dùng lại: không tính cho lệnh 2, ĐẠT (*)
+KN-298 META | BẮT ĐƯỢC | L2 Nhật ký hỏng sau điểm chốt mà không báo | dieu_phoi.rb | kiem8.rb nhóm C10 | 2 bài hỏng, 19 bài đạt | ví dụ: C10-12 Sau điểm chốt, không ghi được nhật ký, Console còn tốt: kết luận không đổi, hộp thoại nói rõ
+KN-299 META | BẮT ĐƯỢC | L2 Console hỏng sau điểm chốt mà không báo | dieu_phoi.rb | kiem8.rb nhóm C10 | 1 bài hỏng, 20 bài đạt | ví dụ: C10-13 Sau điểm chốt, GHI NHẬT KÝ hỏng và Console cũng hỏng: kết luận không đổi, hộp thoại nêu cả hai
+KN-300 META | BẮT ĐƯỢC | L2 Hộp thoại hỏng mà không ghi nhật ký | dieu_phoi.rb | kiem8.rb nhóm C10 | 2 bài hỏng, 19 bài đạt | ví dụ: C10-14 Hộp thoại cuối hỏng, Console còn tốt: câu kết luận ra Console, nhật ký ghi rõ, kết luận không đổi
 
-TỔNG THƯỜNG: phép cũ 230/230, phép L2 57/57, tổng 287/287. CHƯA CHẠY: 0
-TỔNG META: phép cũ 57/57 đã chạy, phép L2 57/57, tổng 114/114 đã chạy. CHƯA CHẠY: 173
+TỔNG THƯỜNG: 300/300. KN-001 đến KN-287: 287/287. KN-288 đến KN-300: 13/13. CHƯA CHẠY: 0
+TỔNG META: 300/300. KN-001 đến KN-287: 287/287, trong đó 173 phép còn thiếu ở 049: 173/173. KN-288 đến KN-300: 13/13. CHƯA CHẠY: 0

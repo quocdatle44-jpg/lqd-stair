@@ -97,7 +97,7 @@ Model tạm còn mở: <tạm>
 Còn file tạm: <tạm>
 Còn file tạm: <tạm>
 ĐẠT  S3-05 Lỗi gốc xảy ra trước khi dọn, và có tệp không xóa được: KHÔNG ĐẠT, nêu tên tệp, lý do, loại lỗi, ba nơi khớp nhau
-LqdBase::LoiBangChung: CT-9: chưa dọn sạch thư mục tạm: ct_cuoi_6ffa2b79.skp
+LqdBase::LoiBangChung: CT-9: chưa dọn sạch thư mục tạm: ct_cuoi_04922652.skp
 <LQD_BASE_1.4.2>/ma/thu_moi_truong.rb:205:in `chu_trinh_day_du'
 <LQD_BASE_1.4.2>/ma/thu_moi_truong.rb:34:in `block in viec'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
@@ -120,7 +120,7 @@ LqdBase::LoiBangChung: tệp lạ trong thư mục tạm: la.txt
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
 Còn file tạm: <tạm>
 ĐẠT  S3-08 Tệp lạ trong thư mục tạm lúc kết thúc: không xóa: KHÔNG ĐẠT, nêu tên tệp, lý do, loại lỗi, ba nơi khớp nhau
-Chưa xóa được sau khi đóng model: tam_23_ct_truoc_fe9ae667_bd99fe41.skp
+Chưa xóa được sau khi đóng model: tam_23_ct_truoc_8d3d74f0_346aa0be.skp
 ĐẠT  S3-09 Tệp bị giữ tạm thời rồi xóa được ở lần sau: lịch sử nêu lần chưa xóa được, kết luận theo tình trạng cuối, ba nơi khớp
 LqdBase::LoiMoFile: Không mở được thu_p.skp: open_file trả về 7, không phải mã thành công
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:494:in `mo_tho'
@@ -222,7 +222,7 @@ Còn file tạm: <tạm>
 ĐẠT  S3-19 Mọi DON_DEP.json và KET_QUA.json: không có thư mục tạm hay thư mục trên máy
 LqdBase::LoiBangChung: gài
 <LQD_BASE_1.4.2>/kiem_thu_gia_lap/kiem7.rb:166:in `block (3 levels) in <main>'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:979:in `block (2 levels) in chay_bak03'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:1013:in `block (2 levels) in chay_bak03'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'

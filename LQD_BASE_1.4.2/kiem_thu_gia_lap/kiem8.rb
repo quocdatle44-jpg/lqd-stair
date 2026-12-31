@@ -1,6 +1,7 @@
 # encoding: UTF-8
 # Bài thử của bản 1.4.2: kết luận có thẩm quyền của lệnh 2 (trao_doi/044 câu 2, 046, 048). TẤT CẢ LÀ GIẢ LẬP.
-# C1 đến C5: có từ 047; dấu [048] là bài đổi kỳ vọng vì cách chốt đổi. C6: FIX-01. C7: FIX-02. C8: FIX-04. C9: kiểm môi trường
+# C1 đến C5: có từ 047; dấu [048] là bài đổi kỳ vọng vì cách chốt đổi. C6: FIX-01. C7: FIX-02. C8: FIX-04. C9: kiểm môi trường.
+# C10: lỗi Console (050, mục IV); dấu [050] là bài đổi kỳ vọng theo 050
 # kiem8.rb <thư mục plugin gốc> <thư mục làm việc> <LQD_BASE> [nhóm, ví dụ C1,C3]
 require_relative 'khung'
 require 'stringio'; require 'rbconfig'
@@ -48,7 +49,7 @@ end
 $so_ban = 0
 def ban(sua = nil) d = File.join(RA, "ban#{$so_ban += 1}"); Dir.mkdir(d); FileUtils.cp_r(mau, d, preserve: true); x = File.join(d, File.basename(mau)); sua&.call(x); x end
 # Lỗi ném ra từ lúc chốt được giữ lại thành một bài hỏng, không làm sập cả nhóm
-def chot(d, dung = false, sot = []) $hop.clear; $nem = nil; begin; L.ket_lenh_2(L::Luot.new(d), dung, sot); rescue StandardError => e; $nem = e; end; d end
+def chot(d, dung = false, sot = []) $hop.clear; CR.quen_loi_console; $nem = nil; begin; L.ket_lenh_2(L::Luot.new(d), dung, sot); rescue StandardError => e; $nem = e; end; d end
 # Điều kiện đọc phải file không có thì là không đạt
 def thu; yield; rescue StandardError; false end
 $bang = []
@@ -234,7 +235,7 @@ nhoms('C7') do
   da = false; e = nil; thay(CR.singleton_class, :file_moi, ->(p, *a, **q) { if File.basename(p) =~ RM && !da then da = true; raise Interrupt end; g5_file_moi(p, *a, **q) }) { l, e = lenh2 }; d = l.dir
   ok 'C7-18 Trọn lệnh 2, bị ngắt khi đang ghi bảng SHA256: CHƯA HOÀN THÀNH, không đạt, có DUT, ném lại', e.is_a?(Interrupt) && doc_lap(d) == :khong_dat && kq(d)['trang_thai'] == 'CHƯA HOÀN THÀNH' && Dir.glob("#{d}/kiem_cong_cu/DUT*").size == 1 && nha_het?(d), [e.class, CL.doc(d)].inspect
   d = chot(ban); File.write(File.join(d, KQ), moi_tho(d).sub(/^  "dat": true/, '  "dat": false')); ok 'C7-19 File kết luận bị sửa thành false sau khi chốt: đọc là không đạt', CL.doc(d)[0] == :khong_dat && doc_lap(d) == :khong_dat
-  d = ban; CR.loi_console = 'IOError'; CR.so_loi_console = 2; chot(d); CR.quen_loi_console; bai 'C7-20', 'Console bị lỗi trong lượt: ghi loại lỗi và số lần vào kết luận, như lệnh 1', d, :dat, kq(d)['loi_console'] == { 'loai' => 'IOError', 'so_lan' => 2 }
+  d = ban; $console_hong = IOError.new('kẹt'); chot(d); $console_hong = nil; bai 'C7-20', '[050] Console hỏng khi lập kết luận: KHÔNG ĐẠT, có loại lỗi và số lần', d, :khong_dat, thu { kq(d)['loi_console']['loai'] == 'IOError' && kq(d)['ly_do'].any? { |x| x.start_with?('Console không ghi được trước khi chốt') } }
   b = $bang.map { |x| x.values_at('doc_tu_dia', 'cong_cu_doc') }; ok 'C7-21 Mọi tình huống chốt đã thử trong lần chạy này: không có trường hợp nào người đọc độc lập ra đạt mà công cụ không ra đạt, hoặc ngược lại', b.size >= 10 && b.all? { |x, y| (x == 'dat') == (y == 'dat') }, b.size
   d = ban; thay(CL.singleton_class, :lech_thu_muc, ->(x, b, **q) { r = g5_lech_thu_muc(x, b, **q); File.write(File.join(d, KQ), 'của người khác') if q[:nhap] && !File.exist?(File.join(d, KQ)); r }) { gai_chot.call { chot(d) } }; bai 'C7-23', 'File kết luận lạ xuất hiện sau khi đã xác minh thư mục, ngay trước lúc đổi tên: không đè, không đổi tên, KHÔNG ĐẠT', d, :khong_dat, moi_tho(d) == 'của người khác' && $doi.empty?
   doi = File.join(RA, 'doi.txt'); File.write(doi, 'a'); File.write("#{doi}2", 'b'); File.rename(doi, "#{doi}2"); ok 'C7-22 File.rename đè được file có sẵn, nên phải kiểm trước khi đổi tên; C7-23 chứng minh có kiểm', File.read("#{doi}2") == 'a'
@@ -282,6 +283,51 @@ nhoms('C9') do
   don; L.instance_variable_set(:@moi_truong_pid, Process.pid + 1); l3 = mo.call; ok 'C9-03 Kết quả của tiến trình SketchUp khác: không dùng, đo lại', so.call == n1 + 1 && kq(l3.dir)['kiem_moi_truong']['thu_muc'] != kq(l1.dir)['kiem_moi_truong']['thu_muc'] && doc_lap(l3.dir) == :dat
   don; L.instance_variable_set(:@moi_truong_do, L.moi_truong_do.merge('dat' => false)); mo.call; ok 'C9-04 Kết quả cũ là không đạt: không dùng, đo lại', so.call == n1 + 2
   n = Dir.children(A).grep(/\ABASE_/).size; don; quen; $ma_mo = 7; mo.call; $ma_mo = nil; ok 'C9-05 Đo lại mà không đạt: không tạo lượt, không có kết luận lệnh 2', Dir.children(A).grep(/\ABASE_/).size == n && $hop.last.include?('chưa chụp gì')
+end
+# ================= C10: Console là điều kiện bắt buộc của lệnh 2 (048 điều kiện 30, 050 mục IV) =================
+nhoms('C10') do
+  hong = -> { $console_hong = IOError.new('kẹt') }; het = -> { $console_hong = nil }
+  nk = ->(d) { File.read(File.join(d, 'nhat_ky.log'), encoding: 'UTF-8') }
+  da_chup = ->(d) { kq(d)['ca'].reject { |x| x['trang_thai'] == 'CHƯA CHỤP' }.map { |x| x['id'] } }
+  # Mỗi tình huống: file kết luận, hộp thoại, nhật ký chung, cách đọc của công cụ và người đọc độc lập (bai gọi nhat_quan?)
+  $con_ghi = []; l, = lenh2(do_lai: true); c = $con_ghi.join.force_encoding('UTF-8'); $con_ghi = nil; d = l.dir; moc = c.scan(/^LQD BASE, lệnh 2: (.*)$/).flatten
+  bai 'C10-01', 'Console bình thường: ghi thử trước ca đầu, sau cả bảy nhịp và khi lập kết luận; ĐẠT, loi_console là null', d, :dat, moc == ['bắt đầu', *(1..7).map { |i| "xong nhịp #{i}/7" }, 'lập kết luận'] && kq(d).key?('loi_console') && kq(d)['loi_console'].nil? && nk[d].include?('LỆNH 2 ĐẠT'), moc.inspect
+  l, = lenh2 { hong.call }; het.call; d = l.dir
+  bai 'C10-02', 'Console hỏng TRƯỚC khi chạy năm ca: dừng ngay, không chụp ca nào, KHÔNG ĐẠT, có DUT, model đã nhả', d, :khong_dat, thu { da_chup[d].empty? && kq(d)['ly_do'][0].include?('Dừng ở mốc "bắt đầu"') && kq(d)['loi_console']['loai'] == 'IOError' && nk[d].include?('LỆNH 2 KHÔNG ĐẠT') && Dir.glob("#{d}/kiem_cong_cu/DUT*").size == 1 && khop_bang?(d) && nha_het?(d) }
+  don; thay(L::ThuMoiTruong, :ket_thuc, ->(*a) { r = g5_ket_thuc(*a); $console_hong = IOError.new('kẹt'); CR.console('gài'); $console_hong = nil; r }) { l, = lenh2(do_lai: true) }; d = l.dir
+  bai 'C10-03', 'Console hỏng lúc chính lệnh 2 đang đo môi trường, sau đó ghi lại được: vẫn dừng trước ca đầu, KHÔNG ĐẠT', d, :khong_dat, thu { da_chup[d].empty? && kq(d)['ly_do'][0].include?('lúc kiểm môi trường, Console không ghi được') && nha_het?(d) }
+  don; do_mt; CR.loi_console = 'IOError'; CR.so_loi_console = 3; l, = lenh2; d = l.dir
+  bai 'C10-04', 'Lỗi Console còn lại từ một phiên lệnh 1 trước, kết quả môi trường dùng lại: không tính cho lệnh 2, ĐẠT', d, :dat, kq(d)['loi_console'].nil?
+  thay(SC, :ghi_ho_so, ->(lu, tt) { r = g5_ghi_ho_so(lu, tt); if tt[:ca][:id] == 'BASE-064' then hong.call; CR.console('gài'); het.call end; r }) { l, = lenh2 }; d = l.dir
+  bai 'C10-05', 'Console hỏng một lần TRONG ca thứ hai rồi ghi lại được: dừng sau ca đó, ba ca sau không chụp, KHÔNG ĐẠT', d, :khong_dat, thu { da_chup[d] == %w[BASE-001 BASE-064] && kq(d)['ly_do'][0].include?('Dừng ở mốc "xong nhịp 2/7"') && kq(d)['ly_do'].any? { |x| x.start_with?('Console không ghi được trước khi chốt (IOError, 1 lần)') } && nha_het?(d) }
+  thay(SC, :chay_sig02, ->(*a) { r = g5_chay_sig02(*a); hong.call; r }) { l, = lenh2 }; het.call; d = l.dir
+  bai 'C10-06', 'Console hỏng ở SIG-02, đủ năm ca đã đạt: KHÔNG ĐẠT', d, :khong_dat, thu { kq(d)['tom_tat'] == '5/5 ca, SIG-02 9/9 bài' && kq(d)['ly_do'][0].include?('xong nhịp 6/7') && nha_het?(d) }
+  thay(SC, :kiem_lai_plugin, ->(*a) { r = g5_kiem_lai_plugin(*a); hong.call; r }) { l, = lenh2 }; het.call; d = l.dir
+  bai 'C10-07', 'Console hỏng ở nhịp cuối, mọi phép đo đều đạt: KHÔNG ĐẠT chỉ vì Console', d, :khong_dat, thu { kq(d)['tom_tat'] == '5/5 ca, SIG-02 9/9 bài' && kq(d)['plugin_con_nguyen'] && kq(d)['ly_do'].all? { |x| x.include?('Console không ghi được') } }
+  # Lập kết luận
+  d = ban; hong.call; chot(d); het.call; bai 'C10-08', 'Console hỏng KHI LẬP KẾT LUẬN: số đo, bảng và file kết luận vẫn được ghi, KHÔNG ĐẠT; CHUP_THU cũng không ghi đạt', d, :khong_dat, thu { kq(d)['ly_do'] == ['Console không ghi được trước khi chốt (IOError, 1 lần)'] && L::BaoCao.moi_nhat(d, 'CHUP_THU')['dat'] == false && khop_bang?(d) && nk[d].include?('LỆNH 2 KHÔNG ĐẠT') }
+  d = ban; n = 0; thay(CL.singleton_class, :lech_thu_muc, ->(x, b, **q) { r = g5_lech_thu_muc(x, b, **q); if q[:nhap] && (n += 1) == 1 then hong.call; CR.console('gài'); het.call end; r }) { gai_chot.call { chot(d) } }
+  bai 'C10-09', 'Console hỏng NGAY TRƯỚC điểm chốt, sau mọi phép kiểm khác: không đổi tên bản nháp ĐẠT, chốt KHÔNG ĐẠT ở đợt sau', d, :khong_dat, thu { $doi.size == 1 && $doi[0][0] != 'KET_QUA_LENH_2_NHAP_01.txt' && khop_bang?(d, kq(d)['manifest']['ten']) }
+  d = ban; hong.call; hong_ghi.call(RM) { chot(d) }; het.call; bai 'C10-10', 'Console hỏng và không ghi được bảng SHA256: KHÔNG ĐẠT, nêu cả hai, lý do Console chỉ một lần', d, :khong_dat, thu { kq(d)['ly_do'].count { |x| x.start_with?('Console') } == 1 && kq(d)['ly_do'].any? { |x| x.include?('SHA256SUMS') } }
+  d = ban; hong.call; hong_ghi.call(RK) { chot(d) }; het.call; bai 'C10-11', 'Console hỏng và không ghi được kết luận nào: CHƯA CHỐT', d, :chua_chot, $hop.last.include?('Console không ghi được trước khi chốt')
+  # Thao tác phụ sau điểm chốt: ghi nhật ký, xuất thông báo
+  giu = lambda { |x, &c| moc_kq = nil; thay(CL, :doc_lai, -> { r = g5_doc_lai; moc_kq = moi_tho(x); r }, &c); moc_kq == moi_tho(x) && Dir.children(x).grep(/NHAP|THU_HOI/).empty? }
+  d = ban; nguyen = giu.call(d) { thay(L::Luot, :log, ->(*) { raise Errno::ENOSPC, 'x' }) { chot(d) } }; bai 'C10-12', 'Sau điểm chốt, không ghi được nhật ký, Console còn tốt: kết luận không đổi, hộp thoại nói rõ', d, :dat, nguyen && $hop.last.include?('LƯU Ý, sau khi đã lập kết luận: không ghi được nhật ký chung. Kết luận trên đĩa không đổi')
+  d = ban; nguyen = giu.call(d) { thay(L::Luot, :log, ->(*) { hong.call; raise Errno::ENOSPC, 'x' }) { chot(d) } }; het.call; bai 'C10-13', 'Sau điểm chốt, GHI NHẬT KÝ hỏng và Console cũng hỏng: kết luận không đổi, hộp thoại nêu cả hai', d, :dat, nguyen && $hop.last.include?('không ghi được nhật ký chung, Console không ghi được (IOError)')
+  thong_bao = lambda { |x, &truoc| $hop.clear; CR.quen_loi_console; $con_ghi = []; e = nil; begin; thay(SC, :bao, ->(_) { truoc&.call; raise IOError, 'hộp kẹt' }) { L.ket_lenh_2(L::Luot.new(x), false, []) }; rescue StandardError => z; e = z; ensure; het.call; r = $con_ghi.join.force_encoding('UTF-8'); $con_ghi = nil; end; [e, r] }
+  dau = ->(x) { [doc_lap(x), CL.doc(x)[0], $hop.empty?] == [:dat, :dat, true] && !File.exist?(File.join(x, TH)) }
+  d = ban; e, c = thong_bao.call(d); ok 'C10-14 Hộp thoại cuối hỏng, Console còn tốt: câu kết luận ra Console, nhật ký ghi rõ, kết luận không đổi', e.nil? && dau[d] && c.include?('LỆNH 2: ĐẠT') && nk[d].include?('không hiện được hộp thoại. Kết luận trên đĩa không đổi'), [e, nk[d][-200..-1]].inspect
+  d = ban; e, c = thong_bao.call(d, &hong); ok 'C10-15 XUẤT THÔNG BÁO hỏng và Console cũng hỏng: nhật ký ghi cả hai, kết luận không đổi, không ném lỗi', e.nil? && dau[d] && !c.include?('LỆNH 2') && nk[d].include?('không hiện được hộp thoại, Console cũng không ghi được. Kết luận trên đĩa không đổi'), [e, nk[d][-200..-1]].inspect
+  d = ban; e = nil; thay(L::Luot, :log, ->(*) { raise Errno::ENOSPC, 'x' }) { e, = thong_bao.call(d, &hong) }; ok 'C10-16 Cả nhật ký, hộp thoại và Console đều hỏng sau điểm chốt: không ném lỗi, kết luận trên đĩa không đổi', e.nil? && dau[d], e.inspect
+  # Đứt và ngắt
+  thay(SC, :chay_sig02, ->(*) { hong.call; raise L::LoiBangChung, 'lỗi gốc' }) { l, = lenh2 }; het.call; d = l.dir; bai 'C10-17', 'Lượt đứt vì lỗi khác trong khi Console cũng hỏng: nêu lỗi gốc trước, lỗi Console sau', d, :khong_dat, thu { kq(d)['ly_do'][0].include?('lỗi gốc') && kq(d)['ly_do'].any? { |x| x.start_with?('Console không ghi được trước khi chốt') } && L::BaoCao.moi_nhat(d, 'DUT')['loi_console']['loai'] == 'IOError' }
+  d = ban; e = nil; thay(Sketchup::Console, :write, ->(*a) { a.join.include?('lập kết luận') ? raise(Interrupt) : g5_write(*a) }) { begin; chot(d); rescue Interrupt => z; e = z; end }; ok 'C10-18 Bị ngắt đúng lúc đang ghi Console trước điểm chốt: CHƯA HOÀN THÀNH, ném lại', e.is_a?(Interrupt) && doc_lap(d) == :khong_dat && CL.doc(d)[0] == :khong_dat && kq(d)['trang_thai'] == 'CHƯA HOÀN THÀNH', [e.class, kq(d)].inspect[0, 300]
+  # Phiên kế tiếp và phạm vi
+  l, = lenh2 { hong.call }; het.call; hong_truoc = l.dir; l, = lenh2; d = l.dir; bai 'C10-19', 'Phiên kế tiếp sau một phiên hỏng Console, Console đã bình thường: ĐẠT; lượt hỏng trước vẫn KHÔNG ĐẠT', d, :dat, kq(d)['loi_console'].nil? && doc_lap(hong_truoc) == :khong_dat
+  $con_ghi = []; don; L.chup(A, chi: %w[BASE-001]); UI.chay_het; c = $con_ghi.join.force_encoding('UTF-8'); $con_ghi = nil; ok 'C10-20 Lượt không phải lệnh 2: không ghi thử Console, chạy như trước', !c.include?('lệnh 2') && $hop.last.include?('Đã chụp 1/96'), $hop.last
+  # Mọi nơi gọi Console trong ma/: thêm hoặc bớt nơi nào thì phải xem lại bảng ở thiết kế, mục 8
+  goi = Dir.children(File.join(CC, 'ma')).sort.map { |f| [f, File.readlines(File.join(CC, 'ma', f), encoding: 'UTF-8').count { |x| x =~ /CuaRa\.console\b/ }] }.reject { |_, k| k.zero? }.to_h
+  ok 'C10-21 Danh sách nơi gọi Console đúng như bảng trong thiết kế', goi == { 'chot_lenh_2.rb' => 1, 'dieu_phoi.rb' => 8, 'vong_doi.rb' => 3 }, goi.inspect
 end
 File.write(File.join(RA, 'CHOT_LENH_2_BANG.json'), JSON.pretty_generate('nguon' => 'GIẢ LẬP, không phải SketchUp thật', 'bang' => $bang) + "\n")
 puts "TỔNG: #{$tong}"

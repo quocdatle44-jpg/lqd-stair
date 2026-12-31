@@ -1,9 +1,9 @@
 {
   "lenh": 2,
-  "luot": "BASE_20261231_155011_ae6966",
+  "luot": "BASE_20261231_232809_f87dd1",
   "nguon": "GIẢ LẬP. Không phải kết quả trong SketchUp thật: CHƯA XÁC MINH",
   "phien_ban": "1.4.2",
-  "luc": "2026-12-31 15:50:12 +0700",
+  "luc": "2026-12-31 23:28:09 +0700",
   "cach_doc": "dat true trong file này chỉ là điều kiện cần. Chỉ là ĐẠT khi bảng SHA256 nêu ở manifest.ten khớp MỌI file đang có trong thư mục, kể cả file này, không thiếu, không thừa, trừ các file ở manifest.ngoai_le",
   "tom_tat": "1/5 ca, SIG-02 0/9 bài",
   "can": [
@@ -26,7 +26,7 @@
   "kiem_moi_truong": {
     "dat": true,
     "tom_tat": "80/80 lần thay model, 36/36 lần để yên, chu trình đầy đủ ĐẠT, 252 lệnh API",
-    "thu_muc": "KIEM_MOI_TRUONG_20261231_155011_70211c"
+    "thu_muc": "KIEM_MOI_TRUONG_20261231_232808_418267"
   },
   "ca": [
     {

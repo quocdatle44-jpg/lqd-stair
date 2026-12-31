@@ -6,16 +6,18 @@ Công cụ chụp chuẩn BASE cho LQD_Stair 1.30.1 nguyên gốc. Độc lập,
 
 | File | Nội dung |
 |---|---|
-| **`BAO_CAO_KIEM_THU_1.4.2_LAN_2.md`** | Mới nhất: FIX-01 đến FIX-05 theo 048, chạy lại toàn bộ |
+| **`BAO_CAO_KIEM_THU_1.4.2_LAN_3.md`** | Mới nhất: lỗi Console và đủ kiểm ngược META theo 050, chạy lại toàn bộ |
+| `BAO_CAO_KIEM_THU_1.4.2_LAN_2.md` | Lần 2, giữ nguyên |
 | `BAO_CAO_KIEM_THU_1.4.2.md` | Lần 1, giữ nguyên. Cách chốt mô tả trong đó **đã bị thay** |
 | `PHIEN_BAN.txt` | Phiên bản, gốc mã |
 | `DOI_CHIEU_MODULE.md` | Từng yêu cầu ứng với module và bài thử nào |
 | `HUONG_DAN.md` | Cách chạy trên SketchUp 2022, chỉ sau khi được cho phép |
 | `GIOI_HAN.md` | Điều chưa kiểm được |
 | `THAY_DOI_MA_SO_VOI_1.4.1.diff` | Mọi dòng mã công cụ đã đổi, gồm `chay.rb` |
-| `THAY_DOI_MA_SO_VOI_LAN_1.diff` | Phần đổi so với bản nộp ở 047 |
+| `THAY_DOI_MA_SO_VOI_LAN_1.diff` | Phần đổi từ bản nộp ở 047 tới bản nộp ở 049 |
+| `THAY_DOI_MA_SO_VOI_LAN_2.diff` | Phần đổi so với bản nộp ở 049 |
 | `chay.rb`, `ma/`, `goc/` | Mã công cụ, RBZ gốc và manifest |
-| `kiem_thu_gia_lap/` | Bộ giả lập, bài cũ, bài C1 đến C9, kiểm ngược |
+| `kiem_thu_gia_lap/` | Bộ giả lập, bài cũ, bài C1 đến C10, kiểm ngược |
 | `ket_qua_kiem_thu/` | Kết quả từng bài, có ID |
 | `SHA256SUMS.txt` | SHA256 của mọi file |
 

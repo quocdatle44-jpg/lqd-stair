@@ -243,6 +243,7 @@ module LqdBase
     # Hộp thoại sau một lỗi: hộp thoại hỏng thì ghi ra Console, không được thay chỗ lỗi gốc
     def bao_an_toan(text)
       bao(text)
+      true
     rescue StandardError, NotImplementedError => e
       CuaRa.console("Không hiện được hộp thoại: #{CuaRa.loi(e)}", text)
     end
@@ -660,11 +661,15 @@ module LqdBase
     def chup(cha, chi: nil, khac: false, thu: false)
       @luot = nil
       return unless san_sang?(khac)
+      do_moi = !moi_truong_da_dat?
       dam_bao_moi_truong(cha) do
+        # Lỗi Console lúc lệnh 2 tự đo môi trường thuộc về lượt này; mở phiên chụp sẽ quên nó nên phải lấy trước.
+        # Kết quả dùng lại của một phiên trước thì không
+        loi_mt = thu && do_moi ? CuaRa.bao_loi_console : nil
         mo_phien do
           @luot = Luot.tao(cha, khac, moi_truong_do)
           vao_luot(@luot)
-          chay_tiep(@luot, chi, thu)
+          chay_tiep(@luot, chi, thu, loi_mt)
         end
       end
     end
@@ -709,13 +714,14 @@ module LqdBase
       xin_model_dau!
     end
 
-    def chay_tiep(luot, chi, thu = false)
+    def chay_tiep(luot, chi, thu = false, loi_mt = nil)
       xong = luot.ho_so.select { |h| h['trang_thai'] == 'ĐÃ CHỤP' && h['sig01']['dat'] }.map { |h| h['id'] }
       ds = DanhSach.tat_ca.reject { |c| xong.include?(c[:id]) || (chi && !chi.include?(c[:id])) }
       ds = ds.sort_by { |c| chi.index(c[:id]) } if chi # đúng thứ tự danh sách được giao
       viec = ds.map { |c| viec_ca(luot, c) }
       viec << -> { chay_sig02(luot, thu) }
       viec << -> { kiem_lai_plugin(luot) }
+      viec = kem_console(viec, loi_mt) if thu
       xong_het = lambda do |bi_dung, sot|
         sot.each { |x| luot.log("LỖI DỌN DẸP. #{x}") }
         next ket_lenh_2(luot, bi_dung, sot) if thu
@@ -730,13 +736,36 @@ module LqdBase
       luot
     end
 
+    # Lệnh 2: Console phải ghi được trước ca đầu và sau từng nhịp. Không mốc nào được bỏ qua, vì một lượt bình thường không có gì
+    # khác để ghi ra Console, nên không có lỗi chưa có nghĩa là Console còn tốt
+    def kem_console(viec, loi_mt)
+      viec.each_with_index.map do |v, i|
+        lambda do
+          if i.zero?
+            raise LoiBangChung, "Dừng trước khi chụp: lúc kiểm môi trường, Console không ghi được (#{loi_mt['loai']}, #{loi_mt['so_lan']} lần)" if loi_mt
+            thu_console!('bắt đầu')
+          end
+          v.call
+          thu_console!("xong nhịp #{i + 1}/#{viec.size}")
+        end
+      end
+    end
+
+    # Ghi một dòng. Phiên này đã hỏng Console lần nào, kể cả lần không phải dòng này, thì dừng cả lượt
+    def thu_console!(moc)
+      CuaRa.console("LQD BASE, lệnh 2: #{moc}")
+      l = CuaRa.bao_loi_console
+      raise LoiBangChung, "Dừng ở mốc \"#{moc}\": Console không ghi được (#{l['loai']}, #{l['so_lan']} lần)" if l
+    end
+
     CHIN_BAI = %w[a b c d e f g h i].freeze
 
     # Hộp thoại cuối của lệnh 2. Kết luận đã nằm trên đĩa, nên từ đây hộp thoại hỏng cũng không làm đổi kết luận
     def ket_lenh_2(luot, bi_dung, sot)
       kl = xet_chup_thu(luot, bi_dung, sot)
       dau = sot.empty? ? (bi_dung ? 'Đã dừng theo yêu cầu.' : 'Xong.') : "Lượt đã kết thúc nhưng CHƯA dọn sạch:\n#{sot.join("\n")}\n"
-      bao_an_toan("#{dau} #{kl}\nKết quả: #{luot.dir}")
+      bao_an_toan("#{dau} #{kl}\nKết quả: #{luot.dir}") ||
+        ghi_nhat_ky(luot, "Sau khi lập kết luận: không hiện được hộp thoại#{', Console cũng không ghi được' if CuaRa.bao_loi_console}. Kết luận trên đĩa không đổi")
     rescue Exception => e # rubocop:disable Lint/RescueException
       ghi_nhat_ky(luot, "BỊ NGẮT ở bước kết thúc lệnh 2. #{CuaRa.loi(e)}")
       raise
@@ -751,13 +780,18 @@ module LqdBase
         { 'tom_tat' => 'Không lập được số liệu', 'can' => CHUP_THU, 'ly_do' => ["Không lập được kết luận: #{CuaRa.loi(e)}"] }
       end
       c = ChotLenh2.new(luot, so, bi_dung || (loi && LqdBase.loai_loi(loi) == 'L5')).chay(loi.nil?)
-      ghi_nhat_ky(luot, "LỆNH 2 #{c.trang_thai}. #{c.kq['ly_do'].join('; ')}")
-      c.cau
+      # Từ đây là thao tác phụ, sau điểm chốt: hỏng thì nói rõ ở hộp thoại, không đụng vào kết luận trên đĩa
+      so_loi = CuaRa.so_loi_console.to_i
+      phu = []
+      phu << 'không ghi được nhật ký chung' unless ghi_nhat_ky(luot, "LỆNH 2 #{c.trang_thai}. #{c.kq['ly_do'].join('; ')}")
+      phu << "Console không ghi được (#{CuaRa.loi_console})" if CuaRa.so_loi_console.to_i > so_loi
+      phu.empty? ? c.cau : "#{c.cau}\nLƯU Ý, sau khi đã lập kết luận: #{phu.join(', ')}. Kết luận trên đĩa không đổi."
     end
 
     # Dòng nhật ký chỉ để tra cứu, không ghi được cũng không làm đổi kết luận đã chốt
     def ghi_nhat_ky(luot, text)
       luot.log(text)
+      true
     rescue StandardError, NotImplementedError => e
       CuaRa.console("Không ghi được nhật ký: #{CuaRa.loi(e)}")
     end

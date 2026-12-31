@@ -10,7 +10,7 @@ Trong 12 điểm C-1 đến C-12 ở `../thiet_ke/BASE_1.4.0/THIET_KE_LQD_BASE_1
 | C-7: `save_as` rồi `definitions.load` có đưa GSU vào definition không | BASE-087 không đạt, lượt dừng |
 | C-10: thời gian chạy. Mỗi lần lưu đọc toàn bộ model 5 lần | Đo ở lệnh 2 |
 
-Trường hợp còn lại của cách chốt kết luận lệnh 2: `../thiet_ke/BASE_1.4.2/THIET_KE_LQD_BASE_1.4.2.md`, mục 10.
+Trường hợp còn lại của cách chốt kết luận lệnh 2: `../thiet_ke/BASE_1.4.2/THIET_KE_LQD_BASE_1.4.2.md`, mục 11.
 
 Chỗ bộ giả lập **chưa** làm giống máy thật: `../thiet_ke/BASE_1.4.1/DOI_CHIEU_API_THAT.md`, phần B và C.
 

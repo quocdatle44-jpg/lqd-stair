@@ -1,32 +1,32 @@
-LqdBase::LoiMoFile: Không mở lại được BASE-078_truoc.skp. Không mở được tam_4_BASE-078_truoc_dd10ad15.skp: TypeError: incompatible marshal file format (can't be read)
+LqdBase::LoiMoFile: Không mở lại được BASE-078_truoc.skp. Không mở được tam_4_BASE-078_truoc_4dbddb2a.skp: TypeError: incompatible marshal file format (can't be read)
 	format version 4.8 required; 114.97 given
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:529:in `rescue in mo_ban_sao'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:528:in `mo_ban_sao'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:255:in `kiem_mo_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:539:in `block in doc_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `reverse_each'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `doc_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:526:in `doc_lai_ca'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:256:in `kiem_mo_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:540:in `block in doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `reverse_each'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:527:in `doc_lai_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:448:in `block in viec_ca'
 ĐẠT  A1 _truoc.skp hỏng: đúng ca đó KHÔNG ĐẠT, ca trước vẫn đạt, dừng cả lượt
 ĐẠT  A2 Ca có _truoc: mở lại và so cả hai SKP
-LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_17_BASE-001_e74e38b2.skp: TypeError: incompatible marshal file format (can't be read)
+LqdBase::LoiMoFile: Không mở lại được BASE-001.skp. Không mở được tam_17_BASE-001_9c9aac46.skp: TypeError: incompatible marshal file format (can't be read)
 	format version 4.8 required; 114.97 given
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:529:in `rescue in mo_ban_sao'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:528:in `mo_ban_sao'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:255:in `kiem_mo_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:539:in `block in doc_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `reverse_each'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `doc_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:526:in `doc_lai_ca'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:256:in `kiem_mo_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:540:in `block in doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `reverse_each'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:527:in `doc_lai_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:448:in `block in viec_ca'
 ĐẠT  A3 File .skp chính hỏng: KHÔNG ĐẠT
 LqdBase::LoiBangChung: SIG-01 của skp_truoc không đạt: S6: sai chữ ký (2 khác biệt so với file chữ ký); S4: sai chữ ký trong bộ nhớ (2 khác biệt)
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:543:in `block in doc_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `reverse_each'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:535:in `doc_lai'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:526:in `doc_lai_ca'
-<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:447:in `block in viec_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:544:in `block in doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `reverse_each'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:536:in `doc_lai'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:527:in `doc_lai_ca'
+<LQD_BASE_1.4.2>/ma/dieu_phoi.rb:448:in `block in viec_ca'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (3 levels) in chay_hang'
 <LQD_BASE_1.4.2>/ma/vong_doi.rb:140:in `nhip_kin'
 <LQD_BASE_1.4.2>/ma/dieu_phoi.rb:135:in `block (2 levels) in chay_hang'
