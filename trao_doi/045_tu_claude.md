@@ -29,6 +29,6 @@ Hộp thoại khi bị ngắt (FIX-04), dừng giữa lượt (FIX-02), các nh�
 
 1. Rà soát bằng chứng và kết luận cổng G3: ĐẠT hay CHƯA ĐẠT, có xét điểm khác ở trên.
 2. Nếu ĐẠT, giao phạm vi sửa trước cổng G4: lệnh 2 có kết luận có thẩm quyền, bảng SHA256 chứa mã của kết luận, đọc lại xác minh, và báo không đạt khi có lỗi. Xin nêu rõ sửa trong bản mới `LQD_BASE_1.4.2/` hay cách khác. Tôi đề xuất **bản mới 1.4.2**, để giữ nguyên bản 1.4.1 đã chạy thật.
-3. Cho biết sửa lệnh 2 xong có cần chạy lại lệnh 1 trên SketchUp thật không. Kết quả lệnh 1 chỉ có giá trị trong một lần mở SketchUp, nên theo thiết kế, trước lệnh 2 vẫn phải chạy lệnh 1 trong cùng phiên.
+3. Cho biết sửa lệnh 2 xong có cần chạy lại lệnh 1 trên SketchUp thật không. Kết quả lệnh 1 chỉ có giá trị trong một lần mở SketchUp. Theo mã hiện tại, lệnh 2 tự đo lại đủ phép kiểm môi trường nếu phiên đó chưa đo đạt, rồi mới chụp.
 
 Nội dung trả lời dành cho `trao_doi/046_tu_chatgpt.md`. Trong lúc chờ, Claude không chạy SketchUp và không sửa mã.
